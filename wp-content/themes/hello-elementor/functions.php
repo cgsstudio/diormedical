@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'HELLO_ELEMENTOR_VERSION', '3.5.1' );
+define( 'HELLO_ELEMENTOR_VERSION', '3.5.2' );
 define( 'EHP_THEME_SLUG', 'hello-elementor' );
 
 define( 'HELLO_THEME_PATH', get_template_directory() );
@@ -275,93 +275,133 @@ HelloTheme\Theme::instance();
 
 
 
-// Iframe Auto-Resize for HIPAAtizer & embedded forms
-add_action('wp_footer', function () {
-    ?>
-    <script>
-    (function () {
-        function getIframes() {
-            var list = [];
-            document.querySelectorAll('.hipaa-form-embed iframe, .hipaa-form iframe, iframe[src*="hipaatizer"], #hipaatizer-full-page-iframe, #hipaatizer-book-visit-iframe, iframe').forEach(function (f) {
-                if (list.indexOf(f) === -1) list.push(f);
-            });
-            return list;
-        }
 
-        function setIframeHeight(iframe, h) {
-            if (!iframe || !h || h < 200) return;
-            iframe.style.setProperty('height', h + 'px', 'important');
-            iframe.style.setProperty('min-height', h + 'px', 'important');
-            if (iframe.parentElement && (iframe.parentElement.classList.contains('hipaa-form-container-box') || iframe.parentElement.classList.contains('hipaa-form-embed'))) {
-                iframe.parentElement.style.setProperty('min-height', (h + 20) + 'px', 'important');
-            }
-        }
 
-        // Method 1: Listen for postMessage from HIPAAtizer (cross-origin safe)
-        window.addEventListener('message', function (e) {
-            if (!e.data) return;
-            var data = e.data;
-            var h = 0;
 
-            if (typeof data === 'string' && (data.charAt(0) === '{' || data.indexOf('height') !== -1)) {
-                try { data = JSON.parse(data); } catch (err) {}
-            }
+/**
+ * Dior Medical - Role Based Dashboard Access
+ *
+ * Doctor / Provider  -> Doctor Dashboard
+ * Subscriber         -> Patient Dashboard
+ * Administrator      -> WordPress Admin
+ */
 
-            if (typeof data === 'object' && data !== null) {
-                h = data.height || data.scrollHeight || data.frameHeight || data.hipaatizerHeight || (data.data && data.data.height);
-            } else if (typeof data === 'string') {
-                var match = data.match(/(\d{3,4})/);
-                if (match) h = parseInt(match[1], 10);
-            }
+/**
+ * Get dashboard URL based on user role.
+ */
+function dior_get_role_dashboard_url( $user ) {
 
-            if (h && h > 200) {
-                var matched = false;
-                getIframes().forEach(function (iframe) {
-                    if (iframe.contentWindow === e.source) {
-                        setIframeHeight(iframe, h);
-                        matched = true;
-                    }
-                });
-                if (!matched) {
-                    getIframes().forEach(function (iframe) {
-                        setIframeHeight(iframe, h);
-                    });
-                }
-            }
-        });
+    if ( ! $user instanceof WP_User ) {
+        return home_url( '/dior-login/' );
+    }
 
-        // Method 2: DOM load & observer fallback with minimum height
-        document.addEventListener('DOMContentLoaded', function () {
-            function checkAndResize() {
-                var iframes = getIframes();
-                iframes.forEach(function (iframe) {
-                    // Ensure at least 850px default so it is never cut off
-                    if (!iframe.style.height || parseInt(iframe.style.height, 10) < 500) {
-                        iframe.style.setProperty('min-height', '850px', 'important');
-                    }
+    // Administrator retains full WordPress access.
+    if ( in_array( 'administrator', (array) $user->roles, true ) ) {
+        return admin_url();
+    }
 
-                    // Try same-origin if applicable
-                    try {
-                        var doc = iframe.contentWindow.document;
-                        var scrollH = doc.body.scrollHeight || doc.documentElement.scrollHeight;
-                        if (scrollH && scrollH > 200) {
-                            setIframeHeight(iframe, scrollH);
-                        }
-                    } catch (e) {
-                        // cross-origin, postMessage handles it
-                    }
-                });
-            }
+    // Doctor and Provider roles.
+    if (
+        in_array( 'doctor', (array) $user->roles, true ) ||
+        in_array( 'provider', (array) $user->roles, true )
+    ) {
+        return home_url( '/doctor-dashboard/' );
+    }
 
-            checkAndResize();
-            window.addEventListener('load', checkAndResize);
-            setTimeout(checkAndResize, 1000);
-            setTimeout(checkAndResize, 2000);
-            setTimeout(checkAndResize, 3500);
-        });
-    })();
-    </script>
-    <?php
-});
+    // Subscriber / Patient role.
+    if ( in_array( 'subscriber', (array) $user->roles, true ) ) {
+        return home_url( '/patient-dashboard/' );
+    }
 
+    return home_url( '/dior-login/' );
+}
+
+
+/**
+ * Redirect users after successful login.
+ */
+add_filter( 'login_redirect', 'dior_role_based_login_redirect', 99, 3 );
+
+function dior_role_based_login_redirect( $redirect_to, $requested_redirect_to, $user ) {
+
+    if ( ! $user instanceof WP_User ) {
+        return $redirect_to;
+    }
+
+    return dior_get_role_dashboard_url( $user );
+}
+
+
+/**
+ * Restrict WordPress Admin access for Doctor,
+ * Provider and Subscriber roles.
+ */
+add_action( 'admin_init', 'dior_restrict_backend_access', 1 );
+
+function dior_restrict_backend_access() {
+
+    // Allow AJAX requests and admin-post integrations.
+    if ( wp_doing_ajax() || wp_doing_cron() ) {
+        return;
+    }
+
+    if ( defined( 'DOING_ADMIN_POST' ) && DOING_ADMIN_POST ) {
+        return;
+    }
+
+    if ( ! is_user_logged_in() ) {
+        return;
+    }
+
+    $user = wp_get_current_user();
+
+    // Administrators can access WordPress Admin.
+    if ( in_array( 'administrator', (array) $user->roles, true ) ) {
+        return;
+    }
+
+    $restricted_roles = array(
+        'doctor',
+        'provider',
+        'subscriber'
+    );
+
+    // Check whether current user has a restricted role.
+    if ( array_intersect( $restricted_roles, (array) $user->roles ) ) {
+
+        $dashboard_url = dior_get_role_dashboard_url( $user );
+
+        nocache_headers();
+
+        wp_safe_redirect( $dashboard_url );
+        exit;
+    }
+}
+
+
+/**
+ * Hide WordPress Admin Bar for restricted users.
+ */
+add_filter( 'show_admin_bar', 'dior_hide_admin_bar_for_users' );
+
+function dior_hide_admin_bar_for_users( $show ) {
+
+    if ( ! is_user_logged_in() ) {
+        return $show;
+    }
+
+    $user = wp_get_current_user();
+
+    $restricted_roles = array(
+        'doctor',
+        'provider',
+        'subscriber'
+    );
+
+    if ( array_intersect( $restricted_roles, (array) $user->roles ) ) {
+        return false;
+    }
+
+    return $show;
+}
 
