@@ -168,17 +168,17 @@
         },
         {
             "name": "freemius/wordpress-sdk",
-            "version": "2.13.4",
-            "version_normalized": "2.13.4.0",
+            "version": "2.13.5",
+            "version_normalized": "2.13.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Freemius/wordpress-sdk.git",
-                "reference": "fa43eb92ae9dffa0d9f5ae11b5a1739bd7222308"
+                "reference": "0875c4ee3c941572f44d60cb2a687c54295db3d7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Freemius/wordpress-sdk/zipball/fa43eb92ae9dffa0d9f5ae11b5a1739bd7222308",
-                "reference": "fa43eb92ae9dffa0d9f5ae11b5a1739bd7222308",
+                "url": "https://api.github.com/repos/Freemius/wordpress-sdk/zipball/0875c4ee3c941572f44d60cb2a687c54295db3d7",
+                "reference": "0875c4ee3c941572f44d60cb2a687c54295db3d7",
                 "shasum": ""
             },
             "require": {
@@ -191,9 +191,9 @@
                 "phpstan/extension-installer": "^1.3",
                 "squizlabs/php_codesniffer": "^3.7",
                 "szepeviktor/phpstan-wordpress": "^1.3",
-                "wp-coding-standards/wpcs": "^2.3"
+                "wp-coding-standards/wpcs": "^3.4.1"
             },
-            "time": "2026-07-09T08:50:52+00:00",
+            "time": "2026-10-22T12:00:44+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -218,7 +218,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Freemius/wordpress-sdk/issues",
-                "source": "https://github.com/Freemius/wordpress-sdk/tree/2.13.4"
+                "source": "https://github.com/Freemius/wordpress-sdk/tree/2.13.5"
             },
             "install-path": "../freemius/wordpress-sdk"
         },
@@ -292,17 +292,17 @@
         },
         {
             "name": "rmccue/requests",
-            "version": "v2.0.20",
-            "version_normalized": "2.0.20.0",
+            "version": "v2.0.21",
+            "version_normalized": "2.0.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WordPress/Requests.git",
-                "reference": "c379f928584da604287bcb102ea52c0751a66584"
+                "reference": "81c4078c227a2edf154862d1486bb59281da1e03"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/Requests/zipball/c379f928584da604287bcb102ea52c0751a66584",
-                "reference": "c379f928584da604287bcb102ea52c0751a66584",
+                "url": "https://api.github.com/repos/WordPress/Requests/zipball/81c4078c227a2edf154862d1486bb59281da1e03",
+                "reference": "81c4078c227a2edf154862d1486bb59281da1e03",
                 "shasum": ""
             },
             "require": {
@@ -323,7 +323,7 @@
                 "ext-openssl": "For secure transport support",
                 "ext-zlib": "For improved performance when decompressing encoded streams"
             },
-            "time": "2026-08-31T09:07:24+00:00",
+            "time": "2026-10-20T19:26:33+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -379,17 +379,17 @@
         },
         {
             "name": "stripe/stripe-php",
-            "version": "v19.4.1",
-            "version_normalized": "19.4.1.0",
+            "version": "v19.4.2",
+            "version_normalized": "19.4.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/stripe/stripe-php.git",
-                "reference": "095384404587d07de2ad1154c389c4051c5ed92f"
+                "reference": "f6b0bc6d442d327212ac1d38458bf50fdc684f32"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/095384404587d07de2ad1154c389c4051c5ed92f",
-                "reference": "095384404587d07de2ad1154c389c4051c5ed92f",
+                "url": "https://api.github.com/repos/stripe/stripe-php/zipball/f6b0bc6d442d327212ac1d38458bf50fdc684f32",
+                "reference": "f6b0bc6d442d327212ac1d38458bf50fdc684f32",
                 "shasum": ""
             },
             "require": {
@@ -403,7 +403,7 @@
                 "phpstan/phpstan": "^1.2",
                 "phpunit/phpunit": "^5.7 || ^9.0"
             },
-            "time": "2026-03-06T22:53:13+00:00",
+            "time": "2026-10-27T19:46:33+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -435,7 +435,7 @@
             ],
             "support": {
                 "issues": "https://github.com/stripe/stripe-php/issues",
-                "source": "https://github.com/stripe/stripe-php/tree/v19.4.1"
+                "source": "https://github.com/stripe/stripe-php/tree/v19.4.2"
             },
             "install-path": "../stripe/stripe-php"
         }

@@ -68,7 +68,7 @@ function initDoctorDashboard() {
     }
 
     // Initialize Pagination for all Doctor Dashboard Tables (5 rows max per page)
-    document.querySelectorAll('.dior-doc-table, .dior-table, .dior-clean-table').forEach(table => {
+    document.querySelectorAll('.dior-doc-table, .dior-table:not(.dior-no-global-pagination), .dior-clean-table').forEach(table => {
         diorDoctorInitTablePagination(table, 5);
     });
 
@@ -594,6 +594,49 @@ document.addEventListener('click', function (event) {
     window.diorDocSwitchTab(btn.getAttribute('data-tab'));
 }, false);
 
+
+
+// Notify the other appointment participant as soon as this user opens the shared Zoom room.
+// The AJAX request is sent before the browser follows the Zoom link.
+(function () {
+    if (window.__diorDoctorMeetingJoinBound) return;
+    window.__diorDoctorMeetingJoinBound = true;
+
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('a[data-dior-meeting-join][data-appt-uid]');
+        if (!link) return;
+
+        const vars = window.dior_doctor_vars || {};
+        const nonce = link.getAttribute('data-meeting-nonce') || vars.meeting_nonce || '';
+        const apptUid = (link.getAttribute('data-appt-uid') || '').trim();
+        const ajaxUrl = vars.ajax_url || getDiorDocAjax();
+
+        if (!nonce || !apptUid || !ajaxUrl) return;
+
+        const body = new URLSearchParams({
+            action: 'dior_meeting_participant_joined',
+            appt_uid: apptUid,
+            nonce: nonce
+        });
+
+        // sendBeacon preserves the navigation to Zoom while delivering the event.
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon(
+                ajaxUrl,
+                new Blob([body.toString()], { type: 'application/x-www-form-urlencoded; charset=UTF-8' })
+            );
+        } else {
+            fetch(ajaxUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                keepalive: true,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                body: body.toString()
+            }).catch(function () {});
+        }
+    }, true);
+})();
+
 // Universal Table Pagination (5 entries per page)
 window.diorDoctorInitTablePagination = function (tableEl, pageSize) {
     if (!tableEl) return;
@@ -632,7 +675,7 @@ window.diorDoctorInitTablePagination = function (tableEl, pageSize) {
         const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
         // If total entries are 5 or fewer, or only 1 page exists, show all rows and hide pagination bar completely
-        if (total <= pageSize || totalPages <= 1) {
+        if ((total <= pageSize || totalPages <= 1) && !tableEl.classList.contains("dior-always-show-pagination")) {
             allRows.forEach(tr => {
                 if (tr.getAttribute('data-filter-hidden') === 'true') {
                     tr.style.display = 'none';
@@ -670,7 +713,7 @@ window.diorDoctorInitTablePagination = function (tableEl, pageSize) {
         const toItem = Math.min(endIndex, total);
 
         let navHtml = '';
-        if (totalPages > 1) {
+        if (totalPages > 1 || tableEl.classList.contains("dior-always-show-pagination")) {
             navHtml += `<button type="button" class="dior-page-btn" ${currentPage === 1 ? 'disabled' : ''} data-page="${currentPage - 1}" title="Previous Page"><i class="fa-solid fa-chevron-left" style="font-size:11px;"></i></button>`;
 
             if (totalPages <= 7) {
@@ -930,10 +973,14 @@ window.diorDocOpenMobile = function () {
     if (sidebar.classList.contains('mobile-open')) {
         sidebar.classList.remove('mobile-open');
         if (isMobile && backdrop) backdrop.classList.remove('active');
+        if (backdrop) backdrop.classList.remove('open');
     } else {
         sidebar.classList.add('mobile-open');
         if (isMobile && backdrop) backdrop.classList.add('active');
+        if (backdrop) backdrop.classList.add('open');
     }
+    document.body.classList.toggle('dior-drawer-open', Boolean(sidebar.classList.contains('mobile-open')));
+    document.body.style.overflow = sidebar.classList.contains('mobile-open') ? 'hidden' : '';
 };
 
 window.diorDocCloseMobile = function () {
@@ -941,7 +988,9 @@ window.diorDocCloseMobile = function () {
     const backdrop = document.getElementById('dior-doc-backdrop');
     if (sidebar) sidebar.classList.remove('mobile-open');
     if (backdrop) backdrop.classList.remove('active');
-    document.body.style.overflow = '';
+    if (backdrop) backdrop.classList.remove('open');
+    document.body.classList.remove('dior-drawer-open');
+    document.body.style.removeProperty('overflow');
 };
 
 // Search patients with pagination reset
@@ -2178,7 +2227,7 @@ window.diorDocMarkAllRead = function (e) {
     }
 
     function pollDoctorLiveNotifications() {
-        if (!document.getElementById('dior-doctor-app') || isDoctorNotifPolling) return;
+        if (isDoctorNotifPolling) return;
         if (document.hidden) return;
 
         const ajaxUrl = getDiorDocAjax();
@@ -2240,6 +2289,12 @@ window.diorDocMarkAllRead = function (e) {
                     if (d.new_alerts && d.new_alerts.length > 0) {
                         triggerDoctorBellAnimation();
                         d.new_alerts.forEach(al => {
+                            const isMeetingAlert = al && (
+                                /video consultation|patient joined|doctor started|meeting ready|telehealth/i.test((al.title || '') + ' ' + (al.message || '')) ||
+                                (al.action_url && /(zoom\.us|meet\.google\.com)/i.test(al.action_url)) ||
+                                al.icon === 'fa-video'
+                            );
+                            if (isMeetingAlert) { diorShowMeetingJoinModal(al); return; }
                             showDoctorLiveToast(al);
                         });
                     }
@@ -3003,7 +3058,7 @@ document.addEventListener('DOMContentLoaded', function () {
   window.diorDocOpenMobile = function(e) {
     if (e && e.preventDefault) e.preventDefault();
     var sidebar = document.querySelector('#dior-doc-sidebar, #dior-sidebar, .dior-sidebar, .dior-side-nav, .dior-sidebar-wrap');
-    var backdrop = document.getElementById('dior-doc-backdrop');
+    var backdrop = document.getElementById('dior-drawer-backdrop');
     if (window.innerWidth > 1024) {
       var wrap = document.querySelector('.dior-patient-portal-wrap') || document.querySelector('.dior-app') || document.querySelector('.dior-doctor-dashboard-wrap');
       if (wrap) wrap.classList.toggle('dior-sidebar-collapsed');
@@ -3014,4 +3069,475 @@ document.addEventListener('DOMContentLoaded', function () {
     if (backdrop) backdrop.classList.toggle('active');
     document.body.style.overflow = sidebar && sidebar.classList.contains('mobile-open') ? 'hidden' : '';
   };
+})();
+
+
+
+
+/* Auto popup modal for joining a video consultation when the patient connects. */
+function diorShowMeetingJoinModal(alert, force) {
+    if (!alert || !alert.action_url) return false;
+    var joinUrl = alert.action_url;
+    if (!/^https?:\/\//i.test(joinUrl)) return false;
+
+    var notifId = alert.id || ('notif_' + String(alert.timestamp || Date.now()));
+    if (!force && window.sessionStorage && sessionStorage.getItem('dior_dismissed_meeting_' + notifId)) {
+        return false;
+    }
+
+    // Gentle notification audio chime
+    try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+            var ctx = new AudioCtx();
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+            osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.2, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.45);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.45);
+        }
+    } catch (e) {}
+
+    var titleText = alert.title || 'Patient Joined Video Consultation';
+    var messageText = alert.message || 'Your patient has joined the video consultation room. Click Join Now to enter the meeting.';
+
+    if (window.Swal) {
+        Swal.fire({
+            title: '<div style="display:flex;align-items:center;justify-content:flex-start;gap:14px;font-size:20px;color:#0f172a;font-weight:700;text-align:left;width:100%;">' +
+                     '<div style="width:44px;height:44px;border-radius:12px;background:#ecfdf5;display:flex;align-items:center;justify-content:center;color:#10b981;flex-shrink:0;">' +
+                       '<i class="fas fa-video fa-sm"></i>' +
+                     '</div>' +
+                     '<span style="text-align:left;line-height:1.35;flex-grow:1;">' + titleText + '</span>' +
+                   '</div>',
+            html: '<div style="text-align:left !important;padding:4px 0 6px 0;color:#475569;font-size:14.5px;line-height:1.6;">' +
+                    '<p style="margin:0 0 14px 0;font-weight:400;color:#475569;text-align:left !important;">' + messageText + '</p>' +
+                    '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 14px;font-size:13px;color:#64748b;display:inline-flex;align-items:center;gap:8px;text-align:left !important;width:fit-content;max-width:100%;">' +
+                        '<i class="fa-solid fa-shield-halved" style="color:#0284c7;font-size:14px;flex-shrink:0;"></i>' +
+                        '<span style="text-align:left !important;">Secure HIPAA-Compliant Telehealth Consultation</span>' +
+                    '</div>' +
+                  '</div>',
+            showCancelButton: true,
+            confirmButtonText: '<i class="fas fa-video me-1.5"></i> Join Now',
+            cancelButtonText: '<i class="fas fa-times me-1"></i> Cancel',
+            confirmButtonColor: '#00346C',
+            cancelButtonColor: '#64748b',
+            focusConfirm: true,
+            allowOutsideClick: false,
+            backdrop: 'rgba(15, 23, 42, 0.65)',
+            customClass: {
+                popup: 'dior-meeting-swal-popup rounded-4 border-0 shadow-lg',
+                confirmButton: 'btn btn-primary btn-lg px-4 py-2.5 rounded-pill shadow-sm fw-bold',
+                cancelButton: 'btn btn-outline-secondary btn-lg px-4 py-2.5 rounded-pill shadow-sm ms-2'
+            },
+            buttonsStyling: false
+        }).then(function (result) {
+            if (window.sessionStorage) {
+                sessionStorage.setItem('dior_dismissed_meeting_' + notifId, '1');
+            }
+            if (result.isConfirmed) {
+                window.open(joinUrl, '_blank', 'noopener');
+            }
+        });
+        return true;
+    }
+
+    // Fallback HTML modal
+    var modalId = 'dior-meeting-incoming-modal-doc';
+    var modalEl = document.getElementById(modalId);
+    if (!modalEl) {
+        modalEl = document.createElement('div');
+        modalEl.id = modalId;
+        modalEl.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.65);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px;';
+        modalEl.innerHTML = '<div style="background:#fff;border-radius:20px;max-width:480px;width:100%;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);overflow:hidden;">' +
+            '<div style="padding:28px 24px;text-align:left;">' +
+                '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">' +
+                    '<div style="width:44px;height:44px;border-radius:12px;background:#ecfdf5;display:inline-flex;align-items:center;justify-content:center;color:#10b981;flex-shrink:0;"><i class="fas fa-video fa-sm"></i></div>' +
+                    '<h3 style="margin:0;font-size:20px;font-weight:700;color:#0f172a;line-height:1.35;" id="dior-meeting-modal-title-doc"></h3>' +
+                '</div>' +
+                '<p style="margin:0 0 16px;font-size:14.5px;color:#475569;line-height:1.6;text-align:left;" id="dior-meeting-modal-desc-doc"></p>' +
+                '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 14px;font-size:13px;color:#64748b;display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;text-align:left;">' +
+                    '<i class="fa-solid fa-shield-halved" style="color:#0284c7;font-size:14px;"></i> <span>Secure HIPAA-Compliant Telehealth Consultation</span>' +
+                '</div>' +
+                '<div style="display:flex;gap:12px;justify-content:flex-end;">' +
+                    '<button type="button" id="dior-meeting-modal-cancel-doc" style="padding:10px 24px;border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:999px;font-weight:600;cursor:pointer;"><i class="fas fa-times me-1"></i> Cancel</button>' +
+                    '<button type="button" id="dior-meeting-modal-join-doc" style="padding:10px 28px;border:none;background:#00346C;color:#fff;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,52,108,0.25);"><i class="fas fa-video me-1.5"></i> Join Now</button>' +
+                '</div>' +
+            '</div>' +
+        '</div>';
+        document.body.appendChild(modalEl);
+    }
+    modalEl.style.display = 'flex';
+    var tEl = document.getElementById('dior-meeting-modal-title-doc');
+    var dEl = document.getElementById('dior-meeting-modal-desc-doc');
+    if (tEl) tEl.textContent = titleText;
+    if (dEl) dEl.textContent = messageText;
+
+    var cancelBtn = document.getElementById('dior-meeting-modal-cancel-doc');
+    var joinBtn = document.getElementById('dior-meeting-modal-join-doc');
+    if (cancelBtn) {
+        cancelBtn.onclick = function() {
+            modalEl.style.display = 'none';
+            if (window.sessionStorage) sessionStorage.setItem('dior_dismissed_meeting_' + notifId, '1');
+        };
+    }
+    if (joinBtn) {
+        joinBtn.onclick = function() {
+            modalEl.style.display = 'none';
+            if (window.sessionStorage) sessionStorage.setItem('dior_dismissed_meeting_' + notifId, '1');
+            window.open(joinUrl, '_blank', 'noopener');
+        };
+    }
+    return true;
+}
+
+/* The "notify the patient that the doctor opened the video consultation" click
+   handler lives in the guarded block near the top of this file, which runs once
+   (`__diorDoctorMeetingJoinBound`). It used to be duplicated here as a second,
+   UNguarded listener covering a wider selector set — a[href*="zoom.us"] and
+   a[href*="meet.google.com"]. Every join click therefore posted
+   dior_meeting_participant_joined twice:
+
+     • duplicate #1 — both beacons carried no appt_uid, so the handler fell back
+       to "today's appointment" and picked one at random. Two requests wrote two
+       different `meeting_join_<md5(uid|user)>` transients, so neither 15-second
+       guard could swallow the other and the patient got two notifications.
+     • duplicate #2 — the server-side transient is keyed on appt_uid, but the
+       fallback resolved a DIFFERENT appointment for each request, so the keys
+       never collided and the guard never fired.
+
+   Both causes are fixed: the duplicate listener is gone (one handler, one
+   beacon), and the server ignores repeat events for the same appointment and
+   actor inside the window. Keeping the wider selector set here as a no-op note
+   so a future edit does not silently re-add the second beacon. */
+
+
+    // dior-doc-meeting-notif-click: Re-open video consultation modal when clicking meeting notification
+    document.addEventListener('click', function (e) {
+        const notifItem = e.target.closest('#dior-doc-notif-dd .dior-notif-item, #dior-doc-notif-full .dior-full-notif-item, .dior-notif-item, .dior-full-notif-item');
+        if (!notifItem) return;
+
+        const actionUrl = notifItem.getAttribute('data-action-url') || '';
+        const notifTitle = notifItem.getAttribute('data-title') || (notifItem.querySelector('h4, strong') ? notifItem.querySelector('h4, strong').textContent.trim() : '');
+        const notifMsg = notifItem.getAttribute('data-message') || (notifItem.querySelector('p') ? notifItem.querySelector('p').textContent.trim() : '');
+        const notifIcon = notifItem.getAttribute('data-icon') || '';
+        const notifId = notifItem.getAttribute('data-notif-id') || '';
+
+        const isMeeting = (actionUrl && /(zoom\.us|meet\.google\.com)/i.test(actionUrl)) ||
+            /video consultation|patient joined|doctor started|meeting ready|telehealth/i.test(notifTitle + ' ' + notifMsg) ||
+            notifIcon === 'fa-video';
+
+        if (isMeeting) {
+            e.preventDefault();
+            e.stopPropagation();
+            const dd = document.getElementById('dior-doc-notif-dd');
+            if (dd) dd.classList.remove('open');
+
+            let joinUrl = actionUrl;
+            if (!joinUrl || !/^https?:\/\//i.test(joinUrl)) {
+                const pageJoinLink = document.querySelector('a.dior-btn-join-meeting[href^="http"], a.join-btn[href^="http"], a[href*="zoom.us"]');
+                if (pageJoinLink) joinUrl = pageJoinLink.getAttribute('href');
+            }
+
+            if (joinUrl && /^https?:\/\//i.test(joinUrl) && typeof diorShowMeetingJoinModal === 'function') {
+                diorShowMeetingJoinModal({
+                    id: notifId,
+                    title: notifTitle,
+                    message: notifMsg,
+                    action_url: joinUrl
+                }, true);
+            } else if (typeof window.diorDocSwitchTab === 'function') {
+                window.diorDocSwitchTab('doc-appointments');
+            }
+
+            if (notifId && typeof window.diorDocMarkSingleRead === 'function') {
+                window.diorDocMarkSingleRead(notifId, notifItem.querySelector('.dior-mark-single-read'));
+            }
+        }
+    });
+
+
+/* Dior tab visibility recovery: keeps the selected panel visible if another
+   dashboard script or stale cached handler interferes with panel visibility. */
+(function () {
+    if (window.__diorTabVisibilityRecoveryInstalled) return;
+    window.__diorTabVisibilityRecoveryInstalled = true;
+    function normalize(id) {
+        id = String(id || '').trim();
+        if (id === 'patients' || id === 'doc-patients') return 'doc-patients-all';
+        if (id === 'appointments') return 'doc-appointments';
+        if (id === 'feedback' || id === 'doc-feedback' || id === 'reviews' || id === 'patient-review') return 'doc-patient-review';
+        if (id === 'notifications' || id === 'doc-notifications') return 'doc-notifications-system';
+        if (id === 'documents' || id === 'doc-documents') return 'doc-documents-upload';
+        return id;
+    }
+    var previous = window.diorDocSwitchTab;
+    window.diorDocSwitchTab = function (tabId, updateUrl) {
+        var id = normalize(tabId), result = false;
+        try { if (typeof previous === 'function') result = previous.apply(this, arguments); }
+        catch (error) { console.error('[Dior] Tab handler recovery:', error); }
+        var panel = document.getElementById('tab-' + id);
+        var content = document.getElementById('dior-doc-content');
+        if (!panel || !content) return result;
+        content.querySelectorAll(':scope > .dior-tab-panel').forEach(function (item) {
+            item.classList.remove('active');
+            item.setAttribute('hidden', 'hidden');
+            item.style.setProperty('display', 'none', 'important');
+        });
+        panel.classList.add('active');
+        panel.removeAttribute('hidden');
+        panel.style.setProperty('display', 'block', 'important');
+        panel.style.setProperty('visibility', 'visible', 'important');
+        panel.style.setProperty('opacity', '1', 'important');
+        document.querySelectorAll('#dior-doc-sidebar .dior-nav-btn[data-tab]').forEach(function (button) {
+            button.classList.toggle('active', button.getAttribute('data-tab') === id);
+        });
+        if (updateUrl !== false) {
+            try { window.history.replaceState(null, '', '#tab=' + encodeURIComponent(id)); } catch (e) {}
+        }
+        return true;
+    };
+    function sync() {
+        var match = window.location.hash.match(/^#tab=([^&]+)/);
+        var id = normalize(match ? decodeURIComponent(match[1]) : 'doc-overview');
+        if (document.getElementById('tab-' + id)) window.diorDocSwitchTab(id, false);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync, { once: true });
+    else window.setTimeout(sync, 0);
+    window.addEventListener('hashchange', sync);
+})();
+
+/* Appointment Registry: icon-only actions and selected-row completion toolbar. */
+(function () {
+    'use strict';
+
+    function enhanceAppointmentActions(root) {
+        var scope = root && root.querySelectorAll ? root : document;
+
+        var rows = [];
+        if (scope.matches && scope.matches('#va-appointments-tbody tr')) rows.push(scope);
+        scope.querySelectorAll('#va-appointments-tbody tr').forEach(function (row) { rows.push(row); });
+
+        rows.forEach(function (row) {
+            var actions = row.querySelector('td:last-child > div');
+            if (!actions) return;
+
+            [
+                ['.va-join-meeting-btn', 'Join Meeting', 'fa-video'],
+                ['.va-view-patient-btn', 'View Patient Profile', 'fa-eye'],
+                ['.va-resched-appt-btn', 'Reschedule Appointment', 'fa-calendar-alt'],
+                ['.va-cancel-appt-btn', 'Cancel Appointment', 'fa-ban']
+            ].forEach(function (entry) {
+                var control = actions.querySelector(entry[0]);
+                if (!control) return;
+                control.title = entry[1];
+                control.setAttribute('aria-label', entry[1]);
+                if (!control.classList.contains('va-action-icon-btn')) {
+                    control.classList.add('va-action-icon-btn');
+                    control.innerHTML = '<i class="fas ' + entry[2] + '" aria-hidden="true"></i>';
+                }
+            });
+
+        });
+    }
+
+    function completeConsultation(button) {
+        var uid = button.getAttribute('data-appt-uid');
+        if (!uid || button.disabled) return;
+
+        var confirmation = typeof Swal !== 'undefined'
+            ? Swal.fire({
+                title: 'Complete Consultation?',
+                text: 'This will mark the appointment as Completed and notify the patient.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Complete Consultation',
+                cancelButtonText: 'Go Back',
+                confirmButtonColor: '#198754'
+            })
+            : Promise.resolve({ isConfirmed: window.confirm('Complete this consultation and notify the patient?') });
+
+        confirmation.then(function (result) {
+            if (!result || !result.isConfirmed) return;
+
+            button.disabled = true;
+            var data = new FormData();
+            data.append('action', 'dior_doctor_update_appt_status');
+            data.append('nonce', (window.dior_doctor_vars && window.dior_doctor_vars.nonce) ? window.dior_doctor_vars.nonce : '');
+            data.append('appt_uid', uid);
+            data.append('status', 'Completed');
+
+            fetch((window.dior_doctor_vars && window.dior_doctor_vars.ajax_url) ? window.dior_doctor_vars.ajax_url : '/wp-admin/admin-ajax.php', {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: data
+            })
+            .then(function (response) { return response.json(); })
+            .then(function (response) {
+                if (!response || !response.success) {
+                    throw new Error(response && response.data && response.data.message ? response.data.message : 'Unable to complete this consultation.');
+                }
+
+                var row = button.closest('tr');
+                if (row) {
+                    row.setAttribute('data-status', 'Completed');
+                    var badge = row.querySelector('.va-badge');
+                    if (badge) {
+                        badge.textContent = 'Completed';
+                        badge.className = 'va-badge badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 small fw-semibold';
+                    }
+                    row.querySelectorAll('.va-complete-appt-btn, .va-join-meeting-btn, .va-resched-appt-btn, .va-cancel-appt-btn').forEach(function (item) { item.remove(); });
+                }
+
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({ icon: 'success', title: 'Consultation Completed', text: 'The patient has been notified.' });
+                }
+            })
+            .catch(function (error) {
+                button.disabled = false;
+                if (typeof Swal !== 'undefined') Swal.fire({ icon: 'error', title: 'Update Failed', text: error.message || 'Please try again.' });
+                else window.alert(error.message || 'Please try again.');
+            });
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest('.va-complete-appt-btn');
+        if (button) completeConsultation(button);
+    });
+
+    function positionBulkCompletionToolbar() {
+        var bulkBar = document.getElementById('va-bulk-bar');
+        if (!bulkBar) return;
+
+        var originalParent = document.querySelector('.va-actions-wrapper');
+        if (!bulkBar.__diorAnchor && originalParent && bulkBar.parentNode) {
+            var anchor = document.createComment('Dior bulk completion toolbar position');
+            bulkBar.parentNode.insertBefore(anchor, bulkBar);
+            bulkBar.__diorAnchor = anchor;
+        }
+
+        var bulkButton = document.getElementById('va-bulk-complete-btn');
+        if (bulkButton) {
+            bulkButton.className = 'btn btn-primary btn-sm rounded-3 fw-semibold va-action-icon-btn';
+            bulkButton.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+            bulkButton.title = 'Complete Selected Appointments';
+            bulkButton.setAttribute('aria-label', 'Complete Selected Appointments');
+        }
+
+        var selected = Array.from(document.querySelectorAll('#va-appointments-tbody .va-row-check:checked'));
+        if (selected.length === 1) {
+            var row = selected[0].closest('tr');
+            var actions = row && row.querySelector('td:last-child > div');
+            if (actions && bulkBar.parentNode !== actions) {
+                actions.insertBefore(bulkBar, actions.firstChild);
+            }
+            bulkBar.classList.add('va-bulk-bar-inline');
+        } else {
+            if (bulkBar.__diorAnchor && bulkBar.__diorAnchor.parentNode) {
+                bulkBar.__diorAnchor.parentNode.insertBefore(bulkBar, bulkBar.__diorAnchor.nextSibling);
+            } else if (originalParent && bulkBar.parentNode !== originalParent) {
+                originalParent.appendChild(bulkBar);
+            }
+            bulkBar.classList.remove('va-bulk-bar-inline');
+        }
+    }
+
+    function init() {
+        enhanceAppointmentActions(document);
+        positionBulkCompletionToolbar();
+        document.addEventListener('change', function (event) {
+            if (event.target.matches('.va-row-check, #va-select-all')) {
+                window.setTimeout(positionBulkCompletionToolbar, 0);
+            }
+        });
+        document.addEventListener('click', function (event) {
+            if (event.target.closest('#va-refresh-btn, #va-pagination')) {
+                window.setTimeout(positionBulkCompletionToolbar, 80);
+            }
+        });
+        var style = document.createElement('style');
+        style.textContent = '.va-action-icon-btn{width:42px;min-width:42px;height:36px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap}.va-action-icon-btn i{margin:0!important}.va-bulk-bar-inline{display:inline-flex!important;align-items:center;gap:6px;margin-right:4px;vertical-align:middle}.va-bulk-bar-inline .badge{white-space:nowrap}';
+        document.head.appendChild(style);
+        var observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutation) {
+                mutation.addedNodes.forEach(function (node) {
+                    if (node.nodeType === 1) enhanceAppointmentActions(node);
+                });
+            });
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();
+
+/* HIPAAtizer response table: hide integration/system metadata, retain patient questions. */
+(function () {
+    'use strict';
+
+    var technicalQuestion = /^(?:increment|form submission limit|profile business name|form name|submission created date|submission id|date today(?:\s|$)|previous year(?:\s|$)|time now(?:\s|$)|edit submission link|view submission link|download access log link|download csv link|download merged csv link|download attachments link|notification template settings link|show pdf password link|submissions filtered table link)$/i;
+
+    function cleanHipaAtizerQuestionRows() {
+        var tbody = document.getElementById('pp-qa-tbody');
+        if (!tbody) return;
+
+        var removed = false;
+        Array.from(tbody.querySelectorAll('tr')).forEach(function (row) {
+            var cells = row.querySelectorAll('td');
+            if (cells.length < 3) return;
+
+            var prompt = (cells[1].textContent || '').replace(/\s+/g, ' ').trim();
+            var normalized = prompt.replace(/\s*\([^)]*\)\s*$/, '').trim();
+
+            var isTechnical = technicalQuestion.test(prompt) ||
+                technicalQuestion.test(normalized) ||
+                /^(?:edit|view|download|show)\s+.+\s+(?:link|url)$/i.test(prompt) ||
+                /^(?:https?:\/\/|www\.)/i.test(prompt);
+
+            if (isTechnical) {
+                row.remove();
+                removed = true;
+            }
+        });
+
+        if (removed) {
+            var count = tbody.querySelectorAll('tr').length;
+            var search = document.getElementById('pp-qa-search');
+            var badge = document.getElementById('pp-qa-count');
+            if (badge) {
+                var query = search ? search.value.trim() : '';
+                var visible = Array.from(tbody.querySelectorAll('tr')).filter(function (row) {
+                    return row.style.display !== 'none';
+                }).length;
+                badge.textContent = query ? visible + ' Matched' : count + ' Questions Answered';
+            }
+        }
+    }
+
+    function initHipaAtizerQuestionFilter() {
+        cleanHipaAtizerQuestionRows();
+
+        var observer = new MutationObserver(function () {
+            cleanHipaAtizerQuestionRows();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        document.addEventListener('input', function (event) {
+            if (event.target && event.target.id === 'pp-qa-search') {
+                window.setTimeout(cleanHipaAtizerQuestionRows, 0);
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHipaAtizerQuestionFilter, { once: true });
+    } else {
+        initHipaAtizerQuestionFilter();
+    }
 })();

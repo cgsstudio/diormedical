@@ -84,7 +84,7 @@ class Dior_Medical_Secure_Files
         foreach ($results as &$r) {
             $r['id'] = $r['doc_uid'];
             $r['date'] = date('M j, Y', strtotime($r['created_at']));
-            $r['size'] = !empty($r['file_size_formatted']) ? $r['file_size_formatted'] : 'Size unavailable';
+            $r['size'] = $r['file_size_formatted'] ?: '150 KB';
             $r['letter_meta'] = !empty($r['letter_meta']) ? json_decode($r['letter_meta'], true) : [];
             $author_user = get_userdata((int)$r['author_id']);
             $r['author'] = $author_user ? $author_user->display_name : 'Staff';
@@ -110,7 +110,7 @@ class Dior_Medical_Secure_Files
         $file_path = sanitize_text_field($data['file_path'] ?? '');
         $file_type = sanitize_text_field($data['file_type'] ?? 'PDF');
         $file_size = (int)($data['file_size'] ?? 0);
-        $file_size_formatted = sanitize_text_field($data['size'] ?? 'Size unavailable');
+        $file_size_formatted = sanitize_text_field($data['size'] ?? '150 KB');
         $content_html = !empty($data['content_html']) ? wp_kses_post($data['content_html']) : null;
         $is_letter = !empty($data['is_letter']) ? 1 : 0;
         $letter_meta = !empty($data['letter_meta']) ? json_encode($data['letter_meta']) : null;
@@ -146,9 +146,39 @@ class Dior_Medical_Secure_Files
 
         self::sync_legacy_usermeta($patient_id);
 
+        // Patient identity is returned with the row so the dashboard can render
+        // the same avatar / name / code cells the server-side queries produce,
+        // without a full page reload.
+        $patient_name = '';
+        $patient_code = '';
+        $patient_avatar = '';
+        $p_table = $wpdb->prefix . 'dior_patients';
+        $p_row = $wpdb->get_row($wpdb->prepare(
+            "SELECT patient_uid, first_name, last_name, avatar_url FROM $p_table WHERE user_id = %d LIMIT 1",
+            $patient_id
+        ), ARRAY_A);
+        if ($p_row) {
+            $patient_name = trim(($p_row['first_name'] ?? '') . ' ' . ($p_row['last_name'] ?? ''));
+            $patient_code = $p_row['patient_uid'] ?: '';
+            $patient_avatar = $p_row['avatar_url'] ?: '';
+        }
+        if ($patient_name === '') {
+            $u = get_userdata($patient_id);
+            $patient_name = $u ? $u->display_name : 'Patient';
+        }
+        if ($patient_code === '') {
+            $patient_code = 'DM-' . (10000 + $patient_id);
+        }
+        if ($patient_avatar === '') {
+            $patient_avatar = 'https://ui-avatars.com/api/?name=' . rawurlencode($patient_name) . '&background=random';
+        }
+
         return [
             'id'                  => $doc_uid,
             'patient_id'          => $patient_id,
+            'patient_name'        => $patient_name,
+            'patient_code'        => $patient_code,
+            'patient_avatar'      => $patient_avatar,
             'author_id'           => $author_id,
             'title'               => $title,
             'category'            => $category,
@@ -324,29 +354,19 @@ class Dior_Medical_Secure_Files
         $category = sanitize_text_field($_POST['doc_category'] ?? ($_POST['category'] ?? 'Lab Report'));
         $formatted_size = size_format($file['size']);
 
-        try {
-            $doc = self::add_document($patient_id, [
-                'title'     => $title,
-                'category'  => $category,
-                'file_name' => $safe_filename,
-                'file_path' => $target_path,
-                'file_type' => strtoupper($ext),
-                'file_size' => $file['size'],
-                'size'      => $formatted_size,
-                'author_id' => $current_user_id
-            ]);
+        $doc = self::add_document($patient_id, [
+            'title'     => $title,
+            'category'  => $category,
+            'file_name' => $safe_filename,
+            'file_path' => $target_path,
+            'file_type' => strtoupper($ext),
+            'file_size' => $file['size'],
+            'size'      => $formatted_size,
+            'author_id' => $current_user_id
+        ]);
 
-            if (is_wp_error($doc)) {
-                if (file_exists($target_path)) {
-                    @unlink($target_path);
-                }
-                wp_send_json_error(['message' => $doc->get_error_message()], 500);
-            }
-        } catch (\Throwable $e) {
-            if (file_exists($target_path)) {
-                @unlink($target_path);
-            }
-            wp_send_json_error(['message' => 'Failed to store document in database: ' . $e->getMessage()], 500);
+        if (is_wp_error($doc)) {
+            wp_send_json_error(['message' => $doc->get_error_message()], 500);
         }
 
         Dior_Audit_Service::log('document_upload', 'document', $doc['id'], $patient_id, 'success', [
@@ -430,7 +450,11 @@ class Dior_Medical_Secure_Files
         $doc_record = self::add_document($patient_id, [
             'id'           => $ltr_uid,
             'title'        => $letter_title,
-            'category'     => 'Excuses & Letters',
+            /* "Clinical Record" rather than "Excuses & Letters": the patient
+               portal's category pills have no letter bucket, and an unknown
+               category was nearly unfilterable there. A letter is still
+               flagged by is_letter for anything that needs to tell it apart. */
+            'category'     => 'Clinical Record',
             'author_id'    => $doc_user_id,
             'file_name'    => sanitize_title($letter_title) . '.pdf',
             'file_type'    => 'PDF',

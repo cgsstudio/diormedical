@@ -30,13 +30,13 @@
     window.diorFdaState = {
         medicationsList: [],
         itemNumber: 1,
-        brandName: "",
-        genericName: "",
-        strength: "500 mg",
-        containsText: "",
+        brandName: "SPORANOX",
+        genericName: "ITRACONAZOLE",
+        strength: "100 MG",
+        containsText: "Contains: ITRACONAZOLE (100 MG)",
         includeGeneric: true,
         takeOrApply: "Take",
-        doseForm: "Tablet(s)",
+        doseForm: "Capsule(s)",
         route: "Orally",
         durationVal: 1,
         durationUnit: "Week(s)",
@@ -63,34 +63,21 @@
             return;
         }
 
-        // Reset state so every open is clean and fresh
-        var s = window.diorFdaState;
-        s.medicationsList = [];
-        s.brandName = "";
-        s.genericName = "";
-        s.strength = "500 mg";
-
         // Set default date
         var dateInput = document.getElementById('dior-fda-presc-date');
         if (dateInput && !dateInput.value) {
             dateInput.value = new Date().toISOString().split('T')[0];
         }
 
-        var searchInput = document.getElementById('dior-fda-med-search');
-        if (searchInput) searchInput.value = '';
-
-        window.diorFdaRenderPrescribedList();
+        // Reset or init state
         window.diorFdaUpdateAllUI();
 
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            var bsModal = bootstrap.Modal.getOrCreateInstance(modal);
-            bsModal.show();
-        } else {
-            modal.style.display = 'block';
-            modal.classList.add('show');
-            modal.classList.add('is-open');
-        }
+        modal.style.display = 'flex';
+        void modal.offsetHeight;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
 
+        var searchInput = document.getElementById('dior-fda-med-search');
         if (searchInput) {
             setTimeout(function() { searchInput.focus(); }, 150);
         }
@@ -102,14 +89,11 @@
     window.diorCloseFdaPrescriptionModal = function() {
         var modal = document.getElementById('dior-fda-prescription-modal');
         if (!modal) return;
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            var bsModal = bootstrap.Modal.getOrCreateInstance(modal);
-            bsModal.hide();
-        }
         modal.classList.remove('is-open');
-        modal.classList.remove('show');
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
+        setTimeout(function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }, 250);
     };
 
     /**
@@ -536,6 +520,32 @@
             customNotes: customNotes
         };
 
+        var medSignature = [
+            medItem.fullMedName,
+            medItem.fullDosage,
+            medItem.fullFrequency,
+            medItem.fullDuration,
+            medItem.instructions
+        ].join('|');
+        var alreadyAdded = s.medicationsList.some(function(existing) {
+            return [
+                existing.fullMedName,
+                existing.fullDosage,
+                existing.fullFrequency,
+                existing.fullDuration,
+                existing.instructions
+            ].join('|') === medSignature;
+        });
+
+        if (alreadyAdded) {
+            if (searchInput) {
+                searchInput.value = '';
+                searchInput.focus();
+            }
+            window.diorFdaUpdateAllUI();
+            return false;
+        }
+
         s.medicationsList.push(medItem);
         window.diorFdaRenderPrescribedList();
 
@@ -567,6 +577,7 @@
         if (notesArea) notesArea.value = '';
 
         window.diorFdaUpdateAllUI();
+        return true;
     };
 
     /**
@@ -633,6 +644,8 @@
         if (e && e.preventDefault) e.preventDefault();
 
         var s = window.diorFdaState;
+        var submitButton = document.getElementById('dior-fda-btn-submit');
+        if (submitButton && submitButton.disabled) return;
         var patientSelect = document.getElementById('dior-fda-patient-select');
         var patientId = patientSelect ? patientSelect.value : '';
         var patientName = patientSelect ? (patientSelect.options[patientSelect.selectedIndex].text.split('(')[0].trim()) : 'Patient';
@@ -645,25 +658,25 @@
         var searchInp = document.getElementById('dior-fda-med-search');
         var typedMedName = searchInp ? searchInp.value.trim() : '';
 
-        // If no medication is in the list yet, auto-add from the current form fields
+        // If no medication is in the list yet, but the user filled out the form, auto-add it
         if (s.medicationsList.length === 0) {
             if (typedMedName || (s.brandName && s.brandName.trim() !== '')) {
                 window.diorFdaAddMedicineToList(e);
             } else {
-                var prescTitleFallback = (document.getElementById('dior-fda-presc-title') ? document.getElementById('dior-fda-presc-title').value.trim() : '') || 'Clinical Medication';
-                s.brandName = prescTitleFallback;
-                window.diorFdaAddMedicineToList(e);
+                Swal.fire({ icon: 'warning', title: 'No Medication Added', text: 'Please search or type at least one medication name.' });
+                if (searchInp) searchInp.focus();
+                return;
             }
+        } else if (typedMedName || (s.brandName && s.brandName.trim() !== '')) {
+            // If user has another medication in the form that hasn't been added yet, auto add it too
+            window.diorFdaAddMedicineToList(e);
         }
-        // NOTE: If medicationsList already has items, DO NOT add more! Save what has been added!
 
         if (s.medicationsList.length === 0) {
-            Swal.fire({ icon: 'warning', title: 'No Medication Added', text: 'Please search or type at least one medication name.' });
             return;
         }
 
-        var dateInputEl = document.getElementById('dior-fda-presc-date');
-        var prescDate = (dateInputEl && dateInputEl.value) ? dateInputEl.value : new Date().toISOString().split('T')[0];
+        var prescDate = document.getElementById('dior-fda-presc-date').value || new Date().toISOString().split('T')[0];
         var btn = document.getElementById('dior-fda-btn-submit');
         if (btn) {
             btn.disabled = true;
@@ -692,13 +705,11 @@
         var compiledDuration = durations.join(' | ');
         var compiledInstructions = instructions.join(' || ');
 
-        var prescTitle = (document.getElementById('dior-fda-presc-title') ? document.getElementById('dior-fda-presc-title').value.trim() : '') || 'General Medical Prescription';
+        var prescTitle = (document.getElementById('dior-fda-presc-title') ? document.getElementById('dior-fda-presc-title').value.trim() : '') || 'General Care Prescription';
 
         var formData = new FormData();
         formData.append('action', 'dior_doctor_add_prescription');
-        var nonceVal = window.dior_doctor_nonce ||
-                       (document.getElementById('dior-fda-nonce') ? document.getElementById('dior-fda-nonce').value : '') ||
-                       (window.dior_fda_vars ? window.dior_fda_vars.nonce : '') ||
+        var nonceVal = (document.getElementById('dior-fda-nonce') ? document.getElementById('dior-fda-nonce').value : '') ||
                        (typeof dior_doctor_vars !== 'undefined' ? dior_doctor_vars.nonce : '') ||
                        (typeof dior_vars !== 'undefined' ? dior_vars.nonce : '');
         formData.append('nonce', nonceVal);
@@ -715,14 +726,9 @@
         formData.append('quantity', s.medicationsList.length + ' Item(s)');
         formData.append('status', 'Active');
 
-        var ajaxUrl = window.dior_ajax_url ||
-                      (window.dior_fda_vars && window.dior_fda_vars.ajax_url) ||
-                      (typeof dior_doctor_vars !== 'undefined' ? dior_doctor_vars.ajax_url : '') ||
+        var ajaxUrl = (typeof dior_doctor_vars !== 'undefined' ? dior_doctor_vars.ajax_url : '') ||
                       (typeof dior_vars !== 'undefined' ? dior_vars.ajax_url : '') ||
-                      (window.dior_ajax_object ? window.dior_ajax_object.ajax_url : '') ||
-                      (window.ajaxurl ? window.ajaxurl : '') ||
-                      (typeof dior_patient_dashboard !== 'undefined' ? dior_patient_dashboard.ajax_url : null) ||
-                      (window.location.origin + '/diormedical/wp-admin/admin-ajax.php');
+                      (typeof dior_patient_dashboard !== 'undefined' ? dior_patient_dashboard.ajax_url : '/wp-admin/admin-ajax.php');
 
         fetch(ajaxUrl, {
             method: 'POST',
@@ -732,7 +738,7 @@
         .then(function(res) {
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-file-prescription me-1"></i> Save &amp; Issue Prescription';
+                btn.innerHTML = '<i class="fas fa-file-prescription"></i> SAVE &amp; ISSUE PRESCRIPTION';
             }
 
             if (res.success) {
@@ -758,18 +764,17 @@
 
                 // Reset state
                 s.medicationsList = [];
-                s.brandName = "";
-                s.genericName = "";
+                s.brandName = '';
+                s.genericName = '';
+                s.strength = '';
                 window.diorFdaRenderPrescribedList();
                 window.diorCloseFdaPrescriptionModal();
 
                 Swal.fire({
                     icon: 'success',
-                    title: 'Prescription Issued Successfully!',
-                    html: 'Prescription <strong>' + savedRxId + '</strong> (' + totalCount + ' medication(s)) saved for <strong>' + patientName + '</strong>.<br><small class="text-secondary">Synced to both Doctor and Patient portals.</small>',
-                    confirmButtonColor: '#2563eb'
-                }).then(function() {
-                    window.location.reload();
+                    title: 'Prescription Issued!',
+                    html: '<strong>' + totalCount + ' medication(s)</strong> prescribed successfully for <strong>' + patientName + '</strong> under <em>' + savedTitle + '</em>.',
+                    confirmButtonColor: '#0b1120'
                 });
             } else {
                 var msg = (res.data && res.data.message) ? res.data.message : 'Failed to save prescription.';
@@ -780,7 +785,7 @@
             console.error('[Dior Medical] Prescription save error:', err);
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-file-prescription me-1"></i> Save &amp; Issue Prescription';
+                btn.innerHTML = '<i class="fas fa-file-prescription"></i> SAVE &amp; ISSUE PRESCRIPTION';
             }
             Swal.fire({ icon: 'error', title: 'Network Error', text: 'Network request failed. Please check your connection and try again.' });
         });
@@ -822,35 +827,35 @@
                    '</div>';
         };
 
-        var medsHtml = formatCellLines(p.medications, ';');
-        var doseHtml = formatCellLines(p.dosage, '|');
-        var freqHtml = formatCellLines(p.frequency, '|');
-        var durHtml  = formatCellLines(p.duration, '|');
+        var escapeInitial = function(name) {
+            var initial = String(name || 'P').trim().charAt(0).toUpperCase();
+            return initial.replace(/[&<>"']/g, '');
+        };
 
         var tr = document.createElement('tr');
         tr.style.animation = 'diorFadeIn 0.4s ease';
+        // data-label attributes drive the mobile card layout; data-id keeps the row
+        // addressable by the prescriptions registry (search, select-all, delete).
+        tr.setAttribute('data-id', p.prescription_id || '');
         tr.innerHTML = `
-            <td class="text-center"><input type="checkbox" class="va-checkbox"></td>
-            <td><strong>${p.prescription_id}</strong></td>
-            <td>
-                <span class="dior-rx-title-badge" style="font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 6px;">
-                    <i class="fa-solid fa-file-waveform" style="color: #d4af37;"></i>
+            <td class="pr-select-cell"><input type="checkbox" class="va-checkbox pr-row-check" aria-label="Select prescription"></td>
+            <td data-label="Prescription ID"><strong>${p.prescription_id}</strong></td>
+            <td data-label="Title">
+                <span class="pr-rx-title">
+                    <i class="fa-solid fa-file-waveform"></i>
                     ${p.title || 'General Care Prescription'}
                 </span>
             </td>
-            <td>
-                <div class="va-user-profile">
+            <td data-label="Patient Name">
+                <div class="va-user-profile pr-patient-profile">
+                    <span class="pr-patient-avatar">${escapeInitial(p.patient_name)}</span>
                     <span class="va-user-name">${p.patient_name}</span>
                 </div>
             </td>
-            <td><i class="far fa-calendar va-icon-blue"></i> ${p.date}</td>
-            <td><div style="font-weight:700;color:#0f172a;">${medsHtml}</div></td>
-            <td>${doseHtml}</td>
-            <td>${freqHtml}</td>
-            <td>${durHtml}</td>
-            <td>${p.doctor}</td>
-            <td><span class="badge-solid col-green" style="background-color:transparent;color:#059669;padding:6px 12px;border-radius:6px;font-weight:700;">${p.status}</span></td>
-            <td>
+            <td data-label="Date"><i class="far fa-calendar va-icon-blue"></i> ${p.date}</td>
+            <td data-label="Doctor">${p.doctor}</td>
+            <td data-label="Status"><span class="va-badge va-badge-completed">${p.status}</span></td>
+            <td data-label="Actions" class="pr-actions-cell">
                 <div class="va-row-actions">
                     <button type="button" class="va-action-btn-sm va-btn-view" title="View Prescription Details" onclick="diorOpenPrescriptionDetailModal(${viewDataJson})"><i class="fas fa-eye"></i></button>
                     <button type="button" class="va-action-btn-sm va-btn-edit" title="Edit Prescription" onclick="diorOpenFdaPrescriptionModal()"><i class="fas fa-pen-to-square"></i></button>
@@ -951,25 +956,12 @@
             });
         }
 
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            bootstrap.Modal.getOrCreateInstance(modal).show();
-        } else {
-            modal.style.display = 'block';
-            modal.classList.add('show');
-            modal.classList.add('is-open');
-        }
+        modal.classList.add('is-open');
     };
 
     window.diorClosePrescriptionDetailModal = function() {
         var modal = document.getElementById('dior-prescription-view-modal');
-        if (!modal) return;
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            bootstrap.Modal.getOrCreateInstance(modal).hide();
-        }
-        modal.classList.remove('is-open');
-        modal.classList.remove('show');
-        modal.style.display = 'none';
-        document.body.style.overflow = '';
+        if (modal) modal.classList.remove('is-open');
     };
 
     // Close autocomplete when clicking outside

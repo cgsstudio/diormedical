@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.2.0\n"
+"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doc-booker\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-17T15:57:37+00:00\n"
+"POT-Creation-Date: 2026-11-20T12:14:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: doc-booker\n"
@@ -50,7 +50,7 @@ msgid "Dismiss"
 msgstr ""
 
 #: app/Controllers/Admin/Api/AppApi.php:175
-#: app/Controllers/AjaxControllers.php:205
+#: app/Controllers/AjaxControllers.php:239
 msgid "Booking not found."
 msgstr ""
 
@@ -59,7 +59,7 @@ msgstr ""
 #: src/js/admin/app/dashboard/DashboardPage.jsx:239
 #: src/js/admin/app/dashboard/DashboardPage.jsx:250
 #: src/js/admin/components/AddBooking.jsx:15
-#: src/js/public/components/ScheduleSelection.jsx:15
+#: src/js/public/components/ScheduleSelection.jsx:16
 msgid "Booked"
 msgstr ""
 
@@ -1654,7 +1654,7 @@ msgid "This step did not work."
 msgstr ""
 
 #: app/Controllers/Admin/Setup/SetupWizard.php:259
-#: src/js/public/components/GlobalDoctorBooking.jsx:155
+#: src/js/public/components/GlobalDoctorBooking.jsx:158
 msgid "Try Again"
 msgstr ""
 
@@ -1810,9 +1810,9 @@ msgstr ""
 #: app/Controllers/Admin/Setup/wizard-page.php:129
 #: app/Controllers/Admin/Setup/wizard-page.php:140
 #: app/Controllers/Admin/Setup/wizard-page.php:159
-#: src/js/public/components/BookingForm.jsx:206
+#: src/js/public/components/BookingForm.jsx:207
 #: src/js/public/components/DoctorSelection.jsx:20
-#: src/js/public/components/ScheduleSelection.jsx:110
+#: src/js/public/components/ScheduleSelection.jsx:112
 msgid "Back"
 msgstr ""
 
@@ -2103,6 +2103,7 @@ msgstr ""
 #: src/js/admin/app/bookings/AddBooking.jsx:96
 #: src/js/admin/app/bookings/BookingsPage.jsx:333
 #: src/js/admin/app/dashboard/DashboardPage.jsx:202
+#: src/js/admin/app/settings/fields.jsx:91
 #: src/js/admin/components/AddBooking.jsx:136
 #: src/js/admin/components/DoctorSchedule.jsx:69
 #: src/js/admin/components/DoctorSchedule.jsx:97
@@ -2167,7 +2168,7 @@ msgid "Import failed"
 msgstr ""
 
 #: app/Controllers/Admin/TemplatesPage.php:109
-#: src/js/public/components/GlobalDoctorBooking.jsx:37
+#: src/js/public/components/GlobalDoctorBooking.jsx:41
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -2195,24 +2196,24 @@ msgstr ""
 msgid "Maybe later"
 msgstr ""
 
-#: app/Controllers/AjaxControllers.php:53
-#: src/js/admin/app/settings/SettingsPage.jsx:132
+#: app/Controllers/AjaxControllers.php:87
+#: src/js/admin/app/settings/SettingsPage.jsx:136
 msgid "Settings saved."
 msgstr ""
 
-#: app/Controllers/AjaxControllers.php:210
+#: app/Controllers/AjaxControllers.php:244
 msgid "This booking is already cancelled."
 msgstr ""
 
-#: app/Controllers/AjaxControllers.php:212
+#: app/Controllers/AjaxControllers.php:246
 msgid "Booking cancelled."
 msgstr ""
 
-#: app/Controllers/AjaxControllers.php:228
+#: app/Controllers/AjaxControllers.php:262
 msgid "Booking delete successfully."
 msgstr ""
 
-#: app/Controllers/AjaxControllers.php:230
+#: app/Controllers/AjaxControllers.php:264
 msgid "Failed to delete booking."
 msgstr ""
 
@@ -2576,7 +2577,7 @@ msgstr ""
 #: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:14
 #: src/js/public/components/DoctorDetailsBooking.jsx:14
-#: src/js/public/components/ScheduleSelection.jsx:14
+#: src/js/public/components/ScheduleSelection.jsx:15
 msgid "Not available"
 msgstr ""
 
@@ -2701,14 +2702,14 @@ msgstr ""
 #: app/Widgets/DoctorFilterWidget.php:61
 #: src/js/admin/components/DoctorClinicInfo.jsx:111
 #: src/js/admin/components/DoctorSchedule.jsx:259
-#: src/js/public/wpd-doc-booker.js:34
+#: src/js/public/wpd-doc-booker.js:32
 msgid "Select Clinic"
 msgstr ""
 
 #: app/Widgets/DoctorFilterWidget.php:96
 #: app/Widgets/DoctorFilterWidget.php:98
-#: src/js/public/wpd-doc-booker.js:20
-#: src/js/public/wpd-doc-booker.js:68
+#: src/js/public/wpd-doc-booker.js:22
+#: src/js/public/wpd-doc-booker.js:62
 msgid "Select Doctor"
 msgstr ""
 
@@ -2861,19 +2862,19 @@ msgid "Booking ID"
 msgstr ""
 
 #: templates/booking/manage.php:138
-#: src/js/public/components/DoctorDetailsBooking.jsx:619
+#: src/js/public/components/DoctorDetailsBooking.jsx:612
 #: src/js/public/components/SuccessMessage.jsx:44
 msgid "Add to your calendar:"
 msgstr ""
 
 #: templates/booking/manage.php:139
-#: src/js/public/components/DoctorDetailsBooking.jsx:620
+#: src/js/public/components/DoctorDetailsBooking.jsx:613
 #: src/js/public/components/SuccessMessage.jsx:45
 msgid "Google Calendar"
 msgstr ""
 
 #: templates/booking/manage.php:140
-#: src/js/public/components/DoctorDetailsBooking.jsx:621
+#: src/js/public/components/DoctorDetailsBooking.jsx:614
 #: src/js/public/components/SuccessMessage.jsx:46
 msgid "Apple / Outlook"
 msgstr ""
@@ -2898,7 +2899,7 @@ msgid "Nothing changes until you press the button."
 msgstr ""
 
 #: templates/booking/manage.php:159
-#: src/js/public/components/DoctorDetailsBooking.jsx:640
+#: src/js/public/components/DoctorDetailsBooking.jsx:633
 #: src/js/public/components/SuccessMessage.jsx:55
 msgid "Book Another Appointment"
 msgstr ""
@@ -2933,14 +2934,14 @@ msgstr ""
 
 #: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:12
-#: src/js/public/components/ScheduleSelection.jsx:11
+#: src/js/public/components/ScheduleSelection.jsx:12
 msgid "Passed"
 msgstr ""
 
 #: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:13
 #: src/js/public/components/DoctorDetailsBooking.jsx:12
-#: src/js/public/components/ScheduleSelection.jsx:12
+#: src/js/public/components/ScheduleSelection.jsx:13
 msgid "Clinic closed"
 msgstr ""
 
@@ -2991,8 +2992,8 @@ msgid "For bookings made by phone or at the front desk. The doctor gets the usua
 msgstr ""
 
 #: src/js/admin/app/bookings/AddBooking.jsx:97
-#: src/js/admin/app/settings/SettingsPage.jsx:160
-#: src/js/admin/app/settings/SettingsPage.jsx:163
+#: src/js/admin/app/settings/SettingsPage.jsx:164
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Saving…"
 msgstr ""
 
@@ -3193,7 +3194,7 @@ msgstr ""
 #: src/js/admin/app/bookings/BookingsPage.jsx:261
 #: src/js/admin/app/bookings/BookingsPage.jsx:287
 #: src/js/admin/components/BookingFilters.jsx:232
-#: src/js/public/components/BookingForm.jsx:208
+#: src/js/public/components/BookingForm.jsx:209
 msgid "Payment"
 msgstr ""
 
@@ -3593,7 +3594,7 @@ msgid "compared with %s"
 msgstr ""
 
 #: src/js/admin/app/dashboard/DashboardPage.jsx:210
-#: src/js/admin/app/settings/fields.jsx:188
+#: src/js/admin/app/settings/fields.jsx:253
 #: src/js/admin/meta/DoctorScreen.jsx:193
 #: src/js/admin/meta/ScheduleEditor.jsx:193
 #: src/js/admin/meta/ui.jsx:129
@@ -3693,17 +3694,55 @@ msgstr[1] ""
 msgid "This page could not load. Reload the page; if it stays like this, update DocBooker and DocBooker Pro."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:48
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Hide key"
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Show key"
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:75
+msgid "This key will be removed when you save."
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:76
+msgid "Undo"
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:84
+msgid "Leave it empty to keep the saved key."
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:87
+msgid "Paste the new key"
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:100
+#: src/js/public/components/GlobalDoctorBooking.jsx:220
+msgid "Change"
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:101
+#: src/js/admin/components/ClinicGalleryImages.jsx:46
+#: src/js/admin/meta/ClinicScreen.jsx:202
+#: src/js/admin/meta/ClinicScreen.jsx:266
+#: src/js/admin/meta/DoctorScreen.jsx:33
+#: src/js/admin/meta/DoctorScreen.jsx:193
+msgid "Remove"
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:113
 msgid "Less"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:50
+#: src/js/admin/app/settings/fields.jsx:115
 #: src/js/admin/app/settings/GetProPage.jsx:15
 msgid "More"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:97
-#: src/js/admin/app/settings/fields.jsx:98
+#: src/js/admin/app/settings/fields.jsx:162
+#: src/js/admin/app/settings/fields.jsx:163
 #: src/js/admin/components/settings-page/PageSettings.jsx:110
 #: src/js/admin/components/settings-page/PageSettings.jsx:129
 #: src/js/admin/components/settings-page/PageSettings.jsx:149
@@ -3712,11 +3751,11 @@ msgstr ""
 msgid "Choose a page"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:120
-#: src/js/admin/app/settings/fields.jsx:131
-#: src/js/admin/app/settings/fields.jsx:351
-#: src/js/admin/app/settings/fields.jsx:354
-#: src/js/admin/app/settings/fields.jsx:359
+#: src/js/admin/app/settings/fields.jsx:185
+#: src/js/admin/app/settings/fields.jsx:196
+#: src/js/admin/app/settings/fields.jsx:411
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/app/settings/fields.jsx:419
 #: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/meta/ShortcodeScreen.jsx:221
 #: src/js/admin/meta/ShortcodeScreen.jsx:245
@@ -3726,305 +3765,301 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:129
+#: src/js/admin/app/settings/fields.jsx:194
 msgid "Pick a colour"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:131
+#: src/js/admin/app/settings/fields.jsx:196
 msgid "Colour code"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:132
+#: src/js/admin/app/settings/fields.jsx:197
 msgid "Clear colour"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:134
+#: src/js/admin/app/settings/fields.jsx:199
 msgid "Use %s"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:164
+#: src/js/admin/app/settings/fields.jsx:229
 #: src/js/admin/meta/ShortcodeScreen.jsx:144
 msgid "Portrait card"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:164
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "Photo on top, name and details below. Several cards in a row."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:164
+#: src/js/admin/app/settings/fields.jsx:229
 #: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Directory row"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:164
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "One doctor per line with a round photo and a side column."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:165
+#: src/js/admin/app/settings/fields.jsx:230
 #: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Card"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:165
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Photo on top with the address and map button."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:165
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Row"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:165
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "A wide row with the photo on the left."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:201
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:18
 #: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "As added"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:201
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:19
 msgid "Name, A to Z"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:201
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:22
 #: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Date added"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:201
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:20
 msgid "Post ID"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:201
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:21
 #: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Address name"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:201
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:23
 #: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Page order"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:201
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:24
 #: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Random"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:202
+#: src/js/admin/app/settings/fields.jsx:267
 msgid "Direction"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:203
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:205
 msgid "Ascending"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:203
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:209
 msgid "Descending"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:228
+#: src/js/admin/app/settings/fields.jsx:293
 #: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copied"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:229
-#: src/js/admin/app/settings/fields.jsx:232
+#: src/js/admin/app/settings/fields.jsx:294
+#: src/js/admin/app/settings/fields.jsx:297
 #: src/js/admin/components/DoctorSchedule.jsx:96
 #: src/js/admin/meta/ScheduleEditor.jsx:102
 #: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copy"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:243
+#: src/js/admin/app/settings/fields.jsx:308
 msgid "Add to the message"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:254
+#: src/js/admin/app/settings/fields.jsx:320
+msgid "Saved secret values show as dots and stay as they are. To change one, type the new value in its place."
+msgstr ""
+
+#: src/js/admin/app/settings/fields.jsx:321
 msgid "This is not valid. It must look like {\"Name\":\"value\"}. The last valid headers are kept until you fix it."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:262
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, Apple Pay and Google Pay."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:262
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, UPI and netbanking in India."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:278
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live publishable key"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:278
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test publishable key"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:278
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live key ID"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:278
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test key ID"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:279
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Live secret key"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:279
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Test secret key"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:280
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Stripe dashboard → Developers → API keys."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:280
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Razorpay dashboard → Account & Settings → API keys."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:283
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Real payments. Use your live keys."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:283
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Use test cards to try a booking. No money moves."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:285
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Test (no real money)"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:285
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Live"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:296
-msgid "Hide key"
-msgstr ""
-
-#: src/js/admin/app/settings/fields.jsx:296
-msgid "Show key"
-msgstr ""
-
-#: src/js/admin/app/settings/fields.jsx:312
+#: src/js/admin/app/settings/fields.jsx:372
 msgid "Staff go to the page you picked after they log in."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:313
+#: src/js/admin/app/settings/fields.jsx:373
 msgid "Pick the %s first. Until then staff see a placeholder after they log in."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:313
-#: src/js/admin/app/settings/fields.jsx:319
+#: src/js/admin/app/settings/fields.jsx:373
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a page"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:319
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a lab reports page so patients can log in and see their reports."
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:337
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/app/settings/sections.js:269
 #: src/js/admin/app/settings/sections.js:286
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Text"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:337
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Colour"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:337
+#: src/js/admin/app/settings/fields.jsx:397
 msgid "Size (px)"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:337
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Weight"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:337
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/components/fields/StyleControlRow.jsx:140
 #: src/js/admin/components/settings-page/SettingsStyleControlRowtest.jsx:98
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Alignment"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:344
+#: src/js/admin/app/settings/fields.jsx:404
 #: src/js/admin/meta/ui.jsx:167
 msgid "%s – no colour"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:350
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "colour"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:350
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "hover colour"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:351
+#: src/js/admin/app/settings/fields.jsx:411
 msgid "size"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:353
+#: src/js/admin/app/settings/fields.jsx:413
 msgid "weight"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:354
+#: src/js/admin/app/settings/fields.jsx:414
 #: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Light"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:354
+#: src/js/admin/app/settings/fields.jsx:414
 #: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Regular"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:354
+#: src/js/admin/app/settings/fields.jsx:414
 #: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Medium"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:354
+#: src/js/admin/app/settings/fields.jsx:414
 #: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Semi-bold"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:354
+#: src/js/admin/app/settings/fields.jsx:414
 #: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Bold"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:358
+#: src/js/admin/app/settings/fields.jsx:418
 msgid "alignment"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:359
+#: src/js/admin/app/settings/fields.jsx:419
 #: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:297
 msgid "Left"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:359
+#: src/js/admin/app/settings/fields.jsx:419
 #: src/js/admin/meta/ShortcodeScreen.jsx:23
 msgid "Centre"
 msgstr ""
 
-#: src/js/admin/app/settings/fields.jsx:359
+#: src/js/admin/app/settings/fields.jsx:419
 #: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:305
 msgid "Right"
@@ -5085,43 +5120,43 @@ msgstr ""
 msgid "Counted from the day the report is uploaded."
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:59
+#: src/js/admin/app/settings/SettingsPage.jsx:63
 msgid "The settings could not be loaded. Reload the page to try again."
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:126
+#: src/js/admin/app/settings/SettingsPage.jsx:130
 msgid "Settings saved. Updating the menu…"
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:135
+#: src/js/admin/app/settings/SettingsPage.jsx:139
 msgid "The settings could not be saved. Please try again."
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:160
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "You have unsaved changes."
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:160
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "All changes saved."
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:162
+#: src/js/admin/app/settings/SettingsPage.jsx:166
 msgid "Undo changes"
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:163
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Save settings"
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:175
+#: src/js/admin/app/settings/SettingsPage.jsx:179
 msgid "This comes with DocBooker Pro"
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:176
+#: src/js/admin/app/settings/SettingsPage.jsx:180
 msgid "You can look around. The settings unlock when Pro is active."
 msgstr ""
 
-#: src/js/admin/app/settings/SettingsPage.jsx:178
+#: src/js/admin/app/settings/SettingsPage.jsx:182
 #: src/js/admin/meta/ui.jsx:73
 msgid "See what Pro adds"
 msgstr ""
@@ -5291,7 +5326,7 @@ msgstr ""
 #: src/js/admin/components/ExpandedRowRender.jsx:33
 #: src/js/admin/components/ExpandedRowRender.jsx:60
 #: src/js/public/components/Booking/BookingSummary.jsx:47
-#: src/js/public/components/DoctorDetailsBooking.jsx:580
+#: src/js/public/components/DoctorDetailsBooking.jsx:573
 msgid "Pay at the clinic"
 msgstr ""
 
@@ -5510,14 +5545,6 @@ msgstr ""
 #: src/js/admin/components/ClinicGalleryImages.jsx:12
 #: src/js/admin/components/DoctorAwards.jsx:10
 msgid "WordPress media library is not available."
-msgstr ""
-
-#: src/js/admin/components/ClinicGalleryImages.jsx:46
-#: src/js/admin/meta/ClinicScreen.jsx:202
-#: src/js/admin/meta/ClinicScreen.jsx:266
-#: src/js/admin/meta/DoctorScreen.jsx:33
-#: src/js/admin/meta/DoctorScreen.jsx:193
-msgid "Remove"
 msgstr ""
 
 #: src/js/admin/components/ClinicGalleryImages.jsx:68
@@ -8099,224 +8126,224 @@ msgstr ""
 msgid "Anything the doctor should know before the visit"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:34
+#: src/js/public/components/Booking/PaymentForm.jsx:35
 msgid "Payment system not loaded. Please refresh the page."
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:91
+#: src/js/public/components/Booking/PaymentForm.jsx:92
 msgid "Stripe is not loaded yet. Please wait and try again."
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:96
+#: src/js/public/components/Booking/PaymentForm.jsx:97
 #: src/js/public/components/PaymentForm.jsx:29
 msgid "Please enter cardholder name"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:121
+#: src/js/public/components/Booking/PaymentForm.jsx:122
 msgid "Failed to create payment method"
 msgstr ""
 
 #. translators: %s: doctor's name, e.g. "Dr. Sarah Mitchell".
-#: src/js/public/components/Booking/PaymentForm.jsx:131
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:77
+#: src/js/public/components/Booking/PaymentForm.jsx:132
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:76
 #: src/js/public/components/PaymentForm.jsx:59
 msgid "Booking for %s"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:157
+#: src/js/public/components/Booking/PaymentForm.jsx:156
 #: src/js/public/components/PaymentForm.jsx:83
 msgid "Payment processing failed"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:164
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:133
+#: src/js/public/components/Booking/PaymentForm.jsx:163
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:130
 #: src/js/public/components/PaymentForm.jsx:91
 msgid "Failed to process payment.  Please try again."
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:176
+#: src/js/public/components/Booking/PaymentForm.jsx:175
 #: src/js/public/components/PaymentForm.jsx:102
 msgid "Secured by Stripe - Your payment information is encrypted"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:183
+#: src/js/public/components/Booking/PaymentForm.jsx:182
 #: src/js/public/components/PaymentForm.jsx:107
 msgid "Test Mode Active - Use test card:  4242 4242 4242 4242"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:194
+#: src/js/public/components/Booking/PaymentForm.jsx:193
 #: src/js/public/components/PaymentForm.jsx:116
 msgid "Cardholder Name *"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:201
+#: src/js/public/components/Booking/PaymentForm.jsx:200
 #: src/js/public/components/PaymentForm.jsx:123
 msgid "John Doe"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:210
+#: src/js/public/components/Booking/PaymentForm.jsx:209
 msgid "Card Details *"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:225
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:176
+#: src/js/public/components/Booking/PaymentForm.jsx:224
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:173
 #: src/js/public/components/PaymentForm.jsx:160
 msgid "Total Amount:"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:241
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:192
+#: src/js/public/components/Booking/PaymentForm.jsx:240
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:189
 msgid "Processing Payment..."
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:245
+#: src/js/public/components/Booking/PaymentForm.jsx:244
 msgid "Loading... "
 msgstr ""
 
 #. translators: 1: currency code, 2: amount.
-#: src/js/public/components/Booking/PaymentForm.jsx:252
+#: src/js/public/components/Booking/PaymentForm.jsx:251
 #: src/js/public/components/PaymentForm.jsx:182
 msgid "Pay %1$s %2$s & Confirm"
 msgstr ""
 
-#: src/js/public/components/Booking/PaymentForm.jsx:262
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:204
+#: src/js/public/components/Booking/PaymentForm.jsx:261
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:201
 #: src/js/public/components/PaymentForm.jsx:191
 msgid "By confirming your booking, you agree to our terms and conditions"
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:32
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:33
 msgid "Razorpay not loaded.  Please refresh the page."
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:67
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:66
 msgid "Failed to create order"
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:109
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:106
 msgid "Payment verification failed"
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:144
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:141
 msgid "Secured by Razorpay - Your payment information is encrypted"
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:151
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:148
 msgid "Test Mode Active"
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:161
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:158
 msgid "Doctor:"
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:165
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:162
 msgid "Booking Fee:"
 msgstr ""
 
-#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:197
+#: src/js/public/components/Booking/RazorpayPaymentForm.jsx:194
 msgid "Pay with Razorpay"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:59
+#: src/js/public/components/BookingForm.jsx:60
 msgid "Failed to fetch Stripe configuration"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:64
+#: src/js/public/components/BookingForm.jsx:65
 msgid "Failed to load payment configuration.  Please contact support."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:137
-#: src/js/public/components/DoctorDetailsBooking.jsx:258
+#: src/js/public/components/BookingForm.jsx:138
+#: src/js/public/components/DoctorDetailsBooking.jsx:251
 msgid "Failed to create booking"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:150
+#: src/js/public/components/BookingForm.jsx:151
 msgid "Failed to create booking.  Please try again."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:158
-#: src/js/public/components/DoctorDetailsBooking.jsx:294
+#: src/js/public/components/BookingForm.jsx:159
+#: src/js/public/components/DoctorDetailsBooking.jsx:287
 msgid "Invalid payment intent ID"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:170
+#: src/js/public/components/BookingForm.jsx:171
 msgid "Payment succeeded but booking failed.  Please contact support."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:191
+#: src/js/public/components/BookingForm.jsx:192
 msgid "Online booking is unavailable right now"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:192
+#: src/js/public/components/BookingForm.jsx:193
 msgid "The payment settings could not be loaded. Please call the clinic to book, or try again later."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:194
+#: src/js/public/components/BookingForm.jsx:195
 msgid "Go Back"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:208
+#: src/js/public/components/BookingForm.jsx:209
 #: src/js/public/components/ProgressBar.jsx:10
 msgid "Your Details"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:211
+#: src/js/public/components/BookingForm.jsx:212
 msgid "Pay the booking fee to confirm your appointment."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:212
+#: src/js/public/components/BookingForm.jsx:213
 msgid "We send the confirmation to your email."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:227
+#: src/js/public/components/BookingForm.jsx:228
 msgid "Test mode: no real money is taken."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:271
-#: src/js/public/components/DoctorDetailsBooking.jsx:536
+#: src/js/public/components/BookingForm.jsx:272
+#: src/js/public/components/DoctorDetailsBooking.jsx:529
 msgid "How Would You Like to Pay?"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:274
-#: src/js/public/components/DoctorDetailsBooking.jsx:539
+#: src/js/public/components/BookingForm.jsx:275
+#: src/js/public/components/DoctorDetailsBooking.jsx:532
 msgid "Pay Online Now"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:274
+#: src/js/public/components/BookingForm.jsx:275
 msgid "Card payment on the next screen"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:278
-#: src/js/public/components/DoctorDetailsBooking.jsx:540
+#: src/js/public/components/BookingForm.jsx:279
+#: src/js/public/components/DoctorDetailsBooking.jsx:533
 msgid "Pay at the Clinic"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:278
+#: src/js/public/components/BookingForm.jsx:279
 msgid "Pay on the day of your visit"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:284
+#: src/js/public/components/BookingForm.jsx:285
 msgid "Booking…"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:286
+#: src/js/public/components/BookingForm.jsx:287
 msgid "Continue to Payment"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:287
-#: src/js/public/components/DoctorDetailsBooking.jsx:568
+#: src/js/public/components/BookingForm.jsx:288
+#: src/js/public/components/DoctorDetailsBooking.jsx:561
 msgid "Confirm Booking"
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:291
+#: src/js/public/components/BookingForm.jsx:292
 msgid "You pay on the next screen. Payments are handled securely."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:294
+#: src/js/public/components/BookingForm.jsx:295
 msgid "Nothing to pay now. You pay %s at the clinic."
 msgstr ""
 
-#: src/js/public/components/BookingForm.jsx:295
+#: src/js/public/components/BookingForm.jsx:296
 msgid "No payment needed now."
 msgstr ""
 
@@ -8369,119 +8396,119 @@ msgstr ""
 msgid "Slot Booked"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:139
+#: src/js/public/components/DoctorDetailsBooking.jsx:136
 msgid "Failed to fetch doctor schedule"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:145
+#: src/js/public/components/DoctorDetailsBooking.jsx:142
 msgid "This doctor has no booking times yet. Please call the clinic to book."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:219
+#: src/js/public/components/DoctorDetailsBooking.jsx:214
 msgid "Please select a time slot"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:285
+#: src/js/public/components/DoctorDetailsBooking.jsx:278
 msgid "Failed to book appointment. Please try again."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:305
+#: src/js/public/components/DoctorDetailsBooking.jsx:298
 msgid "Payment succeeded but booking failed. Please contact support."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:333
+#: src/js/public/components/DoctorDetailsBooking.jsx:326
 msgid "Doctor Appointment Booking"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:344
+#: src/js/public/components/DoctorDetailsBooking.jsx:337
 msgid "Select Date"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:367
+#: src/js/public/components/DoctorDetailsBooking.jsx:360
 msgid "Available Clinics"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:381
+#: src/js/public/components/DoctorDetailsBooking.jsx:374
 msgid "On holiday"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:444
+#: src/js/public/components/DoctorDetailsBooking.jsx:437
 msgid "Patient Information"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:455
+#: src/js/public/components/DoctorDetailsBooking.jsx:448
 msgid "Full Name *"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:472
+#: src/js/public/components/DoctorDetailsBooking.jsx:465
 msgid "Phone Number *"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:489
+#: src/js/public/components/DoctorDetailsBooking.jsx:482
 msgid "Email *"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:506
+#: src/js/public/components/DoctorDetailsBooking.jsx:499
 msgid "Notes"
 msgstr ""
 
 #. translators: 1: date, 2: time, 3: clinic name.
-#: src/js/public/components/DoctorDetailsBooking.jsx:529
+#: src/js/public/components/DoctorDetailsBooking.jsx:522
 msgid "Selected: <b>%1$s, %2$s</b> at <b>%3$s</b>"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:559
+#: src/js/public/components/DoctorDetailsBooking.jsx:552
 msgid "Processing..."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:564
+#: src/js/public/components/DoctorDetailsBooking.jsx:557
 msgid "Proceed to Payment"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:575
-#: src/js/public/components/DoctorDetailsBooking.jsx:680
+#: src/js/public/components/DoctorDetailsBooking.jsx:568
+#: src/js/public/components/DoctorDetailsBooking.jsx:673
 msgid "Booking fee:"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:592
+#: src/js/public/components/DoctorDetailsBooking.jsx:585
 msgid "Booking Successful!"
 msgstr ""
 
 #. translators: 1: date, 2: time.
-#: src/js/public/components/DoctorDetailsBooking.jsx:600
+#: src/js/public/components/DoctorDetailsBooking.jsx:593
 msgid "Your appointment has been booked for %1$s at %2$s."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:606
+#: src/js/public/components/DoctorDetailsBooking.jsx:599
 msgid "A confirmation has been sent to your contact information."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:614
+#: src/js/public/components/DoctorDetailsBooking.jsx:607
 msgid "Please pay %s at the clinic."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:626
+#: src/js/public/components/DoctorDetailsBooking.jsx:619
 #: src/js/public/components/SuccessMessage.jsx:51
 msgid "Can’t make it? You can cancel from the link in your email."
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:659
+#: src/js/public/components/DoctorDetailsBooking.jsx:652
 msgid "Back to Details"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:664
+#: src/js/public/components/DoctorDetailsBooking.jsx:657
 msgid "Payment Details"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:669
+#: src/js/public/components/DoctorDetailsBooking.jsx:662
 msgid "Date:"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:673
+#: src/js/public/components/DoctorDetailsBooking.jsx:666
 msgid "Time:"
 msgstr ""
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:676
+#: src/js/public/components/DoctorDetailsBooking.jsx:669
 msgid "Clinic:"
 msgstr ""
 
@@ -8499,12 +8526,8 @@ msgstr[1] ""
 msgid "No doctors are taking bookings in this department yet."
 msgstr ""
 
-#: src/js/public/components/GlobalDoctorBooking.jsx:50
+#: src/js/public/components/GlobalDoctorBooking.jsx:54
 msgid "This list could not be loaded. Please check your connection and try again."
-msgstr ""
-
-#: src/js/public/components/GlobalDoctorBooking.jsx:217
-msgid "Change"
 msgstr ""
 
 #: src/js/public/components/PaymentForm.jsx:130
@@ -8531,48 +8554,48 @@ msgstr ""
 msgid "Step %1$d of %2$d · %3$s"
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:13
+#: src/js/public/components/ScheduleSelection.jsx:14
 msgid "Too soon"
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:60
+#: src/js/public/components/ScheduleSelection.jsx:62
 msgid "No availability found for this date."
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:63
+#: src/js/public/components/ScheduleSelection.jsx:65
 msgid "Failed to load availability. Please try again."
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:112
+#: src/js/public/components/ScheduleSelection.jsx:114
 msgid "Pick a Date and Time"
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:115
+#: src/js/public/components/ScheduleSelection.jsx:117
 msgid "Times with %s. Greyed-out days are closed or not open for booking yet."
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:132
+#: src/js/public/components/ScheduleSelection.jsx:134
 msgid "Available Times"
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:135
+#: src/js/public/components/ScheduleSelection.jsx:137
 msgid "Loading times"
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:137
+#: src/js/public/components/ScheduleSelection.jsx:139
 msgid "Pick a day in the calendar."
 msgstr ""
 
 #. translators: %s: phone number.
-#: src/js/public/components/ScheduleSelection.jsx:144
+#: src/js/public/components/ScheduleSelection.jsx:146
 msgid "Call to book: %s"
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:148
+#: src/js/public/components/ScheduleSelection.jsx:150
 msgid "This clinic is closed on this day."
 msgstr ""
 
-#: src/js/public/components/ScheduleSelection.jsx:175
+#: src/js/public/components/ScheduleSelection.jsx:177
 msgid "This doctor has no bookable hours yet. Please choose another doctor."
 msgstr ""
 
@@ -8608,15 +8631,15 @@ msgstr ""
 msgid "Need to change it? Call the clinic."
 msgstr ""
 
-#: src/js/public/wpd-doc-booker.js:19
-#: src/js/public/wpd-doc-booker.js:55
+#: src/js/public/wpd-doc-booker.js:21
+#: src/js/public/wpd-doc-booker.js:53
 msgid "Loading..."
 msgstr ""
 
-#: src/js/public/wpd-doc-booker.js:42
+#: src/js/public/wpd-doc-booker.js:40
 msgid "No Clinics Found"
 msgstr ""
 
-#: src/js/public/wpd-doc-booker.js:76
+#: src/js/public/wpd-doc-booker.js:70
 msgid "No Doctors Found"
 msgstr ""

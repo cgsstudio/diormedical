@@ -232,9 +232,10 @@ if ( 'split-action' === $layout ) {
 	}
 
 	// Config for view.js (dropdowns + inline modal). Booking-form reads ?doctor/?dept/?clinic.
-	$hero_cfg = array(
+	require_once dirname( __DIR__, 2 ) . '/utils/rest-auth.php';
+	// nonce, nonceExpires, ajaxUrl: the nonce is renewed when a page cache serves it stale.
+	$hero_cfg = array_merge( wpddbp_rest_auth(), array(
 		'apiUrl'        => esc_url_raw( rest_url() ),
-		'nonce'         => wp_create_nonce( 'wp_rest' ),
 		'hasPro'        => function_exists( 'wpddbp' ),
 		'dynamic'       => $dynamic,
 		'inlineBooking' => ! empty( $attributes['acInlineBooking'] ),
@@ -250,7 +251,7 @@ if ( 'split-action' === $layout ) {
 		'deptId'        => (int) $dept['id'],
 		'slot'          => $slot,
 		'buttonUrl'     => (string) ( $attributes['acButtonURL'] ?? '#' ),
-	);
+	) );
 	$cfg_attr = $dynamic ? ' data-hero-config="' . esc_attr( wp_json_encode( $hero_cfg ) ) . '"' : '';
 
 	$ac_el = '<div class="wpddbp-hero-ac' . ( $dynamic ? ' is-dynamic' : '' ) . ( $single_doctor ? ' is-single' : '' ) . '" data-tabs' . $cfg_attr . ' role="region" aria-label="' . esc_attr__( 'Start your booking', 'doc-booker-pro' ) . '">'

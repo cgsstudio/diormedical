@@ -1,4 +1,4 @@
-<section class="dior-tab-panel appointment-form-wrapper" id="tab-doc-appointments-book" style="display: none;">
+<section class="dior-tab-panel dior-appt-screen appointment-form-wrapper" id="tab-doc-appointments-book" style="display: none;">
     <!-- Breadcrumb & Header (100% Native Bootstrap 5) -->
     <div class="row g-3 align-items-center justify-content-between mb-4">
         <div class="col-12 col-lg-auto">
@@ -18,24 +18,8 @@
         </div>
     </div>
 
-    <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-1 mb-4">
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-appointments" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments');">
-            <i class="fas fa-calendar-days"></i> Appointment Calendar
-        </button>
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-appointments-view" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments-view');">
-            <i class="fas fa-calendar-check"></i> View Appointment
-        </button>
-        <button type="button" class="dior-subtab-pill btn active" data-doc-tab="doc-appointments-book" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments-book');">
-            <i class="fas fa-calendar-plus"></i> Book Appointment
-        </button>
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-appointments-edit" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments-edit');">
-            <i class="fas fa-pen-to-square"></i> Edit Appointment
-        </button>
-    </div>
-
     <!-- Main Content -->
-    <div class="section-body">
+    <div class="section-body d-flex justify-content-center align-items-start w-100">
         <div class="row">
             <div class="col-12">
                 <div class="card border-0 shadow-none bg-transparent p-0 m-0 w-100">

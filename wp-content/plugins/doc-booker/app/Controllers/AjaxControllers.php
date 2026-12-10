@@ -26,6 +26,40 @@ class AjaxControllers {
 
         add_action('wp_ajax_wpddb_get_doctors_by_clinic', [$this,'get_doctors_by_clinic']);
         add_action('wp_ajax_nopriv_wpddb_get_doctors_by_clinic', [$this,'get_doctors_by_clinic']);
+
+		// Fresh nonces for pages served from a page cache (free and Pro scripts).
+		add_action( 'wp_ajax_wpddb_fresh_nonce', [ $this, 'fresh_nonce' ] );
+		add_action( 'wp_ajax_nopriv_wpddb_fresh_nonce', [ $this, 'fresh_nonce' ] );
+	}
+
+	/**
+	 * New nonces for the public scripts when the ones in a cached page have
+	 * run out (see Helper::public_rest_auth()): `nonce` for the REST booking
+	 * calls, `ajaxNonce` for the public admin-ajax calls (filter widget,
+	 * Pro's load more), `ttl` = seconds both are sure to keep working.
+	 *
+	 * Nothing to check: these are the nonces any page view prints for this
+	 * visitor. For a logged-in visitor they are tied to their session, and
+	 * admin-ajax.php only lets this site's own pages read the answer.
+	 */
+	public function fresh_nonce() {
+		wp_send_json_success( [
+			'nonce'     => wp_create_nonce( 'wp_rest' ),
+			'ajaxNonce' => wp_create_nonce( wpddb()->nonceText ),
+			'ttl'       => min( Helper::nonce_ttl( 'wp_rest' ), Helper::nonce_ttl( wpddb()->nonceText ) ),
+		] );
+	}
+
+	/**
+	 * Refuses a public request whose nonce has run out, in a form the scripts
+	 * recognise (status 403, code wpddb_bad_nonce): they get a fresh nonce
+	 * from wpddb_fresh_nonce and send the request once more.
+	 */
+	private function refuse_stale_nonce() {
+		wp_send_json_error( [
+			'code'    => 'wpddb_bad_nonce',
+			'message' => 'Nonce verification failed.',
+		], 403 );
 	}
 
 	public function save_options_settings() {
@@ -233,7 +267,7 @@ class AjaxControllers {
     public function get_clinics_by_category() {
 
         if ( ! isset( $_POST['_ajax_nonce'] ) || ! wp_verify_nonce( $_POST['_ajax_nonce'], wpddb()->nonceText )  ) {
-            wp_send_json_error( 'Nonce verification failed.' );
+            $this->refuse_stale_nonce();
         }
 
         $category_id = absint($_POST['category_id']);
@@ -280,7 +314,7 @@ class AjaxControllers {
     }
     function get_doctors_by_clinic() {
         if ( ! isset( $_POST['_ajax_nonce'] ) || ! wp_verify_nonce( $_POST['_ajax_nonce'], wpddb()->nonceText )  ) {
-            wp_send_json_error( 'Nonce verification failed.' );
+            $this->refuse_stale_nonce();
         }
 
         $clinic_id = absint($_POST['clinic_id']);

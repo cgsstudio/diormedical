@@ -4,10 +4,10 @@
  */
 
 window.diorOnIntakeSubmitted = function(e) {
-    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    var detector = window.diorHipaatizerCompletion;
+    if (!e || typeof detector !== 'function' || !detector(e)) return;
 
-    // Remove the one-time registration flag after successful intake submission.
-    // This prevents the HIPAAtizer form from opening again on a normal refresh/login.
+    // Remove the one-time registration flag after confirmed intake submission.
     try {
         const cleanUrl = new URL(window.location.href);
         if (cleanUrl.searchParams.has('intake_required')) {
@@ -17,17 +17,15 @@ window.diorOnIntakeSubmitted = function(e) {
     } catch (cleanupError) {}
 
     const hipaaWrap = document.getElementById('dior-hipaa-form-container');
-    const bookingSec = document.getElementById('dior-dashboard-booking-section');
     const stepNotice = document.getElementById('dior-intake-step-notice');
     const compNotice = document.getElementById('dior-intake-completed-notice');
 
     if (hipaaWrap) {
         hipaaWrap.style.setProperty('display', 'none', 'important');
     }
-    if (bookingSec) {
-        bookingSec.style.setProperty('display', 'block', 'important');
-        bookingSec.scrollIntoView({ behavior: 'smooth' });
-    }
+    // Nothing is revealed after a successful intake any more. The schedule form
+    // that used to appear here is removed; HIPAAtizer's own success message is
+    // what the patient sees, and the intake form stays on screen, completed.
     if (stepNotice) {
         stepNotice.style.setProperty('display', 'none', 'important');
     }
@@ -35,44 +33,45 @@ window.diorOnIntakeSubmitted = function(e) {
         compNotice.style.setProperty('display', 'flex', 'important');
     }
 
-    if (typeof window.diorInBookingGoToStep === 'function') {
-        window.diorInBookingGoToStep('doctor');
+    const intakePopup = window.Swal && typeof window.Swal.getPopup === 'function'
+        ? window.Swal.getPopup()
+        : null;
+    if (intakePopup && intakePopup.classList.contains('dior-hipaatizer-popup-v17')) {
+        window.Swal.close();
     }
 
-    if (typeof showToast === 'function') {
-        showToast('Clinical Intake Submitted! Unlocking physician scheduling calendar...', false);
+    if (document.getElementById('dior-subtab-schedule') &&
+        typeof window.diorSwitchApptSubTab === 'function') {
+        window.diorSwitchApptSubTab('schedule');
+        try {
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#tab=appointments&subtab=schedule');
+            } else {
+                window.location.hash = '#tab=appointments&subtab=schedule';
+            }
+        } catch (e) {}
+    } else if (document.getElementById('dior-subtab-book') &&
+        typeof window.diorSwitchApptSubTab === 'function') {
+        window.diorSwitchApptSubTab('book');
+    } else {
+        window.location.hash = '#tab=appointments&subtab=schedule';
     }
 };
 
-// Automatic HIPAAtizer Embed Message Listener
-window.addEventListener('message', function(event) {
+// A confirmed HIPAAtizer workflow completion still runs the handler above (it
+// clears the one-time intake flag and hides the completed intake card), but it
+// no longer reveals a schedule form — that section was removed on request.
+// Progress messages are ignored by the shared detector.
+window.addEventListener('message', function (event) {
     if (!event || !event.data) return;
-    var data = event.data;
-    var isSubmitted = false;
 
-    if (typeof data === 'string') {
-        try {
-            data = JSON.parse(data);
-        } catch(e) {}
-    }
+    var detector = window.diorHipaatizerCompletion;
+    if (typeof detector !== 'function') return;
 
-    if (data && typeof data === 'object') {
-        if (data.type === 'hipaatizer-form-submitted' ||
-            data.action === 'form_submitted' ||
-            data.event === 'form_submitted' ||
-            (data.source && String(data.source).indexOf('hipaatizer') !== -1 &&
-                (data.action === 'submit' || data.event === 'submit'))
-        ) {
-            isSubmitted = true;
-        }
-    } else if (typeof data === 'string' && (data.indexOf('hipaatizer') !== -1 && (data.indexOf('submitted') !== -1 || data.indexOf('completed') !== -1))) {
-        isSubmitted = true;
-    }
+    if (!detector(event)) return;
 
-    if (isSubmitted) {
-        if (typeof window.diorOnIntakeSubmitted === 'function') {
-            window.diorOnIntakeSubmitted();
-        }
+    if (typeof window.diorOnIntakeSubmitted === 'function') {
+        window.diorOnIntakeSubmitted(event);
     }
 });
 
@@ -98,51 +97,6 @@ try {
         }, 900);
     }
 } catch (e) {}
-
-// Check URL parameters for direct redirect from HIPAAtizer settings
-try {
-    var urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('intake_completed') === '1' || urlParams.get('intake') === 'success' || urlParams.get('submitted') === '1' || window.location.hash.indexOf('booking') !== -1) {
-        setTimeout(function() {
-            if (typeof window.diorOnIntakeSubmitted === 'function') {
-                window.diorOnIntakeSubmitted();
-            }
-        }, 500);
-    }
-} catch(e) {}
-
-// Automatic Background Poller to detect intake webhook completion in real-time
-(function initIntakeWatcher() {
-    var checkTimer = null;
-    function checkStatus() {
-        var hipaaWrap = document.getElementById('dior-hipaa-form-container');
-        if (!hipaaWrap || hipaaWrap.style.display === 'none') {
-            if (checkTimer) clearInterval(checkTimer);
-            return;
-        }
-
-        if (typeof jQuery !== 'undefined' && typeof dior_vars !== 'undefined' && dior_vars.ajax_url) {
-            jQuery.ajax({
-                url: dior_vars.ajax_url,
-                type: 'POST',
-                data: {
-                    action: 'dior_patient_check_intake_status',
-                    nonce: dior_vars.nonce
-                },
-                dataType: 'json',
-                success: function(res) {
-                    if (res && res.success && res.data && res.data.has_intake) {
-                        if (checkTimer) clearInterval(checkTimer);
-                        window.diorOnIntakeSubmitted();
-                    }
-                }
-            });
-        }
-    }
-
-    // Check every 5 seconds while intake form is active
-    checkTimer = setInterval(checkStatus, 5000);
-})();
 
 window.diorToggleIntakeReview = function() {
     const card = document.getElementById('dior-intake-review-card');
@@ -176,7 +130,7 @@ window.diorReopenHipaaForm = function() {
 // =========================================================================
 window.diorInBookingState = {
     step: 1,
-    doctorId: 1695,
+    doctorId: 1957,
     doctorName: 'Dr. James Chen, DO',
     doctorSpeciality: 'Primary Care & Urgent Care',
     date: new Date().toISOString().split('T')[0],
@@ -226,7 +180,7 @@ window.diorInSelectDoctor = function(docId, docName, spec) {
     if (!window.diorInBookingState) {
         window.diorInBookingState = { patient: {} };
     }
-    window.diorInBookingState.doctorId = docId || 1695;
+    window.diorInBookingState.doctorId = docId || 1957;
     window.diorInBookingState.doctorName = docName || 'Doctor';
     window.diorInBookingState.doctorSpeciality = spec || 'Telehealth Physician';
 
@@ -286,7 +240,7 @@ window.diorInFetchAvailability = function() {
 
     const restUrl = (typeof dior_vars !== 'undefined' && dior_vars.rest_url) || (window.location.origin + '/wp-json/');
     const restNonce = (typeof dior_vars !== 'undefined' && dior_vars.rest_nonce) || '';
-    const docId = window.diorInBookingState ? window.diorInBookingState.doctorId : 1695;
+    const docId = window.diorInBookingState ? window.diorInBookingState.doctorId : 1957;
 
     fetch(`${restUrl}doctor-details-booking/v1/doctors/${docId}/availability?date=${dateVal}`, {
         headers: { 'X-WP-Nonce': restNonce }
@@ -365,7 +319,7 @@ window.diorInSubmitBooking = function() {
     const payload = {
         action: 'dior_patient_book_appointment',
         nonce: (typeof dior_vars !== 'undefined' && dior_vars.nonce) || '',
-        doctorId: (window.diorInBookingState && window.diorInBookingState.doctorId) || 1695,
+        doctorId: (window.diorInBookingState && window.diorInBookingState.doctorId) || 1957,
         doctor_name: (window.diorInBookingState && window.diorInBookingState.doctorName) || 'Doctor',
         date: (window.diorInBookingState && window.diorInBookingState.date) || '',
         time: (window.diorInBookingState && window.diorInBookingState.time) || '',
@@ -753,13 +707,32 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
         }
         window.diorPromptCompleteProfile = promptCompleteProfile;
 
-        function switchTab(tabId) {
-            if (document.getElementById('dior-patient-portal-app') && typeof window.diorSafeSwitchPatientTab === 'function') {
-                return window.diorSafeSwitchPatientTab(tabId);
+        function switchTab(tabId, updateHash) {
+            // Navigation must always work. Profile completeness is validated when the
+            // patient actually submits an appointment/intake action, not when opening a tab.
+            // This keeps every dashboard section accessible and preserves the existing UI.
+
+            // Accept the full deep-link shape ("appointments&subtab=today") so links
+            // and notification actions keep their subtab instead of failing.
+            let requestedSubTab = null;
+            if (typeof tabId === 'string' && tabId.indexOf('&subtab=') !== -1) {
+                const subParts = tabId.split('&subtab=');
+                tabId = subParts[0];
+                requestedSubTab = subParts[1] || null;
+            }
+            if (typeof tabId === 'string' && tabId.indexOf('#tab=') === 0) {
+                tabId = tabId.substring(5);
             }
 
-            if (!document.getElementById('tab-' + tabId)) {
-                tabId = 'overview';
+            // "profile" is rendered inside the Settings panel.
+            if (tabId === 'profile') tabId = 'settings';
+
+            // Unknown targets must never hijack the page: previously any unparsed
+            // value (for example "appointments&subtab=book") fell back to Overview
+            // and rewrote the URL hash, which is what dropped the user on Overview
+            // after a refresh. Keep the current view and URL untouched instead.
+            if (!tabId || !document.getElementById('tab-' + tabId)) {
+                return false;
             }
 
             navButtons.forEach(btn => {
@@ -781,16 +754,8 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
             tabPanels.forEach(panel => {
                 if (panel.id === 'tab-' + tabId) {
                     panel.classList.add('active');
-                    panel.removeAttribute('hidden');
-                    panel.style.setProperty('display', 'block', 'important');
-                    panel.style.setProperty('visibility', 'visible', 'important');
-                    panel.style.setProperty('opacity', '1', 'important');
                 } else {
                     panel.classList.remove('active');
-                    panel.setAttribute('hidden', 'hidden');
-                    panel.style.setProperty('display', 'none', 'important');
-                    panel.style.setProperty('visibility', 'hidden', 'important');
-                    panel.style.setProperty('opacity', '0', 'important');
                 }
             });
 
@@ -798,10 +763,14 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
                 pageTitleEl.textContent = tabTitles[tabId];
             }
 
-            if (history.pushState) {
-                history.pushState(null, null, '#tab=' + tabId);
-            } else {
-                location.hash = '#tab=' + tabId;
+            // Hash updates are skipped when a tab is being restored from the URL so
+            // that a refresh neither rewrites the address nor adds a history entry.
+            if (updateHash !== false) {
+                if (history.pushState) {
+                    history.pushState(null, null, '#tab=' + tabId);
+                } else {
+                    location.hash = '#tab=' + tabId;
+                }
             }
 
             if (tabId === 'notifications') {
@@ -825,6 +794,13 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
 
             closeMobileDrawer();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tabId === 'appointments' && requestedSubTab &&
+                typeof window.diorSwitchApptSubTab === 'function') {
+                window.diorSwitchApptSubTab(requestedSubTab);
+            }
+
+            return true;
         }
 
         // Restore previously dismissed badges from session
@@ -842,6 +818,7 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
 
         navButtons.forEach(btn => {
             btn.addEventListener('click', function(e) {
+                if (btn.closest('.dior-nav-item-has-children')) return;
                 e.preventDefault();
                 const tabId = this.getAttribute('data-tab');
                 if (typeof window.diorSwitchTab === 'function') {
@@ -854,6 +831,68 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
 
         // Delegate switch buttons across the dashboard
         document.addEventListener('click', function(e) {
+            // Re-open meeting modal if clicking on a meeting notification item
+            const notifItem = e.target.closest('.dior-notif-item, .dior-full-notif-item');
+            if (notifItem) {
+                const actionUrl = notifItem.getAttribute('data-action-url') || '';
+                const notifTitle = notifItem.getAttribute('data-title') || (notifItem.querySelector('strong, h4') ? notifItem.querySelector('strong, h4').textContent.trim() : '');
+                const notifMsg = notifItem.getAttribute('data-message') || (notifItem.querySelector('p') ? notifItem.querySelector('p').textContent.trim() : '');
+                const notifIcon = notifItem.getAttribute('data-icon') || '';
+                const notifId = notifItem.getAttribute('data-notif-id') || '';
+
+                const isMeeting = (actionUrl && /(zoom\.us|meet\.google\.com)/i.test(actionUrl)) ||
+                    /video consultation|patient joined|doctor started|meeting ready|telehealth/i.test(notifTitle + ' ' + notifMsg) ||
+                    notifIcon === 'fa-video';
+
+                // Questionnaire notifications should open Patient Dashboard Settings, not the questionnaire panel.
+                if (!isMeeting && /#tab=questionnaire(?:$|&)/i.test(actionUrl)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const notifDropdown = document.getElementById('dior-notif-dropdown');
+                    if (notifDropdown) notifDropdown.classList.remove('open');
+                    if (typeof window.diorSwitchTab === 'function') {
+                        window.diorSwitchTab('settings');
+                    } else {
+                        switchTab('settings');
+                    }
+                    if (notifId && typeof sendAjax === 'function') {
+                        sendAjax('dior_patient_mark_notification_read', { notif_id: notifId }, () => notifItem.classList.remove('unread'));
+                    }
+                    return;
+                }
+
+                if (isMeeting) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const notifDropdown = document.getElementById('dior-notif-dropdown');
+                    if (notifDropdown) notifDropdown.classList.remove('open');
+
+                    let joinUrl = actionUrl;
+                    if (!joinUrl || !/^https?:\/\//i.test(joinUrl)) {
+                        const pageJoinLink = document.querySelector('a.dior-btn-join-meeting[href^="http"], a.join-btn[href^="http"], a[href*="zoom.us"]');
+                        if (pageJoinLink) joinUrl = pageJoinLink.getAttribute('href');
+                    }
+
+                    if (joinUrl && /^https?:\/\//i.test(joinUrl) && typeof diorShowMeetingJoinModal === 'function') {
+                        diorShowMeetingJoinModal({
+                            id: notifId,
+                            title: notifTitle,
+                            message: notifMsg,
+                            action_url: joinUrl
+                        }, true);
+                    } else if (typeof window.diorSwitchTab === 'function') {
+                        window.diorSwitchTab('appointments');
+                    }
+
+                    if (notifId && typeof sendAjax === 'function') {
+                        sendAjax('dior_patient_mark_notification_read', { notif_id: notifId }, () => {
+                            notifItem.classList.remove('unread');
+                        });
+                    }
+                    return;
+                }
+            }
+
             const target = e.target.closest('[data-switch-tab]');
             if (target) {
                 e.preventDefault();
@@ -886,17 +925,36 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
             }
         });
 
-        // Deep linking via URL hash & hashchange listener
+        // Deep linking via URL hash & hashchange listener.
+        // Full hash shape is "#tab=<tabId>" or "#tab=appointments&subtab=<subtab>";
+        // the subtab part must be split off before the tab id is resolved.
         function handleUrlHash() {
-            // The patient safety controller restores both the tab and subtab.
-            if (document.getElementById('dior-patient-portal-app') && typeof window.diorSafeSwitchPatientTab === 'function') return;
-            if (window.location.hash && window.location.hash.startsWith('#tab=')) {
-                const hashTab = window.location.hash.replace('#tab=', '');
-                if (typeof window.diorSwitchTab === 'function') {
-                    window.diorSwitchTab(hashTab);
-                } else {
-                    switchTab(hashTab);
-                }
+            const hash = window.location.hash || '';
+            if (!hash.startsWith('#tab=')) return;
+
+            let raw = hash.substring(5);
+            let subTab = null;
+            const subIndex = raw.indexOf('&subtab=');
+            if (subIndex !== -1) {
+                subTab = raw.substring(subIndex + 8);
+                raw = raw.substring(0, subIndex);
+            }
+
+            let requestedTab = raw;
+            try { requestedTab = decodeURIComponent(requestedTab); } catch (e) {}
+            if (subTab !== null) {
+                try { subTab = decodeURIComponent(subTab); } catch (e) {}
+            }
+            if (requestedTab === 'profile') requestedTab = 'settings';
+
+            // Restore only real panels; anything else leaves the page as it is.
+            if (!requestedTab || !document.getElementById('tab-' + requestedTab)) return;
+
+            switchTab(requestedTab, false);
+
+            if (requestedTab === 'appointments' && subTab &&
+                typeof window.diorSwitchApptSubTab === 'function') {
+                window.diorSwitchApptSubTab(subTab);
             }
         }
         handleUrlHash();
@@ -963,10 +1021,7 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
                 return;
             }
 
-            if (sb) {
-                sb.classList.add('mobile-open');
-                sb.classList.add('open');
-            }
+            if (sb) sb.classList.add('mobile-open');
             if (bg) bg.classList.add('active');
             document.body.style.overflow = 'hidden';
         };
@@ -974,10 +1029,7 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
         window.diorCloseMobileDrawer = function() {
             const sb = document.getElementById('dior-sidebar');
             const bg = document.getElementById('dior-drawer-backdrop');
-            if (sb) {
-                sb.classList.remove('mobile-open');
-                sb.classList.remove('open');
-            }
+            if (sb) sb.classList.remove('mobile-open', 'open');
             if (bg) bg.classList.remove('active');
             document.body.style.overflow = '';
         };
@@ -1019,15 +1071,9 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
             }
         };
 
-        document.querySelectorAll('.dior-modal-close').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const overlay = this.closest('.dior-modal-overlay');
-                if (overlay) {
-                    overlay.classList.remove('open');
-                    document.body.style.overflow = '';
-                }
-            });
-        });
+        // NOTE: .dior-modal-close buttons already have inline onclick="diorCloseModal(...)"
+        // Adding another addEventListener here caused every close to fire twice.
+        // The click-outside-to-close listener below is kept as it handles overlay backdrop clicks.
 
         document.querySelectorAll('.dior-modal-overlay').forEach(overlay => {
             overlay.addEventListener('click', function(e) {
@@ -1192,6 +1238,15 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
 
             toast.onclick = function() {
                 removeToast(toast);
+                const isMeetingAlert = alert && (
+                    /video consultation|patient joined|doctor started|meeting ready|telehealth/i.test((alert.title || '') + ' ' + (alert.message || '')) ||
+                    (alert.action_url && /(zoom\.us|meet\.google\.com)/i.test(alert.action_url)) ||
+                    alert.icon === 'fa-video'
+                );
+                if (isMeetingAlert && alert.action_url && typeof diorShowMeetingJoinModal === 'function') {
+                    diorShowMeetingJoinModal(alert, true);
+                    return;
+                }
                 const actionUrl = alert.action_url || '';
                 if (actionUrl.indexOf('#tab=') !== -1) {
                     const targetTab = actionUrl.replace('#tab=', '');
@@ -1296,6 +1351,17 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
                     if (d.new_alerts && d.new_alerts.length > 0) {
                         triggerBellAnimation();
                         d.new_alerts.forEach(al => {
+                            const isMeetingAlert = al && (
+                                /video consultation|patient joined|doctor started|meeting ready|telehealth/i.test((al.title || '') + ' ' + (al.message || '')) ||
+                                (al.action_url && /(zoom\.us|meet\.google\.com)/i.test(al.action_url)) ||
+                                al.icon === 'fa-video'
+                            );
+                            if (isMeetingAlert) {
+                                if (typeof diorShowMeetingJoinModal === 'function') {
+                                    diorShowMeetingJoinModal(al);
+                                }
+                                return;
+                            }
                             showLiveToast(al);
                         });
                     }
@@ -2177,6 +2243,8 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
 
         if (avatarFileInput) {
             avatarFileInput.addEventListener('change', function(e) {
+                // settings.php already handles this input via onchange="diorHandlePatientAvatarFile(this)"
+                if (typeof window.diorHandlePatientAvatarFile === 'function') return;
                 const file = this.files && this.files[0];
                 if (!file) return;
 
@@ -2884,39 +2952,6 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
         }
 
         // =========================================================================
-        // 10. PHARMACY PREFERENCE CONTROLLER
-        // =========================================================================
-        window.diorOnPharmacySelectChange = function(selectEl) {
-            const val = selectEl.value;
-            if (val === 'custom') {
-                return;
-            }
-            const parts = val.split('|');
-            if (parts.length >= 3) {
-                document.getElementById('q_pharm_name').value = parts[0];
-                document.getElementById('q_pharm_address').value = parts[1];
-                document.getElementById('q_pharm_phone').value = parts[2];
-            }
-        };
-
-        const quickPharmForm = document.getElementById('dior-form-quick-pharmacy');
-        if (quickPharmForm) {
-            quickPharmForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const data = {
-                    pharmacy_name: this.pharmacy_name.value,
-                    pharmacy_address: this.pharmacy_address.value,
-                    pharmacy_phone: this.pharmacy_phone.value
-                };
-
-                sendAjax('dior_patient_update_pharmacy', data, () => {
-                    diorCloseModal('modal-change-pharmacy');
-                    setTimeout(() => window.location.reload(), 1000);
-                });
-            });
-        }
-
-        // =========================================================================
         // 11. RECEIPT, DOCUMENT & RX DETAIL VIEWERS
         // =========================================================================
         window.diorViewReceipt = function(id, amount, service, date) {
@@ -3246,9 +3281,6 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
                 var routingEl = document.getElementById('pat-modal-rx-routing');
                 var statusBadge = document.getElementById('pat-modal-rx-status-badge');
                 var pharmNameEl = document.getElementById('pat-modal-rx-pharm-name');
-                var sigNameEl = document.getElementById('pat-modal-rx-sig-name');
-                var sigDateEl = document.getElementById('pat-modal-rx-sig-date');
-                var barcodeTxt = document.getElementById('pat-modal-rx-barcode-txt');
                 var adviceEl = document.getElementById('pat-modal-rx-advice');
                 var pdfBtn = document.getElementById('pat-modal-rx-pdf-btn');
                 var refillBtn = document.getElementById('pat-modal-rx-refill-btn');
@@ -3262,7 +3294,6 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
                 var actualPharm = found ? (found.pharmacy || 'Preferred Pharmacy on File') : 'Preferred Pharmacy on File';
 
                 if (idEl) idEl.textContent = 'Rx #' + actualId;
-                if (barcodeTxt) barcodeTxt.textContent = '*RX-' + String(actualId).replace(/[^0-9a-zA-Z]/g, '') + '*';
                 if (docEl) docEl.textContent = cleanDoc;
                 if (docHeaderEl) docHeaderEl.innerHTML = '<span>' + escapeHtml(cleanDoc) + ', MD</span>';
                 if (docCellEl) docCellEl.textContent = cleanDoc + ', MD';
@@ -3308,22 +3339,6 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
                 if (routingEl) routingEl.innerHTML = '<i class="fa-solid fa-circle-check" style="color:#059669;"></i> ' + actualRouting;
                 if (statusBadge) statusBadge.innerHTML = '<i class="fa-solid fa-check"></i> ' + (found.routing_status || (actualRouting === 'Sent to Pharmacy' ? 'Transmission Confirmed' : actualRouting));
                 if (pharmNameEl) pharmNameEl.textContent = actualPharm;
-                if (sigNameEl) sigNameEl.textContent = '/s/ ' + cleanDoc + ', MD';
-                if (sigDateEl) sigDateEl.textContent = 'SHA256 Encrypted \u2022 Issued ' + actualDate;
-
-                var sigImgEl = document.getElementById('pat-modal-rx-sig-img');
-                var docSigUrl = (found && (found.doctor_signature || found.signature_url)) || (window.dior_vars && window.dior_vars.default_doctor_signature ? window.dior_vars.default_doctor_signature : '');
-                if (sigImgEl) {
-                    if (docSigUrl) {
-                        sigImgEl.src = docSigUrl;
-                        sigImgEl.style.display = 'inline-block';
-                        if (sigNameEl) sigNameEl.style.display = 'none';
-                    } else {
-                        sigImgEl.style.display = 'none';
-                        if (sigNameEl) sigNameEl.style.display = 'inline-block';
-                    }
-                }
-
                 function escapeHtml(str) {
                     if (!str) return '';
                     var d = document.createElement('div');
@@ -3506,74 +3521,93 @@ window.diorInitTablePagination = function(tableEl, pageSize) {
 
 })(jQuery);
 
-window.diorDownloadRxPdf = function (rxId) {
-    if (!rxId) return;
-
-    var cleanId = String(rxId).trim();
-    var baseUrl = window.location.origin;
-    if (window.location.pathname.indexOf('/diormedical') !== -1) {
-        baseUrl += '/diormedical';
-    }
-    if (window.dior_ajax_object && window.dior_ajax_object.site_url) {
-        baseUrl = window.dior_ajax_object.site_url;
-    }
-    var pdfUrl = baseUrl + '/?dior_action=view_rx_pdf&rx_id=' + encodeURIComponent(cleanId);
-
-    if (typeof Swal !== 'undefined') {
-        Swal.fire({
-            title: 'Generating Prescription PDF',
-            html: '<div class="py-2"><div class="spinner-border text-primary" role="status"></div><div class="mt-2 text-muted small">Loading high-resolution e-prescription...</div></div>',
-            showConfirmButton: false,
-            allowOutsideClick: false
-        });
-    }
-
-    var iframe = document.createElement('iframe');
-    iframe.style.position = 'fixed';
-    iframe.style.left = '-9999px';
-    iframe.style.top = '-9999px';
-    iframe.style.width = '794px';
-    iframe.style.height = '1123px';
-    iframe.style.border = 'none';
-    iframe.style.visibility = 'hidden';
-
-    var fallbackDownload = function () {
-        if (typeof Swal !== 'undefined') Swal.close();
-        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-        window.open(pdfUrl + '&download=1', '_blank');
-    };
-
-    var timer = setTimeout(fallbackDownload, 10000);
-
-    iframe.onload = function () {
-        try {
-            setTimeout(function () {
-                try {
-                    clearTimeout(timer);
-                    if (iframe.contentWindow && typeof iframe.contentWindow.downloadAsPdf === 'function') {
-                        iframe.contentWindow.downloadAsPdf().then(function () {
-                            if (typeof Swal !== 'undefined') Swal.close();
-                            setTimeout(function () { if (iframe.parentNode) iframe.parentNode.removeChild(iframe); }, 1500);
-                        }).catch(function (err) {
-                            console.error('PDF error in iframe:', err);
-                            fallbackDownload();
-                        });
-                    } else {
-                        fallbackDownload();
-                    }
-                } catch (ex) {
-                    console.error('Iframe access failed:', ex);
-                    fallbackDownload();
+window.diorDownloadRxPdf = function(rxId) {
+    var element = document.getElementById('rx-pdf-template-' + rxId);
+    if (!element) {
+        var allTemplates = document.querySelectorAll('[id^="rx-pdf-template-"]');
+        if (allTemplates && allTemplates.length > 0) {
+            for (var k = 0; k < allTemplates.length; k++) {
+                var rawIds = (allTemplates[k].getAttribute('data-raw-ids') || '').split(',');
+                if (allTemplates[k].id.indexOf(rxId) !== -1 || rawIds.indexOf(String(rxId)) !== -1) {
+                    element = allTemplates[k];
+                    break;
                 }
-            }, 800);
-        } catch (e) {
-            clearTimeout(timer);
-            fallbackDownload();
+            }
         }
-    };
+    }
+    if (!element) { Swal.fire({ title: 'Not Found', text: 'Prescription details not found for Rx #' + rxId, icon: 'warning' }); return; }
+    
+    var cleanFileName = 'Dior-Prescription-' + String(rxId).replace(/[^a-zA-Z0-9]/g, '-') + '.pdf';
+    var innerContent = element.innerHTML;
 
-    iframe.src = pdfUrl;
-    document.body.appendChild(iframe);
+    var tempContainer = document.createElement('div');
+    tempContainer.style.position = 'fixed';
+    tempContainer.style.left = '0';
+    tempContainer.style.top = '0';
+    tempContainer.style.width = '750px';
+    tempContainer.style.background = '#FFFFFF';
+    tempContainer.style.zIndex = '-999999';
+    tempContainer.style.opacity = '1';
+    tempContainer.style.pointerEvents = 'none';
+    tempContainer.style.margin = '0';
+    tempContainer.style.padding = '0';
+    tempContainer.innerHTML = innerContent;
+    document.body.appendChild(tempContainer);
+
+    if (typeof html2pdf !== 'undefined' && html2pdf) {
+        var opt = {
+            margin:       [6, 6, 6, 6],
+            filename:     cleanFileName,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { 
+                scale: 2, 
+                useCORS: true, 
+                logging: false,
+                scrollY: 0,
+                scrollX: 0,
+                windowWidth: 794
+            },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+        try {
+            html2pdf().set(opt).from(tempContainer.firstElementChild || tempContainer).save().then(function() {
+                if (tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
+            }).catch(function(err) {
+                console.error('PDF export error:', err);
+                if (tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
+                if (typeof fallbackPrintWindow === 'function') {
+                    fallbackPrintWindow(innerContent, 'Prescription #' + rxId);
+                } else {
+                    window.print();
+                }
+            });
+        } catch(e) {
+            console.error('PDF generation error:', e);
+            if (tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
+            if (typeof fallbackPrintWindow === 'function') {
+                fallbackPrintWindow(innerContent, 'Prescription #' + rxId);
+            } else {
+                window.print();
+            }
+        }
+    } else {
+        console.warn('html2pdf library not loaded, falling back to print');
+        if (tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
+        if (typeof fallbackPrintWindow === 'function') {
+            fallbackPrintWindow(innerContent, 'Prescription #' + rxId);
+        } else {
+            var printWindow = window.open('', '_blank');
+            if (printWindow) {
+                printWindow.document.write('<html><head><title>Prescription #' + rxId + '</title></head><body style="margin:20px;background:#fff;font-family:Arial,sans-serif;">' + innerContent + '</body></html>');
+                printWindow.document.close();
+                printWindow.focus();
+                setTimeout(function() { printWindow.print(); }, 250);
+            } else {
+                window.print();
+            }
+        }
+    }
 };
 
 /**
@@ -3639,3 +3673,94 @@ window.diorToggleReminderOptin = function(channel, value) {
     }
 };
 
+
+/* Doctor invoice PDF export. Delegated binding works even when dashboard tabs
+ * are injected after DOMContentLoaded; uses the single locally enqueued bundle. */
+(function () {
+    if (window.diorInvoicePdfHandlerReady) return;
+    window.diorInvoicePdfHandlerReady = true;
+
+    function diorWaitForInvoiceAssets(root) {
+        var images = Array.prototype.slice.call(root.querySelectorAll('img'));
+        var imageJobs = images.map(function (img) {
+            if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+            if (typeof img.decode === 'function') return img.decode().catch(function () {});
+            return new Promise(function (resolve) {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+                window.setTimeout(resolve, 4000);
+            });
+        });
+        var fontJob = document.fonts && document.fonts.ready
+            ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+        return Promise.all(imageJobs.concat([fontJob]));
+    }
+
+    function diorInvoicePrintFallback(element, fileName) {
+        var win = window.open('', '_blank');
+        if (!win) {
+            if (window.Swal) Swal.fire({ icon: 'error', title: 'PDF unavailable', text: 'Please allow pop-ups and try again.' });
+            return;
+        }
+        var styles = Array.prototype.map.call(document.querySelectorAll('style, link[rel="stylesheet"]'), function (node) {
+            return node.outerHTML;
+        }).join('');
+        win.document.open();
+        win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + fileName + '</title>' + styles + '<style>@page{size:A4;margin:10mm}body{background:#fff!important}#invoice-pdf-content{display:block!important;visibility:visible!important}</style></head><body>' + element.outerHTML + '</body></html>');
+        win.document.close();
+        win.onload = function () { win.focus(); win.print(); };
+    }
+
+    window.diorDownloadInvoicePdf = async function () {
+        var button=document.getElementById('download-invoice-pdf'), vars=window.dior_vars||{};
+        if(button&&button.disabled)return;
+        if(!vars.ajax_url||!vars.nonce){if(window.Swal)Swal.fire({icon:'error',title:'PDF unavailable',text:'Refresh the page and try again.'});return;}
+        var old=button?button.innerHTML:'';
+        if(button){button.disabled=true;button.setAttribute('aria-busy','true');button.innerHTML='<i class="fas fa-spinner fa-spin me-1"></i> Generating PDF…';}
+        try{
+            var periodSelect=document.getElementById('invoice-export-period'),period=periodSelect?periodSelect.value:'monthly';
+            var body=new URLSearchParams({action:'dior_download_invoice_mpdf',nonce:vars.nonce,period:period});
+            var response=await fetch(vars.ajax_url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'},body:body.toString()});
+            var type=response.headers.get('content-type')||'';
+            if(!response.ok||type.indexOf('application/pdf')===-1){var msg=await response.text();throw new Error(msg.replace(/<[^>]*>/g,' ').trim().slice(0,250)||'Server could not generate PDF.');}
+            var blob=await response.blob();if(blob.size<500)throw new Error('Generated PDF is empty or incomplete.');
+            var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Dior-Invoices-'+period+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);
+        }catch(err){console.error('Dior mPDF invoice error:',err);if(window.Swal)Swal.fire({icon:'error',title:'PDF generation failed',text:err.message||'Please try again.'});}
+        finally{if(button){button.disabled=false;button.removeAttribute('aria-busy');button.innerHTML=old;}}
+    };
+    function diorApplyInvoicePeriodFilter() {
+        var select=document.getElementById('invoice-export-period');
+        var table=document.querySelector('#tab-doc-accounts-invoice .dior-invoice-table');
+        if(!select||!table)return;
+        var period=select.value||'daily',now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),start=new Date(today);
+        if(period==='weekly')start.setDate(today.getDate()-6);
+        else if(period==='monthly')start=new Date(today.getFullYear(),today.getMonth(),1);
+        else if(period==='yearly')start=new Date(today.getFullYear(),0,1);
+        var end=new Date(today.getFullYear(),today.getMonth(),today.getDate(),23,59,59,999);
+        var rows=Array.prototype.slice.call(table.querySelectorAll('tbody tr[data-invoice-ts]'));
+        var count=0,paid=0,total=0,currency='USD';
+        rows.forEach(function(row){
+            var seconds=parseInt(row.getAttribute('data-invoice-ts')||'0',10),date=seconds?new Date(seconds*1000):null;
+            var show=!!date&&date>=start&&date<=end;row.style.display=show?'':'none';if(!show)return;
+            count++;var status=(row.getAttribute('data-invoice-status')||'').toLowerCase();
+            if(['paid','completed','succeeded'].indexOf(status)!==-1){paid++;total+=parseFloat(row.getAttribute('data-invoice-total')||'0')||0;}
+            currency=row.getAttribute('data-invoice-currency')||currency;
+        });
+        var symbol=currency==='USD'?'$':currency+' ',formatted=symbol+total.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+        function set(id,value){var el=document.getElementById(id);if(el)el.textContent=value;}
+        set('invoice-header-record-count',count);set('invoice-meta-record-count',count);set('invoice-summary-record-count',count);set('invoice-summary-paid-count',paid);set('invoice-paid-total',formatted);set('invoice-grand-total',formatted);
+        var empty=document.getElementById('invoice-period-empty');
+        if(!empty){empty=document.createElement('tr');empty.id='invoice-period-empty';empty.innerHTML='<td colspan="8" style="text-align:center;padding:24px;color:#64748b;">No invoices found for this period.</td>';table.querySelector('tbody').appendChild(empty);}
+        empty.style.display=count?'none':'';
+        var btn=document.getElementById('download-invoice-pdf');if(btn)btn.disabled=count===0;
+    }
+    document.addEventListener('change',function(e){if(e.target&&e.target.id==='invoice-export-period')diorApplyInvoicePeriodFilter();});
+    document.addEventListener('DOMContentLoaded',diorApplyInvoicePeriodFilter);
+    if(document.readyState!=='loading')diorApplyInvoicePeriodFilter();
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest ? event.target.closest('#download-invoice-pdf') : null;
+        if (!button) return;
+        event.preventDefault();
+        window.diorDownloadInvoicePdf();
+    });
+}());

@@ -1,0 +1,1544 @@
+/* Dior Medical Chat UI */
+/* Keep chat message copy compact and consistent with the dashboard typography. */
+.dior-chat-page .dior-chat-bubble p{font-size:10px!important;line-height:1.4!important}
+.dior-chat-page{width:100%;color:#334155;font-family:Roboto,Arial,sans-serif}
+.dior-chat-page *{box-sizing:border-box}
+.dior-chat-page .dior-chat-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+.dior-chat-page .dior-chat-heading h2{margin:0;color:#00346C;font:700 26px/1.25 'Roboto Slab',Georgia,serif}
+.dior-chat-page .dior-chat-heading p{margin:5px 0 0;color:#64748B;font-size:14px}
+.dior-chat-page .dior-chat-layout{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);min-height:560px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px rgba(15,23,42,.035)}
+.dior-chat-page .dior-chat-list{display:flex;flex-direction:column;min-width:0;border-right:1px solid #E2E8F0;background:#fff}
+.dior-chat-page .dior-chat-list-head{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #E2E8F0}
+.dior-chat-page .dior-chat-list-head h3{margin:0;color:#00346C;font:700 16px/1.3 'Roboto Slab',Georgia,serif}
+.dior-chat-page .dior-chat-count{display:grid;place-items:center;min-width:25px;height:25px;padding:0 7px;border-radius:20px;background:#F0F6FC;color:#00346C;font-size:12px;font-weight:700}
+.dior-chat-page .dior-chat-contact-list{flex:1;overflow:auto}
+.dior-chat-page .dior-chat-contact{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-bottom:1px solid #F1F5F9;background:#fff;text-align:left;cursor:pointer;transition:background-color .15s ease}
+.dior-chat-page .dior-chat-contact:hover{background:#F8FAFC}
+.dior-chat-page .dior-chat-contact.is-active{background:#F0F6FC;box-shadow:inset 3px 0 #00346C}
+.dior-chat-page .dior-chat-avatar{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#F0F6FC;color:#00346C;object-fit:cover}
+.dior-chat-page .dior-chat-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.dior-chat-page .dior-chat-contact-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.dior-chat-page .dior-chat-contact-name-line{display:flex;align-items:center;align-self:flex-start;min-width:0;max-width:100%;gap:6px}
+.dior-chat-page .dior-chat-contact-copy strong{overflow:hidden;color:#0F172A;font-size:13px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.dior-chat-page .dior-chat-contact-name-line .dior-chat-unread-dot{flex:0 0 8px;margin:0;}
+.dior-chat-page .dior-chat-contact-copy small{overflow:hidden;color:#64748B;font-size:9px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.dior-chat-page .dior-chat-contact-copy em{overflow:hidden;color:#64748B;font-size:12px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.dior-chat-page .dior-chat-contact-arrow{color:#64748B;font-size:22px}
+.dior-chat-page .dior-chat-unread-dot{display:inline-block;flex:0 0 8px;width:8px;height:8px;margin-left:auto;border-radius:50%;background:#0780bd;box-shadow:0 0 0 2px #fff}
+.dior-chat-page .dior-chat-thread{display:flex;flex-direction:column;min-width:0;min-height:560px;background:#F5F8FC}
+.dior-chat-page .dior-chat-thread-head{display:flex;align-items:center;gap:12px;min-height:66px;padding:12px 18px;background:#fff;border-bottom:1px solid #E2E8F0}
+.dior-chat-page .dior-chat-thread-head>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.dior-chat-page .dior-chat-thread-head strong{color:#0F172A;font-size:13px}
+.dior-chat-page .dior-chat-thread-head small{color:#64748B;font-size:12px}
+.dior-chat-page .dior-chat-secure{display:flex;align-items:center;gap:7px;color:#64748B;font-size:11px;white-space:nowrap}
+.dior-chat-page .dior-chat-secure i{width:8px;height:8px;border-radius:50%;background:#10B981}
+.dior-chat-page .dior-chat-messages{display:flex;flex:1;flex-direction:column;gap:16px;min-height:330px;max-height:620px;padding:26px 28px;background:#F7F9FD;overflow-y:auto;scroll-behavior:smooth}
+.dior-chat-page .dior-chat-welcome{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;min-height:260px;text-align:center;color:#64748B}
+.dior-chat-page .dior-chat-welcome>i{margin-bottom:12px;color:#64748B;font-size:30px}
+.dior-chat-page .dior-chat-welcome strong{color:#334155;font-size:13px}
+.dior-chat-page .dior-chat-welcome p{max-width:280px;margin:6px 0 0;color:#64748B;font-size:13px;line-height:1.5}
+.dior-chat-page .dior-chat-bubble{position:relative;align-self:flex-start;width:fit-content;max-width:min(68%,520px);padding:11px 15px;background:#EDF2F8;border:1px solid #E6ECF4;border-radius:16px 16px 16px 5px;box-shadow:0 2px 6px rgba(15,47,84,.045)}
+.dior-chat-page .dior-chat-bubble.is-own{align-self:flex-end;background:#003F78;border-color:#003F78;border-radius:16px 16px 5px 16px;box-shadow:0 3px 8px rgba(0,52,108,.14)}
+.dior-chat-page .dior-chat-bubble p{margin:0;color:#17324F;font-size:10px!important;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.dior-chat-page .dior-chat-bubble time{display:block;margin-top:6px;color:#64748B;font-size:9px;text-align:right}
+.dior-chat-page .dior-chat-bubble.is-own p,.dior-chat-page .dior-chat-bubble.is-own time{color:#fff}.dior-chat-page .dior-chat-bubble.is-deleted p{color:#64748B;font-style:italic}
+.dior-chat-page .dior-chat-message-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.dior-chat-page .dior-chat-message-actions button{padding:0;border:0;background:transparent;color:#64748B;font-size:11px;cursor:pointer}
+.dior-chat-page .dior-chat-message-actions button:hover{color:#00346C;text-decoration:underline}
+.dior-chat-page .dior-chat-file-card{display:flex;align-items:center;gap:12px;min-width:220px;color:#00346C}
+.dior-chat-page .dior-chat-file-card>i:first-child{font-size:22px}
+.dior-chat-page .dior-chat-file-card span{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.dior-chat-page .dior-chat-file-card strong{overflow:hidden;color:#0F172A;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.dior-chat-page .dior-chat-file-card small{color:#64748B;font-size:10px}
+.dior-chat-page .dior-chat-compose{display:flex;align-items:flex-end;gap:9px;padding:12px 14px;background:#fff;border-top:1px solid #E2E8F0}
+.dior-chat-page .dior-chat-compose textarea{flex:1;min-width:0;min-height:42px;max-height:120px;resize:vertical;padding:11px 13px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;color:#0F172A;font:400 13px/1.45 Roboto,Arial,sans-serif;outline:none}
+.dior-chat-page .dior-chat-compose textarea:focus{border-color:#00346C;box-shadow:0 0 0 3px rgba(0,52,108,.1)}
+.dior-chat-page .dior-chat-compose textarea::placeholder{color:#64748B}
+.dior-chat-page .dior-chat-compose button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 17px;border:1px solid #00346C;border-radius:8px;background:#00346C;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.dior-chat-page .dior-chat-compose button:hover:not(:disabled){background:#00254D;border-color:#00254D}
+.dior-chat-page .dior-chat-compose button:disabled{opacity:.45;cursor:not-allowed}
+.dior-chat-page .dior-chat-compose .dior-chat-attach{width:42px;min-width:42px;padding:0;background:#fff;color:#00346C;border-color:#E2E8F0}
+.dior-chat-page .dior-chat-compose .dior-chat-attach:hover:not(:disabled){background:#F0F6FC;border-color:#00346C;color:#00346C}
+.dior-chat-page .dior-chat-file-note{padding:0 16px 8px;background:#fff;color:#64748B;font-size:10px}
+.dior-chat-page .dior-chat-feedback{min-height:20px;padding:0 16px 8px;background:#fff;color:#10B981;font-size:11px}
+.dior-chat-page .dior-chat-feedback.is-error{color:#EF4444}
+.dior-chat-page .dior-chat-empty-list,.dior-chat-page .dior-chat-loading-list{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;gap:8px;padding:28px 20px;color:#64748B;text-align:center}
+.dior-chat-page .dior-chat-empty-list[hidden]{display:none}
+.dior-chat-page .dior-chat-empty-list>i{color:#64748B;font-size:28px}
+.dior-chat-page .dior-chat-empty-list strong{color:#334155;font-size:13px}
+.dior-chat-page .dior-chat-empty-list p{max-width:220px;margin:0;font-size:12px;line-height:1.5}
+.dior-chat-page .dior-chat-loading,.dior-chat-page .dior-chat-error{margin:auto;color:#64748B;font-size:13px}
+.dior-chat-page .dior-chat-error{color:#EF4444}
+.dior-chat-page .dior-chat-new{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #00346C;border-radius:8px;background:#00346C;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.dior-chat-page .dior-chat-new:hover{background:#00254D;color:#fff}
+.dior-chat-page .dior-chat-modal[hidden]{display:none}
+.dior-chat-page .dior-chat-modal{position:fixed;z-index:99999;inset:0;display:grid;place-items:center;padding:20px}
+.dior-chat-page .dior-chat-modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.45)}
+.dior-chat-page .dior-chat-modal-card{position:relative;z-index:1;width:min(100%,420px);padding:24px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.18)}
+.dior-chat-page .dior-chat-modal-card h3{margin:0 28px 7px 0;color:#00346C;font:700 20px 'Roboto Slab',Georgia,serif}
+.dior-chat-page .dior-chat-modal-card p{margin:0 0 16px;color:#64748B;font-size:13px}
+.dior-chat-page .dior-chat-modal-card select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;color:#334155}
+.dior-chat-page .dior-chat-modal-close{position:absolute;top:10px;right:12px;border:0;background:transparent;color:#64748B;font-size:24px;cursor:pointer}
+.dior-chat-page .dior-chat-modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.dior-chat-page .dior-chat-modal-actions button{min-height:38px;padding:0 14px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;color:#00346C;font-size:12px;font-weight:600;cursor:pointer}
+.dior-chat-page .dior-chat-modal-actions .dior-chat-modal-start{border-color:#00346C;background:#00346C;color:#fff}
+.dior-chat-page button:focus-visible,.dior-chat-page a:focus-visible,.dior-chat-page select:focus-visible{outline:3px solid rgba(0,52,108,.25);outline-offset:2px}
+@media(max-width:767px){
+ .dior-chat-page .dior-chat-heading{align-items:flex-start;margin-bottom:14px}
+ .dior-chat-page .dior-chat-heading h2{font-size:22px}
+ .dior-chat-page .dior-chat-layout{grid-template-columns:minmax(0,1fr);min-height:0}
+ .dior-chat-page .dior-chat-list{max-height:230px;border-right:0;border-bottom:1px solid #E2E8F0}
+ .dior-chat-page .dior-chat-contact-list{max-height:165px;overflow:auto}
+ .dior-chat-page .dior-chat-contact{padding:10px 12px}
+ .dior-chat-page .dior-chat-thread{min-height:480px}
+ .dior-chat-page .dior-chat-messages{min-height:300px;max-height:420px;padding:14px}
+ .dior-chat-page .dior-chat-bubble{max-width:90%}
+ .dior-chat-page .dior-chat-compose{gap:6px;padding:10px}
+ .dior-chat-page .dior-chat-compose .dior-chat-attach{width:38px;min-width:38px}
+ .dior-chat-page .dior-chat-compose .dior-chat-send{width:42px;min-width:42px;padding:0}
+ .dior-chat-page .dior-chat-compose .dior-chat-send span{display:none}
+ .dior-chat-page .dior-chat-file-note{padding-left:10px}
+}
+/* Chat layout refresh — reference-inspired layout using Dior Medical navy palette. */
+.dior-chat-page{color:#20344d}
+.dior-chat-page .dior-chat-heading{margin-bottom:16px}
+.dior-chat-page .dior-chat-heading h2{font-family:Roboto,Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:-.35px}
+.dior-chat-page .dior-chat-new{min-height:40px;padding:0 17px;border-radius:9px;background:#06477f;border-color:#06477f;box-shadow:0 3px 8px rgba(0,52,108,.12)}
+.dior-chat-page .dior-chat-new:hover{background:#00346c;border-color:#00346c}
+.dior-chat-page .dior-chat-layout{grid-template-columns:270px minmax(0,1fr);min-height:620px;border:1px solid #e6ebf2;border-radius:14px;box-shadow:0 5px 20px rgba(21,52,87,.055)}
+.dior-chat-page .dior-chat-list{background:#fff}
+.dior-chat-page .dior-chat-list-head{height:60px;padding:0 18px;border-bottom:0}
+.dior-chat-page .dior-chat-list-head h3{font-family:Roboto,Arial,sans-serif;font-size:17px;font-weight:700;color:#172f4d}
+.dior-chat-page .dior-chat-count{min-width:25px;height:25px;background:#edf3fa;color:#164e80}
+.dior-chat-page .dior-chat-search{position:relative;display:flex;align-items:center;height:40px;margin:0 14px 12px;padding:0 13px;gap:9px;border:1px solid #e5eaf2;border-radius:12px;background:#f3f5fa;color:#71839a}
+.dior-chat-page .dior-chat-search>i{font-size:13px}
+.dior-chat-page .dior-chat-search input{width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#20344d;font:400 12px Roboto,Arial,sans-serif;box-shadow:none}
+.dior-chat-page .dior-chat-search input::placeholder{color:#8b98aa}
+.dior-chat-page .dior-chat-search:focus-within{border-color:#8baaca;background:#f7f9fc;box-shadow:0 0 0 3px rgba(0,70,127,.07)}
+.dior-chat-page .dior-chat-contact-list{padding:0 9px 12px}
+.dior-chat-page .dior-chat-contact{position:relative;min-height:76px;margin:0 0 5px;padding:12px 11px;gap:11px;border:0;border-radius:11px;background:#fff;transition:background .16s ease,box-shadow .16s ease}
+.dior-chat-page .dior-chat-contact:hover{background:#f6f8fc}
+.dior-chat-page .dior-chat-contact.is-active{background:#eaf2fb;box-shadow:inset 3px 0 #07518d}
+.dior-chat-page .dior-chat-avatar{flex-basis:40px;width:40px;height:40px;background:#e8f0f8;color:#07518d}
+.dior-chat-page .dior-chat-contact-copy{gap:4px;padding-right:3px}
+.dior-chat-page .dior-chat-contact-copy strong{font-size:12px;color:#1c2e45}
+.dior-chat-page .dior-chat-contact-copy small{font-size:10px;color:#8491a3}
+.dior-chat-page .dior-chat-contact-copy em{font-size:11px;color:#68788d}
+.dior-chat-page .dior-chat-contact-arrow{font-size:20px;color:#8392a5}
+.dior-chat-page .dior-chat-unread-dot{width:9px;height:9px;flex-basis:9px;background:#0780bd}
+.dior-chat-page .dior-chat-thread{min-height:620px;background:#fff}
+.dior-chat-page .dior-chat-thread-head{min-height:72px;padding:12px 20px;background:#fff;border-bottom:1px solid #edf0f5;gap:13px}
+.dior-chat-page .dior-chat-thread-head .dior-chat-avatar{flex-basis:42px;width:42px;height:42px}
+.dior-chat-page .dior-chat-thread-head strong{font-size:14px;color:#1a2d46}
+.dior-chat-page .dior-chat-thread-head small{font-size:11px;color:#7a899c}
+.dior-chat-page .dior-chat-secure{margin-left:auto;font-size:10px}
+.dior-chat-page .dior-chat-messages{min-height:390px;max-height:620px;padding:24px 26px;background:#fff;gap:17px}
+.dior-chat-page .dior-chat-bubble{max-width:min(66%,500px);padding:10px 14px;background:#f0f2f6;border:0;border-radius:15px 15px 15px 5px;box-shadow:none}
+.dior-chat-page .dior-chat-bubble.is-own{background:linear-gradient(135deg,#1764a0 0%,#00346c 100%);border:0;border-radius:15px 15px 5px 15px;box-shadow:0 3px 8px rgba(0,52,108,.12)}
+.dior-chat-page .dior-chat-bubble p{font-size:10px!important;line-height:1.45;color:#26364a}
+.dior-chat-page .dior-chat-bubble time{margin-top:6px;font-size:9px;color:#7d8a9b}
+.dior-chat-page .dior-chat-bubble.is-own p,.dior-chat-page .dior-chat-bubble.is-own time{color:#fff}
+.dior-chat-page .dior-chat-bubble.is-deleted p{color:#7d8a9b}
+.dior-chat-page .dior-chat-message-actions button{font-size:10px;color:#63758c}
+.dior-chat-page .dior-chat-compose{align-items:center;gap:8px;padding:12px 16px 7px;background:#f3f5fb;border-top:1px solid #edf0f5}
+.dior-chat-page .dior-chat-compose textarea{min-height:44px;max-height:110px;padding:12px 15px;border:1px solid transparent;border-radius:12px;background:#fff;font-size:12px}
+.dior-chat-page .dior-chat-compose textarea:focus{border-color:#9bb5d0;box-shadow:0 0 0 3px rgba(0,52,108,.07)}
+.dior-chat-page .dior-chat-compose .dior-chat-attach{width:42px;min-width:42px;height:42px;border:0;border-radius:11px;background:#e5edf7;color:#06477f}
+.dior-chat-page .dior-chat-compose .dior-chat-attach:hover:not(:disabled){background:#d9e6f4;color:#00346c}
+.dior-chat-page .dior-chat-compose .dior-chat-send{min-width:88px;min-height:44px;border-radius:11px;background:#06477f;border-color:#06477f}
+.dior-chat-page .dior-chat-compose .dior-chat-send:hover:not(:disabled){background:#00346c;border-color:#00346c}
+.dior-chat-page .dior-chat-file-note,.dior-chat-page .dior-chat-feedback{padding-left:16px;background:#f3f5fb}
+.dior-chat-page .dior-chat-file-note{padding-bottom:10px;font-size:9px}
+.dior-chat-page .dior-chat-feedback{padding-bottom:7px;font-size:10px}
+@media(max-width:767px){
+ .dior-chat-page .dior-chat-layout{grid-template-columns:minmax(0,1fr);min-height:0}
+ .dior-chat-page .dior-chat-list{max-height:250px;border-bottom:1px solid #e6ebf2}
+ .dior-chat-page .dior-chat-thread{min-height:470px}
+ .dior-chat-page .dior-chat-messages{min-height:300px;max-height:430px;padding:16px 13px}
+ .dior-chat-page .dior-chat-bubble{max-width:88%}
+ .dior-chat-page .dior-chat-compose{flex-wrap:nowrap;padding:10px 9px 6px}
+ .dior-chat-page .dior-chat-compose textarea{font-size:12px}
+ .dior-chat-page .dior-chat-compose .dior-chat-send{min-width:43px;width:43px;padding:0}
+ .dior-chat-page .dior-chat-compose .dior-chat-send span{display:none}
+}
+/* Fix doctor chat sidebar search stacking and contact-list overlap. */
+.dior-chat-page .dior-chat-layout .dior-chat-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:560px!important;overflow:hidden!important}
+.dior-chat-page .dior-chat-layout .dior-chat-list-head{position:relative!important;display:flex!important;flex:0 0 60px!important;min-height:60px!important;height:60px!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:0 16px!important;align-items:center!important;justify-content:space-between!important}
+.dior-chat-page .dior-chat-layout label.dior-chat-search{position:relative!important;inset:auto!important;display:flex!important;flex:0 0 40px!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:calc(100% - 28px)!important;max-width:none!important;min-width:0!important;height:40px!important;min-height:40px!important;box-sizing:border-box!important;margin:10px 14px 12px!important;padding:0 11px!important;float:none!important;transform:none!important;overflow:hidden!important;border:1px solid #e5eaf2!important;border-radius:10px!important;background:#f3f5fa!important;color:#71839a!important;z-index:1!important}
+.dior-chat-page .dior-chat-layout label.dior-chat-search{gap:0!important;padding-left:12px!important}
+.dior-chat-page .dior-chat-layout label.dior-chat-search input.dior-chat-search-input{position:static!important;display:block!important;flex:1 1 auto!important;width:1%!important;min-width:0!important;max-width:none!important;height:36px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;transform:none!important;background:transparent!important;box-shadow:none!important;font:400 12px/1.2 Roboto,Arial,sans-serif!important;color:#20344d!important}
+.dior-chat-page .dior-chat-layout .dior-chat-contact-list{position:relative!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-width:0!important;min-height:0!important;width:100%!important;margin:0!important;padding:0 9px 12px!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important}
+.dior-chat-page .dior-chat-layout .dior-chat-contact{position:relative!important;flex:0 0 auto!important;width:100%!important;min-height:70px!important;box-sizing:border-box!important;margin:0 0 5px!important}
+.dior-chat-page .dior-chat-layout .dior-chat-empty-list{position:relative!important;flex:1 0 auto!important;margin:0!important}
+@media(max-width:767px){.dior-chat-page .dior-chat-layout .dior-chat-list{min-height:0!important;max-height:270px!important}.dior-chat-page .dior-chat-layout .dior-chat-contact-list{max-height:170px!important}}
+/* Dior chat portal — reference layout refinement (patient + doctor). */
+.dior-chat-page .dior-chat-layout{grid-template-columns:minmax(320px,31%) minmax(0,1fr)!important;min-height:650px!important;border-radius:15px!important}
+.dior-chat-page .dior-chat-list{min-height:650px!important;background:#fff!important}
+.dior-chat-page .dior-chat-list-head{height:66px!important;flex:0 0 66px!important;padding:0 20px!important;border-bottom:1px solid #edf1f6!important}
+.dior-chat-page .dior-chat-list-head h3{font-size:18px!important}
+.dior-chat-page .dior-chat-search{height:42px!important;flex-basis:42px!important;margin:12px 16px 14px!important;border-radius:22px!important;background:#f5f7fb!important}
+.dior-chat-page .dior-chat-contact-list{padding:0 12px 14px!important}
+.dior-chat-page .dior-chat-contact{min-height:82px!important;padding:12px 13px!important;border-radius:12px!important}
+.dior-chat-page .dior-chat-contact.is-active{background:#e8f2fb!important;box-shadow:inset 4px 0 #0780bd!important}
+.dior-chat-page .dior-chat-contact-copy strong{font-size:13px!important}
+.dior-chat-page .dior-chat-contact-copy small{font-size:11px!important}
+.dior-chat-page .dior-chat-contact-copy em{font-size:12px!important}
+.dior-chat-page .dior-chat-thread{min-height:650px!important;background:#fff!important}
+.dior-chat-page .dior-chat-thread-head{min-height:82px!important;padding:14px 22px!important}
+.dior-chat-page .dior-chat-thread-head strong{font-size:15px!important}
+.dior-chat-page .dior-chat-thread-head small{font-size:12px!important}
+.dior-chat-page .dior-chat-messages{display:flex!important;flex-direction:column!important;min-height:420px!important;max-height:650px!important;gap:18px!important;padding:22px 26px!important;background:#fff!important}
+.dior-chat-page .dior-chat-date-separator{align-self:center;margin:0 0 4px;padding:7px 16px;border-radius:20px;background:#f1f4f8;color:#718096;font-size:11px;font-weight:500}
+.dior-chat-page .dior-chat-message-row{display:flex;align-items:flex-end;gap:10px;width:100%;min-width:0}
+.dior-chat-page .dior-chat-message-row.is-own{justify-content:flex-end}
+.dior-chat-page .dior-chat-message-row.is-incoming{justify-content:flex-start}
+.dior-chat-page .dior-chat-message-avatar{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;overflow:hidden;border-radius:50%;background:#eaf1f8;color:#07518d;font-size:12px;font-weight:700}
+.dior-chat-page .dior-chat-message-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.dior-chat-page .dior-chat-bubble{flex:0 1 auto;max-width:min(68%,520px)!important;padding:12px 16px!important;border-radius:17px 17px 17px 5px!important;background:#eef1f6!important;border:0!important;box-shadow:none!important}
+.dior-chat-page .dior-chat-bubble.is-own{border-radius:17px 17px 5px 17px!important;background:#07518d!important;box-shadow:0 3px 9px rgba(0,52,108,.12)!important}
+.dior-chat-page .dior-chat-bubble p{margin:0!important;color:#1c3049!important;font-size:13px!important;line-height:1.5!important}
+.dior-chat-page .dior-chat-bubble time{margin-top:7px!important;font-size:10px!important;color:#718096!important}
+.dior-chat-page .dior-chat-bubble.is-own p,.dior-chat-page .dior-chat-bubble.is-own time{color:#fff!important}
+.dior-chat-page .dior-chat-compose{padding:14px 18px 8px!important;background:#f4f6fb!important}
+.dior-chat-page .dior-chat-compose textarea{min-height:46px!important;border:1px solid #e3e9f1!important;border-radius:24px!important;padding:13px 17px!important;font-size:13px!important}
+.dior-chat-page .dior-chat-compose .dior-chat-attach{width:46px!important;min-width:46px!important;height:46px!important;border-radius:13px!important}
+.dior-chat-page .dior-chat-compose .dior-chat-send{min-height:46px!important;border-radius:13px!important}
+.dior-chat-page .dior-chat-file-note,.dior-chat-page .dior-chat-feedback{padding-left:18px!important;background:#f4f6fb!important}
+@media(max-width:767px){.dior-chat-page .dior-chat-layout{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}.dior-chat-page .dior-chat-list{min-height:0!important;max-height:280px!important}.dior-chat-page .dior-chat-thread{min-height:500px!important}.dior-chat-page .dior-chat-messages{min-height:320px!important;max-height:440px!important;padding:16px 12px!important}.dior-chat-page .dior-chat-bubble{max-width:82%!important}.dior-chat-page .dior-chat-message-avatar{flex-basis:30px;width:30px;height:30px}.dior-chat-page .dior-chat-compose{gap:6px!important;padding:10px 8px 6px!important}.dior-chat-page .dior-chat-compose .dior-chat-attach{width:38px!important;min-width:38px!important;height:40px!important}.dior-chat-page .dior-chat-compose .dior-chat-send{width:42px!important;min-width:42px!important;min-height:40px!important}}
+
+/* Dior chat: reveal own-message actions on hover/focus; compact timestamps. */
+.dior-chat-page .dior-chat-bubble .dior-chat-message-actions{opacity:0!important;visibility:hidden!important;pointer-events:none!important;max-height:0!important;margin-top:0!important;transition:opacity .16s ease,visibility .16s ease,margin-top .16s ease;
+}
+.dior-chat-page .dior-chat-bubble:hover .dior-chat-message-actions,.dior-chat-page .dior-chat-bubble:focus-within .dior-chat-message-actions{opacity:1!important;visibility:visible!important;pointer-events:auto!important;max-height:32px!important;margin-top:5px!important}
+.dior-chat-page .dior-chat-bubble time{font-size:9px!important;line-height:1.2!important}
+@media(hover:none){.dior-chat-page .dior-chat-bubble .dior-chat-message-actions{opacity:1!important;visibility:visible!important;pointer-events:auto!important;max-height:32px!important;margin-top:5px!important}}
+
+/* Message action buttons and branded edit/delete dialog. */
+.dior-chat-page .dior-chat-bubble{position:relative!important}
+.dior-chat-page .dior-chat-message-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;position:relative!important;z-index:3!important;overflow:visible!important}
+.dior-chat-page .dior-chat-message-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:22px!important;padding:2px 5px!important;border:0!important;background:transparent!important;color:#d7e8f8!important;font:500 10px/1.2 Roboto,Arial,sans-serif!important;cursor:pointer!important;pointer-events:auto!important;opacity:1!important}
+.dior-chat-page .dior-chat-bubble:not(.is-own) .dior-chat-message-actions button{color:#07518d!important}
+.dior-chat-page .dior-chat-message-actions button:hover{text-decoration:underline!important;color:#fff!important}
+.dior-chat-page .dior-chat-action-modal[hidden]{display:none!important}
+.dior-chat-page .dior-chat-action-modal{position:fixed!important;inset:0!important;z-index:999999!important;display:grid!important;place-items:center!important;padding:20px!important}
+.dior-chat-page .dior-chat-action-backdrop{position:absolute!important;inset:0!important;background:rgba(8,25,48,.58)!important;backdrop-filter:blur(3px)!important}
+.dior-chat-page .dior-chat-action-card{position:relative!important;z-index:1!important;width:min(100%,460px)!important;padding:26px!important;border:1px solid #e3eaf2!important;border-radius:16px!important;background:#fff!important;box-shadow:0 22px 70px rgba(0,25,60,.24)!important}
+.dior-chat-page .dior-chat-action-card h3{margin:0 34px 8px 0!important;color:#00346c!important;font:700 20px/1.3 'Roboto Slab',Georgia,serif!important}
+.dior-chat-page .dior-chat-action-description{margin:0 0 16px!important;color:#64748b!important;font:400 13px/1.5 Roboto,Arial,sans-serif!important}
+.dior-chat-page .dior-chat-action-input{display:block!important;width:100%!important;min-height:112px!important;margin:0!important;padding:12px 14px!important;border:1px solid #d8e1eb!important;border-radius:9px!important;background:#fff!important;color:#24364b!important;font:400 14px/1.5 Roboto,Arial,sans-serif!important;resize:vertical!important;outline:none!important}
+.dior-chat-page .dior-chat-action-input:focus{border-color:#07518d!important;box-shadow:0 0 0 3px rgba(7,81,141,.12)!important}
+.dior-chat-page .dior-chat-action-error{min-height:18px!important;margin-top:7px!important;color:#c62828!important;font-size:12px!important}
+.dior-chat-page .dior-chat-action-buttons{display:flex!important;justify-content:flex-end!important;gap:9px!important;margin-top:14px!important}
+.dior-chat-page .dior-chat-action-buttons button{min-height:38px!important;padding:0 16px!important;border:1px solid #dbe4ed!important;border-radius:8px!important;background:#fff!important;color:#334155!important;font:600 12px/1 Roboto,Arial,sans-serif!important;cursor:pointer!important}
+.dior-chat-page .dior-chat-action-buttons .dior-chat-action-confirm{border-color:#07518d!important;background:#07518d!important;color:#fff!important}
+.dior-chat-page .dior-chat-action-buttons .dior-chat-action-confirm.is-danger{border-color:#c62828!important;background:#c62828!important}
+.dior-chat-page .dior-chat-action-buttons button:disabled{opacity:.6!important;cursor:wait!important}
+.dior-chat-page .dior-chat-action-close{position:absolute!important;top:13px!important;right:14px!important;width:30px!important;height:30px!important;border:0!important;border-radius:50%!important;background:#f1f5f9!important;color:#475569!important;font-size:21px!important;line-height:1!important;cursor:pointer!important}
+@media(max-width:520px){.dior-chat-page .dior-chat-action-card{padding:21px!important}.dior-chat-page .dior-chat-action-buttons button{flex:1!important}}
+
+/* Hide the unnecessary three-dot conversation switcher in the chat header. */
+.dior-chat-page .dior-chat-mobile-switch,
+.dior-chat-page .dior-chat-mobile-switch-menu{display:none!important}
+
+/* Dior Medical Chat: mobile conversation-first responsive layout. */
+.dior-chat-page .dior-chat-mobile-back{display:none!important}
+@media(max-width:767px){
+ .dior-chat-page{width:100%;min-width:0!important}
+ .dior-chat-page .dior-chat-heading{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 12px!important;padding:0 2px!important}
+ .dior-chat-page .dior-chat-heading h2{font-size:22px!important;line-height:1.25!important}
+ .dior-chat-page .dior-chat-heading p{font-size:12px!important;line-height:1.45!important}
+ .dior-chat-page .dior-chat-new{flex:0 0 auto!important;min-height:38px!important;padding:0 11px!important;font-size:11px!important}
+ .dior-chat-page .dior-chat-layout{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:hidden!important;border-radius:12px!important}
+ .dior-chat-page .dior-chat-list{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;border-right:0!important;background:#fff!important}
+ .dior-chat-page .dior-chat-list-head{height:54px!important;flex:0 0 54px!important;padding:0 15px!important}
+ .dior-chat-page .dior-chat-list-head h3{font-size:15px!important}
+ .dior-chat-page .dior-chat-count{min-width:23px!important;height:23px!important;font-size:11px!important}
+ .dior-chat-page .dior-chat-search{height:40px!important;flex:0 0 40px!important;margin:10px 12px 12px!important;padding:0 12px!important}
+ .dior-chat-page .dior-chat-search input{width:100%!important;min-width:0!important;font-size:13px!important}
+ .dior-chat-page .dior-chat-contact-list{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;max-height:calc(100svh - 270px)!important;overflow-y:auto!important;padding:0 9px 10px!important}
+ .dior-chat-page .dior-chat-contact{min-height:72px!important;padding:10px 11px!important;gap:10px!important;border-radius:10px!important}
+ .dior-chat-page .dior-chat-avatar{flex-basis:40px!important;width:40px!important;height:40px!important}
+ .dior-chat-page .dior-chat-contact-copy strong{font-size:13px!important}
+ .dior-chat-page .dior-chat-contact-copy small{font-size:10px!important}
+ .dior-chat-page .dior-chat-contact-copy em{font-size:11px!important}
+ .dior-chat-page .dior-chat-thread{display:none!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;background:#f7f9fd!important}
+ .dior-chat-page.is-chat-open .dior-chat-list{display:none!important}
+ .dior-chat-page.is-chat-open .dior-chat-thread{display:flex!important;min-height:0!important;height:calc(100svh - 215px)!important;max-height:760px!important}
+ .dior-chat-page .dior-chat-thread-head{display:flex!important;flex:0 0 auto!important;min-height:66px!important;padding:9px 11px!important;gap:9px!important}
+ .dior-chat-page .dior-chat-mobile-back{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;padding:0!important;border:0!important;border-radius:9px!important;background:#edf4fb!important;color:#00346c!important;font-size:15px!important;cursor:pointer!important}
+ .dior-chat-page .dior-chat-thread-head .dior-chat-avatar{flex:0 0 38px!important;width:38px!important;height:38px!important}
+ .dior-chat-page .dior-chat-thread-head strong{font-size:12px!important;line-height:1.3!important}
+ .dior-chat-page .dior-chat-thread-head small{font-size:10px!important;line-height:1.35!important}
+ .dior-chat-page .dior-chat-secure{margin-left:auto!important;font-size:9px!important;gap:4px!important}
+ .dior-chat-page .dior-chat-secure i{width:6px!important;height:6px!important}
+ .dior-chat-page .dior-chat-messages{display:flex!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;gap:12px!important;padding:14px 10px!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+ .dior-chat-page .dior-chat-message-row{gap:7px!important;max-width:100%!important}
+ .dior-chat-page .dior-chat-message-avatar{flex:0 0 27px!important;width:27px!important;height:27px!important}
+ .dior-chat-page .dior-chat-bubble{max-width:82%!important;padding:9px 11px!important;border-radius:14px 14px 14px 4px!important}
+ .dior-chat-page .dior-chat-bubble.is-own{border-radius:14px 14px 4px 14px!important}
+ .dior-chat-page .dior-chat-bubble p{font-size:12px!important;line-height:1.45!important}
+ .dior-chat-page .dior-chat-bubble time{margin-top:5px!important;font-size:9px!important}
+ .dior-chat-page .dior-chat-message-actions{gap:12px!important;margin-top:5px!important}
+ .dior-chat-page .dior-chat-message-actions button{min-height:26px!important;padding:3px 5px!important;font-size:10px!important}
+ .dior-chat-page .dior-chat-compose{display:flex!important;flex:0 0 auto!important;align-items:flex-end!important;gap:6px!important;padding:9px 8px 6px!important;background:#fff!important}
+ .dior-chat-page .dior-chat-compose textarea{width:100%!important;min-width:0!important;min-height:42px!important;max-height:100px!important;padding:11px 12px!important;border-radius:20px!important;font-size:13px!important}
+ .dior-chat-page .dior-chat-compose .dior-chat-attach{flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:40px!important;min-height:40px!important;border-radius:11px!important}
+ .dior-chat-page .dior-chat-compose .dior-chat-send{flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:11px!important}
+ .dior-chat-page .dior-chat-compose .dior-chat-send span{display:none!important}
+ .dior-chat-page .dior-chat-file-note,.dior-chat-page .dior-chat-feedback{flex:0 0 auto!important;padding:0 10px 7px!important;font-size:9px!important;line-height:1.4!important}
+ .dior-chat-page .dior-chat-empty-list{min-height:180px!important;padding:22px 16px!important}
+ .dior-chat-page .dior-chat-action-modal{padding:14px!important}
+ .dior-chat-page .dior-chat-action-card{width:100%!important;max-width:420px!important;padding:20px!important;border-radius:14px!important}
+ .dior-chat-page .dior-chat-action-card h3{font-size:18px!important}
+ .dior-chat-page .dior-chat-action-input{min-height:120px!important;font-size:14px!important}
+ .dior-chat-page .dior-chat-action-buttons{gap:8px!important}
+ .dior-chat-page .dior-chat-action-buttons button{min-height:42px!important;padding:0 12px!important;font-size:12px!important}
+}
+@media(max-width:380px){
+ .dior-chat-page .dior-chat-heading h2{font-size:20px!important}
+ .dior-chat-page .dior-chat-heading p{font-size:11px!important}
+ .dior-chat-page .dior-chat-new{min-height:35px!important;padding:0 8px!important;font-size:10px!important}
+ .dior-chat-page .dior-chat-secure{font-size:0!important}
+ .dior-chat-page .dior-chat-secure i{width:7px!important;height:7px!important}
+ .dior-chat-page .dior-chat-thread-head{gap:7px!important;padding-right:8px!important}
+}
+
+/* Dior Chat mobile app: dedicated conversation-list and chat screens. */
+@media(max-width:767px){
+ html,body{overscroll-behavior:none!important}
+ .dior-chat-page{position:fixed!important;inset:0!important;z-index:99990!important;display:flex!important;flex-direction:column!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100vh!important;max-height:100dvh!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;overflow:hidden!important;background:#f5f7fb!important}
+ .dior-chat-page .dior-chat-heading{display:flex!important;flex:0 0 auto!important;justify-content:space-between!important;align-items:center!important;min-height:68px!important;margin:0!important;padding:12px 16px!important;background:#fff!important;border-bottom:1px solid #e7edf4!important;box-shadow:0 2px 10px rgba(0,35,75,.04)!important}
+ .dior-chat-page .dior-chat-heading h2{margin:0!important;font-size:21px!important;font-weight:700!important}
+ .dior-chat-page .dior-chat-heading p{margin:3px 0 0!important;font-size:11px!important}
+ .dior-chat-page .dior-chat-new{min-height:38px!important;padding:0 12px!important;border-radius:10px!important;font-size:11px!important;white-space:nowrap!important}
+ .dior-chat-page .dior-chat-layout{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;background:#fff!important}
+ .dior-chat-page .dior-chat-list{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important;background:#fff!important;overflow:hidden!important}
+ .dior-chat-page .dior-chat-list-head{display:flex!important;flex:0 0 52px!important;align-items:center!important;height:52px!important;padding:0 16px!important;border-bottom:0!important}
+ .dior-chat-page .dior-chat-list-head h3{font-size:15px!important}
+ .dior-chat-page .dior-chat-search{display:flex!important;flex:0 0 42px!important;height:42px!important;margin:4px 14px 12px!important;border:1px solid #e5eaf1!important;border-radius:12px!important;background:#f5f7fb!important}
+ .dior-chat-page .dior-chat-contact-list{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;padding:0 10px max(14px,env(safe-area-inset-bottom))!important}
+ .dior-chat-page .dior-chat-contact{display:flex!important;flex:0 0 auto!important;min-height:76px!important;margin:0 0 5px!important;padding:11px 12px!important;border:0!important;border-bottom:1px solid #edf1f5!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+ .dior-chat-page .dior-chat-contact.is-active{background:#edf5fc!important;border-left:3px solid #07518d!important}
+ .dior-chat-page .dior-chat-avatar{flex:0 0 44px!important;width:44px!important;height:44px!important}
+ .dior-chat-page .dior-chat-contact-copy{min-width:0!important;gap:3px!important}
+ .dior-chat-page .dior-chat-contact-copy strong{font-size:13px!important}
+ .dior-chat-page .dior-chat-contact-copy small{font-size:10px!important}
+ .dior-chat-page .dior-chat-contact-copy em{font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .dior-chat-page .dior-chat-thread{display:none!important;flex:1 1 auto!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;background:#f5f7fb!important}
+ .dior-chat-page.is-chat-open .dior-chat-heading{display:none!important}
+ .dior-chat-page.is-chat-open .dior-chat-list{display:none!important}
+ .dior-chat-page.is-chat-open .dior-chat-thread{display:flex!important}
+ .dior-chat-page .dior-chat-thread-head{display:flex!important;flex:0 0 auto!important;align-items:center!important;min-height:66px!important;height:66px!important;padding:8px 12px!important;gap:9px!important;border-bottom:1px solid #e7edf4!important;background:#fff!important}
+ .dior-chat-page .dior-chat-mobile-back{display:inline-flex!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:11px!important;background:#edf4fb!important;color:#00346c!important;font-size:16px!important}
+ .dior-chat-page .dior-chat-thread-head .dior-chat-avatar{flex:0 0 40px!important;width:40px!important;height:40px!important}
+ .dior-chat-page .dior-chat-thread-head>div{min-width:0!important;flex:1 1 auto!important}
+ .dior-chat-page .dior-chat-thread-head strong{display:block!important;max-width:100%!important;font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .dior-chat-page .dior-chat-thread-head small{display:block!important;font-size:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .dior-chat-page .dior-chat-secure{flex:0 0 auto!important;margin-left:auto!important}
+ .dior-chat-page .dior-chat-messages{display:flex!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;gap:13px!important;padding:16px 12px!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;background:#f5f7fb!important}
+ .dior-chat-page .dior-chat-message-row{display:flex!important;flex:0 0 auto!important;max-width:100%!important;gap:7px!important}
+ .dior-chat-page .dior-chat-message-row.is-own{justify-content:flex-end!important}
+ .dior-chat-page .dior-chat-bubble{max-width:min(82%,320px)!important;padding:10px 12px!important;border-radius:15px 15px 15px 5px!important}
+ .dior-chat-page .dior-chat-bubble.is-own{border-radius:15px 15px 5px 15px!important}
+ .dior-chat-page .dior-chat-bubble p{font-size:13px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+ .dior-chat-page .dior-chat-bubble time{font-size:9px!important}
+ .dior-chat-page .dior-chat-compose{display:flex!important;flex:0 0 auto!important;align-items:flex-end!important;gap:7px!important;margin:0!important;padding:9px 9px 5px!important;background:#fff!important;border-top:1px solid #e7edf4!important}
+ .dior-chat-page .dior-chat-compose textarea{flex:1 1 auto!important;width:0!important;min-width:0!important;min-height:42px!important;max-height:104px!important;padding:11px 13px!important;border-radius:22px!important;background:#f5f7fb!important;font-size:13px!important}
+ .dior-chat-page .dior-chat-compose .dior-chat-attach{flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:42px!important;min-height:42px!important;border-radius:12px!important}
+ .dior-chat-page .dior-chat-compose .dior-chat-send{flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:42px!important;min-height:42px!important;border-radius:12px!important}
+ .dior-chat-page .dior-chat-compose .dior-chat-send span{display:none!important}
+ .dior-chat-page .dior-chat-file-note,.dior-chat-page .dior-chat-feedback{flex:0 0 auto!important;padding:0 12px 7px!important;background:#fff!important;font-size:9px!important}
+ .dior-chat-page .dior-chat-empty-list{flex:1 1 auto!important;min-height:180px!important}
+ .dior-chat-page .dior-chat-welcome{margin:auto!important}
+ .dior-chat-page .dior-chat-action-modal{z-index:100000!important}
+}
+@media(max-width:380px){.dior-chat-page .dior-chat-heading{padding-right:10px!important;padding-left:12px!important}.dior-chat-page .dior-chat-heading h2{font-size:19px!important}.dior-chat-page .dior-chat-new{padding:0 9px!important;font-size:10px!important}.dior-chat-page .dior-chat-thread-head{gap:7px!important;padding-right:8px!important;padding-left:8px!important}.dior-chat-page .dior-chat-secure{font-size:0!important}}
+
+/* Mobile in-chat conversation switcher. */
+.dior-chat-page .dior-chat-mobile-switch,
+.dior-chat-page .dior-chat-mobile-switch-menu{display:none}
+@media(max-width:767px){
+ .dior-chat-page.is-chat-open .dior-chat-thread-head{position:relative;padding-left:48px;padding-right:12px}
+ .dior-chat-page.is-chat-open .dior-chat-mobile-switch{display:inline-flex;align-items:center;justify-content:center;position:absolute;left:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border:1px solid #e1e9f2;border-radius:9px;background:#f2f6fb;color:#06477f;font-size:15px;cursor:pointer;z-index:5}
+ .dior-chat-page.is-chat-open .dior-chat-mobile-switch[aria-expanded="true"]{background:#06477f;color:#fff;border-color:#06477f}
+ .dior-chat-page.is-chat-open .dior-chat-mobile-switch-menu:not([hidden]){position:absolute;display:flex;flex-direction:column;gap:3px;top:calc(100% + 6px);left:10px;width:min(290px,calc(100vw - 48px));max-height:min(55vh,360px);overflow:auto;padding:7px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(15,35,60,.18);z-index:100}
+ .dior-chat-page .dior-chat-mobile-switch-item{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:9px 10px;border:0;border-radius:8px;background:#fff;color:#20344d;text-align:left;cursor:pointer}
+ .dior-chat-page .dior-chat-mobile-switch-item:hover,.dior-chat-page .dior-chat-mobile-switch-item.is-active{background:#eaf2fb}
+ .dior-chat-page .dior-chat-mobile-switch-item strong{display:block;min-width:0;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+ .dior-chat-page .dior-chat-mobile-switch-item small{display:block;min-width:0;overflow:hidden;margin-top:3px;color:#718096;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+ .dior-chat-page .dior-chat-mobile-switch-item .dior-chat-unread-dot{margin-left:auto;flex:0 0 8px}
+}
+
+/* Reviewed mobile chat switcher: back on left, conversation menu on right. */
+@media(max-width:767px){
+ .dior-chat-page.is-chat-open .dior-chat-thread-head{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  padding:8px 52px 8px 56px!important;
+  overflow:visible!important;
+ }
+ .dior-chat-page.is-chat-open .dior-chat-mobile-back{
+  position:absolute!important;
+  left:10px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:36px!important;
+  height:36px!important;
+  padding:0!important;
+  border:1px solid #dce7f1!important;
+  border-radius:10px!important;
+  background:#edf4fb!important;
+  color:#00346c!important;
+  z-index:6!important;
+ }
+ .dior-chat-page.is-chat-open .dior-chat-mobile-switch{
+  position:absolute!important;
+  right:10px!important;
+  left:auto!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:36px!important;
+  height:36px!important;
+  padding:0!important;
+  border:1px solid #dce7f1!important;
+  border-radius:10px!important;
+  background:#edf4fb!important;
+  color:#00346c!important;
+  z-index:7!important;
+ }
+ .dior-chat-page.is-chat-open .dior-chat-mobile-switch[aria-expanded="true"]{
+  border-color:#07518d!important;
+  background:#07518d!important;
+  color:#fff!important;
+ }
+ .dior-chat-page.is-chat-open .dior-chat-mobile-switch-menu:not([hidden]){
+  position:absolute!important;
+  top:calc(100% + 7px)!important;
+  right:9px!important;
+  left:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:3px!important;
+  width:min(330px,calc(100vw - 24px))!important;
+  max-height:min(62vh,440px)!important;
+  overflow-y:auto!important;
+  padding:7px!important;
+  border:1px solid #e1e8f0!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  box-shadow:0 14px 38px rgba(13,39,68,.2)!important;
+  z-index:999!important;
+ }
+ .dior-chat-page .dior-chat-mobile-switch-item{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:66px!important;
+  padding:9px!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  color:#17324e!important;
+  text-align:left!important;
+ }
+ .dior-chat-page .dior-chat-mobile-switch-item.is-active,
+ .dior-chat-page .dior-chat-mobile-switch-item:focus-visible{
+  outline:0!important;
+  background:#edf4fb!important;
+ }
+ .dior-chat-page .dior-chat-switch-avatar{
+  display:flex!important;
+  flex:0 0 40px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:40px!important;
+  height:40px!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  background:#e5eef8!important;
+  color:#07518d!important;
+  font-size:14px!important;
+  font-weight:700!important;
+ }
+ .dior-chat-page .dior-chat-switch-avatar img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+ }
+ .dior-chat-page .dior-chat-switch-details{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  gap:2px!important;
+ }
+ .dior-chat-page .dior-chat-switch-details strong{
+  display:block!important;
+  overflow:hidden!important;
+  color:#17324e!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+ }
+ .dior-chat-page .dior-chat-switch-details small{
+  display:block!important;
+  overflow:hidden!important;
+  color:#64748b!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+ }
+ .dior-chat-page .dior-chat-switch-details .dior-chat-switch-time{
+  color:#94a3b8!important;
+  font-size:9px!important;
+ }
+ .dior-chat-page .dior-chat-mobile-switch-item .dior-chat-unread-dot{
+  display:block!important;
+  flex:0 0 8px!important;
+  width:8px!important;
+  height:8px!important;
+  margin-left:auto!important;
+  border-radius:50%!important;
+  background:#0780bd!important;
+ }
+ .dior-chat-page .dior-chat-switch-empty{
+  margin:0!important;
+  padding:16px 12px!important;
+  color:#64748b!important;
+  font-size:12px!important;
+  text-align:center!important;
+ }
+}
+/* Unread indicator follows Dior Medical blue and stays at the right edge. */
+.dior-chat-page .dior-chat-contact{position:relative}
+.dior-chat-page .dior-chat-contact>.dior-chat-unread-dot{order:3;margin-left:auto!important;background:#0780bd!important}
+.dior-chat-page .dior-chat-contact>.dior-chat-contact-arrow{order:4}
+
+/* Mobile reference layout: distinct conversation-list and active-chat screens. */
+@media(max-width:767px){
+ .dior-chat-page{
+  position:relative!important;inset:auto!important;z-index:1!important;
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;height:auto!important;min-height:calc(100dvh - 150px)!important;
+  max-height:none!important;margin:0!important;padding:0!important;
+  overflow:visible!important;background:#f5f8fc!important;
+ }
+ .dior-chat-page .dior-chat-heading{
+  display:flex!important;flex:0 0 auto!important;min-height:92px!important;
+  padding:18px 16px!important;align-items:center!important;
+  background:#f8faff!important;border-bottom:0!important;box-shadow:none!important;
+ }
+ .dior-chat-page .dior-chat-heading h2{font-size:23px!important;color:#073b68!important}
+ .dior-chat-page .dior-chat-heading p{font-size:12px!important;color:#64748b!important}
+ .dior-chat-page .dior-chat-layout{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  width:100%!important;height:auto!important;min-height:calc(100dvh - 245px)!important;
+  max-height:none!important;overflow:hidden!important;background:#fff!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+ }
+ .dior-chat-page .dior-chat-list{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  width:100%!important;height:auto!important;min-height:calc(100dvh - 245px)!important;
+  max-height:none!important;overflow:hidden!important;background:#fff!important;
+ }
+ .dior-chat-page .dior-chat-list-head{
+  flex:0 0 62px!important;height:62px!important;padding:0 16px!important;
+  margin:0 12px!important;border:1px solid #e8edf4!important;
+  border-radius:12px!important;background:#fff!important;
+  box-shadow:0 2px 8px rgba(20,50,80,.04)!important;
+ }
+ .dior-chat-page .dior-chat-list-head h3{font-size:16px!important;color:#123b61!important}
+ .dior-chat-page .dior-chat-count{background:#edf4fb!important;color:#07518d!important}
+ .dior-chat-page .dior-chat-search{
+  flex:0 0 46px!important;height:46px!important;margin:12px 16px 10px!important;
+  padding:0 14px!important;border:1px solid #e1e8f0!important;
+  border-radius:12px!important;background:#fff!important;
+ }
+ .dior-chat-page .dior-chat-contact-list{padding:0 12px 14px!important;gap:0!important}
+ .dior-chat-page .dior-chat-contact{
+  min-height:88px!important;margin:0!important;padding:12px 10px!important;
+  border-bottom:1px solid #edf1f5!important;border-radius:0!important;background:#fff!important;
+ }
+ .dior-chat-page .dior-chat-contact.is-active{background:#eaf3fc!important;border-left:3px solid #07518d!important}
+ .dior-chat-page .dior-chat-contact-copy strong{font-size:14px!important;color:#123b61!important}
+ .dior-chat-page .dior-chat-contact-copy small{font-size:11px!important}
+ .dior-chat-page .dior-chat-contact-copy em{font-size:12px!important}
+ .dior-chat-page.is-chat-open .dior-chat-heading,
+ .dior-chat-page.is-chat-open .dior-chat-list{display:none!important}
+ .dior-chat-page .dior-chat-thread{display:none!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:calc(100dvh - 150px)!important;max-height:none!important;background:#f5f8fc!important}
+ .dior-chat-page.is-chat-open .dior-chat-layout{min-height:calc(100dvh - 150px)!important}
+ .dior-chat-page.is-chat-open .dior-chat-thread{display:flex!important;min-height:calc(100dvh - 150px)!important}
+ .dior-chat-page.is-chat-open .dior-chat-thread-head{min-height:72px!important;height:72px!important;background:#fff!important}
+ .dior-chat-page .dior-chat-messages{flex:1 1 auto!important;min-height:220px!important;padding:18px 14px!important;background:#f5f8fc!important}
+ .dior-chat-page .dior-chat-compose{flex:0 0 auto!important;padding:10px 10px 6px!important;background:#fff!important}
+ .dior-chat-page .dior-chat-file-note,.dior-chat-page .dior-chat-feedback{background:#fff!important}
+ .dior-chat-page .dior-chat-mobile-switch{font-size:17px!important}
+}
+/* Touch: reveal Edit/Delete only after tapping the message bubble. */
+@media(hover:none){
+ .dior-chat-page .dior-chat-bubble .dior-chat-message-actions{opacity:0!important;visibility:hidden!important;pointer-events:none!important;max-height:0!important;margin-top:0!important;overflow:hidden!important}
+ .dior-chat-page .dior-chat-bubble.is-actions-open .dior-chat-message-actions{opacity:1!important;visibility:visible!important;pointer-events:auto!important;max-height:36px!important;margin-top:5px!important;overflow:visible!important}
+}
+
+/* Final mobile two-screen layout correction: one screen visible at a time. */
+@media (max-width: 767px) {
+  html body .dior-chat-page.is-chat-open .dior-chat-heading,
+  html body .dior-chat-page.is-chat-open .dior-chat-list,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-list {
+    display: none !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-layout,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: min(620px, calc(100dvh - 190px)) !important;
+    height: calc(100dvh - 190px) !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 38px 42px minmax(0, 1fr) 38px !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    width: 100% !important;
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 10px 12px !important;
+    overflow: visible !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-mobile-back {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    margin: 0 !important;
+    z-index: 2 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > .dior-chat-avatar {
+    position: static !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    margin: 0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > div {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > .dior-chat-secure {
+    display: none !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-mobile-switch {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-mobile-switch-menu:not([hidden]) {
+    top: calc(100% + 6px) !important;
+    right: 10px !important;
+    left: auto !important;
+  }
+}
+@media(max-width:767px){
+.dior-chat-page.is-chat-open .dior-chat-thread-head{display:grid!important;grid-template-columns:38px 42px minmax(0,1fr) 38px!important;align-items:center!important;gap:9px!important;padding:10px 12px!important;min-height:76px!important;height:auto!important;position:relative!important}
+.dior-chat-page.is-chat-open .dior-chat-mobile-back{position:static!important;grid-column:1!important;grid-row:1!important;transform:none!important;width:38px!important;height:38px!important;margin:0!important}
+.dior-chat-page.is-chat-open .dior-chat-thread-head>.dior-chat-avatar{position:static!important;grid-column:2!important;grid-row:1!important;width:42px!important;height:42px!important;margin:0!important}
+.dior-chat-page.is-chat-open .dior-chat-thread-head>.dior-chat-secure{display:none!important}
+.dior-chat-page.is-chat-open .dior-chat-mobile-switch{position:static!important;grid-column:4!important;grid-row:1!important;transform:none!important;width:38px!important;height:38px!important;margin:0!important;justify-self:end!important}
+.dior-chat-page.is-chat-open .dior-chat-thread-head>div{grid-column:3!important;grid-row:1!important;min-width:0!important}
+}
+/* Stable two-screen mobile chat: list first, selected conversation second. */
+@media (max-width: 767px) {
+  .dior-chat-page .dior-chat-layout { display:flex!important; flex-direction:column!important; width:100%!important; min-height:0!important; height:auto!important; overflow:hidden!important; }
+  .dior-chat-page .dior-chat-list { width:100%!important; min-width:0!important; min-height:0!important; border-right:0!important; }
+  .dior-chat-page .dior-chat-thread { width:100%!important; min-width:0!important; min-height:0!important; height:calc(100dvh - 205px)!important; max-height:calc(100dvh - 205px)!important; }
+  .dior-chat-page .dior-chat-list[hidden], .dior-chat-page .dior-chat-thread[hidden] { display:none!important; }
+  .dior-chat-page.is-chat-open .dior-chat-heading { display:none!important; }
+  .dior-chat-page.is-chat-open .dior-chat-thread { display:flex!important; }
+  .dior-chat-page.is-chat-open .dior-chat-list { display:none!important; }
+  .dior-chat-page.is-chat-open .dior-chat-thread-head { display:grid!important; grid-template-columns:38px 42px minmax(0,1fr) 38px!important; align-items:center!important; gap:9px!important; min-height:76px!important; height:auto!important; padding:10px 12px!important; position:relative!important; overflow:visible!important; }
+  .dior-chat-page.is-chat-open .dior-chat-mobile-back { display:inline-flex!important; position:static!important; inset:auto!important; transform:none!important; grid-column:1!important; grid-row:1!important; width:38px!important; height:38px!important; min-width:38px!important; margin:0!important; z-index:2!important; }
+  .dior-chat-page.is-chat-open .dior-chat-thread-head>.dior-chat-avatar { display:grid!important; position:static!important; grid-column:2!important; grid-row:1!important; width:42px!important; height:42px!important; min-width:42px!important; margin:0!important; }
+  .dior-chat-page.is-chat-open .dior-chat-thread-head>div { display:flex!important; grid-column:3!important; grid-row:1!important; min-width:0!important; width:100%!important; margin:0!important; }
+  .dior-chat-page.is-chat-open .dior-chat-thread-head>.dior-chat-secure { display:none!important; }
+  .dior-chat-page.is-chat-open .dior-chat-mobile-switch { display:inline-flex!important; position:static!important; inset:auto!important; transform:none!important; grid-column:4!important; grid-row:1!important; justify-self:end!important; width:38px!important; height:38px!important; margin:0!important; }
+  .dior-chat-page.is-chat-open .dior-chat-messages { flex:1 1 auto!important; min-height:0!important; max-height:none!important; overflow-y:auto!important; }
+  .dior-chat-page.is-chat-open .dior-chat-compose { flex:0 0 auto!important; }
+}
+/* Remove the unused bottom area below the mobile chat composer. */
+@media (max-width: 767px) {
+  .dior-chat-page.is-chat-open,
+  .dior-chat-page.is-chat-open .dior-chat-layout,
+  .dior-chat-page.is-chat-open .dior-chat-thread {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  .dior-chat-page.is-chat-open .dior-chat-layout {
+    display: block !important;
+    overflow: visible !important;
+  }
+  .dior-chat-page.is-chat-open .dior-chat-thread {
+    display: flex !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    overflow: visible !important;
+  }
+  .dior-chat-page.is-chat-open .dior-chat-messages {
+    flex: 0 1 auto !important;
+    min-height: 300px !important;
+    max-height: 420px !important;
+    overflow-y: auto !important;
+  }
+  .dior-chat-page.is-chat-open .dior-chat-compose,
+  .dior-chat-page.is-chat-open .dior-chat-file-note,
+  .dior-chat-page.is-chat-open .dior-chat-feedback {
+    flex: 0 0 auto !important;
+  }
+}
+/* Conversation-list screen must size to its actual content, not fill the viewport. */
+@media (max-width: 767px) {
+  .dior-chat-page:not(.is-chat-open) .dior-chat-layout {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .dior-chat-page:not(.is-chat-open) .dior-chat-layout .dior-chat-list {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+  }
+  .dior-chat-page:not(.is-chat-open) .dior-chat-list-head {
+    flex: 0 0 52px !important;
+    min-height: 52px !important;
+    height: 52px !important;
+  }
+  .dior-chat-page:not(.is-chat-open) .dior-chat-layout .dior-chat-contact-list {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    padding-bottom: 8px !important;
+  }
+  .dior-chat-page:not(.is-chat-open) .dior-chat-empty-list {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    padding: 18px 16px !important;
+  }
+  .dior-chat-page:not(.is-chat-open) .dior-chat-thread {
+    display: none !important;
+  }
+}
+/* ROOT FIX: cancel the earlier viewport-height + flex-grow rules that stretched
+   the chat panel below the composer on mobile. Keep the message area scrollable. */
+@media (max-width: 767px) {
+  html body .dior-chat-page,
+  html body .dior-chat-page.is-chat-open {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+  }
+  html body .dior-chat-page .dior-chat-layout,
+  html body .dior-chat-page.is-chat-open .dior-chat-layout,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-messages {
+    height: auto !important;
+    min-height: 300px !important;
+    max-height: 420px !important;
+    flex: 0 1 auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-compose,
+  html body .dior-chat-page.is-chat-open .dior-chat-file-note,
+  html body .dior-chat-page.is-chat-open .dior-chat-feedback {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-layout,
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-list {
+    min-height: 0 !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+/* Mobile chat app: use the available viewport height and keep the composer at the bottom. */
+@media (max-width: 767px) {
+  html body .dior-chat-page {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  html body .dior-chat-page .dior-chat-layout {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+
+  html body .dior-chat-page .dior-chat-list,
+  html body .dior-chat-page .dior-chat-thread {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+
+  html body .dior-chat-page.is-chat-open .dior-chat-heading {
+    display: none !important;
+  }
+
+  html body .dior-chat-page.is-chat-open .dior-chat-list {
+    display: none !important;
+  }
+
+  html body .dior-chat-page.is-chat-open .dior-chat-thread {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  html body .dior-chat-page.is-chat-open .dior-chat-messages {
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+
+  html body .dior-chat-page.is-chat-open .dior-chat-compose,
+  html body .dior-chat-page.is-chat-open .dior-chat-file-note,
+  html body .dior-chat-page.is-chat-open .dior-chat-feedback {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+  }
+}
+/* Requested mobile chat message height for patient and doctor dashboards. */
+@media (max-width: 767px) {
+  #dior-doctor-app #tab-doc-chat .dior-chat-messages,
+  #dior-patient-portal-app #tab-chat .dior-chat-messages {
+    min-height: 280px !important;
+    max-height: 68vh !important;
+  }
+}
+
+/* Keep shared attachment details readable on the outgoing navy message bubble. */
+.dior-chat-page .dior-chat-bubble.is-own .dior-chat-file-card,
+.dior-chat-page .dior-chat-bubble.is-own .dior-chat-file-card strong,
+.dior-chat-page .dior-chat-bubble.is-own .dior-chat-file-card small,
+.dior-chat-page .dior-chat-bubble.is-own .dior-chat-file-card span,
+.dior-chat-page .dior-chat-bubble.is-own .dior-chat-file-card i {
+  color: #ffffff !important;
+}
+
+/* Mobile selected-chat header: keep back control and contact identity visible. */
+@media (max-width: 767px) {
+  html body .dior-chat-page.is-chat-open .dior-chat-thread {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head {
+    display: grid !important;
+    order: 0 !important;
+    position: relative !important;
+    flex: 0 0 72px !important;
+    width: 100% !important;
+    min-height: 72px !important;
+    height: 72px !important;
+    max-height: 72px !important;
+    box-sizing: border-box !important;
+    grid-template-columns: 40px 42px minmax(0, 1fr) 38px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 8px 10px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    z-index: 5 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > .dior-chat-mobile-back {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #edf4fb !important;
+    color: #003f78 !important;
+    font-size: 17px !important;
+    z-index: 6 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > .dior-chat-avatar {
+    display: grid !important;
+    position: static !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > div {
+    display: flex !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head .dior-chat-current-name,
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head .dior-chat-current-meta {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head .dior-chat-current-name {
+    color: #173b5c !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head .dior-chat-current-meta {
+    color: #718096 !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > .dior-chat-mobile-switch {
+    display: inline-flex !important;
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-messages {
+    order: 1 !important;
+    min-height: 280px !important;
+    max-height: 68vh !important;
+  }
+}
+/* Final mobile correction: keep the conversation header below the dashboard bar
+   and above the message list/composer on both patient and doctor chat screens. */
+@media (max-width: 767px) {
+  html body .dior-chat-page.is-chat-open .dior-chat-thread,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    padding-top: 86px !important;
+    box-sizing: border-box !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread-head {
+    display: flex !important;
+    order: -1 !important;
+    position: sticky !important;
+    top: 0 !important;
+    inset-inline: auto !important;
+    z-index: 30 !important;
+    flex: 0 0 68px !important;
+    width: 100% !important;
+    min-height: 68px !important;
+    height: 68px !important;
+    max-height: 68px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 8px 48px 8px 10px !important;
+    margin: 0 0 6px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-mobile-back,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-mobile-back {
+    display: inline-flex !important;
+    position: static !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #edf4fb !important;
+    color: #003f78 !important;
+    font-size: 17px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 31 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > .dior-chat-avatar,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread-head > .dior-chat-avatar {
+    display: grid !important;
+    position: static !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > div,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread-head > div {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head .dior-chat-current-name,
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head .dior-chat-current-meta,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread-head .dior-chat-current-name,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-thread-head .dior-chat-current-meta {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-mobile-switch,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-mobile-switch {
+    display: inline-flex !important;
+    position: absolute !important;
+    right: 9px !important;
+    left: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    z-index: 32 !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-compose,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-compose {
+    order: 3 !important;
+    flex: 0 0 auto !important;
+  }
+  html body .dior-chat-page.is-chat-open .dior-chat-messages,
+  html body .dior-chat-page .dior-chat-layout.is-chat-open .dior-chat-messages {
+    order: 2 !important;
+    flex: 1 1 auto !important;
+    min-height: 280px !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+  }
+}
+/* Conversation list screen: keep it in normal dashboard flow so its heading
+   and top actions are not covered by the fixed dashboard navigation. */
+@media (max-width: 767px) {
+  html body .dior-chat-page:not(.is-chat-open) {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 18px 0 24px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-heading {
+    display: flex !important;
+    position: relative !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    margin: 0 0 18px !important;
+    padding: 0 14px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    overflow: visible !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-heading > div {
+    min-width: 0 !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-new:not([hidden]) {
+    position: relative !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-layout {
+    position: relative !important;
+    width: calc(100% - 24px) !important;
+    margin: 0 12px !important;
+  }
+}
+/* Compact mobile conversation heading: remove unused horizontal/vertical gaps. */
+@media (max-width: 767px) {
+  html body .dior-chat-page:not(.is-chat-open) {
+    padding-top: 8px !important;
+    padding-bottom: 12px !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-heading {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 0 8px !important;
+    padding: 4px 14px 0 !important;
+    overflow: visible !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-heading > div {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-heading h2 {
+    margin: 0 !important;
+    line-height: 1.2 !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-heading p {
+    margin: 3px 0 0 !important;
+    line-height: 1.35 !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-new:not([hidden]) {
+    display: inline-flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    margin: 8px 0 0 !important;
+    padding: 0 12px !important;
+    vertical-align: top !important;
+  }
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-layout {
+    width: calc(100% - 24px) !important;
+    margin: 0 12px !important;
+  }
+}
+/* Hide the New Message action on mobile conversation-list screens. */
+@media (max-width: 767px) {
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-new,
+  html body .dior-chat-page:not(.is-chat-open) .dior-chat-new-message {
+    display: none !important;
+  }
+}
+/* Temporarily hide New Message action on all screen sizes. */
+html body .dior-chat-page .dior-chat-new,
+html body .dior-chat-page .dior-chat-new-message {
+  display: none !important;
+}
+
+/* Hide chat helper text and successful status messages; keep errors visible. */
+.dior-chat-file-note,
+.dior-chat-feedback:not(.is-error) {
+  display: none !important;
+}
+
+
+/* Enforce perfectly circular chat profile photos in both dashboards. */
+html body .dior-chat-page .dior-chat-avatar,
+html body .dior-chat-page .dior-chat-message-avatar,
+html body .dior-chat-page .dior-chat-switch-avatar {
+  display: inline-flex !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+}
+html body .dior-chat-page .dior-chat-avatar img,
+html body .dior-chat-page .dior-chat-message-avatar img,
+html body .dior-chat-page .dior-chat-switch-avatar img {
+  display: block !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+}
+/* Center the default user icon inside the empty-state chat avatar. */
+html body .dior-chat-page .dior-chat-thread-head > .dior-chat-avatar {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+html body .dior-chat-page .dior-chat-thread-head > .dior-chat-avatar > i {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+}
+
+/* Keep the selected-chat header avatar aligned with its mobile grid size. */
+@media (max-width: 767px) {
+  html body .dior-chat-page.is-chat-open .dior-chat-thread-head > .dior-chat-avatar {
+    flex-basis: 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
+}
+
+
+/* Ensure Edit/Delete action labels are clearly white on chat bubbles. */
+html body .dior-chat-page .dior-chat-message-actions button,
+html body .dior-chat-page .dior-chat-bubble .dior-chat-message-actions button,
+html body .dior-chat-page .dior-chat-message-actions button:hover,
+html body .dior-chat-page .dior-chat-message-actions button:focus-visible {
+  color: #fff !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+
+/* Chat header video-call action */
+.dior-chat-page .dior-chat-thread-head{position:relative;}
+.dior-chat-page .dior-chat-video-call{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;margin-left:auto;padding:9px 13px;border:0;border-radius:9px;background:#07558b;color:#fff;font:600 12px/1.2 Roboto,Arial,sans-serif;cursor:pointer;}
+.dior-chat-page .dior-chat-video-call[hidden]{display:none!important;}
+.dior-chat-page .dior-chat-video-call.is-enabled{background:#087a58;color:#fff;}
+.dior-chat-page .dior-chat-video-call:disabled{opacity:.6;cursor:wait;}
+.dior-chat-page .dior-chat-video-call i{font-size:14px;}
+@media(max-width:767px){.dior-chat-page .dior-chat-video-call{padding:9px 10px;min-width:38px}.dior-chat-page .dior-chat-video-call span{display:none}}
+
+
+/* Fix delete dialog: hide the edit-only textarea and simplify close control. */
+.dior-chat-page .dior-chat-action-input[hidden]{display:none!important}
+.dior-chat-page .dior-chat-action-close{width:38px!important;height:38px!important;background:transparent!important;color:#111!important;font-size:29px!important;font-weight:700!important;line-height:1!important;box-shadow:none!important;border:0!important}
+.dior-chat-page .dior-chat-action-close:hover{background:transparent!important;color:#000!important}
+
+
+/* Match delete action with the dashboard blue theme. */
+.dior-chat-page .dior-chat-action-buttons .dior-chat-action-confirm.is-danger{background:#07518d!important;border-color:#07518d!important;color:#fff!important}
+.dior-chat-page .dior-chat-action-buttons .dior-chat-action-confirm.is-danger:hover{background:#063f70!important;border-color:#063f70!important}
+
+
+/* Patient video call stays visible but inactive until doctor enables it. */
+.dior-chat-page .dior-chat-video-call:disabled{background:#e8edf2!important;border:1px solid #cbd5df!important;color:#64748b!important;opacity:1!important;cursor:not-allowed!important;box-shadow:none!important}
+.dior-chat-page .dior-chat-video-call:disabled i{color:#64748b!important}
+
+
+/* Doctor Zoom join action */
+.dior-chat-page .dior-chat-video-join{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;margin-left:8px;padding:9px 13px;border:0;border-radius:9px;background:#087a58;color:#fff;font:600 12px/1.2 Roboto,Arial,sans-serif;cursor:pointer;}
+.dior-chat-page .dior-chat-video-join[hidden]{display:none!important;}
+.dior-chat-page .dior-chat-video-join:disabled{opacity:.6;cursor:not-allowed;}
+.dior-chat-page .dior-chat-video-join i{font-size:14px;}
+@media(max-width:767px){.dior-chat-page .dior-chat-video-join{padding:9px 10px;min-width:38px}.dior-chat-page .dior-chat-video-join span{display:none}}
+
+/* Conversation list rows shared by patient and doctor chat. */
+.dior-chat-page .dior-chat-contact-row{display:flex;align-items:center;gap:7px;padding:0 8px;min-width:0;}
+.dior-chat-page .dior-chat-contact-row .dior-chat-contact{flex:1;min-width:0;}
+.dior-chat-page .dior-chat-thread-head{display:flex;align-items:center;gap:12px;min-width:0;}
+.dior-chat-page .dior-chat-thread-head .dior-chat-clear-button{flex:0 0 auto;margin-left:auto;border:1px solid #efcaca;border-radius:8px;background:#fff;color:#b42318;padding:9px 12px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;}
+.dior-chat-page .dior-chat-clear-button[hidden]{display:none!important;}
+.dior-chat-page .dior-chat-clear-button:disabled{opacity:.55;cursor:wait;}
+@media(max-width:767px){.dior-chat-page .dior-chat-clear-button{padding:8px 9px;font-size:11px}.dior-chat-page .dior-chat-contact-row{padding:0 5px}}
+
+/* Dior Messages — refined desktop layout */
+.dior-chat-page{
+  color:#203b56!important;
+}
+.dior-chat-page .dior-chat-heading{
+  margin:0 0 20px!important;
+}
+.dior-chat-page .dior-chat-heading h2{
+  font-size:25px!important;
+  line-height:1.25!important;
+  letter-spacing:-.45px!important;
+  color:#123f68!important;
+}
+.dior-chat-page .dior-chat-heading p{
+  margin-top:5px!important;
+  font-size:12px!important;
+  color:#77899c!important;
+}
+.dior-chat-page .dior-chat-layout{
+  grid-template-columns:285px minmax(0,1fr)!important;
+  min-height:610px!important;
+  border:1px solid #dfe7ef!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  box-shadow:0 10px 30px rgba(21,55,86,.075)!important;
+}
+.dior-chat-page .dior-chat-list{
+  background:#fbfcfe!important;
+  border-right:1px solid #e6edf4!important;
+}
+.dior-chat-page .dior-chat-list-head{
+  height:66px!important;
+  padding:0 20px!important;
+  border-bottom:1px solid #edf1f5!important;
+}
+.dior-chat-page .dior-chat-list-head h3{
+  font-family:Roboto,Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  color:#183d5d!important;
+}
+.dior-chat-page .dior-chat-count{
+  min-width:25px!important;height:25px!important;
+  border:1px solid #e0eaf3!important;
+  background:#eef4fa!important;color:#225984!important;
+  font-size:11px!important;
+}
+.dior-chat-page .dior-chat-contact-list{
+  padding:10px 10px 16px!important;
+}
+.dior-chat-page .dior-chat-contact-row{
+  display:flex!important;
+  gap:7px!important;
+  padding:0!important;
+  margin:0 0 8px!important;
+}
+.dior-chat-page .dior-chat-contact-row .dior-chat-contact,
+.dior-chat-page .dior-chat-contact{
+  min-height:76px!important;
+  padding:13px 12px!important;
+  border:1px solid #e8edf3!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:0 2px 7px rgba(22,54,83,.025)!important;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease!important;
+}
+.dior-chat-page .dior-chat-contact:hover{
+  border-color:#cbdceb!important;
+  background:#f7fafd!important;
+  box-shadow:0 4px 12px rgba(22,54,83,.055)!important;
+}
+.dior-chat-page .dior-chat-contact.is-active{
+  border-color:#b9d0e5!important;
+  border-left:3px solid #14588c!important;
+  background:#edf4fa!important;
+  box-shadow:0 3px 10px rgba(20,78,125,.07)!important;
+}
+.dior-chat-page .dior-chat-contact .dior-chat-avatar{
+  flex:0 0 42px!important;width:42px!important;height:42px!important;
+  border:2px solid #fff!important;
+  box-shadow:0 0 0 1px #e0e9f1!important;
+  background:#eaf2f9!important;color:#155786!important;
+}
+.dior-chat-page .dior-chat-contact-copy{gap:5px!important}
+.dior-chat-page .dior-chat-contact-copy strong{
+  color:#1d3b57!important;font-size:12px!important;font-weight:700!important;
+}
+.dior-chat-page .dior-chat-contact-copy small{
+  color:#8392a2!important;font-size:10px!important;line-height:1.4!important;
+}
+.dior-chat-page .dior-chat-contact-copy em{
+  color:#637b91!important;font-size:10px!important;
+}
+.dior-chat-page .dior-chat-contact-arrow{font-size:18px!important;color:#8da0b2!important}
+.dior-chat-page .dior-chat-thread{
+  min-height:610px!important;
+  background:#f7f9fc!important;
+}
+.dior-chat-page .dior-chat-thread-head{
+  min-height:72px!important;
+  padding:13px 22px!important;
+  background:#fff!important;
+  border-bottom:1px solid #e8edf3!important;
+}
+.dior-chat-page .dior-chat-thread-head strong{
+  color:#1b3d5b!important;font-size:13px!important;
+}
+.dior-chat-page .dior-chat-thread-head small{
+  color:#8292a3!important;font-size:10px!important;
+}
+.dior-chat-page .dior-chat-thread-head .dior-chat-avatar{
+  flex:0 0 42px!important;width:42px!important;height:42px!important;
+  background:#edf4fa!important;color:#145786!important;
+}
+.dior-chat-page .dior-chat-secure{
+  color:#75899b!important;font-size:10px!important;
+}
+.dior-chat-page .dior-chat-messages{
+  min-height:390px!important;
+  max-height:620px!important;
+  padding:26px 30px!important;
+  gap:18px!important;
+  background:#f7f9fc!important;
+}
+.dior-chat-page .dior-chat-bubble{
+  padding:11px 15px!important;
+  border:1px solid #e5ebf1!important;
+  border-radius:15px 15px 15px 5px!important;
+  background:#fff!important;
+  box-shadow:0 3px 9px rgba(22,54,83,.045)!important;
+}
+.dior-chat-page .dior-chat-bubble.is-own{
+  border:1px solid #15578c!important;
+  border-radius:15px 15px 5px 15px!important;
+  background:#15578c!important;
+  box-shadow:0 4px 10px rgba(21,87,140,.15)!important;
+}
+.dior-chat-page .dior-chat-compose{
+  align-items:center!important;
+  gap:10px!important;
+  padding:14px 18px!important;
+  border-top:1px solid #e7edf3!important;
+  background:#fff!important;
+}
+.dior-chat-page .dior-chat-compose textarea{
+  min-height:46px!important;
+  padding:13px 15px!important;
+  border:1px solid #e1e8ef!important;
+  border-radius:11px!important;
+  background:#fbfcfe!important;
+  font-size:12px!important;
+}
+.dior-chat-page .dior-chat-compose textarea:focus{
+  border-color:#9bb8d2!important;
+  box-shadow:0 0 0 3px rgba(21,87,140,.08)!important;
+}
+.dior-chat-page .dior-chat-compose .dior-chat-attach{
+  width:44px!important;min-width:44px!important;height:44px!important;
+  border:1px solid #dce7f0!important;border-radius:11px!important;
+  background:#edf4fa!important;color:#15578c!important;
+}
+.dior-chat-page .dior-chat-compose .dior-chat-send{
+  min-width:88px!important;min-height:44px!important;
+  border-radius:11px!important;background:#15578c!important;
+  border-color:#15578c!important;
+}
+.dior-chat-page .dior-chat-compose .dior-chat-send:hover:not(:disabled){
+  background:#0d416d!important;border-color:#0d416d!important;
+}
+@media(max-width:767px){
+  .dior-chat-page .dior-chat-layout{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
+  .dior-chat-page .dior-chat-list{max-height:260px!important;border-right:0!important;border-bottom:1px solid #e6edf4!important}
+  .dior-chat-page .dior-chat-thread{min-height:480px!important}
+  .dior-chat-page .dior-chat-contact-list{padding:8px!important}
+  .dior-chat-page .dior-chat-messages{min-height:300px!important;max-height:62vh!important;padding:16px 13px!important}
+  .dior-chat-page .dior-chat-compose{padding:10px!important;gap:7px!important}
+}
+

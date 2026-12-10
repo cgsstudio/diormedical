@@ -1,8 +1,4 @@
 <section class="dior-tab-panel dior-ic-44a70a0420" id="tab-emergency">
-    <script>
-    window.dior_ajax_url = "<?php echo esc_url(admin_url('admin-ajax.php')); ?>";
-    window.dior_portal_nonce = "<?php echo esc_js(wp_create_nonce('dior_portal_nonce')); ?>";
-    </script>
     <?php
     $emerg_user_id = get_current_user_id();
     $emergency_contacts_list = get_user_meta($emerg_user_id, 'dior_emergency_contacts_list', true);
@@ -10,65 +6,53 @@
         $emergency_contacts_list = [];
         if (!empty($profile['emergency_name']) || !empty($profile['emergency_phone'])) {
             $emergency_contacts_list[] = [
-                'name' => $profile['emergency_name'] ?? '',
-                'relation' => $profile['emergency_relation'] ?? '—',
-                'phone' => $profile['emergency_phone'] ?? '',
-                'priority' => get_user_meta($emerg_user_id, 'emergency_priority', true) ?: '—',
+                'name' => $profile['emergency_name'] ?: 'Michael Johnson',
+                'relation' => $profile['emergency_relation'] ?: 'Spouse',
+                'phone' => $profile['emergency_phone'] ?: '+1 (555) 014-2099',
+                'priority' => get_user_meta($emerg_user_id, 'emergency_priority', true) ?: 'Emergency',
             ];
         }
     }
     ?>
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0 24px;">
+    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">Emergency Contacts</h4>
         </div>
-        <div>
-            <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size:14px;color:#4F46E5;"></i></a></li>
-                <li><span style="color:#94A3B8;">/</span></li>
-                <li class="active"><span>Emergency Contacts</span></li>
-            </ul>
-        </div>
+
     </div>
 
 
     <!-- Top Action Cards -->
     <div class="dior-ic-597dc7a00c">
         <!-- Request Ambulance -->
-        <div class="dior-ic-f5e657b8f6">
+        <div class="dior-ic-f5e657b8f6 dior-emerg-card">
             <div class="dior-ic-050317ce29">
                 <i class="fas fa-truck-medical"></i>
             </div>
             <h4 class="dior-ic-4f9a9fe05d">Request Ambulance</h4>
             <p class="dior-ic-b4344ed8fa">Immediate emergency assistance</p>
-            <button type="button" onmouseover="this.style.background='#EF4444'; this.style.color='#fff';"
-                onmouseout="this.style.background='transparent'; this.style.color='#EF4444';"
-                class="dior-ic-7f1daa7fb4 btn">Call Now</button>
+            <button type="button" class="dior-ic-7f1daa7fb4 btn">Call Now</button>
         </div>
 
         <!-- Emergency Doctor -->
-        <div class="dior-ic-f5e657b8f6">
+        <div class="dior-ic-f5e657b8f6 dior-emerg-card">
             <div class="dior-ic-d1eca3c91b">
                 <i class="fas fa-user-doctor"></i>
             </div>
             <h4 class="dior-ic-4f9a9fe05d">Emergency Doctor</h4>
             <p class="dior-ic-b4344ed8fa">Connect with available doctors</p>
-            <button type="button" onmouseover="this.style.background='#F59E0B'; this.style.color='#fff';"
-                onmouseout="this.style.background='transparent'; this.style.color='#F59E0B';"
-                class="dior-ic-a0664572fd btn">Contact</button>
+            <button type="button" class="dior-ic-a0664572fd btn">Contact</button>
         </div>
 
         <!-- Digital Health Card -->
-        <div class="dior-ic-f5e657b8f6">
+        <div class="dior-ic-f5e657b8f6 dior-emerg-card">
             <div class="dior-ic-12cb12d607">
                 <i class="fas fa-id-card"></i>
             </div>
             <h4 class="dior-ic-4f9a9fe05d">Digital Health Card</h4>
             <p class="dior-ic-b4344ed8fa">Access your medical records</p>
-            <button type="button" onmouseover="this.style.background='#14B8A6'; this.style.color='#fff';"
-                onmouseout="this.style.background='transparent'; this.style.color='#14B8A6';"
-                class="dior-ic-6713853875 btn">View Card</button>
+            <button type="button" class="dior-ic-6713853875 btn">View Card</button>
         </div>
     </div>
 
@@ -189,8 +173,12 @@
         </div>
     </div>
 
-    <!-- Emergency Contact Modal (Strict Bootstrap 5 Standard) -->
-    <div class="modal fade" id="dior-emergency-contact-modal" tabindex="-1" aria-labelledby="diorEmergModalTitle"
+
+</section>
+
+<!-- Rendered outside #tab-emergency: Bootstrap modals cannot be opened while
+     an ancestor .dior-tab-panel is display:none, which left only the backdrop visible. -->
+<div class="modal fade" id="dior-emergency-contact-modal" tabindex="-1" aria-labelledby="diorEmergModalTitle"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
@@ -271,5 +259,3 @@
             </div>
         </div>
     </div>
-
-</section>

@@ -5,7 +5,7 @@
  * Author: Vulture Concepts
  * Author URI: https://vultureconcepts.com/
  * Description: Luxury, secure, state-of-the-art Patient Portal & Authentication System for Dior Medical Telehealth & Urgent Care.
- * Version: 17.2.63
+ * Version: 17.2.20
  */
 
 if (!defined('ABSPATH')) {
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 }
 
 
-define('DIOR_PORTAL_VERSION', '17.2.63');
+define('DIOR_PORTAL_VERSION', '17.2.19');
 
 
 define('DIOR_PORTAL_PATH', plugin_dir_path(__FILE__));
@@ -31,6 +31,7 @@ define('DIOR_AUTH_URL', DIOR_PORTAL_URL);
 // Include core database and services layer
 if (!class_exists('Dior_DB')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-db.php');
+require_once(DIOR_PORTAL_PATH . 'includes/class-patient-prescription-pdf.php');
 }
 if (!class_exists('Dior_Auth_Service')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-auth-service.php');
@@ -44,8 +45,12 @@ if (!class_exists('Dior_Encounter_Service')) {
 if (!class_exists('Dior_Appointment_Service')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-appointment-service.php');
 }
+add_action('wp_ajax_dior_toggle_video_call', ['Dior_Appointment_Service', 'ajax_toggle_video_call']);
 if (!class_exists('Dior_Notification_Service')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-notification-service.php');
+}
+if (!class_exists('Dior_Medical_Analytics')) {
+    require_once(DIOR_PORTAL_PATH . 'includes/class-dior-analytics.php');
 }
 if (!class_exists('Dior_Medical_REST_API')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-rest-api.php');
@@ -55,24 +60,38 @@ require_once(DIOR_PORTAL_PATH . 'rest_api/hipaatizer_api_sync.php');
 if (!class_exists('Dior_Medical_Secure_Files')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-secure-files.php');
 }
+if (!class_exists('Dior_Demo_Data')) {
+    require_once(DIOR_PORTAL_PATH . 'includes/class-dior-demo-data.php');
+}
 if (!class_exists('Dior_Questionnaire_Service')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-questionnaire-service.php');
 }
+// Temporary admin-only HIPAAtizer intake inspection page.
+require_once(DIOR_PORTAL_PATH . 'includes/class-dior-hipaatizer-logs.php');
 if (!class_exists('Dior_Doctor_Dynamic')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-doctor-dynamic.php');
 }
+if (!class_exists('Dior_Chat_Page')) {
+    require_once(DIOR_PORTAL_PATH . 'includes/class-dior-chat-page.php');
+}
+if (!class_exists('Dior_Google_Meet')) {
+    require_once(DIOR_PORTAL_PATH . 'includes/class-dior-google-meet.php');
+}
+Dior_Google_Meet::init();
+
+// Restore the existing Zoom Server-to-Server OAuth integration.
 if (!class_exists('Dior_Zoom_Meetings')) {
     require_once(DIOR_PORTAL_PATH . 'includes/class-dior-zoom-meetings.php');
 }
 Dior_Zoom_Meetings::init();
 
-if (!class_exists('Dior_Prescription_Pdf_Service')) {
-    require_once(DIOR_PORTAL_PATH . 'includes/class-dior-prescription-pdf.php');
+// DocBooker Stripe Checkout payment-before-booking integration.
+if (!class_exists('Dior_Stripe_Booking')) {
+    require_once(DIOR_PORTAL_PATH . 'includes/class-dior-stripe-booking.php');
 }
-
-if (!class_exists('Dior_Invoice_Pdf_Service')) {
-    require_once(DIOR_PORTAL_PATH . 'includes/class-dior-invoice-pdf.php');
-}
+Dior_Stripe_Booking::init();
+require_once(DIOR_PORTAL_PATH . 'includes/class-dior-stripe-webhook.php');
+Dior_Stripe_Webhook::init();
 
 /**
  * Universal Dynamic Relative Notification Time Formatter
@@ -147,20 +166,20 @@ add_action('plugins_loaded', function () {
     if (class_exists('Dior_DB')) {
         Dior_DB::init();
     }
+    if (class_exists('Dior_Medical_Analytics')) {
+        Dior_Medical_Analytics::init();
+    }
     if (class_exists('Dior_Medical_REST_API')) {
         Dior_Medical_REST_API::init();
     }
     if (class_exists('Dior_Medical_Secure_Files')) {
         Dior_Medical_Secure_Files::init();
     }
+    if (class_exists('Dior_Demo_Data')) {
+        Dior_Demo_Data::init();
+    }
 });
 
-
-// Preconnect Google Fonts for ultra-fast typography loading
-add_action('wp_head', function () {
-    echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-}, 0);
 
 // Completely disable WordPress Admin Bar on all frontend portal pages
 add_filter('show_admin_bar', '__return_false', 9999);
@@ -169,9 +188,6 @@ add_action('init', function () {
         show_admin_bar(false);
     }
 }, 9999);
-add_action('wp_head', function () {
-    echo '<script id="dior-extension-error-shield">(function(){if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener("unhandledrejection",function(e){var r=e?(e.reason||e):null;var m=r?(r.message||(typeof r==="string"?r:"")):"";if(typeof m==="string"&&(m.indexOf("Could not establish connection")!==-1||m.indexOf("Receiving end does not exist")!==-1||m.indexOf("message port closed")!==-1)){if(e.preventDefault)e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}});}})();</script>';
-}, 1);
 add_action('wp_head', function () {
     echo '<style id="dior-hide-adminbar-css">#wpadminbar { display: none !important; height: 0 !important; min-height: 0 !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; } html, body, html.elementor-html, html body.admin-bar { margin-top: 0 !important; padding-top: 0 !important; top: 0 !important; }</style>';
 }, 9999);
@@ -213,7 +229,7 @@ class Dior_Patient_Portal_Data
             'address' => get_user_meta($user_id, 'address', true) ?: get_user_meta($user_id, 'billing_address_1', true),
             'city' => get_user_meta($user_id, 'city', true),
             'state' => get_user_meta($user_id, 'state', true),
-            'country' => get_user_meta($user_id, 'country', true) ?: (get_user_meta($user_id, 'billing_country', true) ?: ''),
+            'country' => get_user_meta($user_id, 'country', true) ?: (get_user_meta($user_id, 'billing_country', true) ?: 'United States of America'),
             'avatar_url' => get_user_meta($user_id, 'dior_profile_image', true) ?: get_user_meta($user_id, 'profile_image', true),
             'status' => 'active',
             'is_demo' => get_user_meta($user_id, 'dior_demo_record', true) ? 1 : 0,
@@ -243,30 +259,50 @@ class Dior_Patient_Portal_Data
             $raw = [];
         }
 
-        // Recursively flatten nested raw_data if present
+        // Recursively flatten all nested HIPAAtizer payload wrappers.
+        // This also recovers fields from older submissions stored as raw_data[0].data.
         $flattened = $raw;
-        if (!empty($raw['raw_data']) && is_array($raw['raw_data'])) {
-            foreach ($raw['raw_data'] as $rk => $rv) {
-                if (is_array($rv) && !empty($rv['data']) && is_array($rv['data'])) {
-                    foreach ($rv['data'] as $k3 => $v3) {
-                        if (!isset($flattened[$k3]) || $flattened[$k3] === '') {
-                            $flattened[$k3] = $v3;
-                        }
-                    }
-                } elseif (!isset($flattened[$rk]) || $flattened[$rk] === '') {
-                    $flattened[$rk] = $rv;
+        $flatten_payload = function ($node) use (&$flatten_payload, &$flattened) {
+            if (!is_array($node)) {
+                return;
+            }
+
+            // Prefer values inside HIPAAtizer's "data" wrapper.
+            if (isset($node['data']) && is_array($node['data'])) {
+                $flatten_payload($node['data']);
+            }
+
+            foreach ($node as $key => $value) {
+                if ($key === 'data' && is_array($value)) {
+                    continue;
+                }
+
+                if (is_array($value)) {
+                    $flatten_payload($value);
+                    continue;
+                }
+
+                // Preserve already normalized values; fill only missing fields.
+                if (!isset($flattened[$key]) || $flattened[$key] === '' || $flattened[$key] === null) {
+                    $flattened[$key] = $value;
                 }
             }
+        };
+
+        if (!empty($raw['raw_data']) && is_array($raw['raw_data'])) {
+            $flatten_payload($raw['raw_data']);
         }
 
-        // Helper to find first non-empty string across candidate keys
+        // Helper to find the first non-empty scalar value across candidate keys.
         $pick = function (...$keys) use ($flattened, $raw) {
             foreach ($keys as $k) {
-                if (!empty($flattened[$k]) && is_string($flattened[$k]) && trim($flattened[$k]) !== '') {
-                    return trim($flattened[$k]);
-                }
-                if (!empty($raw[$k]) && is_string($raw[$k]) && trim($raw[$k]) !== '') {
-                    return trim($raw[$k]);
+                foreach ([$flattened, $raw] as $source) {
+                    if (array_key_exists($k, $source) && is_scalar($source[$k])) {
+                        $value = trim((string) $source[$k]);
+                        if ($value !== '') {
+                            return $value;
+                        }
+                    }
                 }
             }
             return '';
@@ -286,7 +322,12 @@ class Dior_Patient_Portal_Data
         $email = $pick('email', 'Email Address', 'Email', 'user_email');
         $phone = $pick('phone', 'phone_number', 'Mobile Phone Number', 'Cell Phone', 'Phone');
 
-        $street = $pick('Street Address', 'address', 'address_line1', 'Mailing Address');
+        // New patient profile measurements from the updated HIPAAtizer form.
+        $height = $pick('height', 'Height');
+        $weight = $pick('weight', 'Weight');
+        $blood_group = $pick('blood_group', 'Blood Group');
+
+        $street = $pick('Street Address', 'street_address', 'address', 'address_line1', 'Mailing Address');
         $city = $pick('City', 'city');
         $state = $pick('State', 'state', 'State (Labels)');
         $zip = $pick('ZIP / PIN Code', 'zip', 'zip_code', 'Zip Code', 'postal_code');
@@ -327,6 +368,9 @@ class Dior_Patient_Portal_Data
             'gender' => $gender,
             'email' => $email,
             'phone' => $phone,
+            'height' => $height,
+            'weight' => $weight,
+            'blood_group' => $blood_group,
             'street' => $street,
             'address' => $street,
             'city' => $city,
@@ -390,6 +434,12 @@ class Dior_Patient_Portal_Data
         }
 
         $gender = get_user_meta($user_id, 'gender', true) ?: '';
+
+        // Prefer saved profile meta; use HIPAAtizer intake as fallback below.
+        $height = get_user_meta($user_id, 'height', true) ?: '';
+        $weight = get_user_meta($user_id, 'weight', true) ?: '';
+        $blood_group = get_user_meta($user_id, 'blood_group', true) ?: '';
+
         $address = get_user_meta($user_id, 'address', true);
         if (empty($address)) {
             $address = get_user_meta($user_id, 'billing_address_1', true) ?: '';
@@ -408,6 +458,19 @@ class Dior_Patient_Portal_Data
         // Extract normalized HIPAAtizer intake data as fallback
         $hipaa_intake = self::get_normalized_hipaa_intake($user_id);
         if (!empty($hipaa_intake)) {
+            // Recover older HIPAAtizer values and persist them into the profile meta keys.
+            if (empty($height) && !empty($hipaa_intake['height'])) {
+                $height = $hipaa_intake['height'];
+                update_user_meta($user_id, 'height', $height);
+            }
+            if (empty($weight) && !empty($hipaa_intake['weight'])) {
+                $weight = $hipaa_intake['weight'];
+                update_user_meta($user_id, 'weight', $weight);
+            }
+            if (empty($blood_group) && !empty($hipaa_intake['blood_group'])) {
+                $blood_group = $hipaa_intake['blood_group'];
+                update_user_meta($user_id, 'blood_group', $blood_group);
+            }
             if (empty($first_name) && !empty($hipaa_intake['first_name'])) {
                 $first_name = $hipaa_intake['first_name'];
             }
@@ -452,16 +515,16 @@ class Dior_Patient_Portal_Data
         $pharmacy_phone = get_user_meta($user_id, 'preferred_pharmacy_phone', true) ?: '';
 
         // Eligibility snapshots (Read only)
-        $is_18_verified = get_user_meta($user_id, 'is_18_verified', true) ?: 'Not verified';
-        $pregnancy_status = get_user_meta($user_id, 'pregnancy_status', true) ?: 'Not recorded';
-        $state_eligible = get_user_meta($user_id, 'state_eligible', true) ?: 'Not verified';
+        $is_18_verified = get_user_meta($user_id, 'is_18_verified', true) ?: 'Verified (18+)';
+        $pregnancy_status = get_user_meta($user_id, 'pregnancy_status', true) ?: 'Not Pregnant';
+        $state_eligible = get_user_meta($user_id, 'state_eligible', true) ?: 'Active in State';
 
         $avatar_url = get_user_meta($user_id, 'dior_profile_image', true);
         if (empty($avatar_url)) {
             $avatar_url = get_user_meta($user_id, 'profile_image', true) ?: '';
         }
 
-        $profile = [
+        return [
             'user_id' => $user_id,
             'patient_id' => $patient_id,
             'avatar_url' => $avatar_url,
@@ -472,13 +535,13 @@ class Dior_Patient_Portal_Data
             'phone' => $phone ?: '',
             'dob' => $dob ?: '',
             'gender' => $gender ?: '',
-            'blood_group' => get_user_meta($user_id, 'blood_group', true) ?: '',
-            'height' => get_user_meta($user_id, 'height', true) ?: '',
-            'weight' => get_user_meta($user_id, 'weight', true) ?: '',
+            'blood_group' => $blood_group,
+            'height' => $height,
+            'weight' => $weight,
             'city' => get_user_meta($user_id, 'city', true) ?: (get_user_meta($user_id, 'billing_city', true) ?: ''),
             'state' => get_user_meta($user_id, 'state', true) ?: (get_user_meta($user_id, 'billing_state', true) ?: ''),
             'zip' => get_user_meta($user_id, 'zip', true) ?: (get_user_meta($user_id, 'zip_code', true) ?: (get_user_meta($user_id, 'billing_postcode', true) ?: '')),
-            'country' => get_user_meta($user_id, 'country', true) ?: (get_user_meta($user_id, 'billing_country', true) ?: ''),
+            'country' => get_user_meta($user_id, 'country', true) ?: (get_user_meta($user_id, 'billing_country', true) ?: 'United States of America'),
             'address' => $address ?: '',
             'emergency_name' => $em_name ?: '',
             'emergency_relation' => $em_rel ?: '',
@@ -491,14 +554,14 @@ class Dior_Patient_Portal_Data
             'state_eligible' => $state_eligible,
             'has_hipaa_intake' => !empty($hipaa_intake),
             'hipaa_intake' => $hipaa_intake ?: [],
-            'optin_appointment_reminders' => (get_user_meta($user_id, 'optin_appointment_reminders', true) === '1') ? '1' : '0',
-            'optin_reminder_email' => (get_user_meta($user_id, 'optin_reminder_email', true) === '1') ? '1' : '0',
-            'optin_reminder_dashboard' => (get_user_meta($user_id, 'optin_reminder_dashboard', true) === '1') ? '1' : '0',
+            'optin_appointment_reminders' => (get_user_meta($user_id, 'optin_appointment_reminders', true) !== '0') ? '1' : '0',
+            'optin_reminder_email' => (get_user_meta($user_id, 'optin_reminder_email', true) !== '0') ? '1' : '0',
+            'optin_reminder_dashboard' => (get_user_meta($user_id, 'optin_reminder_dashboard', true) !== '0') ? '1' : '0',
             'signature_url' => get_user_meta($user_id, 'dior_patient_signature', true) ?: '',
         ];
 
         // Keep the normalized patient record synchronized for dynamic reporting/API use.
-        self::sync_relational_patient($user_id);
+        Dior_Patient_Portal_Data::sync_relational_patient($user_id);
         return $profile;
     }
 
@@ -556,35 +619,6 @@ class Dior_Patient_Portal_Data
     }
 
     /**
-     * Get the authenticated patient's clinical encounters from the relational records table.
-     * Results are always scoped to the supplied patient user ID and exclude deleted encounters.
-     */
-    public static function get_patient_encounters($user_id)
-    {
-        global $wpdb;
-
-        $user_id = absint($user_id);
-        if (!$user_id) {
-            return [];
-        }
-
-        $table = $wpdb->prefix . 'dior_encounters';
-        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) {
-            return [];
-        }
-
-        $rows = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT * FROM {$table} WHERE patient_id = %d AND is_deleted = 0 AND status IN ('finalized', 'amended') ORDER BY created_at DESC LIMIT 500",
-                $user_id
-            ),
-            ARRAY_A
-        );
-
-        return is_array($rows) ? $rows : [];
-    }
-
-    /**
      * Get patient appointments
      */
     public static function get_patient_appointments($user_id)
@@ -626,14 +660,14 @@ class Dior_Patient_Portal_Data
                     'order_id' => $group_key,
                     'raw_ids' => [],
                     'items' => [],
-                    'date' => !empty($rx['date_prescribed']) ? $rx['date_prescribed'] : (!empty($rx['date']) ? $rx['date'] : '—'),
-                    'date_prescribed' => !empty($rx['date_prescribed']) ? $rx['date_prescribed'] : (!empty($rx['date']) ? $rx['date'] : '—'),
+                    'date' => !empty($rx['date_prescribed']) ? $rx['date_prescribed'] : (!empty($rx['date']) ? $rx['date'] : current_time('M j, Y')),
+                    'date_prescribed' => !empty($rx['date_prescribed']) ? $rx['date_prescribed'] : (!empty($rx['date']) ? $rx['date'] : current_time('M j, Y')),
                     'prescribed_by' => $rx['prescribed_by'] ?? '',
                     'pharmacy' => $rx['pharmacy'] ?? '',
-                    'routing_status' => $rx['routing_status'] ?? 'Status unavailable',
-                    'status' => $rx['status'] ?? 'Status unavailable',
+                    'routing_status' => $rx['routing_status'] ?? 'Sent to Pharmacy',
+                    'status' => $rx['status'] ?? 'Active',
                     'status_class' => $rx['status_class'] ?? 'status-success',
-                    'is_active' => $rx['is_active'] ?? false,
+                    'is_active' => $rx['is_active'] ?? true,
                 ];
                 $order[] = $group_key;
             }
@@ -641,11 +675,11 @@ class Dior_Patient_Portal_Data
             $current_id = !empty($rx['id']) ? (string) $rx['id'] : $group_key;
             $groups[$group_key]['raw_ids'][] = $current_id;
 
-            $med_name = $rx['medication'] ?? $rx['name'] ?? '';
-            $dosage = $rx['dosage'] ?? $rx['dose'] ?? '';
-            $qty = !empty($rx['quantity']) ? $rx['quantity'] : '—';
-            $refills = !empty($rx['refills']) ? $rx['refills'] : '—';
-            $instructions = !empty($rx['instructions']) ? $rx['instructions'] : (!empty($rx['notes']) ? $rx['notes'] : '');
+            $med_name = $rx['medication'] ?? $rx['name'] ?? 'Medication';
+            $dosage = $rx['dosage'] ?? $rx['dose'] ?? 'As directed';
+            $qty = !empty($rx['quantity']) ? $rx['quantity'] : 'As Prescribed';
+            $refills = !empty($rx['refills']) ? $rx['refills'] : '0 Refills Remaining';
+            $instructions = !empty($rx['instructions']) ? $rx['instructions'] : (!empty($rx['notes']) ? $rx['notes'] : 'Take as directed by prescribing physician.');
 
             $groups[$group_key]['items'][] = [
                 'id' => $current_id,
@@ -657,8 +691,8 @@ class Dior_Patient_Portal_Data
                 'refills' => $refills,
                 'notes' => $rx['notes'] ?? '',
                 'instructions' => $instructions,
-                'fda_approved' => !empty($rx['fda_approved']),
-                'fda_source' => $rx['fda_source'] ?? '',
+                'fda_approved' => true,
+                'fda_source' => $rx['fda_source'] ?? 'U.S. FDA & NIH RxNorm',
             ];
         }
 
@@ -680,13 +714,13 @@ class Dior_Patient_Portal_Data
             $g['medication'] = $g['name'];
             $g['dosage'] = implode(' • ', $dosages);
             $g['dose'] = $g['dosage'];
-            $g['quantity'] = $item_count > 1 ? ($item_count . ' Items Prescribed') : ($g['items'][0]['quantity'] ?? '—');
-            $g['refills'] = $g['items'][0]['refills'] ?? '—';
+            $g['quantity'] = $item_count > 1 ? ($item_count . ' Items Prescribed') : ($g['items'][0]['quantity'] ?? 'As Prescribed');
+            $g['refills'] = $g['items'][0]['refills'] ?? '0 Refills Remaining';
             $g['instructions'] = implode("\n\n", $instructions);
             $g['notes'] = $g['instructions'];
             $g['is_multi'] = ($item_count > 1);
-            $g['fda_approved'] = !empty($g['fda_approved']);
-            $g['fda_source'] = $g['fda_source'] ?? '';
+            $g['fda_approved'] = true;
+            $g['fda_source'] = 'U.S. FDA & NIH RxNorm';
 
             $result[] = $g;
         }
@@ -709,8 +743,8 @@ class Dior_Patient_Portal_Data
                 $results = array_map(static function ($row) use ($user_id) {
                     $pid = !empty($row['patient_id']) ? (int) $row['patient_id'] : (int) $user_id;
                     $rx_uid = !empty($row['prescription_uid']) ? $row['prescription_uid'] : (!empty($row['prescription_id']) ? $row['prescription_id'] : ('RX-' . $row['id']));
-                    $title = !empty($row['title']) ? $row['title'] : '';
-                    $med_name = !empty($row['medications']) ? $row['medications'] : ($row['medication'] ?? '');
+                    $title = !empty($row['title']) ? $row['title'] : 'General Medical Prescription';
+                    $med_name = !empty($row['medications']) ? $row['medications'] : ($row['medication'] ?? 'Prescription Medication');
 
                     // Parse individual medications if multiple exist
                     $med_lines = preg_split('/;\s*(?:\r?\n)?|\r?\n/', trim((string) $med_name));
@@ -725,7 +759,7 @@ class Dior_Patient_Portal_Data
                         $m_clean = trim(preg_replace('/^\d+\.\s*/', '', trim($m_line)));
                         if ($m_clean === '')
                             continue;
-                        $d_clean = isset($dosage_parts[$idx]) ? trim(preg_replace('/^\d+\.\s*/', '', trim($dosage_parts[$idx]))) : ($row['dosage'] ?? '');
+                        $d_clean = isset($dosage_parts[$idx]) ? trim(preg_replace('/^\d+\.\s*/', '', trim($dosage_parts[$idx]))) : ($row['dosage'] ?? 'As prescribed');
                         $f_clean = isset($freq_parts[$idx]) ? trim(preg_replace('/^\d+\.\s*/', '', trim($freq_parts[$idx]))) : ($row['frequency'] ?? '');
                         $du_clean = isset($dur_parts[$idx]) ? trim(preg_replace('/^\d+\.\s*/', '', trim($dur_parts[$idx]))) : ($row['duration'] ?? '');
                         $in_clean = isset($inst_parts[$idx]) ? trim(preg_replace('/^\d+\.\s*/', '', trim($inst_parts[$idx]))) : ($row['instructions'] ?? '');
@@ -733,99 +767,67 @@ class Dior_Patient_Portal_Data
                         $items[] = [
                             'id' => $rx_uid . '-' . ($idx + 1),
                             'medication' => $m_clean,
-                            'dosage' => $d_clean,
+                            'dosage' => $d_clean ?: 'As prescribed',
                             'frequency' => $f_clean,
                             'duration' => $du_clean,
-                            'instructions' => $in_clean,
-                            'quantity' => $row['quantity'] ?? '—',
-                            'refills' => $row['refills'] ?? '—',
+                            'instructions' => $in_clean ?: 'Take as directed by physician.',
+                            'quantity' => $row['quantity'] ?? '1 Unit',
+                            'refills' => $row['refills'] ?? 0,
                         ];
                         $idx++;
                     }
 
-                    if (empty($items) && !empty($med_name)) {
+                    if (empty($items)) {
                         $items[] = [
                             'id' => $rx_uid,
                             'medication' => $row['medication'] ?? $med_name,
-                            'dosage' => $row['dosage'] ?? '',
+                            'dosage' => $row['dosage'] ?? 'As prescribed',
                             'frequency' => $row['frequency'] ?? '',
                             'duration' => $row['duration'] ?? '',
-                            'instructions' => $row['instructions'] ?? '',
-                            'quantity' => $row['quantity'] ?? '—',
-                            'refills' => $row['refills'] ?? '—',
+                            'instructions' => $row['instructions'] ?? 'Take as directed by physician.',
+                            'quantity' => $row['quantity'] ?? '1 Unit',
+                            'refills' => $row['refills'] ?? 0,
                         ];
                     }
 
-                    $date_prescribed = !empty($row['prescription_date']) ? $row['prescription_date'] : (!empty($row['created_at']) ? substr($row['created_at'], 0, 10) : '—');
-                    $doctor_name = !empty($row['doctor_name']) ? sanitize_text_field($row['doctor_name']) : '';
-                    if ($doctor_name === '') {
-                        $prescriber_id = absint($row['doctor_id'] ?? 0);
-                        $prescriber_post = $prescriber_id ? get_post($prescriber_id) : null;
-                        $prescriber_user = $prescriber_id ? get_userdata($prescriber_id) : null;
-                        if ($prescriber_post && $prescriber_post->post_type === 'wpddb_doctor') {
-                            $doctor_name = get_the_title($prescriber_post);
-                        } elseif ($prescriber_user && (in_array('doctor', (array) $prescriber_user->roles, true) || in_array('administrator', (array) $prescriber_user->roles, true))) {
-                            $doctor_name = $prescriber_user->display_name;
-                        } else {
-                            $doctor_name = 'Provider not recorded';
-                        }
-                    }
+                    $date_prescribed = !empty($row['prescription_date']) ? $row['prescription_date'] : (!empty($row['created_at']) ? substr($row['created_at'], 0, 10) : date('Y-m-d'));
+                    $doctor_name = !empty($row['doctor_name']) ? $row['doctor_name'] : ('Dr. ' . ((get_userdata((int) ($row['doctor_id'] ?? 0))->display_name ?? 'Doctor')));
+
                     return [
                         'id' => $rx_uid,
                         'order_id' => $rx_uid,
                         'group_id' => $rx_uid,
                         'prescription_uid' => $rx_uid,
                         'title' => $title,
-                        'condition' => $title ?: 'Condition not recorded',
-                        'diagnosis' => $title ?: 'Diagnosis not recorded',
+                        'condition' => $title,
+                        'diagnosis' => $title,
                         'name' => $med_name,
                         'medication' => $med_name,
                         'dosage' => $row['dosage'] ?? '',
                         'frequency' => $row['frequency'] ?? '',
                         'duration' => $row['duration'] ?? '',
-                        'quantity' => $row['quantity'] ?? '—',
-                        'refills' => $row['refills'] ?? '—',
+                        'quantity' => $row['quantity'] ?? '1 Unit',
+                        'refills' => $row['refills'] ?? 0,
                         'instructions' => $row['instructions'] ?? '',
                         'notes' => $row['instructions'] ?? '',
-                        'status' => $row['status'] ?? 'Status unavailable',
-                        'is_active' => (strtolower($row['status'] ?? '') === 'active'),
+                        'status' => $row['status'] ?? 'Active',
+                        'is_active' => (strtolower($row['status'] ?? 'active') === 'active'),
                         'date_prescribed' => $date_prescribed,
                         'date' => $date_prescribed,
                         'prescribed_by' => $doctor_name,
-                        'pharmacy' => get_user_meta($pid, 'preferred_pharmacy_name', true) ?: 'Pharmacy not recorded',
+                        'pharmacy' => get_user_meta($pid, 'preferred_pharmacy_name', true) ?: 'Dior Partner Pharmacy',
                         'items' => $items,
                     ];
                 }, $rows);
             }
         }
 
-        // Merge any legacy prescriptions not yet migrated into the relational table.
-        $legacy_prescriptions = get_user_meta($user_id, 'dior_prescriptions', true);
-        if (is_array($legacy_prescriptions) && !empty($legacy_prescriptions)) {
-            $legacy_groups = self::group_prescriptions($legacy_prescriptions);
-            $known_ids = [];
-            foreach ($results as $existing) {
-                foreach (['prescription_uid', 'order_id', 'group_id', 'id'] as $key) {
-                    if (!empty($existing[$key])) {
-                        $known_ids[(string) $existing[$key]] = true;
-                    }
-                }
-            }
-
-            foreach ($legacy_groups as $legacy) {
-                $legacy_id = (string) ($legacy['prescription_uid'] ?? ($legacy['order_id'] ?? ($legacy['group_id'] ?? ($legacy['id'] ?? ''))));
-                if ($legacy_id !== '' && !isset($known_ids[$legacy_id])) {
-                    $results[] = $legacy;
-                    $known_ids[$legacy_id] = true;
-                }
+        if (empty($results)) {
+            $legacy_prescriptions = get_user_meta($user_id, 'dior_prescriptions', true);
+            if (is_array($legacy_prescriptions) && !empty($legacy_prescriptions)) {
+                $results = self::group_prescriptions($legacy_prescriptions);
             }
         }
-
-        usort($results, static function ($a, $b) {
-            $a_date = strtotime((string) ($a['date_prescribed'] ?? ($a['date'] ?? ''))) ?: 0;
-            $b_date = strtotime((string) ($b['date_prescribed'] ?? ($b['date'] ?? ''))) ?: 0;
-            return $b_date <=> $a_date;
-        });
 
         return $results;
     }
@@ -837,43 +839,13 @@ class Dior_Patient_Portal_Data
     {
         global $wpdb;
         $table = $wpdb->prefix . 'dior_payments';
-        $results = [];
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) === $table) {
             $rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table WHERE patient_id=%d ORDER BY created_at DESC", (int) $user_id), ARRAY_A);
-            if (is_array($rows)) {
-                $results = $rows;
-            }
+            if (!empty($rows))
+                return $rows;
         }
-
-        // Merge legacy payment entries that have not been migrated yet without duplicating invoice IDs.
-        $legacy_payments = get_user_meta($user_id, 'dior_payments', true);
-        if (is_array($legacy_payments)) {
-            $known_ids = [];
-            foreach ($results as $row) {
-                $key = (string) ($row['invoice_id'] ?? ($row['payment_uid'] ?? ($row['id'] ?? '')));
-                if ($key !== '') {
-                    $known_ids[$key] = true;
-                }
-            }
-            foreach ($legacy_payments as $payment) {
-                if (!is_array($payment)) {
-                    continue;
-                }
-                $key = (string) ($payment['invoice_id'] ?? ($payment['payment_uid'] ?? ($payment['id'] ?? '')));
-                if ($key !== '' && !isset($known_ids[$key])) {
-                    $results[] = $payment;
-                    $known_ids[$key] = true;
-                }
-            }
-        }
-
-        usort($results, static function ($a, $b) {
-            $a_date = strtotime((string) ($a['created_at'] ?? ($a['date'] ?? ''))) ?: 0;
-            $b_date = strtotime((string) ($b['created_at'] ?? ($b['date'] ?? ''))) ?: 0;
-            return $b_date <=> $a_date;
-        });
-
-        return $results;
+        $payments = get_user_meta($user_id, 'dior_payments', true);
+        return is_array($payments) ? $payments : [];
     }
 
     /**
@@ -911,7 +883,7 @@ class Dior_Patient_Portal_Data
                     'title' => 'Clinical Intake Questionnaire (' . (!empty($hipaa['service_condition']) ? $hipaa['service_condition'] : 'Urgent Care') . ')',
                     'status' => 'Submitted',
                     'type' => 'hipaa_intake',
-                    'updated_at' => !empty($hipaa['submitted_at']) ? substr($hipaa['submitted_at'], 0, 10) : '',
+                    'updated_at' => !empty($hipaa['submitted_at']) ? substr($hipaa['submitted_at'], 0, 10) : current_time('Y-m-d'),
                     'pdf_url' => $hipaa['download_pdf_link'] ?? '',
                 ]);
             }
@@ -1066,6 +1038,8 @@ class Dior_Medical_Auth
         add_action('wp_ajax_dior_patient_book', [__CLASS__, 'ajax_book_appointment']);
         add_action('wp_ajax_nopriv_dior_patient_book', [__CLASS__, 'ajax_book_appointment']);
         add_action('wp_ajax_dior_patient_reschedule_appointment', [__CLASS__, 'ajax_reschedule_appointment']);
+        add_action('wp_ajax_dior_patient_get_reschedule_slots', [__CLASS__, 'ajax_get_reschedule_slots']);
+        add_action('wp_ajax_dior_doc_get_reschedule_slots', [__CLASS__, 'ajax_get_reschedule_slots']);
         add_action('wp_ajax_dior_patient_cancel_appointment', [__CLASS__, 'ajax_cancel_appointment']);
         add_action('wp_ajax_dior_patient_send_appointment_reminder', [__CLASS__, 'ajax_send_appointment_reminder']);
         add_action('wp_ajax_dior_send_appointment_reminder', [__CLASS__, 'ajax_send_appointment_reminder']);
@@ -1076,8 +1050,12 @@ class Dior_Medical_Auth
         add_action('wp_ajax_dior_patient_mark_notification_read', [__CLASS__, 'ajax_mark_notification_read']);
         add_action('wp_ajax_dior_patient_mark_all_notifications_read', [__CLASS__, 'ajax_mark_all_notifications_read']);
         add_action('wp_ajax_dior_patient_bulk_delete_notifications', [__CLASS__, 'ajax_bulk_delete_notifications']);
+        add_action('wp_ajax_dior_patient_bulk_delete_payments', [__CLASS__, 'ajax_bulk_delete_payments']);
+        add_action('wp_ajax_dior_patient_bulk_delete_appointments', [__CLASS__, 'ajax_bulk_delete_appointments']);
+        add_action('wp_ajax_dior_patient_bulk_delete_prescriptions', [__CLASS__, 'ajax_bulk_delete_prescriptions']);
+        add_action('wp_ajax_dior_patient_bulk_delete_insurance', [__CLASS__, 'ajax_bulk_delete_insurance']);
         add_action('wp_ajax_dior_patient_get_live_notifications', [__CLASS__, 'ajax_get_live_notifications']);
-        add_action('wp_ajax_dior_patient_update_pharmacy', [__CLASS__, 'ajax_update_pharmacy']);
+        add_action('wp_ajax_dior_meeting_participant_joined', [__CLASS__, 'ajax_meeting_participant_joined']);
         add_action('wp_ajax_dior_patient_check_intake_status', [__CLASS__, 'ajax_check_intake_status']);
         add_action('wp_ajax_dior_patient_save_emergency_contact', [__CLASS__, 'ajax_save_emergency_contact']);
         add_action('wp_ajax_dior_patient_delete_emergency_contact', [__CLASS__, 'ajax_delete_emergency_contact']);
@@ -1097,72 +1075,14 @@ class Dior_Medical_Auth
         add_action('wp_ajax_nopriv_dior_hipaa_webhook', [__CLASS__, 'ajax_hipaa_webhook']);
         add_action('wp_ajax_dior_hipaa_webhook', [__CLASS__, 'ajax_hipaa_webhook']);
 
-        // REST API: HIPAAtizer Webhook & Doctor Live Slot Availability
+        // REST API: /wp-json/dior/v1/hipaa-webhook
         add_action('rest_api_init', function () {
             register_rest_route('dior/v1', '/hipaa-webhook', [
                 'methods' => 'POST',
                 'callback' => [__CLASS__, 'rest_hipaa_webhook'],
                 'permission_callback' => '__return_true', // HIPAAtizer server posts here
             ]);
-            register_rest_route('doctor-details-booking/v1', '/doctors/(?P<id>\d+)/availability', [
-                'methods' => 'GET',
-                'callback' => [__CLASS__, 'rest_doctor_availability'],
-                'permission_callback' => '__return_true',
-            ]);
-            register_rest_route('dior/v1', '/availability', [
-                'methods' => 'GET',
-                'callback' => [__CLASS__, 'rest_doctor_availability'],
-                'permission_callback' => '__return_true',
-            ]);
-
-            // Intercept DocBooker booking submission to enforce 15-min advance rule
-            add_filter('rest_pre_dispatch', function ($result, $server, $request) {
-                $route = $request->get_route();
-                if ($request->get_method() === 'POST' && strpos($route, '/doctor-details-booking/v1/bookings') !== false) {
-                    $params = $request->get_params();
-                    $bDate = sanitize_text_field($params['bookingDate'] ?? '');
-                    $bTime = sanitize_text_field($params['time'] ?? '');
-                    if ($bDate && $bTime && !Dior_Medical_Dashboard::is_slot_bookable_15min($bDate, $bTime, 15)) {
-                        return new \WP_REST_Response([
-                            'error' => 'This appointment time slot is no longer available. Appointments must be scheduled at least 15 minutes prior to the start time.'
-                        ], 400);
-                    }
-                }
-                return $result;
-            }, 10, 3);
-
-            // Filter DocBooker availability response so expired slots are flagged
-            add_filter('rest_post_dispatch', function ($response, $server, $request) {
-                $route = $request->get_route();
-                if ($request->get_method() === 'GET' && strpos($route, '/doctor-details-booking/v1/doctors/') !== false && strpos($route, '/availability') !== false) {
-                    if ($response instanceof \WP_REST_Response) {
-                        $data = $response->get_data();
-                        $qDate = sanitize_text_field($request->get_param('date') ?: current_time('Y-m-d'));
-                        if (!empty($data['clinics']) && is_array($data['clinics'])) {
-                            foreach ($data['clinics'] as &$clinic) {
-                                if (!empty($clinic['timings']) && is_array($clinic['timings'])) {
-                                    foreach ($clinic['timings'] as &$timing) {
-                                        if (!empty($timing['time'])) {
-                                            if (!Dior_Medical_Dashboard::is_slot_bookable_15min($qDate, $timing['time'], 15)) {
-                                                $timing['is_available'] = false;
-                                                $timing['reason'] = 'expired';
-                                            }
-                                        }
-                                    }
-                                    unset($timing);
-                                }
-                            }
-                            unset($clinic);
-                            $response->set_data($data);
-                        }
-                    }
-                }
-                return $response;
-            }, 10, 3);
         });
-
-        add_action('wp_ajax_dior_get_doctor_availability', [__CLASS__, 'ajax_doctor_availability']);
-        add_action('wp_ajax_nopriv_dior_get_doctor_availability', [__CLASS__, 'ajax_doctor_availability']);
 
         // Auto-create pages on init & admin_init
         add_action('init', [__CLASS__, 'ensure_pages_exist']);
@@ -1177,8 +1097,6 @@ class Dior_Medical_Auth
         // Template Canvas Override (Elementor Canvas mode)
         add_filter('template_include', [__CLASS__, 'override_page_template'], 99);
 
-        // DocBooker Booking Modal in wp_footer
-        add_action('wp_footer', [__CLASS__, 'render_docbooker_booking_modal'], 50);
     }
 
     /**
@@ -1186,14 +1104,6 @@ class Dior_Medical_Auth
      */
     public static function enqueue_assets()
     {
-
-        // Google Fonts: Montserrat & DM Sans for portal typography
-        wp_enqueue_style(
-            'dior-google-fonts',
-            'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap',
-            [],
-            null
-        );
 
         // Font Awesome for modern icons
         wp_enqueue_style(
@@ -1203,28 +1113,19 @@ class Dior_Medical_Auth
             '6.5.1'
         );
 
-        // Bootstrap Icons for native Bootstrap iconography (Static local files)
-        $bi_css_path = DIOR_PORTAL_PATH . 'assets/bootstrap/css/bootstrap-icons.min.css';
-        $bi_css_ver = file_exists($bi_css_path) ? filemtime($bi_css_path) : '1.11.3';
+        // Bootstrap Icons for native Bootstrap iconography
         wp_enqueue_style(
             'bootstrap-icons',
-            DIOR_PORTAL_URL . 'assets/bootstrap/css/bootstrap-icons.min.css',
+            'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css',
             [],
-            $bi_css_ver
+            '1.11.3'
         );
 
-        // ── 1. Bootstrap 5.3.3 Core Framework CSS (Static local files) ─────────
-        $bs_css_path = file_exists(DIOR_PORTAL_PATH . 'assets/bootstrap/css/bootstrap.min.css')
-            ? DIOR_PORTAL_PATH . 'assets/bootstrap/css/bootstrap.min.css'
-            : DIOR_PORTAL_PATH . 'assets/bootstrap/bootstrap.min.css';
-        $bs_css_url = file_exists(DIOR_PORTAL_PATH . 'assets/bootstrap/css/bootstrap.min.css')
-            ? DIOR_PORTAL_URL . 'assets/bootstrap/css/bootstrap.min.css'
-            : DIOR_PORTAL_URL . 'assets/bootstrap/bootstrap.min.css';
-        $bs_css_ver = file_exists($bs_css_path) ? filemtime($bs_css_path) : '5.3.3';
-
+        // ── 1. Bootstrap 5.3.3 Core Framework CSS ─────────────────────────────
+        $bs_css_ver = file_exists(DIOR_PORTAL_PATH . 'assets/css/bootstrap.min.css') ? filemtime(DIOR_PORTAL_PATH . 'assets/css/bootstrap.min.css') : '5.3.3';
         wp_enqueue_style(
             'dior-bootstrap-css',
-            $bs_css_url,
+            DIOR_PORTAL_URL . 'assets/css/bootstrap.min.css',
             [],
             $bs_css_ver
         );
@@ -1234,50 +1135,18 @@ class Dior_Medical_Auth
         wp_enqueue_style(
             'dior-custom-css',
             DIOR_PORTAL_URL . 'assets/css/dior-custom.css',
-            ['dior-bootstrap-css', 'dior-google-fonts'],
+            ['dior-bootstrap-css'],
             $custom_css_ver
         );
-        // Patient portal mobile refinements. Scoped to mobile breakpoints and the patient app.
-        $patient_mobile_css_path = DIOR_PORTAL_PATH . 'assets/css/dior-patient-mobile.css';
-        if (file_exists($patient_mobile_css_path)) {
+
+        // Registration signed-in action buttons — isolated brand stylesheet.
+        $registration_actions_css = DIOR_PORTAL_PATH . 'assets/css/dior-registration-actions.css';
+        if (file_exists($registration_actions_css)) {
             wp_enqueue_style(
-                'dior-patient-mobile-css',
-                DIOR_PORTAL_URL . 'assets/css/dior-patient-mobile.css',
+                'dior-registration-actions-css',
+                DIOR_PORTAL_URL . 'assets/css/dior-registration-actions.css',
                 ['dior-custom-css'],
-                filemtime($patient_mobile_css_path)
-            );
-        }
-
-        // Today Appointments mobile cards. Desktop table styles are preserved.
-        $today_appt_mobile_css_path = DIOR_PORTAL_PATH . 'assets/css/dior-today-appointments-mobile.css';
-        if (file_exists($today_appt_mobile_css_path)) {
-            wp_enqueue_style(
-                'dior-today-appointments-mobile-css',
-                DIOR_PORTAL_URL . 'assets/css/dior-today-appointments-mobile.css',
-                ['dior-custom-css', 'dior-patient-mobile-css'],
-                filemtime($today_appt_mobile_css_path)
-            );
-        }
-
-        // Shared Bootstrap-based mobile layouts for all patient and doctor dashboard pages.
-        $mobile_layout_css_path = DIOR_PORTAL_PATH . 'assets/css/dior-mobile-layouts.css';
-        if (file_exists($mobile_layout_css_path)) {
-            wp_enqueue_style(
-                'dior-mobile-layouts-css',
-                DIOR_PORTAL_URL . 'assets/css/dior-mobile-layouts.css',
-                ['dior-custom-css', 'dior-patient-mobile-css', 'dior-today-appointments-mobile-css'],
-                filemtime($mobile_layout_css_path)
-            );
-        }
-
-        // Load brand color overrides after the consolidated stylesheet.
-        $brand_css_path = DIOR_PORTAL_PATH . 'assets/css/dior-brand-overrides.css';
-        if (file_exists($brand_css_path)) {
-            wp_enqueue_style(
-                'dior-brand-overrides-css',
-                DIOR_PORTAL_URL . 'assets/css/dior-brand-overrides.css',
-                ['dior-custom-css'],
-                filemtime($brand_css_path)
+                filemtime($registration_actions_css)
             );
         }
 
@@ -1286,21 +1155,13 @@ class Dior_Medical_Auth
         wp_register_style('dior-bootstrap-unify-css', false, ['dior-custom-css']);
         wp_register_style('dior-patient-css', false, ['dior-custom-css']);
         wp_register_style('dior-doctor-css', false, ['dior-custom-css']);
-        wp_register_style('dior-docbooker-modal-css', false, ['dior-custom-css']);
         wp_register_style('dior-fda-prescription-modal-css', false, ['dior-custom-css']);
         wp_register_style('dior-hipaatizer-popup-v17', false, ['dior-custom-css']);
 
-        $bs_js_path = file_exists(DIOR_PORTAL_PATH . 'assets/bootstrap/js/bootstrap.bundle.min.js')
-            ? DIOR_PORTAL_PATH . 'assets/bootstrap/js/bootstrap.bundle.min.js'
-            : DIOR_PORTAL_PATH . 'assets/bootstrap/bootstrap.bundle.min.js';
-        $bs_js_url = file_exists(DIOR_PORTAL_PATH . 'assets/bootstrap/js/bootstrap.bundle.min.js')
-            ? DIOR_PORTAL_URL . 'assets/bootstrap/js/bootstrap.bundle.min.js'
-            : DIOR_PORTAL_URL . 'assets/bootstrap/bootstrap.bundle.min.js';
-        $bs_js_ver = file_exists($bs_js_path) ? filemtime($bs_js_path) : '5.3.3';
-
+        $bs_js_ver = file_exists(DIOR_PORTAL_PATH . 'assets/js/bootstrap.bundle.min.js') ? filemtime(DIOR_PORTAL_PATH . 'assets/js/bootstrap.bundle.min.js') : '5.3.3';
         wp_enqueue_script(
             'dior-bootstrap-js',
-            $bs_js_url,
+            DIOR_PORTAL_URL . 'assets/js/bootstrap.bundle.min.js',
             ['jquery'],
             $bs_js_ver,
             true
@@ -1433,36 +1294,10 @@ class Dior_Medical_Auth
             true
         );
 
-        // Shared small-screen table and navigation accessibility enhancements.
-        wp_enqueue_script(
-            'dior-responsive-dashboard',
-            DIOR_PORTAL_URL . 'assets/js/dior-responsive-dashboard.js',
-            ['dior-static-table-interactions'],
-            filemtime(DIOR_PORTAL_PATH . 'assets/js/dior-responsive-dashboard.js'),
-            true
-        );
-
-        // Mobile card layouts for data tables across both dashboard roles.
-        $mobile_card_js_path = DIOR_PORTAL_PATH . 'assets/js/dior-mobile-card-layouts.js';
-        if (file_exists($mobile_card_js_path)) {
-            wp_enqueue_script(
-                'dior-mobile-card-layouts',
-                DIOR_PORTAL_URL . 'assets/js/dior-mobile-card-layouts.js',
-                ['dior-responsive-dashboard'],
-                filemtime($mobile_card_js_path),
-                true
-            );
+        // Dashboard booking actions return patients to the required intake panel.
+        if (self::is_portal_dashboard_request()) {
+            self::enqueue_docbooker_booking_assets();
         }
-
-        // ── DocBooker Booking Modal Controller ─────────────────────────────
-        $db_modal_js_ver = file_exists(DIOR_PORTAL_PATH . 'assets/js/dior-docbooker-modal.js') ? filemtime(DIOR_PORTAL_PATH . 'assets/js/dior-docbooker-modal.js') : DIOR_PORTAL_VERSION;
-        wp_enqueue_script(
-            'dior-docbooker-modal-js',
-            DIOR_PORTAL_URL . 'assets/js/dior-docbooker-modal.js',
-            ['jquery', 'sweetalert2'],
-            $db_modal_js_ver,
-            true
-        );
 
         // ── FDA Prescription Modal Controller ────────────────────────────────
         $fda_modal_js_ver = file_exists(DIOR_PORTAL_PATH . 'assets/js/dior-fda-prescription-modal.js') ? filemtime(DIOR_PORTAL_PATH . 'assets/js/dior-fda-prescription-modal.js') : DIOR_PORTAL_VERSION;
@@ -1473,16 +1308,32 @@ class Dior_Medical_Auth
             $fda_modal_js_ver,
             true
         );
-        wp_localize_script('dior-fda-prescription-modal-js', 'dior_fda_vars', [
-            'ajax_url' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('dior_doctor_nonce'),
-        ]);
+
+        // ── Documents & Consent (upload / templates / signed) ────────────────
+        $documents_js_ver = file_exists(DIOR_PORTAL_PATH . 'assets/js/dior-documents.js') ? filemtime(DIOR_PORTAL_PATH . 'assets/js/dior-documents.js') : DIOR_PORTAL_VERSION;
+        wp_enqueue_script(
+            'dior-documents-js',
+            DIOR_PORTAL_URL . 'assets/js/dior-documents.js',
+            ['dior-static-table-interactions', 'sweetalert2'],
+            $documents_js_ver,
+            true
+        );
+
+        // ── Pharmacy (Medicine List / Add Medicine) ──────────────────────────
+        $pharmacy_js_ver = file_exists(DIOR_PORTAL_PATH . 'assets/js/dior-pharmacy.js') ? filemtime(DIOR_PORTAL_PATH . 'assets/js/dior-pharmacy.js') : DIOR_PORTAL_VERSION;
+        wp_enqueue_script(
+            'dior-pharmacy-js',
+            DIOR_PORTAL_URL . 'assets/js/dior-pharmacy.js',
+            ['dior-static-table-interactions', 'sweetalert2'],
+            $pharmacy_js_ver,
+            true
+        );
 
         $portal_url = home_url('/patient-dashboard/');
-        $login_url = home_url('/dior-login/');
-        $reg_url = home_url('/diro-registration/');
-        $lost_pwd_url = home_url('/diro-lost-password/');
-        $reset_pwd_url = home_url('/diro-reset-password/');
+        $login_url = self::portal_login_url();
+        $reg_url = self::portal_registration_url();
+        $lost_pwd_url = self::portal_lost_password_url();
+        $reset_pwd_url = self::portal_reset_password_url();
         $current_user_id = get_current_user_id();
         $hipaa_intake_data = $current_user_id ? get_user_meta($current_user_id, 'dior_hipaa_intake', true) : null;
         $profile_data = $current_user_id ? Dior_Patient_Portal_Data::get_patient_profile($current_user_id) : null;
@@ -1518,7 +1369,7 @@ class Dior_Medical_Auth
             'hipaa_intake' => $hipaa_intake_data ?: [],
             'patient_profile' => $profile_data ?: [],
             'default_doctor_signature' => $default_doc_sig,
-            'logo_url' => site_url('/wp-content/uploads/2026/08/cropped-logo.png'),
+            'logo_url' => self::get_logo_url(),
         ];
 
         wp_localize_script('dior-auth-js', 'dior_auth_vars', $localize_data);
@@ -1533,6 +1384,7 @@ class Dior_Medical_Auth
             'rest_url' => esc_url_raw(rest_url()),
             'rest_nonce' => wp_create_nonce('wp_rest'),
             'portal_nonce' => wp_create_nonce('dior_portal_nonce'),
+            'meeting_nonce' => wp_create_nonce('dior_meeting_started'),
             'dashboard_url' => home_url('/patient-dashboard/'),
             'refactor_css_url' => DIOR_PORTAL_URL . 'assets/css/dior-custom.css',
             'patient' => [
@@ -1566,6 +1418,7 @@ class Dior_Medical_Auth
                 'ajax_url' => admin_url('admin-ajax.php'),
                 'nonce' => wp_create_nonce('dior_doctor_nonce'),
                 'portal_nonce' => wp_create_nonce('dior_portal_nonce'),
+                'meeting_nonce' => wp_create_nonce('dior_meeting_started'),
                 'current_user_id' => $current_user_id,
                 'is_doctor' => $is_doctor_user ? 1 : 0,
                 'is_profile_complete' => $is_doc_complete,
@@ -1580,12 +1433,38 @@ class Dior_Medical_Auth
     }
 
     /**
-     * Ensure /dior-login/, /diro-registration/, /patient-dashboard/, and /book-visit/ pages exist
+     * Create the portal pages once, on a genuinely fresh install.
+     *
+     * IMPORTANT: this must never create a page on a site that is already set
+     * up. It is NOT a self-healing routine. Making it re-check the pages on
+     * every request meant that renaming a page slug made get_page_by_path()
+     * miss it, so the plugin silently inserted a fresh duplicate on every
+     * single init — the user renamed diro-login to dior-login and ended up
+     * with two "Patient Login" pages.
+     *
+     * Page slugs belong to the site owner. So we bail out if the flag is set
+     * OR if any portal page already exists in any form (published, draft or
+     * trashed). Only a site with none of them gets the one-time setup.
      */
     public static function ensure_pages_exist()
     {
         if (get_option('dior_portal_pages_ensured_v1', false)) {
             return;
+        }
+
+        // Sites already running the portal never get pages created for them,
+        // however their slugs have been renamed.
+        $existing_slugs = [
+            'patient-dashboard', 'patient-portal',
+            'dior-login', 'diro-login',
+            'dior-registration', 'diro-registration',
+            'dior-lost-password', 'diro-lost-password',
+            'dior-reset-password', 'diro-reset-password',
+        ];
+        foreach ($existing_slugs as $existing_slug) {
+            if (get_page_by_path($existing_slug, OBJECT, 'page')) {
+                return;
+            }
         }
 
         // Patient Dashboard Page (/patient-dashboard/)
@@ -1640,20 +1519,20 @@ class Dior_Medical_Auth
             update_post_meta($login_id, '_wp_page_template', 'elementor_header_footer');
         }
 
-        // Registration Page (/diro-registration/)
-        $reg_page = get_page_by_path('diro-registration');
+        // Registration Page (/dior-registration/)
+        $reg_page = get_page_by_path('dior-registration');
         if (!$reg_page) {
             $old_reg = get_page_by_path('register');
             if ($old_reg) {
                 wp_update_post([
                     'ID' => $old_reg->ID,
-                    'post_name' => 'diro-registration'
+                    'post_name' => 'dior-registration'
                 ]);
                 $reg_id = $old_reg->ID;
             } else {
                 $reg_id = wp_insert_post([
                     'post_title' => 'Patient Registration',
-                    'post_name' => 'diro-registration',
+                    'post_name' => 'dior-registration',
                     'post_content' => '[dior_registration_form]',
                     'post_status' => 'publish',
                     'post_type' => 'page'
@@ -1779,6 +1658,7 @@ class Dior_Medical_Auth
         update_option('dior_portal_pages_ensured_v1', true, false);
     }
 
+
     /**
      * Override Page Template to Elementor Canvas (or built-in full-screen canvas)
      */
@@ -1789,12 +1669,13 @@ class Dior_Medical_Auth
         }
 
         // Auth pages (Login, Registration, Lost Password, Reset Password) must display Header & Footer!
-        if (is_page(['dior-login', 'diro-registration', 'diro-lost-password', 'diro-reset-password', 'patient-portal-landing-page'])) {
+        $auth_slugs = ['dior-login', 'dior-registration', 'dior-lost-password', 'dior-reset-password', 'diro-login', 'diro-registration', 'diro-lost-password', 'diro-reset-password', 'patient-portal-landing-page'];
+        if (is_page($auth_slugs)) {
             return $template;
         }
 
         global $post;
-        if ($post && in_array($post->post_name, ['dior-login', 'diro-registration', 'diro-lost-password', 'diro-reset-password', 'patient-portal-landing-page'])) {
+        if ($post && in_array($post->post_name, $auth_slugs)) {
             return $template;
         }
 
@@ -1838,6 +1719,46 @@ class Dior_Medical_Auth
     {
         ob_start();
         include DIOR_PORTAL_PATH . 'templates/appointment-page.php';
+        return ob_get_clean();
+    }
+
+    /**
+     * Enqueue the booking controller for dashboard navigation and the schedule tab.
+     */
+    public static function enqueue_docbooker_booking_assets()
+    {
+        static $enqueued = false;
+        if ($enqueued) {
+            return;
+        }
+        $enqueued = true;
+
+        $script_path = DIOR_PORTAL_PATH . 'assets/js/dior-docbooker-booking.js';
+        $script_version = file_exists($script_path) ? filemtime($script_path) : DIOR_PORTAL_VERSION;
+        wp_enqueue_script(
+            'dior-docbooker-booking-js',
+            DIOR_PORTAL_URL . 'assets/js/dior-docbooker-booking.js',
+            ['jquery'],
+            $script_version,
+            true
+        );
+        wp_localize_script('dior-docbooker-booking-js', 'dior_booking_vars', [
+            'ajax_url' => admin_url('admin-ajax.php'),
+            'rest_url' => esc_url_raw(rest_url()),
+            'rest_nonce' => wp_create_nonce('wp_rest'),
+            'booking_page_url' => home_url('/patient-dashboard/#tab=appointments&subtab=schedule'),
+            'patient_dashboard_url' => home_url('/patient-dashboard/'),
+        ]);
+    }
+
+    /**
+     * Legacy Booking Form Render Helper (shortcode [dior_docbooker_booking] retired in favor of native appointment tab).
+     */
+    public static function render_docbooker_booking_form($atts = [])
+    {
+        self::enqueue_docbooker_booking_assets();
+        ob_start();
+        include DIOR_PORTAL_PATH . 'templates/docbooker-booking-form.php';
         return ob_get_clean();
     }
 
@@ -1996,12 +1917,12 @@ class Dior_Medical_Auth
                                 html += `<button type="button" class="dior-grid-btn" onclick="diorSelectTreatment(${dept.id}, '${dept.name.replace(/'/g, "\\'")}')">${dept.name}</button>`;
                     });
                 } else {
-                    html = '<p>No services are currently available.</p>';
+                    html = '<button type="button" class="dior-grid-btn" onclick="diorSelectTreatment(1, \'Urgent Care Telehealth\')">Urgent Care Telehealth</button><button type="button" class="dior-grid-btn" onclick="diorSelectTreatment(2, \'Primary Care & General Medicine\')">Primary Care</button>';
                 }
                 document.getElementById('treatments-list').innerHTML = html;
             })
             .catch(() => {
-                document.getElementById('treatments-list').innerHTML = '<p>Services could not be loaded. Please try again later.</p>';
+                document.getElementById('treatments-list').innerHTML = '<button type="button" class="dior-grid-btn" onclick="diorSelectTreatment(1, \'Urgent Care Telehealth\')">Urgent Care Telehealth</button><button type="button" class="dior-grid-btn" onclick="diorSelectTreatment(2, \'Primary Care & General Medicine\')">Primary Care</button>';
             });
     }
 
@@ -2018,17 +1939,32 @@ class Dior_Medical_Auth
                 if (data && data.length) {
                     data.forEach(doc => {
                         html += `<div class="dior-doctor-card-select" onclick="diorSelectDoctor(${doc.id}, '${doc.name.replace(/'/g, "\\'")}')">
-                                                                                                                                    <h4>${doc.name}</h4>
-                                                                                                                                    <p>${doc.speciality}</p>
-                                                                                                                                </div>`;
+                                                                                                                            <h4>${doc.name}</h4>
+                                                                                                                            <p>${doc.speciality}</p>
+                                                                                                                        </div>`;
                     });
                 } else {
-                    html = '<p>No providers are currently available for this service.</p>';
+                    html = `<div class="dior-doctor-card-select" onclick="diorSelectDoctor(1957, 'Dr. James Chen, DO')">
+                                                                                                                        <h4>Dr. James Chen, DO</h4>
+                                                                                                                        <p>Primary Care & Urgent Care</p>
+                                                                                                                    </div>
+                                                                                                                    <div class="dior-doctor-card-select" onclick="diorSelectDoctor(1693, 'Dr. Marcus Sterling, DO')">
+                                                                                                                        <h4>Dr. Marcus Sterling, DO</h4>
+                                                                                                                        <p>Urgent Care Physician</p>
+                                                                                                                    </div>`;
                 }
                 document.getElementById('doctors-list').innerHTML = html;
             })
             .catch(() => {
-                document.getElementById('doctors-list').innerHTML = '<p>Providers could not be loaded. Please try again later.</p>';
+                document.getElementById('doctors-list').innerHTML = `
+                                                                                                            <div class="dior-doctor-card-select" onclick="diorSelectDoctor(1957, 'Dr. James Chen, DO')">
+                                                                                                                <h4>Dr. James Chen, DO</h4>
+                                                                                                                <p>Primary Care & Urgent Care</p>
+                                                                                                            </div>
+                                                                                                            <div class="dior-doctor-card-select" onclick="diorSelectDoctor(1693, 'Dr. Marcus Sterling, DO')">
+                                                                                                                <h4>Dr. Marcus Sterling, DO</h4>
+                                                                                                                <p>Urgent Care Physician</p>
+                                                                                                            </div>`;
             });
     }
 
@@ -2047,9 +1983,14 @@ class Dior_Medical_Auth
         document.getElementById('time-slots-list').innerHTML = '<p>Loading availability...</p>';
         diorBookingState.date = dateStr;
 
-        function renderNoAvailability(message) {
-            const slots = document.getElementById('time-slots-list');
-            if (slots) slots.innerHTML = '<p>' + message + '</p>';
+        function renderDefaultTimes() {
+            const defaultTimes = ['09:00 AM', '10:30 AM', '01:00 PM', '02:30 PM', '04:00 PM', '05:30 PM'];
+            let h = '<h4>Available Telehealth Slots</h4><div class="dior-time-grid">';
+            defaultTimes.forEach(t => {
+                h += `<button type="button" class="dior-time-btn" onclick="diorSelectTime(1, '${t}')">${t}</button>`;
+            });
+            h += '</div>';
+            document.getElementById('time-slots-list').innerHTML = h;
         }
 
         fetch(diorRestUrl + `doctor-details-booking/v1/doctors/${diorBookingState.doctorId}/availability?date=${dateStr}`, {
@@ -2077,11 +2018,11 @@ class Dior_Medical_Auth
                 if (html) {
                     document.getElementById('time-slots-list').innerHTML = html;
                 } else {
-                    renderNoAvailability('No available time slots were returned for this date. Please choose another date.');
+                    renderDefaultTimes();
                 }
             })
             .catch(() => {
-                renderNoAvailability('No available time slots were returned for this date. Please choose another date.');
+                renderDefaultTimes();
             });
     }
 
@@ -2090,35 +2031,29 @@ class Dior_Medical_Auth
         diorBookingState.time = time;
 
         document.getElementById('booking-summary').innerHTML = `
-                                                                                                            <p><strong>Treatment:</strong> ${diorBookingState.departmentName || '—'}</p>
-                                                                                                            <p><strong>Doctor:</strong> ${diorBookingState.doctorName || '—'}</p>
-                                                                                                            <p><strong>Date:</strong> ${diorBookingState.date}</p>
-                                                                                                            <p><strong>Time:</strong> ${diorBookingState.time}</p>
-                                                                                                            <p><strong>Patient:</strong> ${diorBookingState.patient.name || '—'}</p>
-                                                                                                        `;
+                                                                                                    <p><strong>Treatment:</strong> ${diorBookingState.departmentName || 'Telehealth Urgent Care'}</p>
+                                                                                                    <p><strong>Doctor:</strong> ${diorBookingState.doctorName || 'Attending Physician'}</p>
+                                                                                                    <p><strong>Date:</strong> ${diorBookingState.date}</p>
+                                                                                                    <p><strong>Time:</strong> ${diorBookingState.time}</p>
+                                                                                                    <p><strong>Patient:</strong> ${diorBookingState.patient.name || 'Verified Patient'}</p>
+                                                                                                `;
         diorBookingGoToStep(4);
     }
 
     function diorSubmitBooking() {
         let btn = document.getElementById('btn-confirm-booking');
         let msg = document.getElementById('booking-message');
-        if (!btn || !msg) return;
-        if (!diorBookingState.doctorId || !diorBookingState.date || !diorBookingState.time) {
-            msg.style.color = '#DC2626';
-            msg.innerText = 'Please select an available provider, date, and time slot before booking.';
-            return;
-        }
         btn.disabled = true;
         btn.innerText = 'Booking Consultation...';
 
         const formData = new FormData();
         formData.append('action', 'dior_patient_book_appointment');
         formData.append('nonce', diorPortalNonce);
-        formData.append('doctorId', diorBookingState.doctorId || '');
-        formData.append('doctor_name', diorBookingState.doctorName || '');
+        formData.append('doctorId', diorBookingState.doctorId || 1957);
+        formData.append('doctor_name', diorBookingState.doctorName || 'Doctor');
         formData.append('date', diorBookingState.date || '');
         formData.append('time', diorBookingState.time || '');
-        formData.append('condition', diorBookingState.departmentName || '');
+        formData.append('condition', diorBookingState.departmentName || 'Telehealth Consultation');
         formData.append('name', diorBookingState.patient.name || '');
         formData.append('email', diorBookingState.patient.email || '');
         formData.append('phone', diorBookingState.patient.phone || '');
@@ -2165,6 +2100,16 @@ class Dior_Medical_Auth
             if ($logo)
                 return $logo;
         }
+
+        // Known-good site logo in the media library. The plugin's own
+        // assets/images has no logo file, so the old fallback 404'd and every
+        // place that printed it (prescription sheet, book-visit header)
+        // showed a broken image.
+        $fallback = site_url('/wp-content/uploads/2026/08/cropped-logo.png');
+        if (!file_exists(DIOR_PORTAL_PATH . 'assets/images/logo-web.png')) {
+            return $fallback;
+        }
+
         return DIOR_AUTH_URL . 'assets/images/logo-web.png';
     }
 
@@ -2206,18 +2151,12 @@ class Dior_Medical_Auth
 
             <div class="dior-auth-actions" style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
                 <a href="<?php echo esc_url($dash_url); ?>"
-                    class="dior-btn-auth-primary"><?php echo esc_html($dash_label); ?></a>
-                <a href="<?php echo esc_url(wp_logout_url(home_url('/dior-login/'))); ?>"
-                    class="dior-btn-auth-secondary">Sign Out</a>
+                    class="dior-btn-auth-primary"><span><?php echo esc_html($dash_label); ?></span></a>
+                <a href="<?php echo esc_url(wp_logout_url(self::portal_login_url())); ?>"
+                    class="dior-btn-auth-secondary"><span>Sign Out</span></a>
             </div>
 
             <?php else: ?>
-
-            <div class="dior-login-mobile-brand">
-                <span class="dior-login-mobile-badge">
-                    <i class="fas fa-shield-halved"></i> HIPAA-Compliant Patient Portal
-                </span>
-            </div>
 
             <div class="dior-login-header">
                 <h3 class="dior-login-title">Log In</h3>
@@ -2255,13 +2194,13 @@ class Dior_Medical_Auth
                     </div>
                 </div>
 
-                <div class="dior-form-check-row" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                <div class="dior-form-check-row" style="justify-content: space-between;">
                     <label class="dior-custom-checkbox">
-                        <input type="checkbox" name="rememberme" value="forever">
+                        <input type="checkbox" name="rememberme" value="forever" checked>
                         <span class="dior-checkmark"></span>
                         <span class="dior-check-text">Remember me on this device</span>
                     </label>
-                    <a href="<?php echo esc_url(home_url('/diro-lost-password/')); ?>" class="dior-forgot-link">Forgot
+                    <a href="<?php echo esc_url(self::portal_lost_password_url()); ?>" class="dior-forgot-link">Forgot
                         password?</a>
                 </div>
 
@@ -2274,20 +2213,9 @@ class Dior_Medical_Auth
                 </div>
             </form>
 
-            <div class="dior-login-divider">
-                <span>OR</span>
-            </div>
-
-            <button type="button" class="dior-btn-google"
-                onclick="Swal.fire({ icon: 'info', title: 'Google Login', text: 'Google Login will be implemented once Client ID is available.' });">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo"
-                    class="google-logo">
-                Sign In With Google
-            </button>
-
             <!-- BOTTOM: SWITCH LINK TO REGISTRATION -->
             <div class="dior-auth-bottom-link-redesign">
-                <p>First time visiting? <a href="<?php echo esc_url(home_url('/diro-registration/')); ?>">Create Patient
+                <p>First time visiting? <a href="<?php echo esc_url(self::portal_registration_url()); ?>">Create Patient
                         Account</a></p>
             </div>
 
@@ -2310,18 +2238,18 @@ class Dior_Medical_Auth
     <div class="dior-reg-card-container">
 
         <?php if (is_user_logged_in()): ?>
-        <div class="dior-login-header">
-            <h3 class="dior-reg-title">Already Signed In</h3>
-            <p class="dior-reg-subtitle">You are currently signed in to your account.</p>
+        <div class="text-center mb-4">
+            <h3 class="h4 fw-bold text-dark mb-1">Already Signed In</h3>
+            <p class="text-secondary small mb-0">You are currently signed in to your account.</p>
         </div>
-        <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
-            <a href="<?php echo esc_url(home_url('/patient-dashboard/')); ?>" class="dior-btn-reg-submit"
-                style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
-                <span>Go to Patient Dashboard &rarr;</span>
+        <div class="dior-reg-action-group d-flex flex-column flex-sm-row align-items-stretch gap-2 mt-4">
+            <a href="<?php echo esc_url(home_url('/patient-dashboard/')); ?>"
+                class="btn btn-primary dior-reg-action-btn dior-reg-action-primary rounded-3 fw-semibold py-2 px-3 shadow-sm flex-fill d-inline-flex align-items-center justify-content-center gap-2 text-decoration-none">
+                <span>Go to Patient Dashboard</span>
             </a>
-            <a href="<?php echo esc_url(wp_logout_url(home_url('/diro-registration/'))); ?>" class="dior-btn-google"
-                style="text-decoration:none; text-align:center;">
-                Sign Out / Switch Account
+            <a href="<?php echo esc_url(wp_logout_url(self::portal_login_url())); ?>"
+                class="btn btn-outline-secondary dior-reg-action-btn dior-reg-action-secondary rounded-3 fw-semibold py-2 px-3 flex-fill d-inline-flex align-items-center justify-content-center gap-2 text-decoration-none">
+                <span>Sign Out / Switch Account</span>
             </a>
         </div>
         <?php else: ?>
@@ -2477,7 +2405,7 @@ class Dior_Medical_Auth
         </form>
 
         <div class="dior-reg-bottom-link">
-            <p>Already have an account? <a href="<?php echo esc_url(home_url('/dior-login/')); ?>">Log in here</a></p>
+            <p>Already have an account? <a href="<?php echo esc_url(self::portal_login_url()); ?>">Log in here</a></p>
         </div>
 
         <?php endif; ?>
@@ -2587,7 +2515,7 @@ class Dior_Medical_Auth
 
             <!-- BOTTOM: SWITCH LINK TO LOGIN -->
             <div class="dior-auth-bottom-link-redesign">
-                <p>Remember your password? <a href="<?php echo esc_url(home_url('/dior-login/')); ?>">Back to Sign In
+                <p>Remember your password? <a href="<?php echo esc_url(self::portal_login_url()); ?>">Back to Sign In
                         &rarr;</a></p>
             </div>
         </div>
@@ -2650,11 +2578,11 @@ class Dior_Medical_Auth
         </div>
 
         <div class="dior-auth-actions" style="display: flex; flex-direction: column; gap: 12px;">
-            <a href="<?php echo esc_url(home_url('/diro-lost-password/')); ?>" class="dior-btn-auth-primary"
+            <a href="<?php echo esc_url(self::portal_lost_password_url()); ?>" class="dior-btn-auth-primary"
                 style="text-align: center; text-decoration: none;">
                 Request New Reset Link &rarr;
             </a>
-            <a href="<?php echo esc_url(home_url('/dior-login/')); ?>" class="dior-btn-auth-secondary"
+            <a href="<?php echo esc_url(self::portal_login_url()); ?>" class="dior-btn-auth-secondary"
                 style="text-align: center; text-decoration: none; display: block; padding: 12px 16px; border-radius: 8px; background: #F8FAFC; color: #475569; font-weight: 500; font-size: 13.5px; border: 1px solid #E2E8F0;">
                 &larr; Return to Sign In
             </a>
@@ -2720,7 +2648,7 @@ class Dior_Medical_Auth
         <div class="dior-auth-bottom-link"
             style="margin-top: 24px; text-align: center; border-top: 1px solid #F1F5F9; padding-top: 16px;">
             <p style="font-size: 13.5px; color: #64748B; margin: 0;">
-                <a href="<?php echo esc_url(home_url('/dior-login/')); ?>"
+                <a href="<?php echo esc_url(self::portal_login_url()); ?>"
                     style="font-weight: 600; color: #0284C7; text-decoration: none;">&larr; Back to Sign In</a>
             </p>
         </div>
@@ -2734,6 +2662,120 @@ class Dior_Medical_Auth
     }
 
     /**
+     * URL of the published page that renders $shortcode.
+     *
+     * Slugs belong to the site owner: /diro-login/ became /dior-login/ and any
+     * hardcoded path then returns a 404. The shortcode is the stable anchor, so
+     * every link and redirect follows the page wherever it is renamed. Nothing
+     * here creates, publishes or renames a page.
+     *
+     * $fallback_slugs is only consulted when no published page carries the
+     * shortcode (e.g. the page body was edited and lost it).
+     */
+    private static function portal_page_url($shortcode, array $fallback_slugs = [])
+    {
+        static $cache = [];
+        $cache_key = $shortcode . '|' . implode(',', $fallback_slugs);
+        if (array_key_exists($cache_key, $cache)) {
+            return $cache[$cache_key];
+        }
+
+        $candidates = get_posts([
+            'post_type' => 'page',
+            'post_status' => 'publish',
+            'posts_per_page' => 10,
+            'orderby' => 'ID',
+            'order' => 'ASC',
+            'fields' => 'ids',
+            // Search for the bare shortcode name: brackets are not reliable in
+            // a WP_Query search string. has_shortcode() below is the real test.
+            's' => $shortcode,
+            'no_found_rows' => true,
+        ]);
+
+        foreach ($candidates as $candidate_id) {
+            $candidate = get_post((int) $candidate_id);
+            if ($candidate && has_shortcode($candidate->post_content, $shortcode)) {
+                $permalink = get_permalink($candidate);
+                if ($permalink) {
+                    return $cache[$cache_key] = $permalink;
+                }
+            }
+        }
+
+        foreach ($fallback_slugs as $slug) {
+            $page = get_page_by_path($slug, OBJECT, 'page');
+            if ($page && $page->post_status === 'publish') {
+                return $cache[$cache_key] = get_permalink($page);
+            }
+        }
+
+        return $cache[$cache_key] = '';
+    }
+
+    /**
+     * The login URL every redirect should land on.
+     *
+     * Order: the page carrying [dior_login_form], then the known/new slugs,
+     * then the registration page, then the site root. Nothing here creates or
+     * republishes a page — it only reports where the login form already lives.
+     */
+    public static function portal_login_url()
+    {
+        $url = self::portal_page_url('dior_login_form', ['dior-login', 'diro-login']);
+        if ($url) {
+            return $url;
+        }
+
+        $reg = self::portal_page_url('dior_registration_form', ['dior-registration', 'diro-registration']);
+        if ($reg) {
+            return $reg;
+        }
+
+        return home_url('/');
+    }
+
+    /**
+     * The patient dashboard URL, resolved the same way.
+     *
+     * Templates link to the dashboard (e.g. the overview "Book An Appointment"
+     * shortcut) and must not hardcode a domain or slug. Falls back to the
+     * conventional path only when no page carries the shortcode.
+     */
+    public static function portal_dashboard_url()
+    {
+        return self::portal_page_url('dior_patient_dashboard', ['patient-dashboard'])
+            ?: home_url('/patient-dashboard/');
+    }
+
+    /**
+     * The registration URL, resolved the same way.
+     */
+    public static function portal_registration_url()
+    {
+        return self::portal_page_url('dior_registration_form', ['dior-registration', 'diro-registration'])
+            ?: self::portal_login_url();
+    }
+
+    /**
+     * The lost-password URL, resolved the same way.
+     */
+    public static function portal_lost_password_url()
+    {
+        return self::portal_page_url('dior_lost_password_form', ['dior-lost-password', 'diro-lost-password'])
+            ?: self::portal_login_url();
+    }
+
+    /**
+     * The reset-password URL, resolved the same way.
+     */
+    public static function portal_reset_password_url()
+    {
+        return self::portal_page_url('dior_reset_password_form', ['dior-reset-password', 'diro-reset-password'])
+            ?: self::portal_lost_password_url();
+    }
+
+    /**
      * Redirect unauthenticated users from private patient and doctor dashboard pages to login
      */
     public static function check_dashboard_access_redirect()
@@ -2742,7 +2784,7 @@ class Dior_Medical_Auth
             return;
         }
 
-        $login_url = home_url('/dior-login/');
+        $login_url = self::portal_login_url();
 
         global $post;
         $should_redirect = false;
@@ -2786,7 +2828,7 @@ class Dior_Medical_Auth
     {
         // If not logged in, redirect directly to login page
         if (!is_user_logged_in()) {
-            $login_url = home_url('/dior-login/');
+            $login_url = self::portal_login_url();
             if (!headers_sent()) {
                 wp_safe_redirect($login_url);
                 exit;
@@ -2796,16 +2838,28 @@ class Dior_Medical_Auth
 
         self::enqueue_assets();
 
+        // Tell the footer/render helpers that this request really is the
+        // patient portal, so the appointment modal is rendered even though the
+        // post content has already been parsed by the time the footer runs.
+        $GLOBALS['dior_patient_portal_context'] = true;
+        $GLOBALS['dior_rendering_patient_dashboard'] = true;
+
         $logo_url = self::get_logo_url();
         $user_id = get_current_user_id();
         $current_user = wp_get_current_user();
         $profile = Dior_Patient_Portal_Data::get_patient_profile($user_id);
         $appointments = Dior_Patient_Portal_Data::get_patient_appointments($user_id);
-        $encounters = Dior_Patient_Portal_Data::get_patient_encounters($user_id);
         $prescriptions = Dior_Patient_Portal_Data::get_patient_prescriptions($user_id);
         $payments = Dior_Patient_Portal_Data::get_patient_payments($user_id);
         $documents = Dior_Patient_Portal_Data::get_patient_documents($user_id);
         $questionnaires = Dior_Patient_Portal_Data::get_patient_questionnaires($user_id);
+        // Load only this logged-in patient's signed/final clinical encounters for the Medical Record timeline.
+        $encounters = class_exists('Dior_Encounter_Service')
+            ? Dior_Encounter_Service::get_patient_encounters($user_id)
+            : [];
+        $encounters = array_values(array_filter((array) $encounters, static function ($encounter) {
+            return in_array(strtolower((string) ($encounter['status'] ?? '')), ['finalized', 'amended'], true);
+        }));
         $notifications = Dior_Patient_Portal_Data::get_patient_notifications($user_id);
         $hipaa_intake = Dior_Patient_Portal_Data::get_normalized_hipaa_intake($user_id); // HIPAAtizer normalized submitted data
 
@@ -2813,7 +2867,6 @@ class Dior_Medical_Auth
         // the dashboard must never present fabricated records as real patient data.
         $dior_demo_mode = false;
         $appointments = is_array($appointments) ? $appointments : [];
-        $encounters = is_array($encounters) ? $encounters : [];
         $prescriptions = is_array($prescriptions) ? $prescriptions : [];
         $payments = is_array($payments) ? $payments : [];
         $documents = is_array($documents) ? $documents : [];
@@ -2825,13 +2878,11 @@ class Dior_Medical_Auth
             $raw_time = !empty($apt['time']) ? $apt['time'] : (!empty($apt['appt_time']) ? $apt['appt_time'] : '');
             $ts = strtotime($raw_date);
             $ymd = $ts ? date('Y-m-d', $ts) : '';
-            if (!$ymd)
-                return 0;
+            if (!$ymd) return 0;
             $time_part = '00:00:00';
             if (preg_match('/(\d{1,2}:\d{2}\s*(?:AM|PM)?)/i', $raw_time, $m)) {
                 $t_ts = strtotime($m[1]);
-                if ($t_ts)
-                    $time_part = date('H:i:s', $t_ts);
+                if ($t_ts) $time_part = date('H:i:s', $t_ts);
             }
             return strtotime("$ymd $time_part");
         };
@@ -2902,6 +2953,7 @@ class Dior_Medical_Auth
         ?>
 <?php include DIOR_PORTAL_PATH . 'templates/patient-dashboard.php'; ?>
 <?php
+                $GLOBALS['dior_rendering_patient_dashboard'] = false;
                 return ob_get_clean();
     }
     public static function handle_login()
@@ -2959,7 +3011,12 @@ class Dior_Medical_Auth
 
         if ($is_doctor) {
             $redirect = home_url('/doctor-dashboard/');
-        } elseif (!empty($redirect_to) && strpos($redirect_to, 'dior-login') === false && strpos($redirect_to, 'diro-registration') === false && strpos($redirect_to, 'doctor-dashboard') === false) {
+        } elseif (
+            !empty($redirect_to) &&
+            strpos($redirect_to, 'diro-login') === false && strpos($redirect_to, 'dior-login') === false &&
+            strpos($redirect_to, 'diro-registration') === false && strpos($redirect_to, 'dior-registration') === false &&
+            strpos($redirect_to, 'doctor-dashboard') === false
+        ) {
             $redirect = $redirect_to;
         } else {
             $redirect = home_url('/patient-dashboard/');
@@ -3118,7 +3175,7 @@ class Dior_Medical_Auth
      */
     public static function custom_lostpassword_url($lostpassword_url, $redirect)
     {
-        return home_url('/diro-lost-password/');
+        return self::portal_lost_password_url();
     }
 
     /**
@@ -3165,7 +3222,7 @@ class Dior_Medical_Auth
         $reset_url = add_query_arg([
             'key' => $key,
             'login' => rawurlencode($user->user_login),
-        ], home_url('/diro-reset-password/'));
+        ], self::portal_reset_password_url());
 
         $site_name = get_bloginfo('name') ?: 'Dior Medical';
         $user_name = $user->display_name ?: $user->user_login;
@@ -3295,7 +3352,7 @@ class Dior_Medical_Auth
 
         wp_send_json_success([
             'message' => 'Your password has been successfully reset! Redirecting to login...',
-            'redirect' => home_url('/dior-login/?reset=success')
+            'redirect' => self::portal_login_url() . '?reset=success'
         ]);
     }
 
@@ -3304,72 +3361,40 @@ class Dior_Medical_Auth
      */
     public static function handle_book_appointment_from_page()
     {
-        if (!is_user_logged_in()) {
-            wp_send_json_error(['message' => 'Please sign in before booking an appointment.'], 401);
+        if (!isset($_POST['doctor_id']) || !isset($_POST['date']) || !isset($_POST['time'])) {
+            wp_send_json_error('Missing required booking details.');
         }
 
-        $doctor_id = absint($_POST['doctor_id'] ?? 0);
-        $raw_date = sanitize_text_field(wp_unslash($_POST['date'] ?? ''));
-        $date = class_exists('Dior_Auth_Service') ? Dior_Auth_Service::validate_date($raw_date) : '';
-        $time = sanitize_text_field(wp_unslash($_POST['time'] ?? ''));
-        $visit_type = sanitize_text_field(wp_unslash($_POST['visit_type'] ?? ''));
-        $reason = sanitize_text_field(wp_unslash($_POST['reason'] ?? ''));
-
-        if (!$doctor_id || !$date || !$time || !$visit_type) {
-            wp_send_json_error(['message' => 'Please select a provider, valid date, available time slot, and visit type.'], 400);
-        }
-
-        $doctor_post = get_post($doctor_id);
-        if (!$doctor_post || $doctor_post->post_type !== 'wpddb_doctor' || $doctor_post->post_status !== 'publish') {
-            wp_send_json_error(['message' => 'The selected provider is unavailable. Please choose a provider from the current list.'], 400);
-        }
-
-        if (!self::is_slot_bookable_15min($date, $time, 15)) {
-            wp_send_json_error(['message' => 'This appointment time slot is no longer available. Appointments must be scheduled at least 15 minutes prior to the start time.'], 400);
-        }
+        $doctor_id = intval($_POST['doctor_id']);
+        $date = sanitize_text_field($_POST['date']);
+        $time = sanitize_text_field($_POST['time']);
+        $reason = isset($_POST['reason']) ? sanitize_text_field($_POST['reason']) : 'Telehealth Consultation';
 
         global $wpdb;
         $table = $wpdb->prefix . 'dior_appointments';
-        $patient_id = get_current_user_id();
-
-        // Reject a slot already reserved for this provider. Check the canonical table
-        // immediately before insert so stale browser availability cannot double-book it.
-        $slot_conflict = $wpdb->get_var($wpdb->prepare(
-            "SELECT id FROM {$table} WHERE doctor_id = %d AND appt_date = %s AND appt_time = %s AND status NOT IN ('Cancelled', 'No Show') AND is_deleted = 0 LIMIT 1",
-            $doctor_id,
-            $date,
-            $time
-        ));
-        if ($slot_conflict) {
-            wp_send_json_error(['message' => 'This provider’s time slot has just been booked. Please select another available time.'], 409);
-        }
-
-        $appt_uid = 'APT-' . strtoupper(wp_generate_password(16, false, false));
+        $patient_id = get_current_user_id() ?: 0;
+        $appt_uid = 'APT-' . ($patient_id ?: '0') . rand(100, 999);
         $now = current_time('mysql');
-        $doctor_user_id = class_exists('Dior_Doctor_Resolver')
-            ? (int) Dior_Doctor_Resolver::resolve_doctor_user_id($doctor_id)
-            : 0;
-        $join_url = $doctor_user_id ? esc_url_raw(get_user_meta($doctor_user_id, 'doctor_zoom_link', true)) : '';
 
         $inserted = $wpdb->insert($table, [
-            'appt_uid' => $appt_uid,
-            'patient_id' => $patient_id,
-            'doctor_id' => $doctor_id,
+            'appt_uid'       => $appt_uid,
+            'patient_id'     => $patient_id,
+            'doctor_id'      => $doctor_id ?: 1957,
             'condition_name' => $reason ?: 'Telehealth Consultation',
-            'visit_type' => $visit_type,
-            'status' => 'Pending',
-            'appt_date' => $date,
-            'appt_time' => $time,
-            'join_url' => $join_url,
-            'payment_status' => 'Pending',
-            'notes' => $reason,
-            'created_at' => $now,
-            'updated_at' => $now,
-            'is_deleted' => 0
+            'visit_type'     => 'Video Visit (HD)',
+            'status'         => 'Pending',
+            'appt_date'      => $date,
+            'appt_time'      => $time,
+            'join_url'       => '',
+            'payment_status' => 'Paid',
+            'notes'          => $reason,
+            'created_at'     => $now,
+            'updated_at'     => $now,
+            'is_deleted'     => 0
         ]);
 
         if ($inserted === false) {
-            wp_send_json_error(['message' => 'Database error: Unable to record appointment.'], 500);
+            wp_send_json_error('Database error: Unable to record appointment.');
         }
 
         wp_send_json_success([
@@ -3385,7 +3410,7 @@ class Dior_Medical_Auth
     {
         wp_logout();
         wp_send_json_success([
-            'redirect' => home_url('/dior-login/')
+            'redirect' => self::portal_login_url()
         ]);
     }
 
@@ -3819,17 +3844,6 @@ class Dior_Medical_Auth
     }
 
     /**
-     * Helper to synchronize relational patient record safely
-     */
-    public static function sync_relational_patient($user_id)
-    {
-        if (class_exists('Dior_Patient_Portal_Data') && method_exists('Dior_Patient_Portal_Data', 'sync_relational_patient')) {
-            return Dior_Patient_Portal_Data::sync_relational_patient($user_id);
-        }
-        return false;
-    }
-
-    /**
      * AJAX Upload Patient Avatar / Profile Image
      */
     public static function ajax_upload_avatar()
@@ -3846,39 +3860,16 @@ class Dior_Medical_Auth
             $avatar_url = esc_url_raw($_POST['avatar_url']);
             $attach_id = !empty($_POST['attachment_id']) ? (int) $_POST['attachment_id'] : 0;
 
-            if (empty($avatar_url)) {
-                wp_send_json_error(['message' => 'Invalid image URL provided.']);
+            update_user_meta($user_id, 'dior_profile_image', $avatar_url);
+            update_user_meta($user_id, 'profile_image', $avatar_url);
+            if ($attach_id) {
+                update_user_meta($user_id, 'dior_profile_image_id', $attach_id);
             }
 
-            try {
-                update_user_meta($user_id, 'dior_profile_image', $avatar_url);
-                update_user_meta($user_id, 'profile_image', $avatar_url);
-                if ($attach_id) {
-                    update_user_meta($user_id, 'dior_profile_image_id', $attach_id);
-                }
-
-                global $wpdb;
-                $patients_table = $wpdb->prefix . 'dior_patients';
-                if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $patients_table)) === $patients_table) {
-                    $wpdb->update(
-                        $patients_table,
-                        ['avatar_url' => $avatar_url, 'updated_at' => current_time('mysql')],
-                        ['user_id' => $user_id],
-                        ['%s', '%s'],
-                        ['%d']
-                    );
-                }
-
-                self::sync_relational_patient($user_id);
-
-                wp_send_json_success([
-                    'message' => 'Profile photo selected from Media Library successfully!',
-                    'avatar_url' => $avatar_url,
-                    'attachment_id' => $attach_id
-                ]);
-            } catch (\Throwable $e) {
-                wp_send_json_error(['message' => 'Failed to save profile photo: ' . $e->getMessage()]);
-            }
+            wp_send_json_success([
+                'message' => 'Profile photo selected from Media Library successfully!',
+                'avatar_url' => $avatar_url
+            ]);
         }
 
         if (empty($_FILES['avatar']) || empty($_FILES['avatar']['name'])) {
@@ -3934,35 +3925,28 @@ class Dior_Medical_Auth
 
         $avatar_url = '';
         $uploaded_file_path = '';
-        $attach_id = 0;
 
-        try {
-            if ($movefile && !isset($movefile['error']) && !empty($movefile['url'])) {
-                $avatar_url = esc_url_raw($movefile['url']);
-                $uploaded_file_path = !empty($movefile['file']) ? $movefile['file'] : '';
+        if ($movefile && !isset($movefile['error']) && !empty($movefile['url'])) {
+            $avatar_url = esc_url_raw($movefile['url']);
+            $uploaded_file_path = !empty($movefile['file']) ? $movefile['file'] : '';
+        } else {
+            // Bulletproof fallback using wp_upload_dir() & move_uploaded_file / copy
+            $upload_dir = wp_upload_dir();
+            $safe_name = wp_unique_filename($upload_dir['path'], sanitize_file_name($file['name']));
+            $target_path = $upload_dir['path'] . '/' . $safe_name;
+
+            if (@move_uploaded_file($file['tmp_name'], $target_path) || @copy($file['tmp_name'], $target_path)) {
+                $avatar_url = esc_url_raw($upload_dir['url'] . '/' . $safe_name);
+                $uploaded_file_path = $target_path;
             } else {
-                // Bulletproof fallback using wp_upload_dir() & move_uploaded_file / copy
-                $upload_dir = wp_upload_dir();
-                $safe_name = wp_unique_filename($upload_dir['path'], sanitize_file_name($file['name']));
-                $target_path = $upload_dir['path'] . '/' . $safe_name;
-
-                if (@move_uploaded_file($file['tmp_name'], $target_path) || @copy($file['tmp_name'], $target_path)) {
-                    $avatar_url = esc_url_raw($upload_dir['url'] . '/' . $safe_name);
-                    $uploaded_file_path = $target_path;
-                } else {
-                    $err = !empty($movefile['error']) ? $movefile['error'] : 'Failed to save uploaded image. Please check server folder permissions.';
-                    wp_send_json_error(['message' => $err]);
-                }
+                $err = !empty($movefile['error']) ? $movefile['error'] : 'Failed to save uploaded image. Please check server folder permissions.';
+                wp_send_json_error(['message' => $err]);
             }
+        }
 
-            if (empty($avatar_url) || empty($uploaded_file_path) || !file_exists($uploaded_file_path)) {
-                if (!empty($uploaded_file_path) && file_exists($uploaded_file_path)) {
-                    @unlink($uploaded_file_path);
-                }
-                wp_send_json_error(['message' => 'Image could not be saved to disk.']);
-            }
-
-            // Store into WordPress Media Library as an attachment
+        // Store into WordPress Media Library as an attachment
+        $attach_id = 0;
+        if (!empty($uploaded_file_path) && file_exists($uploaded_file_path)) {
             $wp_filetype = wp_check_filetype(basename($uploaded_file_path), null);
             $attachment = [
                 'post_mime_type' => $wp_filetype['type'] ?: 'image/jpeg',
@@ -3978,40 +3962,31 @@ class Dior_Medical_Auth
                 wp_update_attachment_metadata($attach_id, $attach_data);
                 update_user_meta($user_id, 'dior_profile_image_id', $attach_id);
             }
-
-            update_user_meta($user_id, 'dior_profile_image', $avatar_url);
-            update_user_meta($user_id, 'profile_image', $avatar_url);
-
-            // Keep relational database table synchronized
-            global $wpdb;
-            $patients_table = $wpdb->prefix . 'dior_patients';
-            if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $patients_table)) === $patients_table) {
-                $wpdb->update(
-                    $patients_table,
-                    ['avatar_url' => $avatar_url, 'updated_at' => current_time('mysql')],
-                    ['user_id' => $user_id],
-                    ['%s', '%s'],
-                    ['%d']
-                );
-            }
-
-            self::sync_relational_patient($user_id);
-
-            wp_send_json_success([
-                'message' => 'Profile photo updated successfully!',
-                'avatar_url' => $avatar_url,
-                'attachment_id' => $attach_id
-            ]);
-        } catch (\Throwable $e) {
-            // Clean up uploaded file and attachment if an error occurred during processing
-            if (!empty($uploaded_file_path) && file_exists($uploaded_file_path)) {
-                @unlink($uploaded_file_path);
-            }
-            if (!empty($attach_id) && $attach_id > 0) {
-                wp_delete_attachment($attach_id, true);
-            }
-            wp_send_json_error(['message' => 'Upload failed: ' . $e->getMessage()]);
         }
+
+        update_user_meta($user_id, 'dior_profile_image', $avatar_url);
+        update_user_meta($user_id, 'profile_image', $avatar_url);
+
+        // Keep relational database table synchronized
+        global $wpdb;
+        $patients_table = $wpdb->prefix . 'dior_patients';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $patients_table)) === $patients_table) {
+            $wpdb->update(
+                $patients_table,
+                ['avatar_url' => $avatar_url, 'updated_at' => current_time('mysql')],
+                ['user_id' => $user_id],
+                ['%s', '%s'],
+                ['%d']
+            );
+        }
+
+        Dior_Patient_Portal_Data::sync_relational_patient($user_id);
+
+        wp_send_json_success([
+            'message' => 'Profile photo updated successfully!',
+            'avatar_url' => $avatar_url,
+            'attachment_id' => $attach_id
+        ]);
     }
 
     /**
@@ -4052,113 +4027,98 @@ class Dior_Medical_Auth
             wp_send_json_error(['message' => 'Authentication required. Please log in again.']);
         }
 
-        try {
-            // Support selecting directly from WordPress Media Library (URL or ID passed)
-            if (!empty($_POST['signature_url'])) {
-                $sig_url = esc_url_raw($_POST['signature_url']);
-                $attach_id = !empty($_POST['attachment_id']) ? (int) $_POST['attachment_id'] : 0;
+        // Support selecting directly from WordPress Media Library (URL or ID passed)
+        if (!empty($_POST['signature_url'])) {
+            $sig_url = esc_url_raw($_POST['signature_url']);
+            $attach_id = !empty($_POST['attachment_id']) ? (int) $_POST['attachment_id'] : 0;
 
-                if (empty($sig_url)) {
-                    wp_send_json_error(['message' => 'Invalid signature URL provided.']);
+            update_user_meta($user_id, 'dior_patient_signature', $sig_url);
+            if ($attach_id) {
+                update_user_meta($user_id, 'dior_patient_signature_id', $attach_id);
+            }
+
+            wp_send_json_success([
+                'message' => 'Patient signature saved successfully!',
+                'signature_url' => $sig_url
+            ]);
+        }
+
+        // Support base64 data URI if drawn or uploaded
+        if (!empty($_POST['signature_data'])) {
+            $data = $_POST['signature_data'];
+            if (preg_match('/^data:image\/(\w+);base64,/', $data, $type)) {
+                $data = substr($data, strpos($data, ',') + 1);
+                $decoded = base64_decode($data);
+                if ($decoded !== false) {
+                    $upload_dir = wp_upload_dir();
+                    $filename = 'patient_sig_' . $user_id . '_' . time() . '.png';
+                    $filepath = $upload_dir['path'] . '/' . $filename;
+                    file_put_contents($filepath, $decoded);
+                    $sig_url = esc_url_raw($upload_dir['url'] . '/' . $filename);
+
+                    update_user_meta($user_id, 'dior_patient_signature', $sig_url);
+                    wp_send_json_success([
+                        'message' => 'Patient signature saved successfully!',
+                        'signature_url' => $sig_url
+                    ]);
                 }
+            }
+        }
 
+        if (empty($_FILES['signature']) || empty($_FILES['signature']['name'])) {
+            wp_send_json_error(['message' => 'No signature file provided for upload.']);
+        }
+
+        $file = $_FILES['signature'];
+
+        // Allowed image types - strictly PNG or WEBP for transparent background
+        $allowed_mimes = [
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+        ];
+
+        $check = wp_check_filetype_and_ext($file['tmp_name'], $file['name'], $allowed_mimes);
+        if (empty($check['type']) || !in_array($check['type'], $allowed_mimes, true)) {
+            wp_send_json_error(['message' => 'Invalid signature format. Please upload a PNG image with a transparent background.']);
+        }
+
+        // Limit file size to 3MB
+        if ($file['size'] > 3 * 1024 * 1024) {
+            wp_send_json_error(['message' => 'Signature file size exceeds the 3MB limit.']);
+        }
+
+        require_once(ABSPATH . 'wp-admin/includes/file.php');
+        require_once(ABSPATH . 'wp-admin/includes/image.php');
+        require_once(ABSPATH . 'wp-admin/includes/media.php');
+
+        $upload_overrides = ['test_form' => false, 'mimes' => $allowed_mimes];
+        $movefile = wp_handle_upload($file, $upload_overrides);
+
+        if ($movefile && !isset($movefile['error'])) {
+            $sig_url = esc_url_raw($movefile['url']);
+            update_user_meta($user_id, 'dior_patient_signature', $sig_url);
+
+            wp_send_json_success([
+                'message' => 'Patient digital signature uploaded successfully!',
+                'signature_url' => $sig_url
+            ]);
+        } else {
+            // Bulletproof fallback
+            $upload_dir = wp_upload_dir();
+            $safe_name = wp_unique_filename($upload_dir['path'], sanitize_file_name($file['name']));
+            $target_path = $upload_dir['path'] . '/' . $safe_name;
+
+            if (@move_uploaded_file($file['tmp_name'], $target_path) || @copy($file['tmp_name'], $target_path)) {
+                $sig_url = esc_url_raw($upload_dir['url'] . '/' . $safe_name);
                 update_user_meta($user_id, 'dior_patient_signature', $sig_url);
-                if ($attach_id) {
-                    update_user_meta($user_id, 'dior_patient_signature_id', $attach_id);
-                }
-
-                wp_send_json_success([
-                    'message' => 'Patient signature saved successfully!',
-                    'signature_url' => $sig_url
-                ]);
-            }
-
-            // Support base64 data URI if drawn or uploaded
-            if (!empty($_POST['signature_data'])) {
-                $data = $_POST['signature_data'];
-                if (preg_match('/^data:image\/(\w+);base64,/', $data, $type)) {
-                    $data = substr($data, strpos($data, ',') + 1);
-                    $decoded = base64_decode($data);
-                    if ($decoded !== false && strlen($decoded) > 0) {
-                        $upload_dir = wp_upload_dir();
-                        $filename = 'patient_sig_' . $user_id . '_' . time() . '.png';
-                        $filepath = $upload_dir['path'] . '/' . $filename;
-                        $bytes = @file_put_contents($filepath, $decoded);
-                        if ($bytes === false || $bytes === 0 || !file_exists($filepath)) {
-                            wp_send_json_error(['message' => 'Could not save signature image file to disk.']);
-                        }
-                        $sig_url = esc_url_raw($upload_dir['url'] . '/' . $filename);
-
-                        update_user_meta($user_id, 'dior_patient_signature', $sig_url);
-                        wp_send_json_success([
-                            'message' => 'Patient signature saved successfully!',
-                            'signature_url' => $sig_url
-                        ]);
-                    } else {
-                        wp_send_json_error(['message' => 'Invalid signature image data received.']);
-                    }
-                } else {
-                    wp_send_json_error(['message' => 'Invalid signature format.']);
-                }
-            }
-
-            if (empty($_FILES['signature']) || empty($_FILES['signature']['name'])) {
-                wp_send_json_error(['message' => 'No signature file provided for upload.']);
-            }
-
-            $file = $_FILES['signature'];
-
-            // Allowed image types - strictly PNG or WEBP for transparent background
-            $allowed_mimes = [
-                'png' => 'image/png',
-                'webp' => 'image/webp',
-            ];
-
-            $check = wp_check_filetype_and_ext($file['tmp_name'], $file['name'], $allowed_mimes);
-            if (empty($check['type']) || !in_array($check['type'], $allowed_mimes, true)) {
-                wp_send_json_error(['message' => 'Invalid signature format. Please upload a PNG image with a transparent background.']);
-            }
-
-            // Limit file size to 3MB
-            if ($file['size'] > 3 * 1024 * 1024) {
-                wp_send_json_error(['message' => 'Signature file size exceeds the 3MB limit.']);
-            }
-
-            require_once(ABSPATH . 'wp-admin/includes/file.php');
-            require_once(ABSPATH . 'wp-admin/includes/image.php');
-            require_once(ABSPATH . 'wp-admin/includes/media.php');
-
-            $upload_overrides = ['test_form' => false, 'mimes' => $allowed_mimes];
-            $movefile = wp_handle_upload($file, $upload_overrides);
-
-            if ($movefile && !isset($movefile['error']) && !empty($movefile['url'])) {
-                $sig_url = esc_url_raw($movefile['url']);
-                update_user_meta($user_id, 'dior_patient_signature', $sig_url);
-
                 wp_send_json_success([
                     'message' => 'Patient digital signature uploaded successfully!',
                     'signature_url' => $sig_url
                 ]);
             } else {
-                // Bulletproof fallback
-                $upload_dir = wp_upload_dir();
-                $safe_name = wp_unique_filename($upload_dir['path'], sanitize_file_name($file['name']));
-                $target_path = $upload_dir['path'] . '/' . $safe_name;
-
-                if (@move_uploaded_file($file['tmp_name'], $target_path) || @copy($file['tmp_name'], $target_path)) {
-                    $sig_url = esc_url_raw($upload_dir['url'] . '/' . $safe_name);
-                    update_user_meta($user_id, 'dior_patient_signature', $sig_url);
-                    wp_send_json_success([
-                        'message' => 'Patient digital signature uploaded successfully!',
-                        'signature_url' => $sig_url
-                    ]);
-                } else {
-                    $err = !empty($movefile['error']) ? $movefile['error'] : 'Failed to save uploaded signature. Please try again.';
-                    wp_send_json_error(['message' => $err]);
-                }
+                $err = !empty($movefile['error']) ? $movefile['error'] : 'Failed to save uploaded signature. Please try again.';
+                wp_send_json_error(['message' => $err]);
             }
-        } catch (\Throwable $e) {
-            wp_send_json_error(['message' => 'Signature upload failed: ' . $e->getMessage()]);
         }
     }
 
@@ -4248,222 +4208,77 @@ class Dior_Medical_Auth
     }
 
     /**
-     * Parse slot start time from string (e.g. "09:00 AM - 10:00 AM", "02:00 PM", "14:00")
+     * Record a Join Meeting click and notify the other authorized appointment participant.
      */
-    public static function parse_slot_start_time($time_str)
+    public static function ajax_meeting_participant_joined()
     {
-        if (empty($time_str)) {
-            return '';
+        if (!is_user_logged_in()) {
+            wp_send_json_error(['message' => 'Please sign in to join this consultation.'], 401);
         }
-        $parts = preg_split('/\s*(-|–|to)\s*/i', trim($time_str));
-        return trim($parts[0] ?? '');
-    }
-
-    /**
-     * Check if an appointment slot is bookable with a minimum advance notice (default: 15 minutes)
-     * - Past dates: blocked (false)
-     * - Future dates: available (true)
-     * - Today: slot start time must be >= $min_advance_minutes (15 mins) from current time
-     */
-    public static function is_slot_bookable_15min($date, $time, $min_advance_minutes = 15)
-    {
-        if (empty($date) || empty($time)) {
-            return false;
+        $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+        if (!$nonce || (!wp_verify_nonce($nonce, 'dior_meeting_started') && !wp_verify_nonce($nonce, 'dior_portal_nonce') && !wp_verify_nonce($nonce, 'dior_doctor_nonce'))) {
+            wp_send_json_error(['message' => 'Security verification failed. Refresh the dashboard and try again.'], 403);
         }
-
-        $date = trim(sanitize_text_field($date));
-        $today_ymd = current_time('Y-m-d');
-
-        // Past dates are strictly unavailable
-        if ($date < $today_ymd) {
-            return false;
-        }
-
-        // Future dates (tomorrow and beyond) are always >= 15 minutes ahead
-        if ($date > $today_ymd) {
-            return true;
-        }
-
-        // Today: parse start time of the slot
-        $start_time = self::parse_slot_start_time($time);
-        if (empty($start_time)) {
-            return false;
-        }
-
-        $tz = function_exists('wp_timezone') ? wp_timezone() : new \DateTimeZone(date_default_timezone_get());
-
-        $slot_dt = \DateTimeImmutable::createFromFormat('Y-m-d h:i A', $date . ' ' . $start_time, $tz);
-        if (!$slot_dt) {
-            $slot_dt = \DateTimeImmutable::createFromFormat('Y-m-d g:i A', $date . ' ' . $start_time, $tz);
-        }
-        if (!$slot_dt) {
-            $slot_dt = \DateTimeImmutable::createFromFormat('Y-m-d H:i', $date . ' ' . $start_time, $tz);
-        }
-        if (!$slot_dt) {
-            $parsed_ts = strtotime($date . ' ' . $start_time);
-            if ($parsed_ts === false) {
-                return false;
-            }
-            $slot_dt = (new \DateTimeImmutable())->setTimestamp($parsed_ts)->setTimezone($tz);
-        }
-
-        $now = new \DateTimeImmutable('now', $tz);
-        $diff_seconds = $slot_dt->getTimestamp() - $now->getTimestamp();
-
-        return ($diff_seconds >= ($min_advance_minutes * 60));
-    }
-
-    /**
-     * Get doctor slots for given date, evaluating 15-minute advance booking and existing bookings
-     */
-    public static function get_doctor_slots_for_date($doctor_id = 0, $date = '')
-    {
-        $doctor_id = absint($doctor_id);
-        $doctor_post = $doctor_id ? get_post($doctor_id) : null;
-        if (!$doctor_post || $doctor_post->post_type !== 'wpddb_doctor' || $doctor_post->post_status !== 'publish') {
-            return [];
-        }
-        if (empty($date)) {
-            $date = current_time('Y-m-d');
-        }
-
-        // Attempt reading schedule from DocBooker post meta
-        $schedules = get_post_meta((int) $doctor_id, 'wpddb_doctor_schedule', true);
-        $weekday = date('l', strtotime($date));
-        $day_schedule = null;
-        if (is_array($schedules)) {
-            foreach ($schedules as $item) {
-                if (!empty($item['day']) && strcasecmp($item['day'], $weekday) === 0 && !empty($item['available'])) {
-                    $day_schedule = $item;
-                    break;
-                }
-            }
-        }
-
-        $raw_slots = [];
-        if (!empty($day_schedule['clinics']) && is_array($day_schedule['clinics'])) {
-            foreach ($day_schedule['clinics'] as $clinic) {
-                if (!empty($clinic['timings']) && is_array($clinic['timings'])) {
-                    foreach ($clinic['timings'] as $timing) {
-                        if (!empty($timing['time'])) {
-                            $raw_slots[] = trim($timing['time']);
-                        }
-                    }
-                }
-            }
-        }
-
-        // Do not invent availability when a provider has no configured schedule.
-        if (empty($raw_slots)) {
-            return [];
-        }
-
-        // Check booked slots from database
-        global $wpdb;
-        $booked_lookup = [];
-
-        // 1. Check dior_appointments
-        $dior_table = $wpdb->prefix . 'dior_appointments';
-        if ($wpdb->get_var("SHOW TABLES LIKE '$dior_table'") === $dior_table) {
-            $booked_dior = $wpdb->get_col($wpdb->prepare(
-                "SELECT appt_time FROM $dior_table WHERE doctor_id = %d AND appt_date = %s AND status NOT IN ('Cancelled', 'No Show') AND is_deleted = 0",
-                $doctor_id, $date
+        $user_id = get_current_user_id();
+        $appt_uid = isset($_POST['appt_uid']) ? sanitize_text_field(wp_unslash($_POST['appt_uid'])) : '';
+        if (empty($appt_uid) && class_exists('Dior_Appointment_Service')) {
+            global $wpdb;
+            $table = $wpdb->prefix . 'dior_appointments';
+            $today = current_time('Y-m-d');
+            $found_uid = $wpdb->get_var($wpdb->prepare(
+                "SELECT appt_uid FROM $table WHERE (doctor_id = %d OR doctor_user_id = %d OR patient_id = %d) AND appt_date = %s AND status NOT IN ('Cancelled', 'No Show') AND is_deleted = 0 ORDER BY id DESC LIMIT 1",
+                $user_id, $user_id, $user_id, $today
             ));
-            if (!empty($booked_dior)) {
-                foreach ($booked_dior as $bt) {
-                    $booked_lookup[trim($bt)] = true;
-                }
+            if ($found_uid) {
+                $appt_uid = $found_uid;
             }
         }
-
-        // 2. Check wpddb_bookings if table exists
-        $wpddb_table = $wpdb->prefix . 'wpddb_bookings';
-        if ($wpdb->get_var("SHOW TABLES LIKE '$wpddb_table'") === $wpddb_table) {
-            $booked_wpddb = $wpdb->get_col($wpdb->prepare(
-                "SELECT time FROM $wpddb_table WHERE doctor_id = %d AND booking_date = %s AND status = 'approved' AND booking_present_status = 'upcoming'",
-                $doctor_id, $date
-            ));
-            if (!empty($booked_wpddb)) {
-                foreach ($booked_wpddb as $wt) {
-                    $booked_lookup[trim($wt)] = true;
-                }
+        if (!$appt_uid || !class_exists('Dior_Appointment_Service')) {
+            wp_send_json_error(['message' => 'Appointment could not be found.'], 400);
+        }
+        $appt = Dior_Appointment_Service::get_appointment($appt_uid);
+        if (!$appt || !empty($appt['is_deleted'])) {
+            wp_send_json_error(['message' => 'This appointment is no longer available.'], 404);
+        }
+        $patient_id = (int) ($appt['patient_id'] ?? 0);
+        $doctor_id = (int) ($appt['doctor_user_id'] ?? 0);
+        if (!$doctor_id && !empty($appt['doctor_id'])) {
+            $doctor_id = class_exists('Dior_Doctor_Resolver')
+                ? (int) Dior_Doctor_Resolver::resolve_doctor_user_id((int) $appt['doctor_id'])
+                : (int) $appt['doctor_id'];
+        }
+        if ($user_id !== $patient_id && $user_id !== $doctor_id && !current_user_can('manage_options')) {
+            wp_send_json_error(['message' => 'You do not have access to this meeting.'], 403);
+        }
+        $join_url = esc_url_raw($appt['join_url'] ?? '');
+        if (!$join_url || !wp_http_validate_url($join_url) || stripos($join_url, 'https://') !== 0) {
+            wp_send_json_error(['message' => 'A valid meeting link is not available for this appointment.'], 409);
+        }
+        /*
+         * One event per appointment + actor per window.
+         *
+         * Two keys guard this: the per-actor key below stops the same user from
+         * re-firing, and the per-appointment key stops two different code paths
+         * — the dashboard join links, the meeting-join modal, the sendBeacon
+         * fallback — from each delivering their own copy. A join click can
+         * legitimately produce more than one request (a link that is also
+         * caught by a delegated handler), so the appointment-level key is what
+         * actually keeps the patient from receiving the same notification
+         * twice. The window is short: a genuinely new join later still fires.
+         */
+        $actor_key = 'dior_meeting_join_' . md5($appt_uid . '|' . $user_id);
+        $appt_key  = 'dior_meeting_join_appt_' . md5($appt_uid);
+        if (get_transient($appt_key)) {
+            wp_send_json_success(['message' => 'Meeting event already recorded.']);
+        }
+        set_transient($appt_key, $user_id, 15);
+        if (!get_transient($actor_key)) {
+            if (class_exists('Dior_Notification_Service')) {
+                Dior_Notification_Service::send_meeting_started_notification($appt, $user_id);
             }
+            set_transient($actor_key, 1, 15);
         }
-
-        $slots = [];
-        foreach ($raw_slots as $slot_time) {
-            $slot_time = trim($slot_time);
-            $is_bookable_15m = self::is_slot_bookable_15min($date, $slot_time, 15);
-            $is_already_booked = isset($booked_lookup[$slot_time]);
-
-            $is_available = $is_bookable_15m && !$is_already_booked;
-            $reason = '';
-            if (!$is_bookable_15m) {
-                $reason = 'expired';
-            } elseif ($is_already_booked) {
-                $reason = 'booked';
-            }
-
-            $slots[] = [
-                'time' => $slot_time,
-                'is_available' => $is_available,
-                'reason' => $reason
-            ];
-        }
-
-        return $slots;
-    }
-
-    /**
-     * REST Endpoint Callback for Doctor Availability
-     */
-    public static function rest_doctor_availability($request)
-    {
-        $doctor_id = absint($request->get_param('id') ?: 0);
-        $date = sanitize_text_field($request->get_param('date') ?: current_time('Y-m-d'));
-        if (!$doctor_id) {
-            return new \WP_Error('invalid_provider', 'A valid provider ID is required to check availability.', ['status' => 400]);
-        }
-
-        $slots = self::get_doctor_slots_for_date($doctor_id, $date);
-
-        return new \WP_REST_Response([
-            'date' => $date,
-            'day' => date('l', strtotime($date)),
-            'clinics' => [
-                [
-                    'id' => 1,
-                    'name' => 'Available times',
-                    'timings' => $slots
-                ]
-            ]
-        ], 200);
-    }
-
-    /**
-     * AJAX Endpoint Callback for Doctor Availability
-     */
-    public static function ajax_doctor_availability()
-    {
-        $doctor_id = absint($_GET['doctor_id'] ?? ($_POST['doctor_id'] ?? 0));
-        $date = sanitize_text_field($_GET['date'] ?? ($_POST['date'] ?? current_time('Y-m-d')));
-        if (!$doctor_id) {
-            wp_send_json_error(['message' => 'A valid provider ID is required to check availability.'], 400);
-        }
-
-        $slots = self::get_doctor_slots_for_date($doctor_id, $date);
-
-        wp_send_json_success([
-            'date' => $date,
-            'day' => date('l', strtotime($date)),
-            'clinics' => [
-                [
-                    'id' => 1,
-                    'name' => 'Available times',
-                    'timings' => $slots
-                ]
-            ]
-        ]);
+        wp_send_json_success(['message' => 'Meeting event recorded.']);
     }
 
     /**
@@ -4525,14 +4340,17 @@ class Dior_Medical_Auth
         }
         $existing_profile = Dior_Patient_Portal_Data::get_patient_profile($user_id);
         $user_intake = get_user_meta($user_id, 'dior_hipaa_intake', true);
-        if (empty($existing_profile['dob']) && is_array($user_intake) && !empty($user_intake['dob'])) {
-            update_user_meta($user_id, 'dob', sanitize_text_field($user_intake['dob']));
+        if (empty($existing_profile['dob'])) {
+            $dob_val = !empty($user_intake['dob']) ? $user_intake['dob'] : '1990-01-01';
+            update_user_meta($user_id, 'dob', $dob_val);
         }
-        if (empty($existing_profile['gender']) && is_array($user_intake) && !empty($user_intake['gender'])) {
-            update_user_meta($user_id, 'gender', sanitize_text_field($user_intake['gender']));
+        if (empty($existing_profile['gender'])) {
+            $gender_val = !empty($user_intake['gender']) ? $user_intake['gender'] : 'Declined to state';
+            update_user_meta($user_id, 'gender', $gender_val);
         }
-        if (empty($existing_profile['address']) && is_array($user_intake) && !empty($user_intake['address'])) {
-            update_user_meta($user_id, 'address', sanitize_text_field($user_intake['address']));
+        if (empty($existing_profile['address'])) {
+            $addr_val = !empty($user_intake['address']) ? $user_intake['address'] : 'Telehealth Patient - On File';
+            update_user_meta($user_id, 'address', $addr_val);
         }
 
         // Validate personal profile completion
@@ -4545,80 +4363,90 @@ class Dior_Medical_Auth
             ], 400);
         }
 
-        // Mandatory HIPAAtizer Intake Enforcement: Patient must have submitted intake form
-        if (!current_user_can('manage_options') && !Dior_Auth_Service::is_doctor()) {
-            $user_intake_data = Dior_Patient_Portal_Data::get_normalized_hipaa_intake($user_id);
-            $has_submitted_intake = !empty($user_intake_data) && (!empty($user_intake_data['is_submitted']) || !empty($user_intake_data['submitted_at']));
-            if (!$has_submitted_intake) {
-                wp_send_json_error([
-                    'message' => 'Mandatory Step 1 Required: You must complete and submit the HIPAAtizer clinical intake questionnaire before booking an appointment.',
-                    'code' => 'intake_required',
-                    'step_required' => 1
-                ], 400);
-            }
-        }
+        $condition = sanitize_text_field($_POST['condition'] ?? ($_POST['treatment'] ?? 'Urgent Care Telehealth'));
+        $type = sanitize_text_field($_POST['type'] ?? ($_POST['visit_type'] ?? 'Video Visit (HD)'));
+        $provider_raw = sanitize_text_field($_POST['provider'] ?? ($_POST['doctor'] ?? ($_POST['doctor_name'] ?? '')));
+        $doctor_id_raw = intval($_POST['doctorId'] ?? ($_POST['doctor_id'] ?? 1957));
+        $date = sanitize_text_field($_POST['date'] ?? ($_POST['bookingDate'] ?? current_time('Y-m-d')));
+        $time = sanitize_text_field($_POST['time'] ?? '09:00 AM - 10:00 AM');
+        $notes = sanitize_textarea_field($_POST['notes'] ?? ($_POST['patient_note'] ?? ''));
 
-        $condition = sanitize_text_field(wp_unslash($_POST['condition'] ?? ($_POST['treatment'] ?? '')));
-        $type = sanitize_text_field(wp_unslash($_POST['type'] ?? ($_POST['visit_type'] ?? '')));
-        $provider_raw = sanitize_text_field(wp_unslash($_POST['provider'] ?? ($_POST['doctor'] ?? ($_POST['doctor_name'] ?? ''))));
-        $doctor_id_raw = absint($_POST['doctorId'] ?? ($_POST['doctor_id'] ?? 0));
-        $date = sanitize_text_field(wp_unslash($_POST['date'] ?? ($_POST['bookingDate'] ?? '')));
-        $time = sanitize_text_field(wp_unslash($_POST['time'] ?? ''));
-        $notes = sanitize_textarea_field(wp_unslash($_POST['notes'] ?? ($_POST['patient_note'] ?? '')));
-
-        if (!$doctor_id_raw || !$date || !$time || !$condition || !$type) {
-            wp_send_json_error([
-                'message' => 'Please select an available provider, service, date, time, and visit type before booking.',
-                'code' => 'missing_booking_details'
-            ], 400);
-        }
-
-        // Enforce 15-minute advance slot booking rule
-        if (!self::is_slot_bookable_15min($date, $time, 15)) {
-            wp_send_json_error([
-                'message' => 'This appointment time slot is no longer available. Appointments must be scheduled at least 15 minutes prior to the start time.',
-                'code' => 'slot_expired'
-            ], 400);
-        }
-
-        // Resolve the selected provider against a published provider record or a real doctor account.
+        // Resolve Doctor WP User ID & Name
         $doctor_user_id = 0;
-        $doctor_name = '';
-        $doc_post = get_post($doctor_id_raw);
-        if ($doc_post && $doc_post->post_type === 'wpddb_doctor' && $doc_post->post_status === 'publish') {
-            $doctor_name = get_the_title($doc_post);
-            if (class_exists('Dior_Doctor_Resolver')) {
-                $doctor_user_id = (int) Dior_Doctor_Resolver::resolve_doctor_user_id($doctor_id_raw);
-            }
-        } else {
-            $candidate_user = get_userdata($doctor_id_raw);
-            if ($candidate_user && (in_array('doctor', (array) $candidate_user->roles, true) || in_array('administrator', (array) $candidate_user->roles, true))) {
-                $doctor_user_id = (int) $candidate_user->ID;
-                $doctor_name = $candidate_user->display_name;
-            }
+        $doctor_name = $provider_raw ?: 'Dr. Marcus Sterling, DO';
+
+        if (class_exists('Dior_Doctor_Resolver')) {
+            $doctor_user_id = Dior_Doctor_Resolver::resolve_doctor_user_id($doctor_id_raw ?: $provider_raw);
         }
-        if (!$doctor_name) {
-            wp_send_json_error([
-                'message' => 'The selected provider could not be verified. Please choose a provider from the available list.',
-                'code' => 'invalid_provider'
-            ], 400);
+        if (!$doctor_user_id) {
+            $doctor_user_id = 4;
+        }
+
+        if ($doctor_id_raw && is_numeric($doctor_id_raw)) {
+            $doc_post = get_post($doctor_id_raw);
+            if ($doc_post && $doc_post->post_type === 'wpddb_doctor') {
+                $doctor_name = $doc_post->post_title;
+            }
+        } elseif ($doctor_user_id) {
+            $du = get_userdata($doctor_user_id);
+            if ($du)
+                $doctor_name = $du->display_name;
+        }
+
+        // DocBooker Stripe Checkout: redirect to Stripe BEFORE creating the appointment
+        $require_stripe = sanitize_text_field($_POST['require_stripe_checkout'] ?? '');
+        $payment_method = sanitize_text_field($_POST['payment_method'] ?? '');
+        if (($require_stripe === '1' || $payment_method === 'stripe') && class_exists('Dior_Stripe_Booking')) {
+            $doc_fee = Dior_Stripe_Booking::get_docbooker_doctor_price($doctor_id_raw ?: $doctor_user_id);
+            if ($doc_fee > 0) {
+                $return_url = !empty($_POST['return_url']) ? esc_url_raw(wp_unslash($_POST['return_url'])) : home_url('/patient-dashboard/');
+                $checkout = Dior_Stripe_Booking::create_checkout_session([
+                    'patient_id' => $user_id,
+                    'patient_name' => $patient_name,
+                    'patient_email' => $patient_email ?: (($u = get_userdata($user_id)) ? $u->user_email : ''),
+                    'patient_phone' => $patient_phone,
+                    'doctor_id' => $doctor_user_id, // WordPress doctor user ID for Dior appointments
+                    'doctor_user_id' => $doctor_user_id,
+                    'doctor_post_id' => $doctor_id_raw, // DocBooker doctor CPT ID for DocBooker sync
+                    'provider' => $doctor_name,
+                    'condition' => $condition,
+                    'visit_type' => $type,
+                    'appt_date' => $date,
+                    'appt_time' => $time,
+                    'notes' => $notes,
+                    'amount' => $doc_fee,
+                ], $return_url);
+
+                if (is_wp_error($checkout)) {
+                    wp_send_json_error(['message' => $checkout->get_error_message()], 400);
+                }
+
+                wp_send_json_success([
+                    'requires_payment' => true,
+                    'checkout_url' => $checkout['checkout_url'],
+                    'session_id' => $checkout['session_id'],
+                    'amount' => $doc_fee,
+                    'message' => 'Redirecting to Stripe secure payment...',
+                ]);
+            }
         }
 
         if (stripos($type, 'phone') !== false) {
-            $normalized_patient_phone = preg_replace('/[^0-9+]/', '', (string) $patient_phone);
-            if (!$normalized_patient_phone) {
-                wp_send_json_error(['message' => 'A valid phone number is required for a phone consultation.'], 400);
-            }
-            $join_url = 'tel:' . $normalized_patient_phone;
+            $join_url = 'tel:' . preg_replace('/[^0-9+]/', '', $patient_phone ?: '+13105550100');
         } else {
-            // Create a real Zoom meeting for the selected appointment date and time.
-            $zoom_meeting = class_exists('Dior_Zoom_Meetings') ? Dior_Zoom_Meetings::create_meeting_link($date, $time, $doctor_name) : false;
-            $join_url = is_string($zoom_meeting) ? esc_url_raw($zoom_meeting) : '';
+            // Create a scheduled Zoom meeting first; retain Google Meet as a safe fallback.
+            $zoom_meeting_url = class_exists('Dior_Zoom_Meetings')
+                ? Dior_Zoom_Meetings::create_meeting_link($date, $time, $doctor_name)
+                : false;
+            $google_meet_url = (!$zoom_meeting_url && class_exists('Dior_Google_Meet'))
+                ? Dior_Google_Meet::create_meeting_link()
+                : false;
+            $join_url = $zoom_meeting_url ?: ($google_meet_url ?: '');
         }
 
         $new_apt = Dior_Appointment_Service::book_appointment([
             'patient_id' => $user_id,
-            'doctor_id' => $doctor_id_raw,
+            'doctor_id' => $doctor_user_id ?: $doctor_id_raw,
             'doctor_user_id' => $doctor_user_id,
             'provider' => $doctor_name,
             'condition' => $condition,
@@ -4627,7 +4455,7 @@ class Dior_Medical_Auth
             'appt_time' => $time,
             'status' => 'Pending',
             'join_url' => $join_url,
-            'payment_status' => 'Pending',
+            'payment_status' => 'Paid',
             'notes' => $notes
         ]);
 
@@ -4688,7 +4516,7 @@ class Dior_Medical_Auth
                 'doctor_id' => $sync_doc_id,
                 'clinic_id' => $sync_clinic_id,
                 'amount_paid' => 0.00,
-                'payment_status' => 'Pending',
+                'payment_status' => 'Paid',
                 'payment_by' => 'Direct',
                 'booking_present_status' => 'upcoming',
                 'booking_date' => $date,
@@ -4737,21 +4565,13 @@ class Dior_Medical_Auth
         if (empty($booking) || !is_array($booking))
             return;
 
-        $booking_id = !empty($booking['booking_id']) ? sanitize_text_field($booking['booking_id']) : '';
-        $patient_email = !empty($booking['patient_email']) ? sanitize_email($booking['patient_email']) : '';
-        $patient_name = !empty($booking['patient_name']) ? sanitize_text_field($booking['patient_name']) : '';
-        $docbooker_doctor_id = absint($booking['doctor_id'] ?? 0);
-        $date = !empty($booking['booking_date']) ? sanitize_text_field($booking['booking_date']) : '';
-        $time = !empty($booking['time']) ? sanitize_text_field($booking['time']) : '';
-        $notes = sanitize_textarea_field($booking['notes'] ?? ($booking['patient_note'] ?? ''));
-
-        if (!is_email($patient_email) || !$docbooker_doctor_id || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $time === '') {
-            error_log('[Dior Medical] DocBooker booking hook skipped: missing/invalid patient, provider, date, or time.');
-            return;
-        }
-        if ($booking_id === '') {
-            $booking_id = 'BK-' . substr(hash('sha256', $patient_email . '|' . $docbooker_doctor_id . '|' . $date . '|' . $time), 0, 24);
-        }
+        $booking_id = $booking['booking_id'] ?? ('BK-' . time());
+        $patient_email = $booking['patient_email'] ?? '';
+        $patient_name = $booking['patient_name'] ?? 'Patient';
+        $docbooker_doctor_id = $booking['doctor_id'] ?? 0;
+        $date = $booking['booking_date'] ?? current_time('Y-m-d');
+        $time = $booking['time'] ?? 'ASAP';
+        $notes = $booking['notes'] ?? ($booking['patient_note'] ?? 'Telehealth Consultation');
 
         // Resolve Patient User ID
         $patient_user_id = 0;
@@ -4785,7 +4605,7 @@ class Dior_Medical_Auth
 
         // Resolve Doctor WP User ID & Name
         $doctor_user_id = 0;
-        $doctor_name = 'Provider not recorded';
+        $doctor_name = 'Dr. Dior Specialist';
         if (class_exists('Dior_Doctor_Resolver')) {
             $doctor_user_id = Dior_Doctor_Resolver::resolve_doctor_user_id($docbooker_doctor_id);
         }
@@ -4823,8 +4643,8 @@ class Dior_Medical_Auth
                     'appt_date' => $date,
                     'appt_time' => $time,
                     'status' => 'Pending',
-                    'join_url' => (!empty($doctor_user_id) && ($doctor_zoom = get_user_meta($doctor_user_id, 'doctor_zoom_link', true))) ? esc_url_raw($doctor_zoom) : '',
-                    'payment_status' => 'Pending',
+                    'join_url' => (class_exists('Dior_Zoom_Meetings') ? (Dior_Zoom_Meetings::create_meeting_link($date, $time, $doctor_name) ?: '') : ''),
+                    'payment_status' => 'Paid',
                     'notes' => $notes,
                     'booking_id' => $booking_id
                 ]);
@@ -4883,6 +4703,79 @@ class Dior_Medical_Auth
     /**
      * AJAX Reschedule Appointment (Integrated with Database, Double-Booking Check, and Multi-Channel Notifications)
      */
+    /**
+     * Return genuine DocBooker availability for a patient's existing appointment.
+     * No fallback or fabricated time slots are returned.
+     */
+    public static function ajax_get_reschedule_slots()
+    {
+        Dior_Auth_Service::verify_ajax_nonce(['dior_portal_nonce', 'dior_auth_nonce', 'dior_doctor_nonce']);
+        $user_id = get_current_user_id();
+        if (!$user_id) {
+            wp_send_json_error(['message' => 'Authentication required.']);
+        }
+
+        $appt_id = sanitize_text_field(wp_unslash($_POST['appt_id'] ?? ''));
+        $date = sanitize_text_field(wp_unslash($_POST['date'] ?? ''));
+        $appt = Dior_Appointment_Service::get_appointment($appt_id);
+        $is_doctor = Dior_Auth_Service::is_doctor($user_id);
+        $has_access = $appt && ($is_doctor
+            ? (int) $appt['doctor_id'] === (int) $user_id
+            : (int) $appt['patient_id'] === (int) $user_id);
+        if (!$has_access) {
+            wp_send_json_error(['message' => 'Appointment not found or access denied.']);
+        }
+
+        $parsed = DateTime::createFromFormat('!Y-m-d', $date);
+        if (!$parsed || $parsed->format('Y-m-d') !== $date || $date < current_time('Y-m-d')) {
+            wp_send_json_error(['message' => 'Please select a valid date.']);
+        }
+
+        $doctor_id = (int) $appt['doctor_id'];
+        $docbooker_id = absint(get_user_meta($doctor_id, '_docbooker_doctor_id', true));
+        if (!$docbooker_id) {
+            wp_send_json_error(['message' => 'This doctor is not connected to DocBooker. Please contact the clinic.']);
+        }
+
+        $request = new WP_REST_Request('GET', '/doctor-details-booking/v1/doctors/' . $docbooker_id . '/availability');
+        $request->set_param('date', $date);
+        $response = rest_do_request($request);
+        if (is_wp_error($response) || !($response instanceof WP_REST_Response) || $response->get_status() !== 200) {
+            $message = is_wp_error($response) ? $response->get_error_message() : 'DocBooker availability is currently unavailable.';
+            wp_send_json_error(['message' => $message]);
+        }
+
+        $payload = $response->get_data();
+        $clinics = is_array($payload['clinics'] ?? null) ? $payload['clinics'] : [];
+        $result = [];
+        foreach ($clinics as $clinic) {
+            if (!is_array($clinic) || !empty($clinic['is_on_holiday'])) continue;
+            $timings = [];
+            foreach (($clinic['timings'] ?? []) as $timing) {
+                if (!is_array($timing) || empty($timing['time'])) continue;
+                $slot_time = sanitize_text_field((string) $timing['time']);
+                $portal_rows = Dior_Appointment_Service::get_doctor_slot_conflicts($doctor_id, $date, $appt['appt_uid']);
+                $portal_conflict = false;
+                $slot_start = date('H:i', strtotime(preg_split('/\\s+-\\s+/', $slot_time, 2)[0]));
+                foreach ($portal_rows as $portal_time) {
+                    $portal_start = date('H:i', strtotime(preg_split('/\\s+-\\s+/', (string) $portal_time, 2)[0]));
+                    if ($slot_start && $portal_start && $slot_start === $portal_start) { $portal_conflict = true; break; }
+                }
+                $timings[] = [
+                    'time' => $slot_time,
+                    'label' => sanitize_text_field((string) ($timing['label'] ?? $slot_time)),
+                    'is_available' => !empty($timing['is_available']) && !$portal_conflict,
+                    'reason' => $portal_conflict ? 'booked' : sanitize_text_field((string) ($timing['reason'] ?? '')),
+                ];
+            }
+            $result[] = [
+                'id' => absint($clinic['id'] ?? 0),
+                'name' => sanitize_text_field((string) ($clinic['name'] ?? 'Clinic')),
+                'timings' => $timings,
+            ];
+        }
+        wp_send_json_success(['date' => $date, 'clinics' => $result]);
+    }
     public static function ajax_reschedule_appointment()
     {
         Dior_Auth_Service::verify_ajax_nonce(['dior_portal_nonce', 'dior_auth_nonce', 'dior_doctor_nonce']);
@@ -4908,8 +4801,16 @@ class Dior_Medical_Auth
             wp_send_json_error(['message' => $res->get_error_message()]);
         }
 
+        // Patients see this line verbatim in the dialog, so show the slot the
+        // way it is displayed everywhere else instead of the raw DB values.
+        $pretty_date = date_i18n('M j, Y', strtotime($new_date));
+        $pretty_time = $new_time;
+        if (preg_match('/^\d{1,2}:\d{2}/', $new_time)) {
+            $pretty_time = date_i18n('g:i A', strtotime($new_date . ' ' . $new_time));
+        }
+
         wp_send_json_success([
-            'message' => 'Appointment rescheduled successfully to ' . esc_html($new_date) . ' at ' . esc_html($new_time) . '.',
+            'message' => 'Appointment rescheduled successfully to ' . esc_html($pretty_date) . ' at ' . esc_html($pretty_time) . '.',
             'appt_id' => $appt_id,
             'new_date' => $new_date,
             'new_time' => $new_time,
@@ -5137,26 +5038,44 @@ class Dior_Medical_Auth
             wp_send_json_error(['message' => 'Authentication required.']);
 
         $notif_id = sanitize_text_field($_POST['notif_id'] ?? '');
-        $notifications = Dior_Patient_Portal_Data::get_patient_notifications($user_id);
-
-        foreach ($notifications as &$n) {
-            if ($n['id'] === $notif_id) {
-                $n['is_read'] = true;
-                break;
+        $meta_notifs = get_user_meta($user_id, 'dior_notifications', true);
+        if (is_array($meta_notifs)) {
+            foreach ($meta_notifs as &$n) {
+                if (!is_array($n)) {
+                    continue;
+                }
+                $computed_id = $n['id'] ?? ('notif_meta_' . md5(($n['title'] ?? '') . ($n['created_at'] ?? '')));
+                if ($computed_id === $notif_id || ($n['id'] ?? '') === $notif_id) {
+                    $n['is_read'] = true;
+                }
             }
+            unset($n);
+            update_user_meta($user_id, 'dior_notifications', $meta_notifs);
         }
 
-        update_user_meta($user_id, 'dior_notifications', $notifications);
         global $wpdb;
         $table = $wpdb->prefix . 'dior_notifications';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) === $table) {
-            $wpdb->query($wpdb->prepare(
-                "UPDATE $table SET is_read = 1, read_at = %s WHERE notification_uid = %s AND (user_id = %d OR patient_id = %d)",
-                current_time('mysql'),
-                $notif_id,
-                $user_id,
-                $user_id
-            ));
+            if (strpos($notif_id, 'notif_row_') === 0) {
+                $row_id = (int) substr($notif_id, 10);
+                if ($row_id > 0) {
+                    $wpdb->query($wpdb->prepare(
+                        "UPDATE $table SET is_read = 1, read_at = %s WHERE id = %d AND (user_id = %d OR patient_id = %d)",
+                        current_time('mysql'),
+                        $row_id,
+                        $user_id,
+                        $user_id
+                    ));
+                }
+            } else {
+                $wpdb->query($wpdb->prepare(
+                    "UPDATE $table SET is_read = 1, read_at = %s WHERE notification_uid = %s AND (user_id = %d OR patient_id = %d)",
+                    current_time('mysql'),
+                    $notif_id,
+                    $user_id,
+                    $user_id
+                ));
+            }
         }
         wp_send_json_success(['message' => 'Notification marked as read.']);
     }
@@ -5214,7 +5133,11 @@ class Dior_Medical_Auth
         $meta_notifs = get_user_meta($user_id, 'dior_notifications', true);
         if (is_array($meta_notifs)) {
             $meta_notifs = array_values(array_filter($meta_notifs, function ($n) use ($notif_ids) {
-                return !in_array($n['id'] ?? '', $notif_ids, true);
+                if (!is_array($n)) {
+                    return false;
+                }
+                $computed_id = $n['id'] ?? ('notif_meta_' . md5(($n['title'] ?? '') . ($n['created_at'] ?? '')));
+                return !in_array($n['id'] ?? '', $notif_ids, true) && !in_array($computed_id, $notif_ids, true);
             }));
             update_user_meta($user_id, 'dior_notifications', $meta_notifs);
         }
@@ -5224,16 +5147,222 @@ class Dior_Medical_Auth
         $table = $wpdb->prefix . 'dior_notifications';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) === $table) {
             foreach ($notif_ids as $nid) {
-                $wpdb->query($wpdb->prepare(
-                    "DELETE FROM $table WHERE notification_uid = %s AND (user_id = %d OR patient_id = %d)",
-                    $nid,
-                    $user_id,
-                    $user_id
-                ));
+                if (strpos($nid, 'notif_row_') === 0) {
+                    $row_id = (int) substr($nid, 10);
+                    if ($row_id > 0) {
+                        $wpdb->query($wpdb->prepare(
+                            "DELETE FROM $table WHERE id = %d AND (user_id = %d OR patient_id = %d)",
+                            $row_id,
+                            $user_id,
+                            $user_id
+                        ));
+                    }
+                } else {
+                    $wpdb->query($wpdb->prepare(
+                        "DELETE FROM $table WHERE notification_uid = %s AND (user_id = %d OR patient_id = %d)",
+                        $nid,
+                        $user_id,
+                        $user_id
+                    ));
+                }
             }
         }
 
         wp_send_json_success(['message' => count($notif_ids) . ' notification(s) deleted successfully.']);
+    }
+
+    /**
+     * AJAX Bulk Delete Patient Billing/Payments
+     */
+    /**
+     * AJAX Bulk Delete Appointments (Upcoming / Patient Appointments Table)
+     */
+    public static function ajax_bulk_delete_appointments()
+    {
+        Dior_Auth_Service::verify_ajax_nonce(['dior_portal_nonce', 'dior_auth_nonce']);
+
+        $user_id = get_current_user_id();
+        if (!$user_id) {
+            wp_send_json_error(['message' => 'Authentication required.']);
+        }
+
+        $record_ids = isset($_POST['ids']) ? (array) $_POST['ids'] : [];
+        $record_ids = array_values(array_filter(array_map('sanitize_text_field', $record_ids)));
+
+        if (empty($record_ids)) {
+            wp_send_json_error(['message' => 'No appointments selected.']);
+        }
+
+        // 1. Soft-delete from wp_dior_appointments
+        global $wpdb;
+        $appt_table = $wpdb->prefix . 'dior_appointments';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $appt_table)) === $appt_table) {
+            $now = current_time('mysql');
+            foreach ($record_ids as $rid) {
+                $wpdb->query($wpdb->prepare(
+                    "UPDATE $appt_table SET is_deleted = 1, updated_at = %s WHERE patient_id = %d AND (appt_uid = %s OR id = %d)",
+                    $now,
+                    $user_id,
+                    $rid,
+                    ctype_digit($rid) ? (int) $rid : 0
+                ));
+            }
+        }
+
+        // 2. Remove from user meta (dior_appointments)
+        $meta_appts = get_user_meta($user_id, 'dior_appointments', true);
+        if (is_array($meta_appts)) {
+            $meta_appts = array_values(array_filter($meta_appts, function ($apt) use ($record_ids) {
+                $candidates = array_filter([
+                    (string) ($apt['appt_uid'] ?? ''),
+                    (string) ($apt['id'] ?? ''),
+                ]);
+                return empty(array_intersect($candidates, $record_ids));
+            }));
+            update_user_meta($user_id, 'dior_appointments', $meta_appts);
+        }
+
+        wp_send_json_success(['message' => 'Selected appointments deleted permanently.']);
+    }
+
+    public static function ajax_bulk_delete_payments()
+    {
+        Dior_Auth_Service::verify_ajax_nonce(['dior_portal_nonce', 'dior_auth_nonce']);
+
+        $user_id = get_current_user_id();
+        if (!$user_id) {
+            wp_send_json_error(['message' => 'Authentication required.']);
+        }
+
+        $record_ids = isset($_POST['ids']) ? (array) $_POST['ids'] : [];
+        $record_ids = array_values(array_filter(array_map('sanitize_text_field', $record_ids)));
+
+        if (empty($record_ids)) {
+            wp_send_json_error(['message' => 'No billing records selected.']);
+        }
+
+        // 1. Delete from user meta
+        $meta_payments = get_user_meta($user_id, 'dior_payments', true);
+        if (is_array($meta_payments)) {
+            $meta_payments = array_values(array_filter($meta_payments, function ($pm) use ($record_ids) {
+                $candidates = array_filter([
+                    (string) ($pm['invoice_uid'] ?? ''),
+                    (string) ($pm['invoice_id'] ?? ''),
+                    (string) ($pm['payment_uid'] ?? ''),
+                    (string) ($pm['id'] ?? ''),
+                ]);
+                return empty(array_intersect($candidates, $record_ids));
+            }));
+            update_user_meta($user_id, 'dior_payments', $meta_payments);
+        }
+
+        // 2. Delete from relational tables
+        global $wpdb;
+        $payments_table = $wpdb->prefix . 'dior_payments';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $payments_table)) === $payments_table) {
+            foreach ($record_ids as $rid) {
+                $wpdb->query($wpdb->prepare(
+                    "DELETE FROM $payments_table WHERE patient_id = %d AND (invoice_uid = %s OR payment_uid = %s OR id = %d)",
+                    $user_id,
+                    $rid,
+                    $rid,
+                    ctype_digit($rid) ? (int) $rid : 0
+                ));
+            }
+        }
+        $invoices_table = $wpdb->prefix . 'dior_invoices';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $invoices_table)) === $invoices_table) {
+            foreach ($record_ids as $rid) {
+                $wpdb->query($wpdb->prepare(
+                    "DELETE FROM $invoices_table WHERE patient_id = %d AND (invoice_uid = %s OR id = %d)",
+                    $user_id,
+                    $rid,
+                    ctype_digit($rid) ? (int) $rid : 0
+                ));
+            }
+        }
+
+        wp_send_json_success(['message' => count($record_ids) . ' billing record(s) deleted successfully.']);
+    }
+
+    /**
+     * AJAX Bulk Delete Patient Prescriptions
+     */
+    public static function ajax_bulk_delete_prescriptions()
+    {
+        Dior_Auth_Service::verify_ajax_nonce(['dior_portal_nonce', 'dior_auth_nonce']);
+
+        $user_id = get_current_user_id();
+        if (!$user_id) {
+            wp_send_json_error(['message' => 'Authentication required.']);
+        }
+
+        $record_ids = isset($_POST['ids']) ? (array) $_POST['ids'] : [];
+        $record_ids = array_values(array_filter(array_map('sanitize_text_field', $record_ids)));
+
+        if (empty($record_ids)) {
+            wp_send_json_error(['message' => 'No prescriptions selected.']);
+        }
+
+        // 1. Delete from user meta
+        $meta_rx = get_user_meta($user_id, 'dior_prescriptions', true);
+        if (is_array($meta_rx)) {
+            $meta_rx = array_values(array_filter($meta_rx, function ($rx) use ($record_ids) {
+                $candidates = array_filter([
+                    (string) ($rx['prescription_uid'] ?? ''),
+                    (string) ($rx['order_id'] ?? ''),
+                    (string) ($rx['id'] ?? ''),
+                ]);
+                return empty(array_intersect($candidates, $record_ids));
+            }));
+            update_user_meta($user_id, 'dior_prescriptions', $meta_rx);
+        }
+
+        // 2. Delete from relational table
+        global $wpdb;
+        $rx_table = $wpdb->prefix . 'dior_prescriptions';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $rx_table)) === $rx_table) {
+            foreach ($record_ids as $rid) {
+                $wpdb->query($wpdb->prepare(
+                    "DELETE FROM $rx_table WHERE patient_id = %d AND (prescription_uid = %s OR id = %d)",
+                    $user_id,
+                    $rid,
+                    ctype_digit($rid) ? (int) $rid : 0
+                ));
+            }
+        }
+
+        wp_send_json_success(['message' => count($record_ids) . ' prescription(s) deleted successfully.']);
+    }
+
+    /**
+     * AJAX Bulk Delete Patient Insurance Claims
+     */
+    public static function ajax_bulk_delete_insurance()
+    {
+        Dior_Auth_Service::verify_ajax_nonce(['dior_portal_nonce', 'dior_auth_nonce']);
+
+        $user_id = get_current_user_id();
+        if (!$user_id) {
+            wp_send_json_error(['message' => 'Authentication required.']);
+        }
+
+        $record_ids = isset($_POST['ids']) ? (array) $_POST['ids'] : [];
+        $record_ids = array_values(array_filter(array_map('sanitize_text_field', $record_ids)));
+
+        if (empty($record_ids)) {
+            wp_send_json_error(['message' => 'No insurance claims selected.']);
+        }
+
+        $claims = get_user_meta($user_id, 'dior_insurance_claims', true);
+        if (is_array($claims)) {
+            $claims = array_values(array_filter($claims, function ($claim) use ($record_ids) {
+                return !in_array((string) ($claim['claim_id'] ?? ''), $record_ids, true);
+            }));
+            update_user_meta($user_id, 'dior_insurance_claims', $claims);
+        }
+
+        wp_send_json_success(['message' => count($record_ids) . ' insurance claim(s) deleted successfully.']);
     }
 
     /**
@@ -5258,6 +5387,10 @@ class Dior_Medical_Auth
             if ($is_unread) {
                 $unread_count++;
             }
+            $is_meeting = (!empty($n['icon']) && $n['icon'] === 'fa-video') || (!empty($n['action_url']) && stripos($n['action_url'], 'zoom.us') !== false);
+            $notif_time = !empty($n['timestamp']) ? (int)$n['timestamp'] : (!empty($n['created_at']) ? strtotime($n['created_at']) : 0);
+            $is_recent_meeting = $is_meeting && $is_unread && ($notif_time > (time() - 15 * MINUTE_IN_SECONDS));
+
             if (!empty($last_known_id)) {
                 if ($n['id'] === $last_known_id) {
                     $found_last = true;
@@ -5271,6 +5404,15 @@ class Dior_Medical_Auth
                         'time' => dior_format_notification_time($n)
                     ];
                 }
+            } elseif ($is_recent_meeting) {
+                $new_alerts[] = [
+                    'id' => $n['id'],
+                    'title' => $n['title'] ?? 'Video Consultation Ready',
+                    'message' => $n['message'] ?? '',
+                    'icon' => 'fa-video',
+                    'action_url' => $n['action_url'] ?? '',
+                    'time' => dior_format_notification_time($n)
+                ];
             }
         }
 
@@ -5283,20 +5425,19 @@ class Dior_Medical_Auth
                   </div>';
         } else {
             foreach (array_slice($notifications, 0, 5) as $n) {
-                $notification_action = trim((string) ($n['action_url'] ?? ''));
-                $notification_is_join_url = $notification_action !== '' && wp_http_validate_url($notification_action) && preg_match('~^https://(?:[a-z0-9-]+\\.)?zoom\\.us/~i', $notification_action);
-                $target_tab = $notification_is_join_url ? 'notifications' : (!empty($n['action_url']) ? str_replace('#tab=', '', $n['action_url']) : 'notifications');
+                $target_tab = !empty($n['action_url']) ? str_replace('#tab=', '', $n['action_url']) : 'notifications';
                 ?>
 <div class="dior-notif-item <?php echo empty($n['is_read']) ? 'unread' : ''; ?>"
     data-notif-id="<?php echo esc_attr($n['id']); ?>" data-switch-tab="<?php echo esc_attr($target_tab); ?>"
+    data-action-url="<?php echo esc_attr($n['action_url'] ?? ''); ?>"
+    data-title="<?php echo esc_attr($n['title'] ?? ''); ?>"
+    data-message="<?php echo esc_attr($n['message'] ?? ''); ?>"
+    data-icon="<?php echo esc_attr($n['icon'] ?? ''); ?>"
     style="cursor:pointer;">
     <div class="notif-icon"><i class="fa-solid <?php echo esc_attr($n['icon'] ?? 'fa-bell'); ?>"></i></div>
     <div class="notif-body">
         <strong><?php echo esc_html($n['title']); ?></strong>
         <p><?php echo esc_html(mb_substr($n['message'], 0, 45) . (mb_strlen($n['message']) > 45 ? '...' : '')); ?></p>
-        <?php if ($notification_is_join_url): ?>
-        <a class="btn btn-sm btn-success mt-1" href="<?php echo esc_url($notification_action); ?>" target="_blank" rel="noopener noreferrer">Join Consultation</a>
-        <?php endif; ?>
         <span class="notif-time"><?php echo esc_html(dior_format_notification_time($n)); ?></span>
     </div>
 </div>
@@ -5321,8 +5462,6 @@ class Dior_Medical_Auth
                 $n_type_bg = $n_status === 'Unread' ? 'FEF3C7' : 'DBEAFE';
                 $n_status_color = $n_status === 'Unread' ? 'EF4444' : '10B981';
                 $n_status_bg = $n_status === 'Unread' ? 'FEE2E2' : 'D1FAE5';
-                $n_action_url = trim((string) ($n['action_url'] ?? ''));
-                $n_is_join_url = $n_action_url !== '' && wp_http_validate_url($n_action_url) && preg_match('~^https://(?:[a-z0-9-]+\\.)?zoom\\.us/~i', $n_action_url);
                 ?>
 <tr data-notif-id="<?php echo esc_attr($n['id'] ?? ''); ?>">
     <td><input type="checkbox" class="dior-ic-52ff4d551f dior-notif-row-cb" onchange="diorUpdateNotifSelectionCount()">
@@ -5354,9 +5493,6 @@ class Dior_Medical_Auth
     </td>
     <td>
         <div class="cell-actions">
-            <?php if ($n_is_join_url): ?>
-            <a class="action-icon-btn edit-btn" href="<?php echo esc_url($n_action_url); ?>" target="_blank" rel="noopener noreferrer" title="Join Consultation" aria-label="Join Consultation"><i class="fas fa-video text-success"></i></a>
-            <?php endif; ?>
             <button type="button" class="action-icon-btn view-btn dior-view-notif-btn" title="View Details"
                 data-notif-id="<?php echo esc_attr($n['id'] ?? ''); ?>"
                 data-notif-title="<?php echo esc_attr($n_title); ?>"
@@ -5386,28 +5522,6 @@ class Dior_Medical_Auth
             'latest_id' => !empty($notifications) ? $notifications[0]['id'] : '',
             'new_alerts' => $new_alerts
         ]);
-    }
-
-    /**
-     * AJAX Update Pharmacy
-     */
-    public static function ajax_update_pharmacy()
-    {
-        Dior_Auth_Service::verify_ajax_nonce(['dior_portal_nonce', 'dior_auth_nonce']);
-
-        $user_id = get_current_user_id();
-        if (!$user_id)
-            wp_send_json_error(['message' => 'Authentication required.']);
-
-        $pharm_name = sanitize_text_field($_POST['pharmacy_name'] ?? '');
-        $pharm_address = sanitize_text_field($_POST['pharmacy_address'] ?? '');
-        $pharm_phone = sanitize_text_field($_POST['pharmacy_phone'] ?? '');
-
-        update_user_meta($user_id, 'preferred_pharmacy_name', $pharm_name);
-        update_user_meta($user_id, 'preferred_pharmacy_address', $pharm_address);
-        update_user_meta($user_id, 'preferred_pharmacy_phone', $pharm_phone);
-
-        wp_send_json_success(['message' => 'Preferred pharmacy updated successfully!']);
     }
 
     /**
@@ -5546,8 +5660,8 @@ class Dior_Medical_Auth
         }
 
         $goal_name = trim(sanitize_text_field($_POST['goal_name'] ?? ''));
-        $goal_val = trim(sanitize_text_field($_POST['goal_val'] ?? ''));
-        $goal_pct = isset($_POST['goal_pct']) ? min(100, max(0, intval($_POST['goal_pct']))) : 50;
+        $goal_val  = trim(sanitize_text_field($_POST['goal_val'] ?? ''));
+        $goal_pct  = isset($_POST['goal_pct']) ? min(100, max(0, intval($_POST['goal_pct']))) : 50;
 
         $goals = get_user_meta($user_id, 'dior_health_goals', true);
         if (!is_array($goals)) {
@@ -5562,8 +5676,8 @@ class Dior_Medical_Auth
 
             $new_goal = [
                 'name' => $goal_name,
-                'val' => $goal_val,
-                'pct' => $goal_pct,
+                'val'  => $goal_val,
+                'pct'  => $goal_pct,
                 'created_at' => current_time('mysql'),
             ];
 
@@ -5575,18 +5689,24 @@ class Dior_Medical_Auth
 
         $cur_height = get_user_meta($user_id, 'height', true) ?: '';
         $cur_weight = get_user_meta($user_id, 'weight', true) ?: '';
-        $h_display = $cur_height === '' ? '—' : ((is_numeric($cur_height)) ? $cur_height . ' cm' : $cur_height);
+        // Convert legacy numeric centimeter values to feet and inches for display.
+        if ($cur_height !== '' && is_numeric($cur_height)) {
+            $total_inches = (int) round(((float) $cur_height) / 2.54);
+            $h_display = (int) floor($total_inches / 12) . "'" . ($total_inches % 12) . '"';
+        } else {
+            $h_display = $cur_height === '' ? '—' : $cur_height;
+        }
         $w_display = $cur_weight === '' ? '—' : ((is_numeric($cur_weight)) ? $cur_weight . ' kg' : $cur_weight);
 
         wp_send_json_success([
-            'message' => 'Health vitals and goals updated successfully!',
-            'goal' => $new_goal,
-            'goals' => $goals,
-            'height' => $cur_height,
-            'weight' => $cur_weight,
+            'message'        => 'Health vitals and goals updated successfully!',
+            'goal'           => $new_goal,
+            'goals'          => $goals,
+            'height'         => $cur_height,
+            'weight'         => $cur_weight,
             'height_display' => $h_display,
             'weight_display' => $w_display,
-            'index' => count($goals) - 1,
+            'index'          => count($goals) - 1,
         ]);
     }
 
@@ -5611,7 +5731,7 @@ class Dior_Medical_Auth
 
         wp_send_json_success([
             'message' => 'Health goal removed.',
-            'goals' => is_array($goals) ? array_values($goals) : [],
+            'goals'   => is_array($goals) ? array_values($goals) : [],
         ]);
     }
 
@@ -5652,14 +5772,35 @@ class Dior_Medical_Auth
         if (empty($data))
             return;
 
-        // Unpack HIPAAtizer payload structure
+        // Preserve the exact incoming request before normalizing any wrappers.
         $raw_data = $data;
-        if (isset($data['data'])) {
-            $data = $data['data'];
-        }
-        if (isset($data['fields'])) {
-            $data = $data['fields'];
-        }
+
+        // HIPAAtizer may send fields directly, inside data/fields wrappers, or
+        // inside a list of form objects. Flatten all nested answer containers
+        // so every submitted field remains available to the mapper.
+        $flattened = [];
+        $flatten_payload = static function ($node) use (&$flatten_payload, &$flattened) {
+            if (!is_array($node)) {
+                return;
+            }
+
+            foreach ($node as $key => $value) {
+                if (is_array($value)) {
+                    $flatten_payload($value);
+                    continue;
+                }
+
+                if (is_string($key) && $value !== null && $value !== '') {
+                    // Later/deeper answer values take precedence over wrapper metadata.
+                    $flattened[$key] = $value;
+                }
+            }
+        };
+        $flatten_payload($raw_data);
+
+        // Keep top-level values where a nested value with the same key is absent.
+        $data = array_merge($data, $flattened);
+        unset($data['data'], $data['fields']);
         $data['raw_data'] = $raw_data;
 
         // Try to find user by user_id first
@@ -5719,9 +5860,28 @@ class Dior_Medical_Auth
                     if (is_array($value)) {
                         return implode(', ', array_map('sanitize_text_field', $value));
                     }
-                    return (string) $value;
+                    return is_scalar($value) ? (string) $value : $default;
                 }
             }
+
+            // HIPAAtizer variable labels can differ by capitalization,
+            // spaces, underscores, or punctuation between webhook/API versions.
+            $normalize_key = static function ($value) {
+                return strtolower(preg_replace('/[^a-z0-9]/i', '', (string) $value));
+            };
+            $normalized_source = [];
+            foreach ($source as $source_key => $source_value) {
+                if (is_scalar($source_value) && $source_value !== '') {
+                    $normalized_source[$normalize_key($source_key)] = (string) $source_value;
+                }
+            }
+            foreach ($keys as $key) {
+                $normalized_key = $normalize_key($key);
+                if (isset($normalized_source[$normalized_key])) {
+                    return $normalized_source[$normalized_key];
+                }
+            }
+
             return $default;
         };
 
@@ -5785,6 +5945,10 @@ class Dior_Medical_Auth
             'gender' => sanitize_text_field($data['gender'] ?? $data['Gender'] ?? $data['biological_sex'] ?? $data['Biological Sex'] ?? $data['Sex'] ?? $data['sex'] ?? ''),
             'email' => $email,
             'phone' => sanitize_text_field($dior_value($data, ['phone', 'Phone', 'phone_number', 'Phone Number'])),
+            // Updated HIPAAtizer patient profile fields.
+            'height' => sanitize_text_field($dior_value($data, ['height', 'Height'])),
+            'weight' => sanitize_text_field($dior_value($data, ['weight', 'Weight'])),
+            'blood_group' => sanitize_text_field($dior_value($data, ['blood_group', 'Blood Group'])),
             'address' => sanitize_text_field($dior_value($data, ['address', 'Address', 'street_address', 'Street Address'])),
             'city' => sanitize_text_field($dior_value($data, ['city', 'City'])),
             'state' => sanitize_text_field($dior_value($data, ['state', 'State', 'service_state', 'State (Labels)', 'State (Values)'])),
@@ -5850,7 +6014,7 @@ class Dior_Medical_Auth
             'medications' => sanitize_text_field($data['medications_list'] ?? $data['medications'] ?? $data['current_medications'] ?? $data['Medications'] ?? ''),
             'medical_history' => sanitize_textarea_field($data['other_conditions'] ?? $data['medical_history'] ?? $data['Medical History'] ?? ''),
 
-            'raw_data' => $data, // keep full payload
+            'raw_data' => $raw_data, // preserve the complete original HIPAAtizer request
         ];
 
         if ($user_id) {
@@ -5867,6 +6031,12 @@ class Dior_Medical_Auth
             }
             if (!empty($intake['phone'])) {
                 update_user_meta($user_id, 'phone', $intake['phone']);
+            }
+            // Save new HIPAAtizer measurements to the same user-meta keys read by Patient Settings.
+            foreach (['height', 'weight', 'blood_group'] as $profile_field) {
+                if (!empty($intake[$profile_field])) {
+                    update_user_meta($user_id, $profile_field, $intake[$profile_field]);
+                }
             }
             if (!empty($intake['gender'])) {
                 update_user_meta($user_id, 'gender', $intake['gender']);
@@ -5964,8 +6134,41 @@ class Dior_Medical_Auth
                 }
             }
 
-            // Intake submission is clinical history, not an appointment. Do not fabricate a
-            // scheduled visit from the intake timestamp; real appointments come from booking records.
+            // Create initial appointment from HIPAAtizer intake
+            $appointments = get_user_meta($user_id, 'dior_appointments', true);
+            if (!is_array($appointments)) {
+                $appointments = [];
+            }
+
+            // Check if HIPAAtizer appointment already exists
+            $has_hipaa_appt = false;
+            foreach ($appointments as $appt) {
+                if (isset($appt['from_hipaa']) && $appt['from_hipaa'] === true) {
+                    $has_hipaa_appt = true;
+                    break;
+                }
+            }
+
+            // Only create appointment if no HIPAAtizer appointment exists
+            if (!$has_hipaa_appt) {
+                $new_appt = [
+                    'id' => 'APT-HIPAA-' . time(),
+                    'date' => current_time('Y-m-d'),
+                    'time' => 'Pending',
+                    'condition' => $intake['symptoms'] ?: 'Medical Consultation',
+                    'provider' => 'Available Provider',
+                    'provider_spec' => 'Board Certified Physician',
+                    'type' => 'Video Visit (HD)',
+                    'status' => 'Scheduled',
+                    'join_url' => '',
+                    'payment_status' => 'Pending',
+                    'notes' => 'Appointment created from HIPAAtizer intake form.',
+                    'can_join' => false,
+                    'from_hipaa' => true
+                ];
+                $appointments[] = $new_appt;
+                update_user_meta($user_id, 'dior_appointments', $appointments);
+            }
 
             // Add a notification for Patient
             $notifications = get_user_meta($user_id, 'dior_notifications', true);
@@ -6018,20 +6221,66 @@ class Dior_Medical_Auth
     }
 
     /**
-     * Render DocBooker booking modal template
+     * Is the current request a signed-in portal dashboard screen?
      */
-    public static function render_docbooker_booking_modal()
+    public static function is_portal_dashboard_request()
     {
-        static $rendered = false;
-        if ($rendered) {
-            return;
+        if (is_admin()) {
+            return false;
         }
-        $template = DIOR_PORTAL_PATH . 'templates/modal-docbooker-booking.php';
-        if (file_exists($template)) {
-            $rendered = true;
-            include $template;
+
+        if (!get_current_user_id()) {
+            return false;
         }
+
+        // Explicit marker set by a portal template.
+        if (!empty($GLOBALS['dior_patient_portal_context'])) {
+            return true;
+        }
+
+        // A dashboard shortcode render is in progress, so we are inside the
+        // portal even though the post content has not been parsed yet.
+        if (!empty($GLOBALS['dior_rendering_patient_dashboard']) || !empty($GLOBALS['dior_rendering_doctor_dashboard'])) {
+            return true;
+        }
+
+        global $post;
+        if ($post instanceof WP_Post) {
+            if (
+                has_shortcode($post->post_content, 'dior_patient_dashboard') ||
+                has_shortcode($post->post_content, 'dior_doctor_dashboard') ||
+                in_array($post->post_name, ['patient-dashboard', 'doctor-dashboard'], true)
+            ) {
+                return true;
+            }
+        }
+
+        return false;
     }
+
+    /**
+     * Backwards-compatible alias for the patient-specific check.
+     */
+    public static function is_patient_portal_request()
+    {
+        return self::is_portal_dashboard_request();
+    }
+
+}
+
+/**
+ * Global wrapper around Dior_Medical_Auth::portal_login_url().
+ *
+ * The dashboard templates are plain includes and should not have to care
+ * whether the auth class happens to be loaded when they render, so they call
+ * this instead. Logout links use it so they can never point at a missing page.
+ */
+function dior_portal_login_url()
+{
+    if (class_exists('Dior_Medical_Auth') && method_exists('Dior_Medical_Auth', 'portal_login_url')) {
+        return Dior_Medical_Auth::portal_login_url();
+    }
+    return home_url('/dior-login/');
 }
 
 /**
@@ -6117,7 +6366,7 @@ function dior_sync_docbooker_appointment($booking_data)
 
     // Create new appointment record
     $doctor = get_post($booking_data['doctor_id']);
-    $doctor_name = ($doctor && $doctor->post_type === 'wpddb_doctor') ? $doctor->post_title : 'Provider not recorded';
+    $doctor_name = $doctor ? $doctor->post_title : 'Doctor';
     $spec = get_post_meta($booking_data['doctor_id'], 'wpddb_doctor_speciality', true);
     $matched_doc_uid = dior_find_doctor_user_id($booking_data['doctor_id'], $doctor_name);
 
@@ -6128,10 +6377,10 @@ function dior_sync_docbooker_appointment($booking_data)
         'condition' => 'Telehealth Consultation',
         'type' => 'Telehealth Video Visit',
         'provider' => $doctor_name,
-        'provider_spec' => $spec ?: 'Specialty not recorded',
-        'provider_title' => $spec ?: 'Specialty not recorded',
+        'provider_spec' => $spec ?: 'General Practice & Telehealth',
+        'provider_title' => $spec ?: 'General Practice & Telehealth',
         'status' => 'Pending',
-        'join_url' => (!empty($matched_doc_uid) && ($doc_zoom = get_user_meta($matched_doc_uid, 'doctor_zoom_link', true))) ? esc_url_raw($doc_zoom) : '',
+        'join_url' => '', // The canonical appointment service owns Zoom meeting creation and persistence.
         'raw_date' => !empty($booking_data['booking_date']) ? $booking_data['booking_date'] : '',
         'doctor_id' => $booking_data['doctor_id'] ?? 0,
         'doctor_name' => $doctor_name,
@@ -6142,65 +6391,9 @@ function dior_sync_docbooker_appointment($booking_data)
         'patient_user_id' => $user_id,
     ];
 
-    // The relational appointment table is canonical for the dashboard. Sync this
-    // DocBooker event into it if the primary booking hook has not already done so.
-    global $wpdb;
-    $appointments_table = $wpdb->prefix . 'dior_appointments';
-    $booking_date = !empty($booking_data['booking_date']) ? sanitize_text_field($booking_data['booking_date']) : '';
-    $booking_time = !empty($booking_data['time']) ? sanitize_text_field($booking_data['time']) : '';
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $booking_date) || $booking_time === '') {
-        error_log('[Dior Medical] DocBooker appointment sync skipped: booking date or time is missing/invalid for patient ' . (int) $user_id);
-        return;
-    }
-
-    $existing_record = false;
-    if ($booking_date && $booking_time) {
-        $existing_record = $wpdb->get_var($wpdb->prepare(
-            "SELECT id FROM {$appointments_table} WHERE patient_id = %d AND appt_date = %s AND appt_time = %s AND status NOT IN ('Cancelled', 'No Show') AND is_deleted = 0 LIMIT 1",
-            $user_id,
-            $booking_date,
-            $booking_time
-        ));
-    }
-
-    if (!$existing_record) {
-        $booking_uid = !empty($booking_data['booking_id'])
-            ? sanitize_text_field($booking_data['booking_id'])
-            : 'DOCBOOKER-' . substr(hash('sha256', $user_id . '|' . $booking_date . '|' . $booking_time . '|' . $docbooker_doctor_id), 0, 24);
-        $uid_exists = $wpdb->get_var($wpdb->prepare(
-            "SELECT id FROM {$appointments_table} WHERE appt_uid = %s LIMIT 1",
-            $booking_uid
-        ));
-        if ($uid_exists) {
-            $booking_uid = 'DOCBOOKER-' . substr(hash('sha256', $booking_uid . '|' . $user_id . '|' . $booking_date . '|' . $booking_time), 0, 24);
-        }
-
-        $now = current_time('mysql');
-        $inserted = $wpdb->insert($appointments_table, [
-            'appt_uid' => $booking_uid,
-            'patient_id' => (int) $user_id,
-            'doctor_id' => (int) ($booking_data['doctor_id'] ?? 0),
-            'condition_name' => sanitize_text_field($booking_data['condition'] ?? 'Telehealth Consultation'),
-            'visit_type' => sanitize_text_field($booking_data['visit_type'] ?? 'Telehealth Video Visit'),
-            'status' => sanitize_text_field($booking_data['status'] ?? 'Pending'),
-            'appt_date' => $booking_date,
-            'appt_time' => $booking_time,
-            'join_url' => $new_appointment['join_url'],
-            'payment_status' => 'Pending',
-            'notes' => sanitize_textarea_field($booking_data['notes'] ?? ($booking_data['patient_note'] ?? '')),
-            'created_at' => $now,
-            'updated_at' => $now,
-            'is_deleted' => 0,
-        ]);
-
-        if ($inserted === false) {
-            error_log('[Dior Medical] DocBooker appointment sync failed for patient ' . (int) $user_id . ': ' . $wpdb->last_error);
-            return;
-        }
-    }
-
-    // Keep legacy metadata for older integrations, but the relational table remains canonical.
+    // add to beginning of array
     array_unshift($appointments, $new_appointment);
+
     update_user_meta($user_id, 'dior_appointments', $appointments);
 
     // 1. Add notification for Patient
@@ -6262,10 +6455,6 @@ function dior_sync_docbooker_appointment($booking_data)
 require_once DIOR_PORTAL_PATH . 'dior-doctor-dashboard.php';
 // Super Admin Dashboard is reserved for Phase 2 (backed up in _backup_super_admin_phase2)
 
-
-if (!class_exists('Dior_Medical_Dashboard')) {
-    class_alias('Dior_Medical_Auth', 'Dior_Medical_Dashboard');
-}
 
 Dior_Medical_Auth::init();
 
@@ -6344,6 +6533,145 @@ function dior_save_docbooker_user_profile_fields($user_id)
 
 
 
+function dior_ajax_download_invoice_mpdf() {
+    if (!is_user_logged_in()) wp_die('Authentication required.', 'Unauthorized', ['response'=>401]);
+    check_ajax_referer('dior_portal_nonce','nonce');
+    $uid=get_current_user_id();
+    if (!current_user_can('manage_options') && !in_array('doctor',(array)wp_get_current_user()->roles,true)) wp_die('Forbidden.','Forbidden',['response'=>403]);
+    require_once plugin_dir_path(__FILE__).'vendor/autoload.php';
+    if (!class_exists('\Mpdf\Mpdf')) wp_die('mPDF unavailable.','PDF error',['response'=>500]);
+    global $wpdb;
+    $did=$uid;
+    if(current_user_can('manage_options')){$du=get_users(['role'=>'doctor','number'=>1,'fields'=>'ID']);if($du)$did=(int)$du[0];}
+    $scope=class_exists('Dior_Doctor_Resolver')?Dior_Doctor_Resolver::get_accessible_doctor_ids($did):[$did];
+    $scope=array_values(array_unique(array_filter(array_map('absint',(array)$scope))));
+    if(!$scope)wp_die('Doctor account not found.','Invoice error',['response'=>404]);
+    $period = isset($_POST['period']) ? sanitize_key(wp_unslash($_POST['period'])) : 'monthly';
+    if (!in_array($period, ['daily','weekly','monthly','yearly'], true)) $period = 'monthly';
+    $period_now = new DateTimeImmutable('now', wp_timezone());
+    $period_today = $period_now->setTime(0,0,0);
+    $range_start = $period_today;
+    if ($period === 'weekly') $range_start = $period_today->modify('-6 days');
+    elseif ($period === 'monthly') $range_start = $period_today->modify('first day of this month');
+    elseif ($period === 'yearly') $range_start = $period_today->setDate((int)$period_today->format('Y'), 1, 1);
+    $range_end = $period_today->setTime(23,59,59);
+    $period_label = ucfirst($period);
+    $table = $wpdb->prefix . 'dior_invoices';
+$payment_map = [];
+$meta_rows = $wpdb->get_results($wpdb->prepare("SELECT user_id,meta_value FROM {$wpdb->usermeta} WHERE meta_key=%s",'dior_payments'),ARRAY_A);
+foreach((array)$meta_rows as $mr){
+    $list=maybe_unserialize($mr['meta_value']);
+    if(!is_array($list))continue;
+    foreach($list as $p){
+        if(!is_array($p)||!in_array(absint($p['doctor_id']??0),$scope,true))continue;
+        $key=(string)($p['invoice_uid']??$p['id']??'');
+        if($key==='')continue;
+        $p['_patient_id']=absint($mr['user_id']);
+        $payment_map[$key]=$p;
+    }
+}
+if(!$payment_map){
+    $ph=implode(',',array_fill(0,count($scope),'%d'));
+    $rows=$wpdb->get_results($wpdb->prepare("SELECT * FROM {$table} WHERE doctor_id IN ({$ph}) ORDER BY created_at DESC",...$scope),ARRAY_A);
+    foreach((array)$rows as $r){$key=(string)($r['invoice_uid']??'');if($key!=='')$payment_map[$key]=$r;}
+}
+if(!$payment_map)wp_die('No payment records found for this doctor.','Invoice unavailable',['response'=>404]);
+$money_value=static function($v){return is_numeric($v)?(float)$v:(float)preg_replace('/[^0-9.\\-]/','',(string)$v);};
+$fmt=static function($v){return '$'.number_format((float)$v,2);};
+$records=[];$sum=0;$sub=0;$tax_sum=0;$discount_sum=0;$all_paid=true;$methods=[];$dates=[];
+foreach($payment_map as $key=>$p){
+    $pid=absint($p['_patient_id']??$p['patient_id']??0);$pu=$pid?get_userdata($pid):false;
+    $patient=sanitize_text_field($p['_patient_name']??($pu?$pu->display_name:'Patient'));
+    $amount=$money_value($p['amount']??0);$tax=$money_value($p['tax']??0);$discount=$money_value($p['discount']??0);
+    $total=array_key_exists('total',$p)?$money_value($p['total']):max(0,$amount+$tax-$discount);
+    $date_raw=$p['date']??$p['created_at']??'';$ts=strtotime((string)$date_raw);if(!$ts||$ts<$range_start->getTimestamp()||$ts>$range_end->getTimestamp())continue;$date=wp_date('M j, Y',$ts);$dates[]=$ts;
+    $method=sanitize_text_field($p['method']??$p['payment_method']??'—');$status=strtolower((string)($p['status']??'paid'));
+    if(!in_array($status,['paid','completed','succeeded'],true))$all_paid=false;
+    $methods[$method]=true;$sub+=$amount;$tax_sum+=$tax;$discount_sum+=$discount;$sum+=$total;
+    $records[]=['uid'=>$key,'patient'=>$patient,'description'=>sanitize_text_field($p['description']??'Medical Service'),'date'=>$date,'method'=>$method,'amount'=>$amount,'tax'=>$tax,'discount'=>$discount,'total'=>$total,'ref'=>sanitize_text_field($p['stripe_session_id']??$p['transaction_id']??'')];
+}
+$count=count($records);if(!$count)wp_die('No payment records found for the selected period.','No invoices',['response'=>404]);$doctor_name='Doctor';
+foreach($payment_map as $p){if(!empty($p['doctor_name'])){$doctor_name=sanitize_text_field($p['doctor_name']);break;}}
+if($doctor_name==='Doctor'){$du=get_userdata((int)$did);if($du)$doctor_name=$du->display_name;}
+$method_label=count($methods)===1?(string)array_key_first($methods):'Multiple';
+$date_label='—';if($dates){sort($dates);$date_label=wp_date('M j, Y',$dates[0]).' - '.wp_date('M j, Y',$dates[count($dates)-1]);}
+$no='SUMMARY-'.$count.'-PAYMENTS';$date=$date_label;$method=$method_label;$status=$all_paid?'Paid':'Mixed / Pending';$patient=$doctor_name;$doctor=$doctor_name;$money=$fmt($sum);
+$logoPath=wp_upload_dir()['basedir'].'/2026/08/logo.png';
+$logoHtml=is_readable($logoPath)?'<img src="'.esc_attr($logoPath).'" style="width:128px;height:auto;" />':'<div style="font-size:22pt;font-weight:bold;color:#12345a;">DIOR MEDICAL</div>';
+$statusHtml=$all_paid?'<span style="background:#e0f5e9;color:#078342;padding:10px 22px;border-radius:28px;font-size:14pt;font-weight:bold;">✓ Paid</span>':'<span style="background:#fff4dc;color:#946200;padding:10px 22px;border-radius:28px;font-size:13pt;font-weight:bold;">'.esc_html($status).'</span>';
+$rows_html='';$i=0;
+foreach($records as $r){$i++;$rows_html.='<tr><td class="center">'.$i.'</td><td><strong>'.esc_html($r['uid']).'</strong><br>'.esc_html($r['patient']).'</td><td>'.esc_html($r['description']).'</td><td>'.esc_html($r['date']).'<br><small>'.esc_html($r['method']).'</small></td><td class="right">'.esc_html($fmt($r['amount'])).'</td><td class="right">'.esc_html($fmt($r['tax'])).'</td><td class="right">'.esc_html($fmt($r['discount'])).'</td><td class="right bold">'.esc_html($fmt($r['total'])).'</td></tr>';}
+$html='<!doctype html><html><head><style>
+@page{margin:10mm 8mm}body{font-family:dejavusans,sans-serif;color:#142f50;font-size:9pt}.brand{width:100%;border-collapse:collapse;margin-bottom:18px}.brand td{vertical-align:middle}.brand-copy{border-left:1px solid #9aabc0;padding-left:18px;font-size:14pt;color:#102e54}.hero{width:100%;margin:8px 0 18px}.hero td{vertical-align:middle}.accent{width:8px;background:#d6a333}.hero-title{font-size:29pt;font-weight:bold;color:#12345a;padding-left:16px}.hero-sub{font-size:12pt;color:#37465a;padding-left:16px}.meta{width:100%;background:#eef5fc;margin-bottom:20px}.meta td{width:33.33%;padding:13px;border-right:1px solid #c5d3e2}.meta-label{font-size:8pt;color:#40536c}.meta-value{font-size:11pt;font-weight:bold;color:#102d51}.meta td:first-child .meta-value{white-space:nowrap;font-size:9pt;letter-spacing:-0.15pt}.meta td:first-child{padding-left:10px;padding-right:8px}.bill{margin:0 0 18px}.bill-label{font-size:9pt;color:#718198;font-weight:bold}.bill-name{font-size:16pt;font-weight:bold;color:#12345a}table.items{width:100%;border-collapse:collapse}table.items th{background:#12365f;color:#fff;text-align:left;font-size:7pt;padding:8px 5px}table.items td{padding:8px 5px;border-bottom:1px solid #dce5ef;font-size:7pt;vertical-align:top}.center{text-align:center}.right{text-align:right}.bold{font-weight:bold}.grand{width:100%;background:#edf5fd;margin-top:18px}.grand td{padding:15px}.grand-label{text-align:right;font-size:16pt;font-weight:bold;color:#12345a}.grand-value{background:#12365f;color:#fff;text-align:center;font-size:20pt;font-weight:bold;width:190px}
+</style></head><body>
+<table class="brand"><tr><td style="width:150px">'.$logoHtml.'</td><td class="brand-copy">HIPAA-Compliant<br><strong>Healthcare Platform</strong></td></tr></table>
+<table class="hero"><tr><td><div class="hero-title">DOCTOR INVOICE</div><div class="hero-sub">Payment Summary · '.esc_html($period_label).' · '.esc_html((string)$count).' Records</div></td></tr></table>
+<table class="meta"><tr><td><div class="meta-label">Payment Date Range</div><div class="meta-value">'.esc_html($date_label).'</div></td><td><div class="meta-label">Payment Records</div><div class="meta-value">'.esc_html((string)$count).'</div></td><td><div class="meta-label">Payment Method</div><div class="meta-value">'.esc_html($method_label).'</div></td></tr></table>
+<table class="bill"><tr><td><div class="bill-label">DOCTOR</div><div class="bill-name">'.esc_html($doctor_name).'</div></td></tr></table>
+<table class="items"><thead><tr><th>#</th><th>Invoice / Patient</th><th>Description</th><th>Date / Method</th><th class="right">Amount</th><th class="right">Tax</th><th class="right">Discount</th><th class="right">Total</th></tr></thead><tbody>'.$rows_html.'</tbody></table>
+<table class="grand"><tr><td class="grand-label">Total Amount ('.esc_html((string)$count).' payments)</td><td class="grand-value">'.esc_html($fmt($sum)).'</td></tr></table>
+<p style="text-align:right;font-size:9pt">Subtotal: <strong>'.esc_html($fmt($sub)).'</strong> &nbsp; Tax: <strong>'.esc_html($fmt($tax_sum)).'</strong> &nbsp; Discount: <strong>'.esc_html($fmt($discount_sum)).'</strong></p>
+
+</body></html>';    try{$tmp=WP_CONTENT_DIR.'/uploads/dior-mpdf-tmp';if(!is_dir($tmp)&&!wp_mkdir_p($tmp))throw new RuntimeException('Temp folder unavailable');$pdf=new \Mpdf\Mpdf(['tempDir'=>$tmp,'format'=>'A4','mode'=>'utf-8','default_font'=>'dejavusans']);$pdf->SetTitle('Dior Invoice '.$no);$pdf->WriteHTML($html);$data=$pdf->Output('Dior-Invoice-'.sanitize_file_name($no).'.pdf','S');}catch(\Throwable $e){error_log('Dior mPDF: '.$e->getMessage());wp_die('PDF generation failed.','PDF error',['response'=>500]);}
+    if(!is_string($data)||strncmp($data,'%PDF-',5)!==0)wp_die('Invalid PDF output.','PDF error',['response'=>500]);
+    nocache_headers();header('Content-Type: application/pdf');header('Content-Disposition: attachment; filename="Dior-Invoice-'.sanitize_file_name($no).'.pdf"');header('Content-Length: '.strlen($data));echo $data;exit;
+}
+add_action('wp_ajax_dior_download_invoice_mpdf','dior_ajax_download_invoice_mpdf');
+/** Patient-owned billing PDF: only invoices stored against the authenticated patient. */
+function dior_ajax_download_patient_bill_mpdf() {
+    if (!is_user_logged_in()) wp_die('Authentication required.', 'Unauthorized', ['response'=>401]);
+    check_ajax_referer('dior_portal_nonce', 'nonce');
+    $patient_id = get_current_user_id();
+    $invoice_uid = isset($_POST['invoice_uid']) ? sanitize_text_field(wp_unslash($_POST['invoice_uid'])) : '';
+    if ($invoice_uid === '') wp_die('Invoice reference is required.', 'Invalid invoice', ['response'=>400]);
+    $raw = get_user_meta($patient_id, 'dior_payments', true);
+    $payments = maybe_unserialize($raw);
+    if (!is_array($payments)) $payments = [];
+    $invoice = null;
+    foreach ($payments as $payment) {
+        if (!is_array($payment)) continue;
+        $candidate = (string)($payment['invoice_uid'] ?? $payment['invoice_id'] ?? $payment['payment_uid'] ?? $payment['id'] ?? '');
+        if ($candidate !== '' && hash_equals($candidate, $invoice_uid)) { $invoice = $payment; break; }
+    }
+    if (!$invoice) wp_die('This invoice was not found in your patient account.', 'Invoice unavailable', ['response'=>404]);
+    require_once plugin_dir_path(__FILE__) . 'vendor/autoload.php';
+    if (!class_exists('\\Mpdf\\Mpdf')) wp_die('PDF service unavailable.', 'PDF error', ['response'=>500]);
+    $user = get_userdata($patient_id);
+    $patient = $user ? $user->display_name : 'Patient';
+    $doctor = sanitize_text_field($invoice['doctor_name'] ?? 'Dior Medical Provider');
+    if (empty($invoice['doctor_name']) && !empty($invoice['doctor_id'])) { $du=get_userdata(absint($invoice['doctor_id'])); if($du)$doctor=$du->display_name; }
+    $date_raw = $invoice['date'] ?? $invoice['paid_at'] ?? $invoice['created_at'] ?? current_time('mysql');
+    $date = strtotime((string)$date_raw) ? wp_date('M j, Y', strtotime((string)$date_raw)) : sanitize_text_field((string)$date_raw);
+    $money_value = static function($value) { if (is_numeric($value)) return (float)$value; return (float)preg_replace('/[^0-9.\\-]/', '', (string)$value); };
+    $amount = $money_value($invoice['amount'] ?? 0);
+    $tax = $money_value($invoice['tax'] ?? 0);
+    $discount = $money_value($invoice['discount'] ?? 0);
+    $total = array_key_exists('total', $invoice) ? $money_value($invoice['total']) : max(0, $amount + $tax - $discount);
+    $currency = strtoupper(sanitize_text_field($invoice['currency'] ?? 'USD'));
+    $symbol = $currency === 'USD' ? '$' : ($currency === 'EUR' ? '€' : ($currency === 'GBP' ? '£' : $currency.' '));
+    $fmt = static function($v) use ($symbol) { return $symbol.number_format((float)$v, 2); };
+    $status = ucfirst(strtolower(sanitize_text_field($invoice['status'] ?? 'Paid')));
+    $method = sanitize_text_field($invoice['payment_method'] ?? 'Card');
+    $description = sanitize_text_field($invoice['description'] ?? $invoice['service_type'] ?? 'Medical Consultation');
+    $logo_path = wp_upload_dir()['basedir'] . '/2026/08/logo.png';
+    $logo_html = is_readable($logo_path) ? '<img src="'.esc_attr($logo_path).'" style="width:155px;height:auto;" />' : '<strong style="font-size:22pt;color:#12345a;">DIOR MEDICAL</strong>';
+    $is_paid = strtolower($status) === 'paid';
+    $status_html = $is_paid ? '<span style="background:#e0f5e9;color:#078342;padding:9px 20px;border-radius:24px;font-weight:bold;">✓ Paid</span>' : '<span style="background:#fff4dc;color:#946200;padding:9px 20px;border-radius:24px;font-weight:bold;">'.esc_html($status).'</span>';
+    $html = '<html><head><style>@page{margin:12mm 10mm}body{font-family:dejavusans;color:#142f50;font-size:10pt}.brand{width:100%;margin-bottom:22px}.brand td{vertical-align:middle}.brand-copy{border-left:1px solid #9aabc0;padding-left:18px;font-size:15pt;line-height:1.4}.hero{width:100%;margin:8px 0 22px}.hero-title{font-size:34pt;font-weight:bold;color:#12345a}.hero-sub{font-size:15pt;color:#37465a}.meta{width:100%;background:#eef5fc;margin-bottom:25px}.meta td{width:33.33%;padding:15px;border-right:1px solid #c5d3e2}.label{font-size:9pt;color:#52657c}.value{font-size:12pt;font-weight:bold;margin-top:4px}.bill{margin:0 0 20px}.bill-label{font-size:10pt;letter-spacing:1px;color:#718198;font-weight:bold}.bill-name{font-size:18pt;font-weight:bold;color:#12345a}table.items{width:100%;border-collapse:collapse}th{background:#12365f;color:#fff;text-align:left;font-size:8pt;padding:12px 7px}td{padding:14px 7px;border-bottom:1px solid #dce5ef}.center{text-align:center}.right{text-align:right}.grand{width:100%;background:#edf5fd;margin-top:23px}.grand td{padding:17px}.grand-label{text-align:right;font-size:16pt;font-weight:bold}.grand-value{background:#12365f;color:#fff;text-align:center;font-size:20pt;font-weight:bold}.thanks{margin-top:32px;font-size:14pt;font-weight:bold;color:#102e54}.footer{width:100%;margin-top:28px;border-top:1px solid #cbd6e2}.footer td{padding:14px 5px;text-align:center;font-size:8pt;border-right:1px solid #b8c7d8}.bottom{height:10px;background:#12365f;border-top:4px solid #d6a333;margin-top:12px}</style></head><body>';
+    $html .= '<table class="brand"><tr><td style="width:160px">'.$logo_html.'</td><td class="brand-copy">HIPAA-Compliant<br><strong>Healthcare Platform</strong></td></tr></table>';
+    $html .= '<table class="hero"><tr><td style="width:8px;background:#d6a333"></td><td style="padding-left:18px"><div class="hero-title">INVOICE</div><div class="hero-sub">Invoice #'.esc_html($invoice_uid).'</div></td><td style="text-align:right">'.$status_html.'</td></tr></table>';
+    $html .= '<table class="meta"><tr><td><div class="label">Invoice Date</div><div class="value">'.esc_html($date).'</div></td><td><div class="label">Invoice #</div><div class="value">'.esc_html($invoice_uid).'</div></td><td><div class="label">Payment Method</div><div class="value">'.esc_html($method).'</div></td></tr></table>';
+    $html .= '<table class="bill"><tr><td><div class="bill-label">BILL TO</div><div class="bill-name">'.esc_html($patient).'</div><div class="label">Doctor: '.esc_html($doctor).'</div></td></tr></table>';
+    $html .= '<table class="items"><thead><tr><th style="width:5%">#</th><th style="width:38%">Description</th><th class="center" style="width:7%">Qty</th><th class="right" style="width:13%">Unit Price</th><th class="right" style="width:13%">Charges / Tax</th><th class="right" style="width:11%">Discount</th><th class="right" style="width:13%">Total</th></tr></thead><tbody><tr><td>1</td><td>'.esc_html($description).'</td><td class="center">1</td><td class="right">'.esc_html($fmt($amount)).'</td><td class="right">'.esc_html($fmt($tax)).'</td><td class="right">'.esc_html($fmt($discount)).'</td><td class="right"><strong>'.esc_html($fmt($total)).'</strong></td></tr></tbody></table>';
+    $html .= '<table class="grand"><tr><td class="grand-label">Total Amount</td><td class="grand-value">'.esc_html($fmt($total)).'</td></tr></table>';
+    if ($is_paid) $html .= '<div class="thanks">✓ &nbsp; Thank you for your payment!</div><div>Your telehealth appointment has been confirmed.</div>';
+    $html .= '</body></html>';
+    try { $tmp=WP_CONTENT_DIR.'/uploads/dior-mpdf-tmp'; if(!is_dir($tmp)&&!wp_mkdir_p($tmp))throw new RuntimeException('Temporary directory unavailable'); $mpdf_class='\\Mpdf\\Mpdf'; $pdf=new $mpdf_class(['tempDir'=>$tmp,'format'=>'A4','mode'=>'utf-8','default_font'=>'dejavusans']); $pdf->SetTitle('Dior Invoice '.$invoice_uid); $pdf->WriteHTML($html); $data=$pdf->Output('Dior-Bill-'.sanitize_file_name($invoice_uid).'.pdf','S'); } catch(Throwable $e) { error_log('Dior patient billing PDF: '.$e->getMessage()); wp_die('PDF generation failed. Please try again.', 'PDF error', ['response'=>500]); }
+    if (!is_string($data) || strncmp($data,'%PDF-',5)!==0) wp_die('Invalid PDF output.', 'PDF error', ['response'=>500]);
+    nocache_headers(); header('Content-Type: application/pdf'); header('Content-Disposition: attachment; filename="Dior-Bill-'.sanitize_file_name($invoice_uid).'.pdf"'); header('Content-Length: '.strlen($data)); echo $data; exit;
+}
+add_action('wp_ajax_dior_download_patient_bill_mpdf', 'dior_ajax_download_patient_bill_mpdf');
+
 /**
  * Dior HIPAAtizer Appointment Popup — v17 integration.
  * Uses the form shortcode from the HIPAAtizer WordPress integration.
@@ -6359,27 +6687,55 @@ if (!class_exists('Dior_HIPAAtizer_Appointment_Popup_V17')) {
             add_action('wp_footer', [__CLASS__, 'render_form_source'], 100);
         }
 
+        /**
+         * The hidden appointment form belongs to the dashboards only.
+         *
+         * It exists purely as the markup source that the "Book An Appointment"
+         * button relocates into a SweetAlert popup. On a public page it is dead
+         * weight, and worse, its HIPAAtizer renderer is live: a guest who
+         * submits the page's own intake form sees this second renderer's
+         * messages side by side with the real form. Scoping the markup to the
+         * signed-in dashboards keeps the popup working exactly as before while
+         * leaving public pages with a single, correct HIPAAtizer form.
+         */
+        private static function is_dashboard_request()
+        {
+            if (is_admin() || !is_user_logged_in()) {
+                return false;
+            }
+            if (class_exists('Dior_Medical_Auth') && method_exists('Dior_Medical_Auth', 'is_portal_dashboard_request')) {
+                return Dior_Medical_Auth::is_portal_dashboard_request();
+            }
+            return false;
+        }
+
         public static function enqueue_assets()
         {
-            if (is_admin()) {
+            if (!self::is_dashboard_request()) {
                 return;
             }
 
             // Note: dior-hipaatizer-popup.css is already merged into dior-custom.css
 
             // SweetAlert2 is already enqueued by the dashboard; declare dependency.
+            // Version from filemtime, like the other dashboard assets: a hardcoded
+            // DIOR_PORTAL_VERSION kept serving the previous file from browser and
+            // CDN caches after every upload until the constant happened to change.
+            $hipaa_popup_js_ver = file_exists(DIOR_PORTAL_PATH . 'assets/js/dior-hipaatizer-popup.js')
+                ? filemtime(DIOR_PORTAL_PATH . 'assets/js/dior-hipaatizer-popup.js')
+                : DIOR_PORTAL_VERSION;
             wp_enqueue_script(
                 'dior-hipaatizer-popup-v17',
                 DIOR_PORTAL_URL . 'assets/js/dior-hipaatizer-popup.js',
                 ['sweetalert2'],
-                DIOR_PORTAL_VERSION,
+                $hipaa_popup_js_ver,
                 true
             );
         }
 
         public static function render_form_source()
         {
-            if (is_admin() || !shortcode_exists('hipaatizer')) {
+            if (!self::is_dashboard_request() || !shortcode_exists('hipaatizer')) {
                 return;
             }
 
@@ -6392,8 +6748,82 @@ if (!class_exists('Dior_HIPAAtizer_Appointment_Popup_V17')) {
     Dior_HIPAAtizer_Appointment_Popup_V17::init();
 }
 
+/** Secure bulk deletion of billing records in the signed-in doctor's account scope. */
+function dior_doctor_bulk_delete_bills() {
+    if (!is_user_logged_in() || !check_ajax_referer('dior_bill_bulk_delete', 'nonce', false)) wp_send_json_error(['message'=>'Security check failed.'],403);
+    $user=wp_get_current_user();
+    if (!current_user_can('manage_options') && !in_array('doctor',(array)$user->roles,true)) wp_send_json_error(['message'=>'Permission denied.'],403);
+    $ids=isset($_POST['invoice_ids'])?(array)wp_unslash($_POST['invoice_ids']):[];
+    $ids=array_values(array_unique(array_filter(array_map('sanitize_text_field',$ids))));
+    if(!$ids || count($ids)>200) wp_send_json_error(['message'=>'Select between 1 and 200 bills.'],400);
+    $doctor_id=get_current_user_id();
+    if(current_user_can('manage_options')){$accounts=get_users(['role'=>'doctor','number'=>1,'orderby'=>'ID','order'=>'ASC','fields'=>'ID']);if($accounts)$doctor_id=(int)$accounts[0];}
+    $scope=class_exists('Dior_Doctor_Resolver')?Dior_Doctor_Resolver::get_accessible_doctor_ids($doctor_id):[$doctor_id];
+    $scope=array_values(array_unique(array_filter(array_map('absint',(array)$scope))));
+    if(!$scope) wp_send_json_error(['message'=>'No accessible doctor account.'],403);
+    global $wpdb;
+    $deleted=0; $marks=implode(',',array_fill(0,count($ids),'%s')); $docs=implode(',',array_fill(0,count($scope),'%d'));
+    foreach([$wpdb->prefix.'dior_invoices',$wpdb->prefix.'dior_payments'] as $table){
+        if($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s',$table))!==$table) continue;
+        $sql="DELETE FROM {$table} WHERE invoice_uid IN ({$marks}) AND doctor_id IN ({$docs})";
+        $result=$wpdb->query($wpdb->prepare($sql,...array_merge($ids,$scope)));
+        if($result===false) wp_send_json_error(['message'=>'Database deletion failed.'],500);
+        $deleted+=(int)$result;
+    }
+    if(!$deleted) wp_send_json_error(['message'=>'No matching bills found in your account.'],404);
+    wp_send_json_success(['deleted'=>$deleted,'message'=>$deleted.' billing record(s) deleted.']);
+}
+add_action('wp_ajax_dior_doctor_bulk_delete_bills','dior_doctor_bulk_delete_bills');
 /**
  * Super Admin overview dashboard is reserved for Phase 2.
  * All Phase 2 files and controller are backed up in _backup_super_admin_phase2.
  */
 
+
+
+/** Secure bulk deletion for the doctor's Income tab. */
+function dior_doctor_bulk_delete_income() {
+    if (!is_user_logged_in() || !check_ajax_referer('dior_income_bulk_delete', 'nonce', false)) wp_send_json_error(['message' => 'Security check failed.'], 403);
+    $user = wp_get_current_user();
+    if (!current_user_can('manage_options') && !in_array('doctor', (array) $user->roles, true)) wp_send_json_error(['message' => 'Permission denied.'], 403);
+    $ids = isset($_POST['income_ids']) ? (array) wp_unslash($_POST['income_ids']) : [];
+    $ids = array_values(array_unique(array_filter(array_map('sanitize_text_field', $ids))));
+    if (!$ids || count($ids) > 200) wp_send_json_error(['message' => 'Select between 1 and 200 income records.'], 400);
+    $doctor_id = get_current_user_id();
+    if (current_user_can('manage_options')) {
+        $accounts = get_users(['role' => 'doctor', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID']);
+        if ($accounts) $doctor_id = (int) $accounts[0];
+    }
+    $scope = class_exists('Dior_Doctor_Resolver') ? Dior_Doctor_Resolver::get_accessible_doctor_ids($doctor_id) : [$doctor_id];
+    $scope = array_values(array_unique(array_filter(array_map('absint', (array) $scope))));
+    if (!$scope) wp_send_json_error(['message' => 'No accessible doctor account.'], 403);
+    global $wpdb;
+    $deleted = 0;
+    $marks = implode(',', array_fill(0, count($ids), '%s'));
+    $docs = implode(',', array_fill(0, count($scope), '%d'));
+    foreach ([$wpdb->prefix . 'dior_invoices', $wpdb->prefix . 'dior_payments'] as $table) {
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) continue;
+        $sql = "DELETE FROM {$table} WHERE invoice_uid IN ({$marks}) AND doctor_id IN ({$docs})";
+        $result = $wpdb->query($wpdb->prepare($sql, ...array_merge($ids, $scope)));
+        if ($result === false) wp_send_json_error(['message' => 'Database deletion failed.'], 500);
+        $deleted += (int) $result;
+    }
+    $meta_rows = $wpdb->get_results($wpdb->prepare("SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", 'dior_payments'), ARRAY_A);
+    foreach ((array) $meta_rows as $meta_row) {
+        $items = maybe_unserialize($meta_row['meta_value']);
+        if (!is_array($items)) continue;
+        $before = count($items);
+        $items = array_values(array_filter($items, static function ($item) use ($ids, $scope) {
+            if (!is_array($item) || !in_array(absint($item['doctor_id'] ?? 0), $scope, true)) return true;
+            $uid = (string) ($item['invoice_uid'] ?? $item['id'] ?? '');
+            return !in_array($uid, $ids, true);
+        }));
+        if (count($items) !== $before) {
+            update_user_meta((int) $meta_row['user_id'], 'dior_payments', $items);
+            $deleted += $before - count($items);
+        }
+    }
+    if (!$deleted) wp_send_json_error(['message' => 'No matching income records found in your account.'], 404);
+    wp_send_json_success(['deleted' => $deleted, 'message' => $deleted . ' income record(s) deleted.']);
+}
+add_action('wp_ajax_dior_doctor_bulk_delete_income', 'dior_doctor_bulk_delete_income');

@@ -45,15 +45,11 @@
     if ($feedback_doctor_name !== '')
         $feedback_doctor_name = 'Dr. ' . $feedback_doctor_name;
     ?>
-    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0 24px;">
+    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">Feedback &amp; Support</h4>
         </div>
-        <ul class="va-breadcrumb-list">
-            <li><a href="#"><i class="fas fa-house"></i></a></li>
-            <li><span>/</span></li>
-            <li class="active"><span>Feedback &amp; Support</span></li>
-        </ul>
+
     </div>
 
     <div class="master-table-wrapper">
@@ -138,7 +134,7 @@
                                             class="cell-text"><?php echo esc_html($feedback['subject'] ?? 'Patient Feedback'); ?></span>
                                     </td>
                                     <td><span class="cell-text"><?php echo esc_html($feedback_doctor_name); ?></span></td>
-                                    <td><span class="cell-text"><i class="fas fa-star" style="color:#F59E0B;"></i>
+                                    <td><span class="cell-text"><i class="fas fa-star" style="color:#D97706;"></i>
                                             <?php echo $feedback_rating; ?>/5</span></td>
                                     <td><span class="cell-text"><?php echo esc_html($feedback['message'] ?? ''); ?></span>
                                     </td>

@@ -1367,7 +1367,9 @@ class ActionHooks{
     public static function ajax_clinic_doctors() {
         $nonce = isset( $_POST['_ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_ajax_nonce'] ) ) : '';
         if ( ! wp_verify_nonce( $nonce, wpddb()->nonceText ) ) {
-            wp_send_json_error( [ 'message' => __( 'Nonce verification failed.', 'doc-booker-pro' ) ], 403 );
+            // wpddb_bad_nonce: the script gets a fresh nonce and asks again (a page
+            // cache keeps serving the page's nonce after it runs out).
+            wp_send_json_error( [ 'code' => 'wpddb_bad_nonce', 'message' => __( 'Nonce verification failed.', 'doc-booker-pro' ) ], 403 );
         }
 
         $clinic_id = isset( $_POST['clinic_id'] ) ? absint( $_POST['clinic_id'] ) : 0;
@@ -1437,6 +1439,53 @@ class ActionHooks{
         <?php
         }
     }
+    /**
+     * What to store for a payment key the settings screen sent back. Its
+     * masked copy (anything with • in it, see WpddbOptions::mask_key()) or
+     * nothing sent keeps the saved key; '' removes it; anything else is the
+     * new key.
+     *
+     * @param mixed  $posted
+     * @param string $saved
+     * @return string
+     */
+    private static function posted_key($posted, $saved) {
+        if (null === $posted) {
+            return (string) $saved;
+        }
+        $posted = trim(sanitize_text_field(wp_unslash((string) $posted)));
+        return false !== strpos($posted, "\u{2022}") ? (string) $saved : $posted;
+    }
+
+    /**
+     * SMS headers sent back with secret values masked: each masked value is
+     * put back from the saved headers (same header name, any letter case).
+     * A masked value with nothing saved behind it is dropped.
+     *
+     * @param array  $headers  Header name => value, as posted.
+     * @param string $previous The saved headers JSON.
+     * @return array
+     */
+    private static function restore_masked_headers(array $headers, $previous) {
+        $saved = json_decode((string) $previous, true);
+        $by    = [];
+        foreach (is_array($saved) ? $saved : [] as $name => $value) {
+            $by[strtolower(trim((string) $name))] = $value;
+        }
+        foreach ($headers as $name => $value) {
+            if (!is_string($value) || false === strpos($value, "\u{2022}")) {
+                continue;
+            }
+            $key = strtolower(trim((string) $name));
+            if (array_key_exists($key, $by)) {
+                $headers[$name] = $by[$key];
+            } else {
+                unset($headers[$name]);
+            }
+        }
+        return $headers;
+    }
+
     public static function save_wpddb_settings_pro($settings){
         if (empty($settings['wpddb_global_settings'])) {
             return;
@@ -1452,16 +1501,16 @@ class ActionHooks{
             'payment_gateway'              => sanitize_text_field($incoming['payment_gateway'] ?? 'stripe'),
 
             'stripe_mode'                  => sanitize_text_field($incoming['stripe_mode'] ?? 'test'),
-            'stripe_test_publishable_key'  => sanitize_text_field($incoming['stripe_test_publishable_key'] ?? ''),
-            'stripe_live_publishable_key'  => sanitize_text_field($incoming['stripe_live_publishable_key'] ?? ''),
-            'stripe_test_secret_key'       => sanitize_text_field($incoming['stripe_test_secret_key'] ?? ''),
-            'stripe_live_secret_key'       => sanitize_text_field($incoming['stripe_live_secret_key'] ?? ''),
+            'stripe_test_publishable_key'  => self::posted_key($incoming['stripe_test_publishable_key'] ?? null, $previous['stripe_test_publishable_key'] ?? ''),
+            'stripe_live_publishable_key'  => self::posted_key($incoming['stripe_live_publishable_key'] ?? null, $previous['stripe_live_publishable_key'] ?? ''),
+            'stripe_test_secret_key'       => self::posted_key($incoming['stripe_test_secret_key'] ?? null, $previous['stripe_test_secret_key'] ?? ''),
+            'stripe_live_secret_key'       => self::posted_key($incoming['stripe_live_secret_key'] ?? null, $previous['stripe_live_secret_key'] ?? ''),
 
             'razorpay_mode'                => sanitize_text_field($incoming['razorpay_mode'] ?? 'test'),
-            'razorpay_test_key_id'         => sanitize_text_field($incoming['razorpay_test_key_id'] ?? ''),
-            'razorpay_test_secret_key'     => sanitize_text_field($incoming['razorpay_test_secret_key'] ?? ''),
-            'razorpay_live_key_id'         => sanitize_text_field($incoming['razorpay_live_key_id'] ?? ''),
-            'razorpay_live_secret_key'     => sanitize_text_field($incoming['razorpay_live_secret_key'] ?? ''),
+            'razorpay_test_key_id'         => self::posted_key($incoming['razorpay_test_key_id'] ?? null, $previous['razorpay_test_key_id'] ?? ''),
+            'razorpay_test_secret_key'     => self::posted_key($incoming['razorpay_test_secret_key'] ?? null, $previous['razorpay_test_secret_key'] ?? ''),
+            'razorpay_live_key_id'         => self::posted_key($incoming['razorpay_live_key_id'] ?? null, $previous['razorpay_live_key_id'] ?? ''),
+            'razorpay_live_secret_key'     => self::posted_key($incoming['razorpay_live_secret_key'] ?? null, $previous['razorpay_live_secret_key'] ?? ''),
 
             'currency'                     => sanitize_text_field($incoming['currency'] ?? 'USD'),
             'currency_position'            => sanitize_text_field($incoming['currency_position'] ?? 'left'),
@@ -1524,6 +1573,7 @@ class ActionHooks{
                 if (!is_array($decoded)) {
                     $headers_json = $previous['headers_json'] ?? '{"Content-Type":"application/json"}';
                 } else {
+                    $decoded      = self::restore_masked_headers($decoded, (string) ($previous['headers_json'] ?? ''));
                     $headers_json = wp_json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
                 }
             } else {

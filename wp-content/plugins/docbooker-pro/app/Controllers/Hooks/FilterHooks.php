@@ -24,6 +24,9 @@ class FilterHooks{
         add_filter('wpddb_settings_dynamic_css',[$this,'generate_settings_dynamic_css']);
 
         add_filter('wpddb_get_all_settings_options', [__CLASS__, 'added_pro_settings_options']);
+        // The settings screen may get payment keys and SMS header secrets masked:
+        // the save below (ActionHooks) keeps a key whose masked copy comes back.
+        add_filter('wpddb_masked_keys', '__return_true');
 
         add_filter('wpddb_' . wpddb()->post_type_doctor . 'shortcode_query',[__CLASS__,'pro_generate_shortcode_query'],10,2);
         add_filter('wpddb_' . wpddb()->post_type_clinic . 'shortcode_query',[__CLASS__,'pro_generate_shortcode_query'],10,2);

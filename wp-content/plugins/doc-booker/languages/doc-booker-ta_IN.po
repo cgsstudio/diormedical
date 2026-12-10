@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.1.1\n"
+"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doc-booker\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-08T12:10:01+00:00\n"
+"POT-Creation-Date: 2026-11-08T05:43:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: doc-booker\n"
@@ -41,23 +41,23 @@ msgstr "Wp Dreamers"
 msgid "https://wpdreamers.com/"
 msgstr "https://wpdreamers.com/"
 
-#: app/Controllers/Abstracts/Discount/Discount.php:186
+#: app/Controllers/Abstracts/Discount/Discount.php:187
 msgid "See Pro features"
 msgstr "Pro அம்சங்களைப் பார்"
 
-#: app/Controllers/Abstracts/Discount/Discount.php:187
-#: src/js/admin/app/ui.jsx:221
+#: app/Controllers/Abstracts/Discount/Discount.php:188
+#: src/js/admin/app/ui.jsx:220
 #: src/js/public/components/Booking/ErrorAlert.jsx:10
 msgid "Dismiss"
 msgstr "மூடு"
 
-#: app/Controllers/Admin/Api/AppApi.php:174
+#: app/Controllers/Admin/Api/AppApi.php:175
 #: app/Controllers/AjaxControllers.php:205
 msgid "Booking not found."
 msgstr "முன்பதிவு கிடைக்கவில்லை."
 
-#: app/Controllers/Admin/Api/AppApi.php:212
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: app/Controllers/Admin/Api/AppApi.php:213
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/app/dashboard/DashboardPage.jsx:239
 #: src/js/admin/app/dashboard/DashboardPage.jsx:250
 #: src/js/admin/components/AddBooking.jsx:15
@@ -65,46 +65,46 @@ msgstr "முன்பதிவு கிடைக்கவில்லை."
 msgid "Booked"
 msgstr "முன்பதிவானது"
 
-#: app/Controllers/Admin/Api/AppApi.php:213
+#: app/Controllers/Admin/Api/AppApi.php:214
 msgid "added by staff"
 msgstr "பணியாளர் சேர்த்தது"
 
-#: app/Controllers/Admin/Api/AppApi.php:213
+#: app/Controllers/Admin/Api/AppApi.php:214
 msgid "by the patient online"
 msgstr "நோயாளி ஆன்லைனில் செய்தது"
 
-#: app/Controllers/Admin/Api/AppApi.php:218
+#: app/Controllers/Admin/Api/AppApi.php:219
 msgid "Confirmation email sent"
 msgstr "உறுதிப்படுத்தல் மின்னஞ்சல் அனுப்பப்பட்டது"
 
 #. translators: %s: email address
-#: app/Controllers/Admin/Api/AppApi.php:220
+#: app/Controllers/Admin/Api/AppApi.php:221
 #, php-format
 msgid "to %s"
 msgstr "%s வரை"
 
 #. translators: %s: amount
-#: app/Controllers/Admin/Api/AppApi.php:229
+#: app/Controllers/Admin/Api/AppApi.php:230
 #, php-format
 msgid "Paid online · %s"
 msgstr "ஆன்லைனில் செலுத்தப்பட்டது · %s"
 
-#: app/Controllers/Admin/Api/AppApi.php:233
+#: app/Controllers/Admin/Api/AppApi.php:234
 msgid "Online payment failed"
 msgstr "ஆன்லைன் கட்டணம் தோல்வியடைந்தது"
 
-#: app/Controllers/Admin/Api/AppApi.php:237
+#: app/Controllers/Admin/Api/AppApi.php:238
 msgid "Reminder email sent"
 msgstr "நினைவூட்டல் மின்னஞ்சல் அனுப்பப்பட்டது"
 
-#: app/Controllers/Admin/Api/AppApi.php:237
+#: app/Controllers/Admin/Api/AppApi.php:238
 msgid "About a day before"
 msgstr "சுமார் ஒரு நாள் முன்பு"
 
-#: app/Controllers/Admin/Api/AppApi.php:240
+#: app/Controllers/Admin/Api/AppApi.php:241
 #: src/js/admin/app/bookings/badges.jsx:7
-#: src/js/admin/app/bookings/BookingsPage.jsx:156
-#: src/js/admin/app/bookings/BookingsPage.jsx:212
+#: src/js/admin/app/bookings/BookingsPage.jsx:157
+#: src/js/admin/app/bookings/BookingsPage.jsx:211
 #: src/js/admin/app/dashboard/DashboardPage.jsx:241
 #: src/js/admin/app/dashboard/DashboardPage.jsx:250
 #: src/js/admin/utils/data.js:72
@@ -112,62 +112,82 @@ msgstr "சுமார் ஒரு நாள் முன்பு"
 msgid "Cancelled"
 msgstr "ரத்துசெய்யப்பட்டது"
 
-#: app/Controllers/Admin/Api/AppApi.php:242
+#: app/Controllers/Admin/Api/AppApi.php:243
 #: src/js/admin/app/bookings/badges.jsx:15
 #: src/js/admin/utils/data.js:84
 msgid "Refunded"
 msgstr "பணம் திருப்பித் தரப்பட்டது"
 
-#: app/Controllers/Admin/Api/AppApi.php:245
+#: app/Controllers/Admin/Api/AppApi.php:246
 msgid "Appointment time passed"
 msgstr "சந்திப்பு நேரம் கடந்துவிட்டது"
 
 #. translators: %s: time since booking, e.g. "12 mins"
-#: app/Controllers/Admin/Api/AppApi.php:283
+#: app/Controllers/Admin/Api/AppApi.php:284
 #, php-format
 msgid "%s ago"
 msgstr "%s முன்பு"
 
-#: app/Controllers/Admin/Api/RestApi.php:352
-#: app/Controllers/Admin/Api/RestApi.php:382
+#: app/Controllers/Admin/Api/RestApi.php:372
+#: app/Controllers/Admin/Api/RestApi.php:402
 msgid "You are not allowed to access this endpoint."
 msgstr "இந்த endpoint-ஐ அணுக உங்களுக்கு அனுமதி இல்லை."
 
-#: app/Controllers/Admin/Api/RestApi.php:483
+#: app/Controllers/Admin/Api/RestApi.php:516
 msgid "Please choose a date for the appointment."
 msgstr "சந்திப்புக்கான தேதியைத் தேர்ந்தெடுக்கவும்."
 
-#: app/Controllers/Admin/Api/RestApi.php:496
+#: app/Controllers/Admin/Api/RestApi.php:523
+msgid "This clinic is not taking bookings."
+msgstr "இந்தக் கிளினிக் முன்பதிவுகளை ஏற்கவில்லை."
+
+#: app/Controllers/Admin/Api/RestApi.php:535
 #: src/js/public/components/booking-ui.js:70
 #: src/js/public/components/Booking/patientError.js:11
 msgid "Please enter your full name."
 msgstr "உங்கள் முழுப் பெயரை உள்ளிடவும்."
 
-#: app/Controllers/Admin/Api/RestApi.php:499
+#: app/Controllers/Admin/Api/RestApi.php:538
 #: src/js/public/components/booking-ui.js:73
 #: src/js/public/components/Booking/patientError.js:14
 msgid "Please enter your phone number."
 msgstr "உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்."
 
-#: app/Controllers/Admin/Api/RestApi.php:504
+#: app/Controllers/Admin/Api/RestApi.php:543
 #: src/js/public/components/booking-ui.js:79
 #: src/js/public/components/Booking/patientError.js:20
 msgid "Please enter a valid email address."
 msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
 
-#: app/Controllers/Admin/Api/RestApi.php:532
+#: app/Controllers/Admin/Api/RestApi.php:571
 msgid "This time is too soon to book online. Please choose a later time."
 msgstr "இந்த நேரம் ஆன்லைனில் முன்பதிவு செய்ய மிக அருகில் உள்ளது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்."
 
-#: app/Controllers/Admin/Api/RestApi.php:625
+#. translators: %d: how many days ahead patients may book
+#: app/Controllers/Admin/Api/RestApi.php:581
+#, php-format
+msgid "Bookings can only be made up to %d day in advance."
+msgid_plural "Bookings can only be made up to %d days in advance."
+msgstr[0] "அதிகபட்சம் %d நாள் முன்பே முன்பதிவு செய்யலாம்."
+msgstr[1] "அதிகபட்சம் %d நாட்கள் முன்பே முன்பதிவு செய்யலாம்."
+
+#: app/Controllers/Admin/Api/RestApi.php:668
 msgid "This time slot is being booked right now. Please try again."
 msgstr "இந்த நேரம் இப்போது முன்பதிவு செய்யப்படுகிறது. மீண்டும் முயலவும்."
+
+#. translators: %d: how many days ahead patients may book
+#: app/Controllers/Admin/Api/RestApi.php:864
+#, php-format
+msgid "This date is too far ahead. Bookings open %d day in advance."
+msgid_plural "This date is too far ahead. Bookings open %d days in advance."
+msgstr[0] "இந்தத் தேதி மிகவும் தொலைவில் உள்ளது. முன்பதிவு %d நாள் முன்பே திறக்கும்."
+msgstr[1] "இந்தத் தேதி மிகவும் தொலைவில் உள்ளது. முன்பதிவு %d நாட்கள் முன்பே திறக்கும்."
 
 #: app/Controllers/Admin/AppPage.php:54
 #: src/js/admin/app/App.jsx:51
 #: src/js/admin/app/dashboard/DashboardPage.jsx:175
-#: src/js/admin/app/Shell.jsx:116
-#: src/js/admin/app/Shell.jsx:153
+#: src/js/admin/app/Shell.jsx:118
+#: src/js/admin/app/Shell.jsx:155
 msgid "Dashboard"
 msgstr "டாஷ்போர்டு"
 
@@ -176,9 +196,9 @@ msgstr "டாஷ்போர்டு"
 #: app/Controllers/Admin/SubMenu.php:20
 #: app/Controllers/Admin/SubMenu.php:21
 #: src/js/admin/app/App.jsx:51
-#: src/js/admin/app/Shell.jsx:115
-#: src/js/admin/app/Shell.jsx:143
-#: src/js/admin/app/Shell.jsx:165
+#: src/js/admin/app/Shell.jsx:117
+#: src/js/admin/app/Shell.jsx:145
+#: src/js/admin/app/Shell.jsx:167
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
@@ -188,19 +208,20 @@ msgstr "அமைப்புகள்"
 msgid "Booking Management"
 msgstr "முன்பதிவு மேலாண்மை"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:59
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:60
 msgid "Activate DocBooker Pro"
 msgstr "DocBooker Pro-வை இயக்கு"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:62
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:63
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:43
 msgid "Open Plugins"
 msgstr "செருகுநிரல்களைத் திற"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:67
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:68
 msgid "DocBooker Pro is inactive"
 msgstr "DocBooker Pro செயலில் இல்லை"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:68
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:69
 msgid "One or more published pages use DocBooker Pro blocks (e.g. the Booking Form). While Pro is inactive those blocks render as nothing, so booking and payment will not appear on the front end."
 msgstr "வெளியிடப்பட்ட ஒன்று அல்லது அதற்கு மேற்பட்ட பக்கங்கள் DocBooker Pro பிளாக்குகளைப் பயன்படுத்துகின்றன (எ.கா. முன்பதிவுப் படிவம்). Pro செயலில் இல்லாதபோது அந்தப் பிளாக்குகள் எதையும் காட்டாது, எனவே முன்பதிவும் கட்டணமும் இணையதளத்தில் தோன்றாது."
 
@@ -211,6 +232,16 @@ msgstr "DocBooker Pro மூலம் இன்னும் அதிகம் �
 #: app/Controllers/Admin/Notice/ProNotice.php:18
 msgid "Take payments online with Stripe or Razorpay, give your front desk and clinic managers their own dashboards, print bills, share lab reports with patients and start from ready-made clinic website designs."
 msgstr "Stripe அல்லது Razorpay மூலம் ஆன்லைனில் கட்டணம் பெறுங்கள், வரவேற்புக்கும் கிளினிக் மேலாளர்களுக்கும் தனி டாஷ்போர்டுகள் கொடுங்கள், பில்களை அச்சிடுங்கள், ஆய்வக அறிக்கைகளை நோயாளிகளுடன் பகிருங்கள், தயாரான கிளினிக் இணையதள வடிவமைப்புகளிலிருந்து தொடங்குங்கள்."
+
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:33
+msgid "DocBooker Pro needs an update"
+msgstr "DocBooker Pro-ஐப் புதுப்பிக்க வேண்டும்"
+
+#. translators: 1: lowest DocBooker Pro version that works, 2: the installed DocBooker Pro version
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:37
+#, php-format
+msgid "This version of DocBooker works with DocBooker Pro %1$s or later, and you have %2$s. Pro features are switched off until you update it: go to Plugins and click \"Update now\" under DocBooker Pro."
+msgstr "DocBooker-இன் இந்தப் பதிப்பு DocBooker Pro %1$s அல்லது அதற்குப் பிந்தைய பதிப்புடன் இயங்கும், உங்களிடம் %2$s உள்ளது. புதுப்பிக்கும் வரை Pro அம்சங்கள் அணைக்கப்பட்டிருக்கும்: செருகுநிரல்கள் பகுதிக்குச் சென்று DocBooker Pro-இன் கீழ் \"இப்போது புதுப்பி\" என்பதைக் கிளிக் செய்யுங்கள்."
 
 #: app/Controllers/Admin/Notice/ReviewNotice.php:117
 msgid "Is DocBooker helping your clinic?"
@@ -244,14 +275,14 @@ msgstr "டெமோ"
 msgid "Documentation"
 msgstr "ஆவணங்கள்"
 
-#: app/Controllers/Admin/PluginRow.php:42
+#: app/Controllers/Admin/PluginRow.php:43
 #: src/js/admin/app/settings/GetProPage.jsx:21
-#: src/js/admin/app/Shell.jsx:115
+#: src/js/admin/app/Shell.jsx:117
 #: src/js/admin/components/settings-page/MainHeader.jsx:78
 msgid "Get Pro"
 msgstr "Pro பெறுக"
 
-#: app/Controllers/Admin/PluginRow.php:65
+#: app/Controllers/Admin/PluginRow.php:66
 msgid "Support"
 msgstr "உதவி"
 
@@ -326,7 +357,7 @@ msgstr "ஏற்றுகிறது…"
 
 #: app/Controllers/Admin/PostMeta.php:150
 #: app/Controllers/Admin/Setup/SetupWizard.php:274
-#: src/js/admin/app/settings/sections.js:285
+#: src/js/admin/app/settings/sections.js:297
 msgid "Online Payments"
 msgstr "ஆன்லைன் கட்டணங்கள்"
 
@@ -392,7 +423,7 @@ msgstr "மேம்பட்ட வடிகட்டல், பிராண்
 
 #: app/Controllers/Admin/PostMeta.php:182
 #: src/js/admin/app/settings/GetProPage.jsx:23
-#: src/js/admin/app/Shell.jsx:222
+#: src/js/admin/app/Shell.jsx:224
 #: src/js/admin/components/settings-page/ProFeatures.jsx:81
 msgid "DOCBOOKER PRO"
 msgstr "DOCBOOKER PRO"
@@ -404,7 +435,7 @@ msgstr "DocBooker-ஐ முழுமையான மருத்துவமன
 
 #: app/Controllers/Admin/PostMeta.php:195
 #: app/Controllers/Admin/TemplatesPage.php:115
-#: src/js/admin/app/Shell.jsx:175
+#: src/js/admin/app/Shell.jsx:177
 msgid "Upgrade to Pro"
 msgstr "Pro-க்கு மேம்படுத்து"
 
@@ -413,20 +444,16 @@ msgid "30-day money-back guarantee · terms & conditions apply"
 msgstr "30 நாள் பணம் திரும்ப உத்தரவாதம் · விதிமுறைகள் & நிபந்தனைகள் பொருந்தும்"
 
 #: app/Controllers/Admin/RegisterPostType.php:69
-msgctxt "Taxonomy General Name"
-msgid "Doctor Department"
-msgstr "மருத்துவர் துறை"
+#: app/Controllers/Admin/RegisterPostType.php:71
+#: src/js/admin/app/Shell.jsx:159
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
+msgid "Departments"
+msgstr "துறைகள்"
 
 #: app/Controllers/Admin/RegisterPostType.php:70
 msgctxt "Taxonomy Singular Name"
 msgid "Department"
 msgstr "துறை"
-
-#: app/Controllers/Admin/RegisterPostType.php:71
-#: src/js/admin/app/Shell.jsx:157
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
-msgid "Departments"
-msgstr "துறைகள்"
 
 #: app/Controllers/Admin/RegisterPostType.php:72
 msgid "All Departments"
@@ -529,18 +556,18 @@ msgstr "குப்பையில் மருத்துவர் இல்�
 
 #: app/Controllers/Admin/RegisterPostType.php:152
 #: templates/booking/manage.php:118
-#: src/js/admin/app/bookings/AddBooking.jsx:102
+#: src/js/admin/app/bookings/AddBooking.jsx:103
 #: src/js/admin/app/bookings/BookingDrawer.jsx:92
-#: src/js/admin/app/bookings/BookingsPage.jsx:235
-#: src/js/admin/app/bookings/BookingsPage.jsx:268
-#: src/js/admin/app/bookings/BookingsPage.jsx:294
+#: src/js/admin/app/bookings/BookingsPage.jsx:232
+#: src/js/admin/app/bookings/BookingsPage.jsx:260
+#: src/js/admin/app/bookings/BookingsPage.jsx:286
 #: src/js/admin/app/dashboard/DashboardPage.jsx:188
 #: src/js/admin/components/AddBooking.jsx:145
 #: src/js/admin/components/AddBooking.jsx:153
 #: src/js/admin/components/BookingFilters.jsx:188
 #: src/js/admin/components/BookingFilters.jsx:328
-#: src/js/admin/meta/DoctorScreen.jsx:218
-#: src/js/admin/meta/DoctorScreen.jsx:229
+#: src/js/admin/meta/DoctorScreen.jsx:215
+#: src/js/admin/meta/DoctorScreen.jsx:226
 #: src/js/public/components/ProgressBar.jsx:8
 msgid "Doctor"
 msgstr "மருத்துவர்"
@@ -553,162 +580,162 @@ msgstr "மருத்துவரைப் புதுப்பி"
 msgid "DocBooker"
 msgstr "DocBooker"
 
-#: app/Controllers/Admin/RegisterPostType.php:187
-#: app/Controllers/Admin/RegisterPostType.php:203
-#: app/Controllers/Admin/RegisterPostType.php:206
+#: app/Controllers/Admin/RegisterPostType.php:189
+#: app/Controllers/Admin/RegisterPostType.php:205
 #: app/Controllers/Admin/RegisterPostType.php:208
+#: app/Controllers/Admin/RegisterPostType.php:210
 #: app/Controllers/Installation.php:77
 #: templates/booking/manage.php:124
 #: src/js/admin/app/bookings/BookingDrawer.jsx:93
-#: src/js/admin/app/bookings/BookingsPage.jsx:230
+#: src/js/admin/app/bookings/BookingsPage.jsx:229
 #: src/js/admin/app/dashboard/DashboardPage.jsx:187
 #: src/js/admin/components/BookingFilters.jsx:159
 #: src/js/admin/components/BookingFilters.jsx:296
 #: src/js/admin/components/DoctorSchedule.jsx:260
-#: src/js/admin/meta/ClinicScreen.jsx:176
-#: src/js/admin/meta/ClinicScreen.jsx:271
-#: src/js/admin/meta/ClinicScreen.jsx:281
-#: src/js/admin/meta/DoctorScreen.jsx:96
+#: src/js/admin/meta/ClinicScreen.jsx:184
+#: src/js/admin/meta/ClinicScreen.jsx:277
+#: src/js/admin/meta/ClinicScreen.jsx:287
+#: src/js/admin/meta/DoctorScreen.jsx:95
 #: src/js/public/components/Booking/BookingSummary.jsx:26
 msgid "Clinic"
 msgstr "கிளினிக்"
 
 #. Translators: %s is the post type name (e.g., "Clinic").
-#: app/Controllers/Admin/RegisterPostType.php:192
+#: app/Controllers/Admin/RegisterPostType.php:194
 #, php-format
 msgctxt "post type general name"
 msgid "%s"
 msgstr "%s"
 
 #. Translators: %s is the post type name (e.g., "Clinic").
-#: app/Controllers/Admin/RegisterPostType.php:194
+#: app/Controllers/Admin/RegisterPostType.php:196
 #, php-format
 msgctxt "post type singular name"
 msgid "%s"
 msgstr "%s"
 
-#: app/Controllers/Admin/RegisterPostType.php:197
+#: app/Controllers/Admin/RegisterPostType.php:199
 msgid "Add New"
 msgstr "புதிதாகச் சேர்"
 
-#: app/Controllers/Admin/RegisterPostType.php:205
 #: app/Controllers/Admin/RegisterPostType.php:207
 #: app/Controllers/Admin/RegisterPostType.php:209
+#: app/Controllers/Admin/RegisterPostType.php:211
 #: app/Controllers/Helper/Helper.php:600
-#: src/js/admin/app/settings/sections.js:160
-#: src/js/admin/app/Shell.jsx:158
+#: src/js/admin/app/settings/sections.js:172
+#: src/js/admin/app/Shell.jsx:160
 msgid "Clinics"
 msgstr "கிளினிக்குகள்"
 
-#: app/Controllers/Admin/RegisterPostType.php:210
+#: app/Controllers/Admin/RegisterPostType.php:212
 msgid "Add New Clinic"
 msgstr "புதிய கிளினிக் சேர்"
 
-#: app/Controllers/Admin/RegisterPostType.php:211
+#: app/Controllers/Admin/RegisterPostType.php:213
 msgid "New Clinic"
 msgstr "புதிய கிளினிக்"
 
-#: app/Controllers/Admin/RegisterPostType.php:212
+#: app/Controllers/Admin/RegisterPostType.php:214
 msgid "Edit Clinic"
 msgstr "கிளினிக்கைத் திருத்து"
 
-#: app/Controllers/Admin/RegisterPostType.php:213
+#: app/Controllers/Admin/RegisterPostType.php:215
 msgid "Update Clinic"
 msgstr "கிளினிக்கைப் புதுப்பி"
 
-#: app/Controllers/Admin/RegisterPostType.php:214
+#: app/Controllers/Admin/RegisterPostType.php:216
 msgid "View Clinic"
 msgstr "கிளினிக்கைப் பார்"
 
-#: app/Controllers/Admin/RegisterPostType.php:215
+#: app/Controllers/Admin/RegisterPostType.php:217
 msgid "Search Clinics"
 msgstr "கிளினிக்குகளைத் தேடு"
 
-#: app/Controllers/Admin/RegisterPostType.php:216
+#: app/Controllers/Admin/RegisterPostType.php:218
 msgid "No clinics found"
 msgstr "கிளினிக்குகள் எதுவும் இல்லை"
 
-#: app/Controllers/Admin/RegisterPostType.php:217
+#: app/Controllers/Admin/RegisterPostType.php:219
 msgid "No clinics found in Trash"
 msgstr "குப்பையில் கிளினிக்குகள் இல்லை"
 
-#: app/Controllers/Admin/RegisterPostType.php:228
+#: app/Controllers/Admin/RegisterPostType.php:230
 #: src/js/admin/app/dashboard/DashboardPage.jsx:48
 msgid "Nothing found."
 msgstr "எதுவும் கிடைக்கவில்லை."
 
-#: app/Controllers/Admin/RegisterPostType.php:229
+#: app/Controllers/Admin/RegisterPostType.php:231
 msgid "Nothing found in Trash."
 msgstr "குப்பையில் எதுவும் இல்லை."
 
-#: app/Controllers/Admin/RegisterPostType.php:235
-#: src/js/admin/app/settings/sections.js:259
-#: src/js/admin/app/settings/sections.js:276
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
+#: app/Controllers/Admin/RegisterPostType.php:237
+#: src/js/admin/app/settings/sections.js:271
+#: src/js/admin/app/settings/sections.js:288
 #: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
 msgid "Description"
 msgstr "விளக்கம்"
 
-#: app/Controllers/Admin/RegisterPostType.php:258
-#: app/Controllers/Admin/RegisterPostType.php:259
-#: app/Controllers/Admin/RegisterPostType.php:270
+#: app/Controllers/Admin/RegisterPostType.php:260
+#: app/Controllers/Admin/RegisterPostType.php:261
+#: app/Controllers/Admin/RegisterPostType.php:272
 msgid "Doctor Shortcode"
 msgstr "மருத்துவர் ஷார்ட்கோட்"
 
-#: app/Controllers/Admin/RegisterPostType.php:260
-#: app/Controllers/Admin/RegisterPostType.php:292
+#: app/Controllers/Admin/RegisterPostType.php:262
+#: app/Controllers/Admin/RegisterPostType.php:294
 #: app/Controllers/Admin/Shortcode/ShortcodeInit.php:29
 #: app/Controllers/Admin/Shortcode/ShortcodeInit.php:34
-#: src/js/admin/meta/ShortcodeScreen.jsx:311
+#: src/js/admin/meta/ShortcodeScreen.jsx:312
 msgid "Shortcode"
 msgstr "ஷார்ட்கோட்"
 
-#: app/Controllers/Admin/RegisterPostType.php:261
-#: app/Controllers/Admin/RegisterPostType.php:293
+#: app/Controllers/Admin/RegisterPostType.php:263
+#: app/Controllers/Admin/RegisterPostType.php:295
 msgid "Edit Shortcode"
 msgstr "ஷார்ட்கோடைத் திருத்து"
 
-#: app/Controllers/Admin/RegisterPostType.php:262
-#: app/Controllers/Admin/RegisterPostType.php:294
+#: app/Controllers/Admin/RegisterPostType.php:264
+#: app/Controllers/Admin/RegisterPostType.php:296
 msgid "New Shortcode"
 msgstr "புதிய ஷார்ட்கோட்"
 
-#: app/Controllers/Admin/RegisterPostType.php:263
-#: app/Controllers/Admin/RegisterPostType.php:295
+#: app/Controllers/Admin/RegisterPostType.php:265
+#: app/Controllers/Admin/RegisterPostType.php:297
 msgid "Add New Shortcode"
 msgstr "புதிய ஷார்ட்கோட் சேர்"
 
-#: app/Controllers/Admin/RegisterPostType.php:264
-#: app/Controllers/Admin/RegisterPostType.php:296
+#: app/Controllers/Admin/RegisterPostType.php:266
+#: app/Controllers/Admin/RegisterPostType.php:298
 msgid "View Shortcode"
 msgstr "ஷார்ட்கோடைப் பார்"
 
-#: app/Controllers/Admin/RegisterPostType.php:265
-#: app/Controllers/Admin/RegisterPostType.php:297
+#: app/Controllers/Admin/RegisterPostType.php:267
+#: app/Controllers/Admin/RegisterPostType.php:299
 msgid "Shortcode Locations"
 msgstr "ஷார்ட்கோட் இருப்பிடங்கள்"
 
-#: app/Controllers/Admin/RegisterPostType.php:266
-#: app/Controllers/Admin/RegisterPostType.php:298
+#: app/Controllers/Admin/RegisterPostType.php:268
+#: app/Controllers/Admin/RegisterPostType.php:300
 msgid "No Shortcode found."
 msgstr "ஷார்ட்கோட் எதுவும் இல்லை."
 
-#: app/Controllers/Admin/RegisterPostType.php:267
-#: app/Controllers/Admin/RegisterPostType.php:299
+#: app/Controllers/Admin/RegisterPostType.php:269
+#: app/Controllers/Admin/RegisterPostType.php:301
 msgid "No Shortcode found in trash."
 msgstr "குப்பையில் ஷார்ட்கோட் இல்லை."
 
-#: app/Controllers/Admin/RegisterPostType.php:271
+#: app/Controllers/Admin/RegisterPostType.php:273
 msgid "Doctor Shortcode Generator"
 msgstr "மருத்துவர் ஷார்ட்கோட் உருவாக்கி"
 
-#: app/Controllers/Admin/RegisterPostType.php:290
-#: app/Controllers/Admin/RegisterPostType.php:291
-#: app/Controllers/Admin/RegisterPostType.php:302
+#: app/Controllers/Admin/RegisterPostType.php:292
+#: app/Controllers/Admin/RegisterPostType.php:293
+#: app/Controllers/Admin/RegisterPostType.php:304
 msgid "Clinic Shortcode"
 msgstr "கிளினிக் ஷார்ட்கோட்"
 
-#: app/Controllers/Admin/RegisterPostType.php:303
+#: app/Controllers/Admin/RegisterPostType.php:305
 msgid "Clinic Shortcode Generator"
 msgstr "கிளினிக் ஷார்ட்கோட் உருவாக்கி"
 
@@ -1398,8 +1425,8 @@ msgstr "அமைக்கிறது"
 
 #: app/Controllers/Admin/Setup/SetupWizard.php:187
 #: src/js/admin/app/bookings/badges.jsx:6
-#: src/js/admin/app/bookings/BookingsPage.jsx:155
-#: src/js/admin/app/bookings/BookingsPage.jsx:211
+#: src/js/admin/app/bookings/BookingsPage.jsx:156
+#: src/js/admin/app/bookings/BookingsPage.jsx:210
 msgid "Done"
 msgstr "முடிந்தது"
 
@@ -1522,12 +1549,12 @@ msgstr "உங்கள் மருத்துவர்"
 #: app/Controllers/Admin/Setup/SetupWizard.php:224
 #: app/Controllers/Admin/Setup/wizard-page.php:95
 #: src/js/admin/app/bookings/BookingDrawer.jsx:108
-#: src/js/admin/app/settings/sections.js:120
-#: src/js/admin/app/settings/sections.js:260
+#: src/js/admin/app/settings/sections.js:132
+#: src/js/admin/app/settings/sections.js:272
 #: src/js/admin/components/BookingFilters.jsx:174
 #: src/js/admin/components/BookingFilters.jsx:312
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 #: src/js/public/components/ProgressBar.jsx:7
 msgid "Department"
 msgstr "துறை"
@@ -1563,7 +1590,7 @@ msgid "Book Appointment"
 msgstr "சந்திப்பை முன்பதிவு செய்யவும்"
 
 #: app/Controllers/Admin/Setup/SetupWizard.php:236
-#: app/Controllers/Hooks/ActionHooks.php:107
+#: app/Controllers/Hooks/ActionHooks.php:124
 #: src/js/public/components/CalendarPicker.jsx:112
 #: src/js/public/components/CalendarPicker.jsx:218
 msgid "Available"
@@ -1851,20 +1878,20 @@ msgid "(optional)"
 msgstr "(விருப்பத்தேர்வு)"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:67
-#: src/js/admin/meta/ClinicScreen.jsx:131
-#: src/js/admin/meta/DoctorScreen.jsx:75
+#: src/js/admin/meta/ClinicScreen.jsx:137
+#: src/js/admin/meta/DoctorScreen.jsx:74
 #: src/js/public/components/Booking/PatientDetailsForm.jsx:38
 msgid "e.g. +1 555 0100"
 msgstr "எ.கா. +91 98765 43210"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:68
-#: src/js/admin/meta/ClinicScreen.jsx:139
-#: src/js/admin/meta/ClinicScreen.jsx:306
+#: src/js/admin/meta/ClinicScreen.jsx:145
+#: src/js/admin/meta/ClinicScreen.jsx:312
 msgid "Address"
 msgstr "முகவரி"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:68
-#: src/js/admin/meta/ClinicScreen.jsx:141
+#: src/js/admin/meta/ClinicScreen.jsx:147
 msgid "e.g. 12 High Street, Springfield"
 msgstr "எ.கா. 12 காந்தி சாலை, மதுரை"
 
@@ -1912,11 +1939,11 @@ msgid "e.g. Dr. Sarah Khan"
 msgstr "எ.கா. டாக்டர் சாரா கான்"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:96
-#: src/js/admin/app/settings/sections.js:122
-#: src/js/admin/app/settings/sections.js:262
-#: src/js/admin/meta/DoctorScreen.jsx:144
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:134
+#: src/js/admin/app/settings/sections.js:274
+#: src/js/admin/meta/DoctorScreen.jsx:141
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Speciality"
 msgstr "சிறப்புத் துறை"
 
@@ -1925,11 +1952,11 @@ msgid "e.g. Family physician"
 msgstr "எ.கா. குடும்ப மருத்துவர்"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:102
-#: src/js/admin/app/bookings/BookingsPage.jsx:336
+#: src/js/admin/app/bookings/BookingsPage.jsx:328
 #: src/js/admin/app/dashboard/DashboardPage.jsx:199
 #: src/js/admin/components/DoctorSchedule.jsx:51
 #: src/js/admin/components/DoctorSchedule.jsx:52
-#: src/js/admin/meta/ScheduleEditor.jsx:75
+#: src/js/admin/meta/ScheduleEditor.jsx:76
 msgid "From"
 msgstr "முதல்"
 
@@ -2089,24 +2116,25 @@ msgid "Hover to preview"
 msgstr "முன்னோட்டத்திற்கு மேலே வைக்கவும்"
 
 #: app/Controllers/Admin/TemplatesPage.php:94
-#: src/js/admin/app/Shell.jsx:118
-#: src/js/admin/app/Shell.jsx:167
+#: src/js/admin/app/Shell.jsx:120
+#: src/js/admin/app/Shell.jsx:169
 #: src/js/admin/components/BookingFilters.jsx:23
 #: src/js/admin/components/BookingManagement.jsx:368
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:258
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:55
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:115
-#: src/js/admin/meta/ClinicScreen.jsx:275
-#: src/js/admin/meta/DoctorScreen.jsx:223
-#: src/js/admin/meta/ShortcodeScreen.jsx:285
-#: src/js/admin/meta/ui.jsx:228
+#: src/js/admin/meta/ClinicScreen.jsx:281
+#: src/js/admin/meta/DoctorScreen.jsx:220
+#: src/js/admin/meta/ShortcodeScreen.jsx:284
+#: src/js/admin/meta/ui.jsx:256
 msgid "Pro"
 msgstr "Pro"
 
 #: app/Controllers/Admin/TemplatesPage.php:95
-#: src/js/admin/app/bookings/AddBooking.jsx:95
-#: src/js/admin/app/bookings/BookingsPage.jsx:341
+#: src/js/admin/app/bookings/AddBooking.jsx:96
+#: src/js/admin/app/bookings/BookingsPage.jsx:333
 #: src/js/admin/app/dashboard/DashboardPage.jsx:202
+#: src/js/admin/app/settings/fields.jsx:91
 #: src/js/admin/components/AddBooking.jsx:136
 #: src/js/admin/components/DoctorSchedule.jsx:69
 #: src/js/admin/components/DoctorSchedule.jsx:97
@@ -2114,13 +2142,13 @@ msgid "Cancel"
 msgstr "ரத்துசெய்"
 
 #: app/Controllers/Admin/TemplatesPage.php:96
-#: src/js/admin/app/ui.jsx:162
-#: src/js/admin/meta/ClinicScreen.jsx:148
+#: src/js/admin/app/ui.jsx:161
+#: src/js/admin/meta/ClinicScreen.jsx:154
 msgid "Close"
 msgstr "மூடு"
 
 #: app/Controllers/Admin/TemplatesPage.php:97
-#: src/js/admin/app/bookings/BookingsPage.jsx:258
+#: src/js/admin/app/bookings/BookingsPage.jsx:250
 #: src/js/admin/app/dashboard/DashboardPage.jsx:227
 msgid "Try again"
 msgstr "மீண்டும் முயலவும்"
@@ -2158,7 +2186,7 @@ msgid "Edit the page"
 msgstr "பக்கத்தைத் திருத்து"
 
 #: app/Controllers/Admin/TemplatesPage.php:106
-#: src/js/admin/meta/ShortcodeScreen.jsx:61
+#: src/js/admin/meta/ShortcodeScreen.jsx:63
 msgid "Preview"
 msgstr "முன்னோட்டம்"
 
@@ -2200,7 +2228,7 @@ msgid "Maybe later"
 msgstr "பிறகு பார்க்கலாம்"
 
 #: app/Controllers/AjaxControllers.php:53
-#: src/js/admin/app/settings/SettingsPage.jsx:126
+#: src/js/admin/app/settings/SettingsPage.jsx:136
 msgid "Settings saved."
 msgstr "அமைப்புகள் சேமிக்கப்பட்டன."
 
@@ -2253,12 +2281,12 @@ msgid "Invalid template name."
 msgstr "தவறான டெம்ப்ளேட் பெயர்."
 
 #: app/Controllers/Helper/Helper.php:342
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More Doctors"
 msgstr "மேலும் மருத்துவர்கள்"
 
 #: app/Controllers/Helper/Helper.php:364
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More Clinics"
 msgstr "மேலும் கிளினிக்குகள்"
 
@@ -2277,8 +2305,8 @@ msgid "&nbsp;&ndash; Page %s"
 msgstr "&nbsp;&ndash; பக்கம் %s"
 
 #: app/Controllers/Helper/Helper.php:596
-#: src/js/admin/app/settings/sections.js:103
-#: src/js/admin/app/Shell.jsx:156
+#: src/js/admin/app/settings/sections.js:115
+#: src/js/admin/app/Shell.jsx:158
 msgid "Doctors"
 msgstr "மருத்துவர்கள்"
 
@@ -2595,44 +2623,45 @@ msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
 #: app/Controllers/Hooks/ActionHooks.php:49
+#: app/Controllers/Hooks/ActionHooks.php:101
 msgid "No schedule available"
 msgstr "நேர அட்டவணை இல்லை"
 
-#: app/Controllers/Hooks/ActionHooks.php:91
+#: app/Controllers/Hooks/ActionHooks.php:107
 msgid "Doctor Schedule"
 msgstr "மருத்துவர் நேர அட்டவணை"
 
-#: app/Controllers/Hooks/ActionHooks.php:107
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: app/Controllers/Hooks/ActionHooks.php:124
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:14
 #: src/js/public/components/DoctorDetailsBooking.jsx:14
 #: src/js/public/components/ScheduleSelection.jsx:14
 msgid "Not available"
 msgstr "கிடைக்கவில்லை"
 
-#: app/Controllers/Hooks/ActionHooks.php:130
+#: app/Controllers/Hooks/ActionHooks.php:147
 msgid "Call For Booking:"
 msgstr "முன்பதிவுக்கு அழைக்கவும்:"
 
-#: app/Controllers/Hooks/ActionHooks.php:148
+#: app/Controllers/Hooks/ActionHooks.php:169
 msgid "Clinic Holiday Schedule"
 msgstr "கிளினிக் விடுமுறை அட்டவணை"
 
 #. translators: 1: clinic name, 2: first holiday date, 3: last holiday date
-#: app/Controllers/Hooks/ActionHooks.php:159
+#: app/Controllers/Hooks/ActionHooks.php:180
 #, php-format
 msgid "%1$s is on holiday from %2$s to %3$s"
 msgstr "%1$s %2$s முதல் %3$s வரை விடுப்பில் இருக்கிறார்"
 
-#: app/Controllers/Hooks/ActionHooks.php:210
+#: app/Controllers/Hooks/ActionHooks.php:231
 msgid "Our Hotline:"
 msgstr "எங்கள் அவசர எண்:"
 
-#: app/Controllers/Hooks/ActionHooks.php:217
+#: app/Controllers/Hooks/ActionHooks.php:238
 msgid "Our Email:"
 msgstr "எங்கள் மின்னஞ்சல்:"
 
-#: app/Controllers/Hooks/ActionHooks.php:252
+#: app/Controllers/Hooks/ActionHooks.php:273
 msgid "Our Address:"
 msgstr "எங்கள் முகவரி:"
 
@@ -2647,22 +2676,22 @@ msgid "View profile of %s"
 msgstr "%s-இன் சுயவிவரத்தைப் பார்"
 
 #: app/Controllers/Hooks/TemplateHooks.php:160
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "View Profile"
 msgstr "சுயவிவரத்தைப் பார்"
 
-#: app/Controllers/Hooks/TemplateHooks.php:161
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: app/Controllers/Hooks/TemplateHooks.php:163
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "Book Now"
 msgstr "இப்போதே முன்பதிவு செய்யவும்"
 
-#: app/Controllers/Hooks/TemplateHooks.php:177
+#: app/Controllers/Hooks/TemplateHooks.php:180
 #: src/js/public/components/DoctorSelection.jsx:52
 msgid "Working days"
 msgstr "பணி நாட்கள்"
 
-#: app/Controllers/Hooks/TemplateHooks.php:246
-#: app/Controllers/Model/Clinic.php:56
+#: app/Controllers/Hooks/TemplateHooks.php:249
+#: app/Controllers/Model/Clinic.php:65
 msgid "Hotline:"
 msgstr "அவசர எண்:"
 
@@ -2678,37 +2707,37 @@ msgstr "%s உடன் சந்திப்பு"
 msgid "Booking ID: %s"
 msgstr "முன்பதிவு ID: %s"
 
-#: app/Controllers/Model/Doctor.php:106
+#: app/Controllers/Model/Doctor.php:107
 #: src/js/public/components/booking-ui.js:29
 msgid "Mon"
 msgstr "திங்."
 
-#: app/Controllers/Model/Doctor.php:107
+#: app/Controllers/Model/Doctor.php:108
 #: src/js/public/components/booking-ui.js:30
 msgid "Tue"
 msgstr "செவ்."
 
-#: app/Controllers/Model/Doctor.php:108
+#: app/Controllers/Model/Doctor.php:109
 #: src/js/public/components/booking-ui.js:31
 msgid "Wed"
 msgstr "புத."
 
-#: app/Controllers/Model/Doctor.php:109
+#: app/Controllers/Model/Doctor.php:110
 #: src/js/public/components/booking-ui.js:32
 msgid "Thu"
 msgstr "வியா."
 
-#: app/Controllers/Model/Doctor.php:110
+#: app/Controllers/Model/Doctor.php:111
 #: src/js/public/components/booking-ui.js:33
 msgid "Fri"
 msgstr "வெள்."
 
-#: app/Controllers/Model/Doctor.php:111
+#: app/Controllers/Model/Doctor.php:112
 #: src/js/public/components/booking-ui.js:34
 msgid "Sat"
 msgstr "சனி"
 
-#: app/Controllers/Model/Doctor.php:112
+#: app/Controllers/Model/Doctor.php:113
 #: src/js/public/components/booking-ui.js:35
 msgid "Sun"
 msgstr "ஞாயி."
@@ -2867,7 +2896,7 @@ msgid "Here are the details of your booking."
 msgstr "உங்கள் முன்பதிவின் விவரங்கள் இதோ."
 
 #: templates/booking/manage.php:120
-#: src/js/admin/app/bookings/AddBooking.jsx:109
+#: src/js/admin/app/bookings/AddBooking.jsx:108
 #: src/js/admin/components/AddBooking.jsx:156
 #: src/js/admin/components/AddBooking.jsx:165
 #: src/js/public/components/Booking/BookingSummary.jsx:22
@@ -2875,7 +2904,7 @@ msgid "Date"
 msgstr "தேதி"
 
 #: templates/booking/manage.php:122
-#: src/js/admin/app/bookings/AddBooking.jsx:116
+#: src/js/admin/app/bookings/AddBooking.jsx:115
 #: src/js/admin/components/AddBooking.jsx:168
 #: src/js/admin/components/DoctorSchedule.jsx:283
 #: src/js/admin/utils/data.js:345
@@ -2885,8 +2914,8 @@ msgstr "நேரம்"
 
 #: templates/booking/manage.php:130
 #: src/js/admin/app/bookings/BookingDrawer.jsx:94
-#: src/js/admin/app/bookings/BookingsPage.jsx:270
-#: src/js/admin/app/bookings/BookingsPage.jsx:296
+#: src/js/admin/app/bookings/BookingsPage.jsx:262
+#: src/js/admin/app/bookings/BookingsPage.jsx:288
 #: src/js/public/components/Booking/BookingSummary.jsx:35
 msgid "Fee"
 msgstr "கட்டணம்"
@@ -2897,19 +2926,19 @@ msgid "Booking ID"
 msgstr "முன்பதிவு ID"
 
 #: templates/booking/manage.php:138
-#: src/js/public/components/DoctorDetailsBooking.jsx:614
+#: src/js/public/components/DoctorDetailsBooking.jsx:619
 #: src/js/public/components/SuccessMessage.jsx:44
 msgid "Add to your calendar:"
 msgstr "உங்கள் காலெண்டரில் சேர்:"
 
 #: templates/booking/manage.php:139
-#: src/js/public/components/DoctorDetailsBooking.jsx:615
+#: src/js/public/components/DoctorDetailsBooking.jsx:620
 #: src/js/public/components/SuccessMessage.jsx:45
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
 #: templates/booking/manage.php:140
-#: src/js/public/components/DoctorDetailsBooking.jsx:616
+#: src/js/public/components/DoctorDetailsBooking.jsx:621
 #: src/js/public/components/SuccessMessage.jsx:46
 msgid "Apple / Outlook"
 msgstr "Apple / Outlook"
@@ -2935,7 +2964,7 @@ msgid "Nothing changes until you press the button."
 msgstr "பட்டனை அழுத்தும் வரை எதுவும் மாறாது."
 
 #: templates/booking/manage.php:159
-#: src/js/public/components/DoctorDetailsBooking.jsx:635
+#: src/js/public/components/DoctorDetailsBooking.jsx:640
 #: src/js/public/components/SuccessMessage.jsx:55
 msgid "Book Another Appointment"
 msgstr "மற்றொரு சந்திப்பை முன்பதிவு செய்யவும்"
@@ -2951,162 +2980,163 @@ msgid "Page navigation"
 msgstr "பக்க வழிசெலுத்தல்"
 
 #: templates/global/pagination.php:20
-#: src/js/admin/app/ui.jsx:111
+#: src/js/admin/app/ui.jsx:112
 msgid "Previous page"
 msgstr "முந்தைய பக்கம்"
 
 #: templates/global/pagination.php:34
-#: src/js/admin/app/ui.jsx:119
+#: src/js/admin/app/ui.jsx:120
 msgid "Next page"
 msgstr "அடுத்த பக்கம்"
 
 #: src/js/admin/app/App.jsx:51
-#: src/js/admin/app/bookings/BookingsPage.jsx:174
-#: src/js/admin/app/bookings/BookingsPage.jsx:262
+#: src/js/admin/app/bookings/BookingsPage.jsx:175
+#: src/js/admin/app/bookings/BookingsPage.jsx:254
 #: src/js/admin/app/dashboard/DashboardPage.jsx:117
-#: src/js/admin/app/Shell.jsx:116
-#: src/js/admin/app/Shell.jsx:154
+#: src/js/admin/app/Shell.jsx:118
+#: src/js/admin/app/Shell.jsx:156
 msgid "Bookings"
 msgstr "முன்பதிவுகள்"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:12
 #: src/js/public/components/ScheduleSelection.jsx:11
 msgid "Passed"
 msgstr "கடந்துவிட்டது"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:13
 #: src/js/public/components/DoctorDetailsBooking.jsx:12
 #: src/js/public/components/ScheduleSelection.jsx:12
 msgid "Clinic closed"
 msgstr "கிளினிக் மூடப்பட்டுள்ளது"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:38
+#: src/js/admin/app/bookings/AddBooking.jsx:39
 #: src/js/admin/components/AddBooking.jsx:66
 msgid "The doctor does not work on this day."
 msgstr "இந்த நாளில் மருத்துவர் பணியில் இல்லை."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:38
+#: src/js/admin/app/bookings/AddBooking.jsx:39
 #: src/js/admin/components/AddBooking.jsx:66
 msgid "No times found for this day."
 msgstr "இந்த நாளுக்கு நேரங்கள் இல்லை."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:59
+#: src/js/admin/app/bookings/AddBooking.jsx:60
 #: src/js/admin/components/AddBooking.jsx:90
 msgid "Pick a time."
 msgstr "நேரத்தைத் தேர்ந்தெடுக்கவும்."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:60
+#: src/js/admin/app/bookings/AddBooking.jsx:61
 #: src/js/admin/components/AddBooking.jsx:91
 msgid "Enter the patient’s name."
 msgstr "நோயாளியின் பெயரை உள்ளிடவும்."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:61
+#: src/js/admin/app/bookings/AddBooking.jsx:62
 #: src/js/admin/components/AddBooking.jsx:92
 msgid "Enter the patient’s phone number."
 msgstr "நோயாளியின் தொலைபேசி எண்ணை உள்ளிடவும்."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:62
+#: src/js/admin/app/bookings/AddBooking.jsx:63
 #: src/js/admin/components/AddBooking.jsx:93
 msgid "This email address is not valid."
 msgstr "இந்த மின்னஞ்சல் முகவரி சரியானதல்ல."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:83
+#: src/js/admin/app/bookings/AddBooking.jsx:84
 #: src/js/admin/components/AddBooking.jsx:113
 msgid "The booking could not be saved."
 msgstr "முன்பதிவைச் சேமிக்க முடியவில்லை."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:92
-#: src/js/admin/app/bookings/BookingsPage.jsx:189
+#: src/js/admin/app/bookings/AddBooking.jsx:93
+#: src/js/admin/app/bookings/BookingsPage.jsx:188
 #: src/js/admin/app/dashboard/DashboardPage.jsx:176
 msgid "Add booking"
 msgstr "முன்பதிவு சேர்"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:93
+#: src/js/admin/app/bookings/AddBooking.jsx:94
 #: src/js/admin/components/AddBooking.jsx:142
 msgid "For bookings made by phone or at the front desk. The doctor gets the usual booking email."
 msgstr "தொலைபேசி அல்லது வரவேற்பில் செய்யப்படும் முன்பதிவுகளுக்கு. மருத்துவருக்கு வழக்கமான முன்பதிவு மின்னஞ்சல் வரும்."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:96
-#: src/js/admin/app/settings/SettingsPage.jsx:154
-#: src/js/admin/app/settings/SettingsPage.jsx:157
+#: src/js/admin/app/bookings/AddBooking.jsx:97
+#: src/js/admin/app/settings/SettingsPage.jsx:164
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Saving…"
 msgstr "சேமிக்கிறது…"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:96
+#: src/js/admin/app/bookings/AddBooking.jsx:97
 msgid "Save booking"
 msgstr "முன்பதிவைச் சேமி"
 
 #: src/js/admin/app/bookings/AddBooking.jsx:104
+#: src/js/admin/app/bookings/AddBooking.jsx:105
 #: src/js/admin/components/AddBooking.jsx:149
 msgid "Choose a doctor"
 msgstr "மருத்துவரைத் தேர்வுசெய்"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:118
+#: src/js/admin/app/bookings/AddBooking.jsx:117
 #: src/js/admin/components/AddBooking.jsx:170
 msgid "Choose a doctor and a date to see the free times."
 msgstr "காலியான நேரங்களைப் பார்க்க மருத்துவரையும் தேதியையும் தேர்ந்தெடுக்கவும்."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:128
+#: src/js/admin/app/bookings/AddBooking.jsx:127
 #: src/js/admin/components/AddBooking.jsx:181
 msgid "Closed on this day."
 msgstr "இந்த நாளில் மூடப்பட்டுள்ளது."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:144
+#: src/js/admin/app/bookings/AddBooking.jsx:143
 #: src/js/admin/components/AddBooking.jsx:204
 msgid "No free times on this day."
 msgstr "இந்த நாளில் காலியான நேரங்கள் இல்லை."
 
 #. translators: 1: date, 2: time, 3: clinic
-#: src/js/admin/app/bookings/AddBooking.jsx:152
+#: src/js/admin/app/bookings/AddBooking.jsx:151
 #: src/js/admin/components/AddBooking.jsx:212
 #, js-format
 msgid "%1$s at %2$s · %3$s"
 msgstr "%1$s, %2$s · %3$s"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:158
+#: src/js/admin/app/bookings/AddBooking.jsx:157
 msgid "Patient name"
 msgstr "நோயாளி பெயர்"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:163
+#: src/js/admin/app/bookings/AddBooking.jsx:162
 #: src/js/admin/app/bookings/BookingDrawer.jsx:106
 #: src/js/admin/components/AddBooking.jsx:219
-#: src/js/admin/meta/ClinicScreen.jsx:131
-#: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ClinicScreen.jsx:137
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
 msgid "Phone"
 msgstr "தொலைபேசி"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:169
+#: src/js/admin/app/bookings/AddBooking.jsx:168
 #: src/js/admin/app/bookings/BookingDrawer.jsx:107
 #: src/js/admin/components/AddBooking.jsx:223
-#: src/js/admin/meta/ClinicScreen.jsx:132
-#: src/js/admin/meta/DoctorScreen.jsx:149
+#: src/js/admin/meta/ClinicScreen.jsx:138
+#: src/js/admin/meta/DoctorScreen.jsx:146
 msgid "Email"
 msgstr "மின்னஞ்சல்"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:171
+#: src/js/admin/app/bookings/AddBooking.jsx:170
 #: src/js/admin/components/AddBooking.jsx:223
 msgid "Optional. Needed for the confirmation and reminder emails."
 msgstr "விருப்பத்தேர்வு. உறுதிப்படுத்தல் மற்றும் நினைவூட்டல் மின்னஞ்சல்களுக்குத் தேவை."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:174
+#: src/js/admin/app/bookings/AddBooking.jsx:173
 #: src/js/admin/components/AddBooking.jsx:226
 msgid "Note"
 msgstr "குறிப்பு"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:179
+#: src/js/admin/app/bookings/AddBooking.jsx:178
 #: src/js/admin/components/AddBooking.jsx:230
 msgid "Email the booking confirmation to the patient"
 msgstr "முன்பதிவு உறுதிப்படுத்தலை நோயாளிக்கு மின்னஞ்சல் செய்"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:179
+#: src/js/admin/app/bookings/AddBooking.jsx:178
 msgid "Add an email address first."
 msgstr "முதலில் மின்னஞ்சல் முகவரியைச் சேர்க்கவும்."
 
 #: src/js/admin/app/bookings/badges.jsx:5
-#: src/js/admin/app/bookings/BookingsPage.jsx:154
-#: src/js/admin/app/bookings/BookingsPage.jsx:205
+#: src/js/admin/app/bookings/BookingsPage.jsx:155
+#: src/js/admin/app/bookings/BookingsPage.jsx:204
 #: src/js/admin/utils/data.js:76
 #: src/js/admin/utils/data.js:362
 msgid "Upcoming"
@@ -3121,7 +3151,7 @@ msgid "No charge"
 msgstr "கட்டணம் இல்லை"
 
 #: src/js/admin/app/bookings/badges.jsx:14
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 msgid "Paid online"
 msgstr "ஆன்லைனில் செலுத்தப்பட்டது"
 
@@ -3134,7 +3164,7 @@ msgid "Awaiting payment"
 msgstr "கட்டணத்திற்காகக் காத்திருக்கிறது"
 
 #: src/js/admin/app/bookings/badges.jsx:21
-#: src/js/admin/app/bookings/BookingsPage.jsx:243
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "At the clinic"
 msgstr "கிளினிக்கில்"
 
@@ -3181,25 +3211,25 @@ msgstr "அன்று கிளினிக்கில் வசூலிக�
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:75
 #: src/js/admin/app/bookings/BookingDrawer.jsx:104
-#: src/js/admin/app/bookings/BookingsPage.jsx:266
-#: src/js/admin/app/bookings/BookingsPage.jsx:283
+#: src/js/admin/app/bookings/BookingsPage.jsx:258
+#: src/js/admin/app/bookings/BookingsPage.jsx:275
 msgid "Patient"
 msgstr "நோயாளி"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:75
-#: src/js/admin/meta/DoctorScreen.jsx:148
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "Booking"
 msgstr "முன்பதிவு"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:80
-#: src/js/admin/app/bookings/BookingsPage.jsx:287
+#: src/js/admin/app/bookings/BookingsPage.jsx:279
 #: src/js/admin/app/dashboard/DashboardPage.jsx:260
 msgid "NEW"
 msgstr "புதிது"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:80
-#: src/js/admin/app/bookings/BookingsPage.jsx:288
+#: src/js/admin/app/bookings/BookingsPage.jsx:280
 #, js-format
 msgid "Booked %s"
 msgstr "%s முன்பதிவானது"
@@ -3229,9 +3259,9 @@ msgid "Delete"
 msgstr "நீக்கு"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:109
-#: src/js/admin/app/bookings/BookingsPage.jsx:240
-#: src/js/admin/app/bookings/BookingsPage.jsx:269
-#: src/js/admin/app/bookings/BookingsPage.jsx:295
+#: src/js/admin/app/bookings/BookingsPage.jsx:235
+#: src/js/admin/app/bookings/BookingsPage.jsx:261
+#: src/js/admin/app/bookings/BookingsPage.jsx:287
 #: src/js/admin/components/BookingFilters.jsx:232
 #: src/js/public/components/BookingForm.jsx:208
 msgid "Payment"
@@ -3270,88 +3300,88 @@ msgstr "நோயாளி"
 msgid "It is removed for good, with its history. The patient is not told. To keep a record, cancel it instead."
 msgstr "இது அதன் வரலாற்றுடன் நிரந்தரமாக நீக்கப்படும். நோயாளிக்குத் தெரிவிக்கப்படாது. பதிவை வைத்திருக்க, அதற்குப் பதிலாக ரத்துசெய்யவும்."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:98
+#: src/js/admin/app/bookings/BookingsPage.jsx:99
 msgid "The bookings could not be loaded."
 msgstr "முன்பதிவுகளை ஏற்ற முடியவில்லை."
 
 #. translators: 1: cancelled count, 2: skipped count
 #. translators: 1: success count, 2: failed count
-#: src/js/admin/app/bookings/BookingsPage.jsx:138
+#: src/js/admin/app/bookings/BookingsPage.jsx:139
 #: src/js/admin/components/BookingManagement.jsx:220
 #, js-format
 msgid "%1$d cancelled, %2$d skipped."
 msgstr "%1$d ரத்துசெய்யப்பட்டன, %2$d தவிர்க்கப்பட்டன."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:143
+#: src/js/admin/app/bookings/BookingsPage.jsx:144
 #: src/js/admin/components/BookingManagement.jsx:231
 msgid "Bulk cancel failed."
 msgstr "மொத்த ரத்து தோல்வியடைந்தது."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:153
+#: src/js/admin/app/bookings/BookingsPage.jsx:154
 msgid "New"
 msgstr "புதியவை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:157
+#: src/js/admin/app/bookings/BookingsPage.jsx:158
 #: src/js/admin/components/DoctorSchedule.jsx:93
-#: src/js/admin/meta/ScheduleEditor.jsx:100
+#: src/js/admin/meta/ScheduleEditor.jsx:101
 msgid "All"
 msgstr "அனைத்தும்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 msgid "Any date"
 msgstr "எந்தத் தேதியும்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 #: src/js/admin/app/dashboard/DashboardPage.jsx:10
 #: src/js/admin/app/dashboard/DashboardPage.jsx:235
 msgid "Today"
 msgstr "இன்று"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 msgid "Tomorrow"
 msgstr "நாளை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 #: src/js/admin/app/dashboard/DashboardPage.jsx:237
 msgid "Next 7 days"
 msgstr "அடுத்த 7 நாட்கள்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 #: src/js/admin/app/dashboard/DashboardPage.jsx:12
 msgid "This month"
 msgstr "இந்த மாதம்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 msgid "Earlier"
 msgstr "முந்தையவை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 msgid "Custom…"
 msgstr "தனிப்பயன்…"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:174
+#: src/js/admin/app/bookings/BookingsPage.jsx:175
 msgid "Every appointment: who is coming, when, with which doctor, and whether it is paid."
 msgstr "ஒவ்வொரு சந்திப்பும்: யார் வருகிறார், எப்போது, எந்த மருத்துவரிடம், கட்டணம் செலுத்தப்பட்டதா."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:178
+#: src/js/admin/app/bookings/BookingsPage.jsx:179
 #: src/js/admin/components/BookingFilters.jsx:147
 msgid "Date range"
 msgstr "தேதி வரம்பு"
 
+#: src/js/admin/app/bookings/BookingsPage.jsx:186
 #: src/js/admin/app/bookings/BookingsPage.jsx:187
-#: src/js/admin/app/bookings/BookingsPage.jsx:188
 #: src/js/admin/components/BookingManagement.jsx:367
 msgid "Export CSV"
 msgstr "CSV ஏற்றுமதி"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:188
-#: src/js/admin/app/bookings/BookingsPage.jsx:231
+#: src/js/admin/app/bookings/BookingsPage.jsx:187
+#: src/js/admin/app/bookings/BookingsPage.jsx:230
+#: src/js/admin/app/bookings/BookingsPage.jsx:233
 #: src/js/admin/app/bookings/BookingsPage.jsx:236
-#: src/js/admin/app/bookings/BookingsPage.jsx:241
 msgid "Comes with DocBooker Pro"
 msgstr "DocBooker Pro-வுடன் வருகிறது"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:196
+#: src/js/admin/app/bookings/BookingsPage.jsx:195
 #: src/js/admin/app/dashboard/DashboardPage.jsx:220
 #, js-format
 msgid "%d new booking"
@@ -3359,228 +3389,228 @@ msgid_plural "%d new bookings"
 msgstr[0] "%d புதிய முன்பதிவு"
 msgstr[1] "%d புதிய முன்பதிவுகள்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:196
+#: src/js/admin/app/bookings/BookingsPage.jsx:195
 #: src/js/admin/app/dashboard/DashboardPage.jsx:220
 msgid "since you last looked. They stay green until someone opens them."
 msgstr "நீங்கள் கடைசியாகப் பார்த்ததிலிருந்து. யாராவது திறக்கும் வரை அவை பச்சையாக இருக்கும்."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:198
+#: src/js/admin/app/bookings/BookingsPage.jsx:197
 #: src/js/admin/app/dashboard/DashboardPage.jsx:222
 msgid "Show new bookings"
 msgstr "புதிய முன்பதிவுகளைக் காட்டு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:199
+#: src/js/admin/app/bookings/BookingsPage.jsx:198
 #: src/js/admin/app/dashboard/DashboardPage.jsx:223
 msgid "Mark all as seen"
 msgstr "அனைத்தையும் பார்த்ததாகக் குறி"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:206
+#: src/js/admin/app/bookings/BookingsPage.jsx:205
 #, js-format
 msgid "%1$d today · %2$d tomorrow"
 msgstr "இன்று %1$d · நாளை %2$d"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:207
+#: src/js/admin/app/bookings/BookingsPage.jsx:206
 #: src/js/admin/app/dashboard/DashboardPage.jsx:287
 msgid "To collect at the clinic"
 msgstr "கிளினிக்கில் வசூலிக்க வேண்டியது"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:208
+#: src/js/admin/app/bookings/BookingsPage.jsx:207
 #, js-format
 msgid "%d upcoming booking"
 msgid_plural "%d upcoming bookings"
 msgstr[0] "%d வரவிருக்கும் முன்பதிவு"
 msgstr[1] "%d வரவிருக்கும் முன்பதிவுகள்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 #, js-format
 msgid "%d payment failed"
 msgid_plural "%d payments failed"
 msgstr[0] "%d கட்டணம் தோல்வியடைந்தது"
 msgstr[1] "%d கட்டணங்கள் தோல்வியடைந்தன"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 msgid "No failed payments"
 msgstr "தோல்வியடைந்த கட்டணங்கள் இல்லை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:211
+#: src/js/admin/app/bookings/BookingsPage.jsx:210
 msgid "Appointments that have passed"
 msgstr "கடந்துவிட்ட சந்திப்புகள்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:213
+#: src/js/admin/app/bookings/BookingsPage.jsx:212
 #, js-format
 msgid "%s%% of bookings"
 msgstr "முன்பதிவுகளில் %s%%"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:218
+#: src/js/admin/app/bookings/BookingsPage.jsx:217
 msgid "Show"
 msgstr "காட்டு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:227
+#: src/js/admin/app/bookings/BookingsPage.jsx:226
 msgid "Search bookings"
 msgstr "முன்பதிவுகளைத் தேடு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:228
+#: src/js/admin/app/bookings/BookingsPage.jsx:227
 msgid "Search name, booking ID, email or phone"
 msgstr "பெயர், முன்பதிவு ID, மின்னஞ்சல் அல்லது தொலைபேசியைத் தேடு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:232
+#: src/js/admin/app/bookings/BookingsPage.jsx:231
 #: src/js/admin/components/BookingFilters.jsx:162
 #: src/js/admin/components/BookingFilters.jsx:299
-#: src/js/admin/meta/ShortcodeScreen.jsx:67
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
+#: src/js/admin/meta/ShortcodeScreen.jsx:69
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
 msgid "All clinics"
 msgstr "அனைத்து கிளினிக்குகள்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:237
+#: src/js/admin/app/bookings/BookingsPage.jsx:234
 #: src/js/admin/components/BookingFilters.jsx:191
 #: src/js/admin/components/BookingFilters.jsx:331
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
 msgid "All doctors"
 msgstr "அனைத்து மருத்துவர்கள்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:242
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "Any payment"
 msgstr "எந்தக் கட்டணமும்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:244
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "Online"
 msgstr "ஆன்லைன்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:246
+#: src/js/admin/app/bookings/BookingsPage.jsx:238
 msgid "Filter by clinic, doctor and payment"
 msgstr "கிளினிக், மருத்துவர் மற்றும் கட்டணம் வாரியாக வடிகட்டு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:251
+#: src/js/admin/app/bookings/BookingsPage.jsx:243
 #, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
 msgstr[0] "%d தேர்ந்தெடுக்கப்பட்டது"
 msgstr[1] "%d தேர்ந்தெடுக்கப்பட்டன"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:252
+#: src/js/admin/app/bookings/BookingsPage.jsx:244
 #: src/js/admin/components/BookingManagement.jsx:384
 msgid "Export selected"
 msgstr "தேர்ந்தவற்றை ஏற்றுமதி செய்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:253
+#: src/js/admin/app/bookings/BookingsPage.jsx:245
 #: src/js/admin/components/BookingManagement.jsx:394
 msgid "Cancel selected"
 msgstr "தேர்ந்தவற்றை ரத்துசெய்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:254
+#: src/js/admin/app/bookings/BookingsPage.jsx:246
 msgid "Clear selection"
 msgstr "தேர்வை அழி"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:265
+#: src/js/admin/app/bookings/BookingsPage.jsx:257
 #: src/js/admin/components/BookingManagement.jsx:254
 msgid "Select all bookings on this page"
 msgstr "இந்தப் பக்கத்திலுள்ள அனைத்து முன்பதிவுகளையும் தேர்ந்தெடு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:267
-#: src/js/admin/app/bookings/BookingsPage.jsx:293
+#: src/js/admin/app/bookings/BookingsPage.jsx:259
+#: src/js/admin/app/bookings/BookingsPage.jsx:285
 msgid "Appointment"
 msgstr "சந்திப்பு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:271
-#: src/js/admin/app/bookings/BookingsPage.jsx:297
+#: src/js/admin/app/bookings/BookingsPage.jsx:263
+#: src/js/admin/app/bookings/BookingsPage.jsx:289
 #: src/js/admin/components/BookingFilters.jsx:205
 #: src/js/admin/utils/data.js:352
 msgid "Status"
 msgstr "நிலை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:272
+#: src/js/admin/app/bookings/BookingsPage.jsx:264
 msgid "Open"
 msgstr "திற"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:282
+#: src/js/admin/app/bookings/BookingsPage.jsx:274
 #: src/js/public/components/DoctorSelection.jsx:59
 msgid "Select"
 msgstr "தேர்ந்தெடு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:282
+#: src/js/admin/app/bookings/BookingsPage.jsx:274
 #, js-format
 msgid "Select %s"
 msgstr "%s தேர்ந்தெடு"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:298
+#: src/js/admin/app/bookings/BookingsPage.jsx:290
 #, js-format
 msgid "Open %s's booking"
 msgstr "%s-இன் முன்பதிவைத் திற"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "No bookings match"
 msgstr "பொருந்தும் முன்பதிவுகள் இல்லை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "Clear search and filters"
 msgstr "தேடல் மற்றும் வடிகட்டிகளை அழி"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "Try another name or date, or clear the search."
 msgstr "வேறு பெயர் அல்லது தேதியை முயலவும், அல்லது தேடலை அழிக்கவும்."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No new bookings"
 msgstr "புதிய முன்பதிவுகள் இல்லை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No upcoming bookings"
 msgstr "வரவிருக்கும் முன்பதிவுகள் இல்லை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No past appointments yet"
 msgstr "இதுவரை கடந்த சந்திப்புகள் இல்லை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No cancelled bookings"
 msgstr "ரத்துசெய்யப்பட்ட முன்பதிவுகள் இல்லை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No bookings yet"
 msgstr "இதுவரை முன்பதிவுகள் இல்லை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "Bookings appear here when patients book online, or when you add one."
 msgstr "நோயாளிகள் ஆன்லைனில் முன்பதிவு செய்யும்போதோ நீங்கள் சேர்க்கும்போதோ முன்பதிவுகள் இங்கே தோன்றும்."
 
 #. translators: %s: booking ID such as #WPDB-12345678
-#: src/js/admin/app/bookings/BookingsPage.jsx:311
+#: src/js/admin/app/bookings/BookingsPage.jsx:303
 #: src/js/admin/app/dashboard/DashboardPage.jsx:297
 #: src/js/admin/components/BookingManagement.jsx:425
 #, js-format
 msgid "Booking %s is saved."
 msgstr "முன்பதிவு %s சேமிக்கப்பட்டது."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 #: src/js/admin/components/BookingManagement.jsx:387
 msgid "Cancel the selected bookings?"
 msgstr "தேர்ந்தெடுத்த முன்பதிவுகளை ரத்துசெய்யவா?"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 msgid "Each patient gets an email saying the appointment is cancelled, and the times become free again."
 msgstr "சந்திப்பு ரத்துசெய்யப்பட்டதாக ஒவ்வொரு நோயாளிக்கும் மின்னஞ்சல் வரும், அந்த நேரங்கள் மீண்டும் காலியாகும்."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 msgid "Cancel bookings"
 msgstr "முன்பதிவுகளை ரத்துசெய்"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:331
+#: src/js/admin/app/bookings/BookingsPage.jsx:323
 msgid "Choose both dates."
 msgstr "இரண்டு தேதிகளையும் தேர்ந்தெடுக்கவும்."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:332
+#: src/js/admin/app/bookings/BookingsPage.jsx:324
 msgid "The start date must be on or before the end date."
 msgstr "தொடக்கத் தேதி முடிவுத் தேதி அல்லது அதற்கு முன் இருக்க வேண்டும்."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:337
+#: src/js/admin/app/bookings/BookingsPage.jsx:329
 #: src/js/admin/app/dashboard/DashboardPage.jsx:200
 #: src/js/admin/components/DoctorSchedule.jsx:54
 #: src/js/admin/components/DoctorSchedule.jsx:55
-#: src/js/admin/meta/ScheduleEditor.jsx:76
+#: src/js/admin/meta/ScheduleEditor.jsx:77
 msgid "To"
 msgstr "வரை"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:342
+#: src/js/admin/app/bookings/BookingsPage.jsx:334
 #: src/js/admin/app/dashboard/DashboardPage.jsx:201
 #: src/js/admin/components/BookingManagement.jsx:342
 msgid "Apply"
@@ -3648,11 +3678,11 @@ msgid "compared with %s"
 msgstr "%s உடன் ஒப்பிடுகையில்"
 
 #: src/js/admin/app/dashboard/DashboardPage.jsx:210
-#: src/js/admin/app/settings/fields.jsx:202
-#: src/js/admin/meta/DoctorScreen.jsx:196
-#: src/js/admin/meta/ScheduleEditor.jsx:194
-#: src/js/admin/meta/ui.jsx:126
-#: src/js/admin/meta/ui.jsx:146
+#: src/js/admin/app/settings/fields.jsx:253
+#: src/js/admin/meta/DoctorScreen.jsx:193
+#: src/js/admin/meta/ScheduleEditor.jsx:193
+#: src/js/admin/meta/ui.jsx:129
+#: src/js/admin/meta/ui.jsx:149
 #, js-format
 msgid "Remove %s"
 msgstr "%s அகற்று"
@@ -3757,16 +3787,55 @@ msgstr[1] "ஆன்லைனில் செலுத்தப்பட்ட�
 msgid "This page could not load. Reload the page; if it stays like this, update DocBooker and DocBooker Pro."
 msgstr "இந்தப் பக்கத்தை ஏற்ற முடியவில்லை. பக்கத்தை மீண்டும் ஏற்றவும்; இப்படியே இருந்தால், DocBooker மற்றும் DocBooker Pro-வைப் புதுப்பிக்கவும்."
 
-#: src/js/admin/app/settings/fields.jsx:58
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Hide key"
+msgstr "விசையை மறை"
+
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Show key"
+msgstr "விசையைக் காட்டு"
+
+#: src/js/admin/app/settings/fields.jsx:75
+msgid "This key will be removed when you save."
+msgstr "சேமிக்கும்போது இந்த விசை அகற்றப்படும்."
+
+#: src/js/admin/app/settings/fields.jsx:76
+msgid "Undo"
+msgstr "செயல்தவிர்"
+
+#: src/js/admin/app/settings/fields.jsx:84
+msgid "Leave it empty to keep the saved key."
+msgstr "சேமித்த விசையை வைத்திருக்க இதைக் காலியாக விடுங்கள்."
+
+#: src/js/admin/app/settings/fields.jsx:87
+msgid "Paste the new key"
+msgstr "புதிய விசையை ஒட்டவும்"
+
+#: src/js/admin/app/settings/fields.jsx:100
+#: src/js/public/components/GlobalDoctorBooking.jsx:217
+msgid "Change"
+msgstr "மாற்று"
+
+#: src/js/admin/app/settings/fields.jsx:101
+#: src/js/admin/components/ClinicGalleryImages.jsx:46
+#: src/js/admin/meta/ClinicScreen.jsx:202
+#: src/js/admin/meta/ClinicScreen.jsx:266
+#: src/js/admin/meta/DoctorScreen.jsx:33
+#: src/js/admin/meta/DoctorScreen.jsx:193
+msgid "Remove"
+msgstr "அகற்று"
+
+#: src/js/admin/app/settings/fields.jsx:113
 msgid "Less"
 msgstr "குறைவாக"
 
-#: src/js/admin/app/settings/fields.jsx:60
+#: src/js/admin/app/settings/fields.jsx:115
 #: src/js/admin/app/settings/GetProPage.jsx:15
 msgid "More"
 msgstr "மேலும்"
 
-#: src/js/admin/app/settings/fields.jsx:110
+#: src/js/admin/app/settings/fields.jsx:162
+#: src/js/admin/app/settings/fields.jsx:163
 #: src/js/admin/components/settings-page/PageSettings.jsx:110
 #: src/js/admin/components/settings-page/PageSettings.jsx:129
 #: src/js/admin/components/settings-page/PageSettings.jsx:149
@@ -3775,13 +3844,13 @@ msgstr "மேலும்"
 msgid "Choose a page"
 msgstr "பக்கத்தைத் தேர்வுசெய்"
 
-#: src/js/admin/app/settings/fields.jsx:134
-#: src/js/admin/app/settings/fields.jsx:145
-#: src/js/admin/app/settings/fields.jsx:363
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
+#: src/js/admin/app/settings/fields.jsx:185
+#: src/js/admin/app/settings/fields.jsx:196
+#: src/js/admin/app/settings/fields.jsx:411
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
 #: src/js/admin/meta/ShortcodeScreen.jsx:245
 #: src/js/admin/meta/ShortcodeScreen.jsx:265
 #: src/js/admin/meta/ShortcodeScreen.jsx:266
@@ -3789,315 +3858,312 @@ msgstr "பக்கத்தைத் தேர்வுசெய்"
 msgid "None"
 msgstr "எதுவுமில்லை"
 
-#: src/js/admin/app/settings/fields.jsx:143
+#: src/js/admin/app/settings/fields.jsx:194
 msgid "Pick a colour"
 msgstr "நிறத்தைத் தேர்ந்தெடு"
 
-#: src/js/admin/app/settings/fields.jsx:145
+#: src/js/admin/app/settings/fields.jsx:196
 msgid "Colour code"
 msgstr "நிறக் குறியீடு"
 
-#: src/js/admin/app/settings/fields.jsx:146
+#: src/js/admin/app/settings/fields.jsx:197
 msgid "Clear colour"
 msgstr "நிறத்தை அழி"
 
-#: src/js/admin/app/settings/fields.jsx:148
+#: src/js/admin/app/settings/fields.jsx:199
 #, js-format
 msgid "Use %s"
 msgstr "%s பயன்படுத்து"
 
-#: src/js/admin/app/settings/fields.jsx:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:142
+#: src/js/admin/app/settings/fields.jsx:229
+#: src/js/admin/meta/ShortcodeScreen.jsx:144
 msgid "Portrait card"
 msgstr "போர்ட்ரெய்ட் அட்டை"
 
-#: src/js/admin/app/settings/fields.jsx:178
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "Photo on top, name and details below. Several cards in a row."
 msgstr "மேலே படம், கீழே பெயரும் விவரங்களும். ஒரு வரிசையில் பல அட்டைகள்."
 
-#: src/js/admin/app/settings/fields.jsx:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/app/settings/fields.jsx:229
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Directory row"
 msgstr "அடைவு வரிசை"
 
-#: src/js/admin/app/settings/fields.jsx:178
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "One doctor per line with a round photo and a side column."
 msgstr "வட்டப் படமும் பக்க நெடுவரிசையும் கொண்டு ஒரு வரிக்கு ஒரு மருத்துவர்."
 
-#: src/js/admin/app/settings/fields.jsx:179
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/app/settings/fields.jsx:230
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Card"
 msgstr "அட்டை"
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Photo on top with the address and map button."
 msgstr "முகவரி மற்றும் வரைபட பட்டனுடன் மேலே படம்."
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Row"
 msgstr "வரிசை"
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "A wide row with the photo on the left."
 msgstr "இடதுபுறம் படத்துடன் அகலமான வரிசை."
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:18
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "As added"
 msgstr "சேர்த்த வரிசை"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:19
 msgid "Name, A to Z"
 msgstr "பெயர், A முதல் Z"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:22
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Date added"
 msgstr "சேர்த்த தேதி"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:20
 msgid "Post ID"
 msgstr "பதிவு ID"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:21
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Address name"
 msgstr "முகவரிப் பெயர்"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:23
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Page order"
 msgstr "பக்க வரிசை"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:24
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Random"
 msgstr "சீரற்ற"
 
-#: src/js/admin/app/settings/fields.jsx:219
+#: src/js/admin/app/settings/fields.jsx:267
 msgid "Direction"
 msgstr "திசை"
 
-#: src/js/admin/app/settings/fields.jsx:220
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:205
 msgid "Ascending"
 msgstr "ஏறுவரிசை"
 
-#: src/js/admin/app/settings/fields.jsx:221
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:209
 msgid "Descending"
 msgstr "இறங்குவரிசை"
 
-#: src/js/admin/app/settings/fields.jsx:243
-#: src/js/admin/meta/ShortcodeScreen.jsx:315
+#: src/js/admin/app/settings/fields.jsx:293
+#: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copied"
 msgstr "நகலெடுக்கப்பட்டது"
 
-#: src/js/admin/app/settings/fields.jsx:244
+#: src/js/admin/app/settings/fields.jsx:294
+#: src/js/admin/app/settings/fields.jsx:297
 #: src/js/admin/components/DoctorSchedule.jsx:96
-#: src/js/admin/meta/ScheduleEditor.jsx:101
-#: src/js/admin/meta/ShortcodeScreen.jsx:315
+#: src/js/admin/meta/ScheduleEditor.jsx:102
+#: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copy"
 msgstr "நகலெடு"
 
-#: src/js/admin/app/settings/fields.jsx:255
+#: src/js/admin/app/settings/fields.jsx:308
 msgid "Add to the message"
 msgstr "செய்தியில் சேர்"
 
-#: src/js/admin/app/settings/fields.jsx:266
+#: src/js/admin/app/settings/fields.jsx:320
+msgid "Saved secret values show as dots and stay as they are. To change one, type the new value in its place."
+msgstr "சேமித்த ரகசிய மதிப்புகள் புள்ளிகளாகக் காட்டப்படும், அப்படியே இருக்கும். ஒன்றை மாற்ற, அதன் இடத்தில் புதிய மதிப்பைத் தட்டச்சு செய்யுங்கள்."
+
+#: src/js/admin/app/settings/fields.jsx:321
 msgid "This is not valid. It must look like {\"Name\":\"value\"}. The last valid headers are kept until you fix it."
 msgstr "இது சரியானதல்ல. இது {\"Name\":\"value\"} போல இருக்க வேண்டும். நீங்கள் சரிசெய்யும் வரை கடைசியாகச் சரியாக இருந்த தலைப்புகள் வைக்கப்படும்."
 
-#: src/js/admin/app/settings/fields.jsx:274
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, Apple Pay and Google Pay."
 msgstr "அட்டைகள், Apple Pay மற்றும் Google Pay."
 
-#: src/js/admin/app/settings/fields.jsx:274
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, UPI and netbanking in India."
 msgstr "இந்தியாவில் அட்டைகள், UPI மற்றும் நெட்பேங்கிங்."
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live publishable key"
 msgstr "நேரடி publishable key"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test publishable key"
 msgstr "சோதனை publishable key"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live key ID"
 msgstr "நேரடி key ID"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test key ID"
 msgstr "சோதனை key ID"
 
-#: src/js/admin/app/settings/fields.jsx:291
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Live secret key"
 msgstr "நேரடி secret key"
 
-#: src/js/admin/app/settings/fields.jsx:291
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Test secret key"
 msgstr "சோதனை secret key"
 
-#: src/js/admin/app/settings/fields.jsx:292
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Stripe dashboard → Developers → API keys."
 msgstr "அவற்றை உங்கள் Stripe டாஷ்போர்டு → Developers → API keys இல் காணலாம்."
 
-#: src/js/admin/app/settings/fields.jsx:292
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Razorpay dashboard → Account & Settings → API keys."
 msgstr "அவற்றை உங்கள் Razorpay டாஷ்போர்டு → Account & Settings → API keys இல் காணலாம்."
 
-#: src/js/admin/app/settings/fields.jsx:295
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Real payments. Use your live keys."
 msgstr "உண்மையான கட்டணங்கள். உங்கள் நேரடி keys-ஐப் பயன்படுத்தவும்."
 
-#: src/js/admin/app/settings/fields.jsx:295
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Use test cards to try a booking. No money moves."
 msgstr "முன்பதிவை முயன்று பார்க்கச் சோதனை அட்டைகளைப் பயன்படுத்துங்கள். பணம் எடுக்கப்படாது."
 
-#: src/js/admin/app/settings/fields.jsx:297
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Test (no real money)"
 msgstr "சோதனை (உண்மையான பணம் இல்லை)"
 
-#: src/js/admin/app/settings/fields.jsx:297
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Live"
 msgstr "நேரலை"
 
-#: src/js/admin/app/settings/fields.jsx:308
-msgid "Hide key"
-msgstr "விசையை மறை"
-
-#: src/js/admin/app/settings/fields.jsx:308
-msgid "Show key"
-msgstr "விசையைக் காட்டு"
-
-#: src/js/admin/app/settings/fields.jsx:324
+#: src/js/admin/app/settings/fields.jsx:372
 msgid "Staff go to the page you picked after they log in."
 msgstr "பணியாளர்கள் உள்நுழைந்த பின் நீங்கள் தேர்ந்தெடுத்த பக்கத்திற்குச் செல்வர்."
 
-#: src/js/admin/app/settings/fields.jsx:325
+#: src/js/admin/app/settings/fields.jsx:373
 #, js-format
 msgid "Pick the %s first. Until then staff see a placeholder after they log in."
 msgstr "முதலில் %s-ஐத் தேர்ந்தெடுக்கவும். அதுவரை பணியாளர்கள் உள்நுழைந்த பின் ஒரு தற்காலிகப் பக்கத்தைப் பார்ப்பர்."
 
-#: src/js/admin/app/settings/fields.jsx:325
-#: src/js/admin/app/settings/fields.jsx:331
+#: src/js/admin/app/settings/fields.jsx:373
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a page"
 msgstr "பக்கத்தைத் தேர்வுசெய்"
 
-#: src/js/admin/app/settings/fields.jsx:331
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a lab reports page so patients can log in and see their reports."
 msgstr "நோயாளிகள் உள்நுழைந்து தங்கள் அறிக்கைகளைப் பார்க்க ஆய்வக அறிக்கைகள் பக்கத்தைத் தேர்ந்தெடுக்கவும்."
 
-#: src/js/admin/app/settings/fields.jsx:349
-#: src/js/admin/app/settings/sections.js:257
-#: src/js/admin/app/settings/sections.js:274
+#: src/js/admin/app/settings/fields.jsx:397
+#: src/js/admin/app/settings/sections.js:269
+#: src/js/admin/app/settings/sections.js:286
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Text"
 msgstr "உரை"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Colour"
 msgstr "நிறம்"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 msgid "Size (px)"
 msgstr "அளவு (px)"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Weight"
 msgstr "தடிமன்"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/components/fields/StyleControlRow.jsx:140
 #: src/js/admin/components/settings-page/SettingsStyleControlRowtest.jsx:98
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Alignment"
 msgstr "சீரமைப்பு"
 
-#: src/js/admin/app/settings/fields.jsx:356
-#: src/js/admin/meta/ui.jsx:166
+#: src/js/admin/app/settings/fields.jsx:404
+#: src/js/admin/meta/ui.jsx:167
 #, js-format
 msgid "%s – no colour"
 msgstr "%s – நிறம் இல்லை"
 
-#: src/js/admin/app/settings/fields.jsx:362
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "colour"
 msgstr "நிறம்"
 
-#: src/js/admin/app/settings/fields.jsx:362
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "hover colour"
 msgstr "மேல்வைக்கும் நிறம்"
 
-#: src/js/admin/app/settings/fields.jsx:363
+#: src/js/admin/app/settings/fields.jsx:411
 msgid "size"
 msgstr "அளவு"
 
-#: src/js/admin/app/settings/fields.jsx:365
+#: src/js/admin/app/settings/fields.jsx:413
 msgid "weight"
 msgstr "தடிமன்"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Light"
 msgstr "மெல்லிய"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Regular"
 msgstr "வழக்கமான"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Medium"
 msgstr "நடுத்தர"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Semi-bold"
 msgstr "அரை தடித்த"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Bold"
 msgstr "தடித்த"
 
-#: src/js/admin/app/settings/fields.jsx:371
+#: src/js/admin/app/settings/fields.jsx:418
 msgid "alignment"
 msgstr "சீரமைப்பு"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:297
 msgid "Left"
 msgstr "இடது"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 msgid "Centre"
 msgstr "மையம்"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:305
 msgid "Right"
 msgstr "வலது"
 
 #: src/js/admin/app/settings/GetProPage.jsx:8
-#: src/js/admin/app/Shell.jsx:208
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:210
+#: src/js/admin/meta/ui.jsx:300
 msgid "Online payments"
 msgstr "ஆன்லைன் கட்டணங்கள்"
 
@@ -4114,8 +4180,8 @@ msgid "Test and live modes, any currency"
 msgstr "சோதனை மற்றும் நேரடி முறைகள், எந்த நாணயமும்"
 
 #: src/js/admin/app/settings/GetProPage.jsx:9
-#: src/js/admin/app/Shell.jsx:209
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:211
+#: src/js/admin/meta/ui.jsx:300
 msgid "Clinic staff logins"
 msgstr "கிளினிக் பணியாளர் உள்நுழைவுகள்"
 
@@ -4132,8 +4198,8 @@ msgid "Front-end clinic dashboard"
 msgstr "இணையதளத்தில் கிளினிக் டாஷ்போர்டு"
 
 #: src/js/admin/app/settings/GetProPage.jsx:10
-#: src/js/admin/app/Shell.jsx:210
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:212
+#: src/js/admin/meta/ui.jsx:300
 msgid "Patients and visits"
 msgstr "நோயாளிகள் மற்றும் வருகைகள்"
 
@@ -4150,8 +4216,8 @@ msgid "Beds, admission and discharge"
 msgstr "படுக்கைகள், சேர்க்கை மற்றும் டிஸ்சார்ஜ்"
 
 #: src/js/admin/app/settings/GetProPage.jsx:11
-#: src/js/admin/app/Shell.jsx:211
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:213
+#: src/js/admin/meta/ui.jsx:300
 msgid "Bills and invoices"
 msgstr "பில்கள் மற்றும் விலைப்பட்டியல்கள்"
 
@@ -4240,8 +4306,8 @@ msgid "Online payments, staff logins, OPD/IPD visits, bills and invoices, lab te
 msgstr "ஆன்லைன் கட்டணங்கள், பணியாளர் உள்நுழைவுகள், OPD/IPD வருகைகள், பில்கள் மற்றும் விலைப்பட்டியல்கள், ஆய்வக சோதனைகள், நோயாளி போர்டல் மற்றும் பக்க உருவாக்கி."
 
 #: src/js/admin/app/settings/GetProPage.jsx:26
-#: src/js/admin/app/Shell.jsx:229
-#: src/js/admin/meta/ui.jsx:274
+#: src/js/admin/app/Shell.jsx:231
+#: src/js/admin/meta/ui.jsx:302
 msgid "Get DocBooker Pro"
 msgstr "DocBooker Pro பெறுக"
 
@@ -4271,526 +4337,925 @@ msgstr[1] "%d நெடுவரிசைகள்"
 
 #. translators: %d: number of text lines shown.
 #: src/js/admin/app/settings/sections.js:16
-#: src/js/admin/meta/ShortcodeScreen.jsx:205
+#: src/js/admin/meta/ShortcodeScreen.jsx:207
 #, js-format
 msgid "%d line"
 msgid_plural "%d lines"
 msgstr[0] "%d வரி"
 msgstr[1] "%d வரிகள்"
 
-#: src/js/admin/app/settings/sections.js:48
-#: src/js/admin/app/Shell.jsx:115
+#: src/js/admin/app/settings/sections.js:60
+#: src/js/admin/app/Shell.jsx:117
 msgid "General"
 msgstr "பொது"
 
-#: src/js/admin/app/settings/sections.js:49
+#: src/js/admin/app/settings/sections.js:61
 msgid "Currency and the booking form."
 msgstr "நாணயம் மற்றும் முன்பதிவுப் படிவம்."
 
-#: src/js/admin/app/settings/sections.js:52
+#: src/js/admin/app/settings/sections.js:64
 msgid "Money"
 msgstr "பணம்"
 
-#: src/js/admin/app/settings/sections.js:52
+#: src/js/admin/app/settings/sections.js:64
 msgid "How fees are written on the site."
 msgstr "தளத்தில் கட்டணங்கள் எப்படி எழுதப்படுகின்றன."
 
-#: src/js/admin/app/settings/sections.js:54
+#: src/js/admin/app/settings/sections.js:66
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:200
 msgid "Currency"
 msgstr "நாணயம்"
 
-#: src/js/admin/app/settings/sections.js:54
+#: src/js/admin/app/settings/sections.js:66
 msgid "Used for each doctor's fee."
 msgstr "ஒவ்வொரு மருத்துவரின் கட்டணத்திற்கும் பயன்படும்."
 
-#: src/js/admin/app/settings/sections.js:55
+#: src/js/admin/app/settings/sections.js:67
+msgid "Where the Symbol Goes"
+msgstr "குறியீடு இருக்கும் இடம்"
+
+#: src/js/admin/app/settings/sections.js:67
 msgid "Without online payment, patients see the fee and pay at the clinic."
 msgstr "ஆன்லைன் கட்டணம் இல்லாவிட்டால், நோயாளிகள் கட்டணத்தைப் பார்த்து கிளினிக்கில் செலுத்துவர்."
 
-#: src/js/admin/app/settings/sections.js:59
+#: src/js/admin/app/settings/sections.js:71
+msgid "Booking Form"
+msgstr "முன்பதிவுப் படிவம்"
+
+#: src/js/admin/app/settings/sections.js:71
 msgid "The full booking form: department, doctor, time, then the patient's details."
 msgstr "முழு முன்பதிவுப் படிவம்: துறை, மருத்துவர், நேரம், பின்னர் நோயாளியின் விவரங்கள்."
 
-#: src/js/admin/app/settings/sections.js:61
+#: src/js/admin/app/settings/sections.js:73
+msgid "Put This on Any Page"
+msgstr "எந்தப் பக்கத்திலும் இதை வைக்கலாம்"
+
+#: src/js/admin/app/settings/sections.js:73
 msgid "Open the page in the editor, add a Shortcode block and paste it in."
 msgstr "பக்கத்தை எடிட்டரில் திறந்து, Shortcode பிளாக்கைச் சேர்த்து, அதில் ஒட்டவும்."
 
-#: src/js/admin/app/settings/sections.js:67
+#: src/js/admin/app/settings/sections.js:79
 msgid "Pages"
 msgstr "பக்கங்கள்"
 
-#: src/js/admin/app/settings/sections.js:68
+#: src/js/admin/app/settings/sections.js:80
 msgid "Which pages show your lists and dashboards."
 msgstr "உங்கள் பட்டியல்கள் மற்றும் டாஷ்போர்டுகளைக் காட்டும் பக்கங்கள்."
 
-#: src/js/admin/app/settings/sections.js:71
+#: src/js/admin/app/settings/sections.js:83
 msgid "Lists"
 msgstr "பட்டியல்கள்"
 
-#: src/js/admin/app/settings/sections.js:71
+#: src/js/admin/app/settings/sections.js:83
 msgid "Which page shows each list. Pick from pages you already have."
 msgstr "ஒவ்வொரு பட்டியலையும் எந்தப் பக்கம் காட்டும். ஏற்கெனவே உள்ள பக்கங்களிலிருந்து தேர்ந்தெடுக்கவும்."
 
-#: src/js/admin/app/settings/sections.js:73
+#: src/js/admin/app/settings/sections.js:85
+#: src/js/admin/components/settings-page/PageSettings.jsx:104
+msgid "Doctors Page"
+msgstr "மருத்துவர்கள் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:85
 #: src/js/admin/components/settings-page/PageSettings.jsx:118
 msgid "The page that lists all doctors."
 msgstr "அனைத்து மருத்துவர்களையும் பட்டியலிடும் பக்கம்."
 
-#: src/js/admin/app/settings/sections.js:74
+#: src/js/admin/app/settings/sections.js:86
+#: src/js/admin/components/settings-page/PageSettings.jsx:123
+msgid "Clinics Page"
+msgstr "கிளினிக்குகள் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:86
 #: src/js/admin/components/settings-page/PageSettings.jsx:137
 msgid "The page that lists all clinics."
 msgstr "அனைத்து கிளினிக்குகளையும் பட்டியலிடும் பக்கம்."
 
-#: src/js/admin/app/settings/sections.js:78
+#: src/js/admin/app/settings/sections.js:90
+msgid "Staff and Patient Pages"
+msgstr "பணியாளர் மற்றும் நோயாளி பக்கங்கள்"
+
+#: src/js/admin/app/settings/sections.js:90
 msgid "Front-end pages for clinic staff, and for patients to see their lab reports."
 msgstr "கிளினிக் பணியாளர்களுக்கும், நோயாளிகள் தங்கள் ஆய்வக அறிக்கைகளைப் பார்க்கவும் இணையதளப் பக்கங்கள்."
 
-#: src/js/admin/app/settings/sections.js:80
+#: src/js/admin/app/settings/sections.js:92
+#: src/js/admin/components/settings-page/PageSettings.jsx:143
+msgid "Clinic Dashboard Page"
+msgstr "கிளினிக் டாஷ்போர்டு பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:92
 msgid "Clinic managers go here after they log in."
 msgstr "கிளினிக் மேலாளர்கள் உள்நுழைந்த பின் இங்கு வருவர்."
 
-#: src/js/admin/app/settings/sections.js:80
+#: src/js/admin/app/settings/sections.js:92
 msgid "Used once clinic manager accounts are on (Settings → Clinic Staff)."
 msgstr "கிளினிக் மேலாளர் கணக்குகள் இயக்கப்பட்டதும் பயன்படும் (அமைப்புகள் → கிளினிக் பணியாளர்கள்)."
 
-#: src/js/admin/app/settings/sections.js:81
+#: src/js/admin/app/settings/sections.js:93
+msgid "Front Desk Page"
+msgstr "வரவேற்புப் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:93
 msgid "Receptionists go here after they log in."
 msgstr "வரவேற்பாளர்கள் உள்நுழைந்த பின் இங்கு வருவர்."
 
-#: src/js/admin/app/settings/sections.js:81
+#: src/js/admin/app/settings/sections.js:93
 msgid "Used once receptionist accounts are on (Settings → Clinic Staff)."
 msgstr "வரவேற்பாளர் கணக்குகள் இயக்கப்பட்டதும் பயன்படும் (அமைப்புகள் → கிளினிக் பணியாளர்கள்)."
 
-#: src/js/admin/app/settings/sections.js:82
+#: src/js/admin/app/settings/sections.js:94
+msgid "Lab Reports Page"
+msgstr "ஆய்வக அறிக்கைகள் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:94
 msgid "Patients enter their mobile number and invoice code here to see their reports."
 msgstr "தங்கள் அறிக்கைகளைப் பார்க்க நோயாளிகள் இங்கே மொபைல் எண்ணையும் விலைப்பட்டியல் குறியீட்டையும் உள்ளிடுவர்."
 
-#: src/js/admin/app/settings/sections.js:88
+#: src/js/admin/app/settings/sections.js:100
+#: src/js/admin/app/settings/sections.js:104
 msgid "Web Addresses"
 msgstr "இணைய முகவரிகள்"
 
-#: src/js/admin/app/settings/sections.js:89
+#: src/js/admin/app/settings/sections.js:101
 msgid "The links to doctor, department and clinic pages."
 msgstr "மருத்துவர், துறை மற்றும் கிளினிக் பக்கங்களுக்கான இணைப்புகள்."
 
-#: src/js/admin/app/settings/sections.js:92
+#: src/js/admin/app/settings/sections.js:104
 msgid "The word in the link before each doctor, department or clinic name."
 msgstr "ஒவ்வொரு மருத்துவர், துறை அல்லது கிளினிக் பெயருக்கு முன் இணைப்பில் வரும் சொல்."
 
-#: src/js/admin/app/settings/sections.js:93
+#: src/js/admin/app/settings/sections.js:105
 msgid "Changing a word breaks links people have saved or shared. Change it before the site goes live."
 msgstr "ஒரு சொல்லை மாற்றினால், மக்கள் சேமித்த அல்லது பகிர்ந்த இணைப்புகள் வேலை செய்யாது. தளம் நேரலைக்கு வரும் முன் மாற்றவும்."
 
-#: src/js/admin/app/settings/sections.js:104
+#: src/js/admin/app/settings/sections.js:107
+msgid "Doctor Pages"
+msgstr "மருத்துவர் பக்கங்கள்"
+
+#: src/js/admin/app/settings/sections.js:108
+msgid "Department Pages"
+msgstr "துறைப் பக்கங்கள்"
+
+#: src/js/admin/app/settings/sections.js:109
+msgid "Clinic Pages"
+msgstr "கிளினிக் பக்கங்கள்"
+
+#: src/js/admin/app/settings/sections.js:116
 msgid "How doctors are listed and what their pages show."
 msgstr "மருத்துவர்கள் எப்படிப் பட்டியலிடப்படுகின்றனர், அவர்களின் பக்கங்கள் என்ன காட்டுகின்றன."
 
-#: src/js/admin/app/settings/sections.js:107
+#: src/js/admin/app/settings/sections.js:119
+msgid "Doctors List"
+msgstr "மருத்துவர்கள் பட்டியல்"
+
+#: src/js/admin/app/settings/sections.js:119
 msgid "How the page with all doctors looks."
 msgstr "அனைத்து மருத்துவர்களும் உள்ள பக்கம் எப்படித் தோன்றும்."
 
-#: src/js/admin/app/settings/sections.js:116
-#: src/js/admin/meta/ShortcodeScreen.jsx:197
-#: src/js/admin/meta/ShortcodeScreen.jsx:293
+#: src/js/admin/app/settings/sections.js:121
+#: src/js/admin/app/settings/sections.js:178
+msgid "Card Style"
+msgstr "அட்டை பாணி"
+
+#: src/js/admin/app/settings/sections.js:122
+msgid "Doctors per Page"
+msgstr "ஒரு பக்கத்தில் மருத்துவர்கள்"
+
+#: src/js/admin/app/settings/sections.js:123
+#: src/js/admin/app/settings/sections.js:180
+#: src/js/admin/meta/ShortcodeScreen.jsx:171
+#: src/js/admin/meta/ShortcodeScreen.jsx:173
+msgid "Cards in a Row"
+msgstr "ஒரு வரிசையில் அட்டைகள்"
+
+#: src/js/admin/app/settings/sections.js:124
+#: src/js/admin/app/settings/sections.js:163
+#: src/js/admin/app/settings/sections.js:181
+#: src/js/admin/app/settings/sections.js:215
+#: src/js/admin/components/settings-page/ClinicSettings.jsx:149
+#: src/js/admin/components/settings-page/DoctorSettings.jsx:168
+msgid "Page Layout"
+msgstr "பக்க அமைப்பு"
+
+#: src/js/admin/app/settings/sections.js:128
+msgid "What Each Doctor Card Shows"
+msgstr "ஒவ்வொரு மருத்துவர் அட்டையும் காட்டுவது"
+
+#: src/js/admin/app/settings/sections.js:128
+#: src/js/admin/app/settings/sections.js:185
+msgid "What Cards Show"
+msgstr "அட்டைகளில் காட்டுவது"
+
+#: src/js/admin/app/settings/sections.js:128
+#: src/js/admin/meta/ShortcodeScreen.jsx:199
+#: src/js/admin/meta/ShortcodeScreen.jsx:292
 msgid "Turn parts of the card on or off."
 msgstr "அட்டையின் பகுதிகளை இயக்கவும் அல்லது அணைக்கவும்."
 
-#: src/js/admin/app/settings/sections.js:118
+#: src/js/admin/app/settings/sections.js:130
+#: src/js/admin/app/settings/sections.js:187
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+#: src/js/admin/meta/ShortcodeScreen.jsx:155
+msgid "Short Description"
+msgstr "சுருக்கமான விளக்கம்"
+
+#: src/js/admin/app/settings/sections.js:130
 msgid "The first lines of the doctor's bio."
 msgstr "மருத்துவரின் சுயவிவரத்தின் முதல் வரிகள்."
 
-#: src/js/admin/app/settings/sections.js:120
+#: src/js/admin/app/settings/sections.js:131
+#: src/js/admin/app/settings/sections.js:188
+#: src/js/admin/meta/ShortcodeScreen.jsx:206
+#: src/js/admin/meta/ShortcodeScreen.jsx:207
+msgid "Description Length"
+msgstr "விளக்க நீளம்"
+
+#: src/js/admin/app/settings/sections.js:132
 msgid "For example Cardiology."
 msgstr "எடுத்துக்காட்டாக இதயவியல்."
 
-#: src/js/admin/app/settings/sections.js:121
+#: src/js/admin/app/settings/sections.js:133
+#: src/js/admin/app/settings/sections.js:273
+#: src/js/admin/meta/DoctorScreen.jsx:140
+#: src/js/admin/meta/DoctorScreen.jsx:247
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+msgid "Job Title"
+msgstr "பணிப் பெயர்"
+
+#: src/js/admin/app/settings/sections.js:133
 msgid "For example Senior Consultant."
 msgstr "எடுத்துக்காட்டாக மூத்த ஆலோசகர்."
 
-#: src/js/admin/app/settings/sections.js:122
+#: src/js/admin/app/settings/sections.js:134
 msgid "What the doctor treats most."
 msgstr "மருத்துவர் அதிகம் சிகிச்சை அளிப்பது."
 
-#: src/js/admin/app/settings/sections.js:123
-#: src/js/admin/app/settings/sections.js:263
-#: src/js/admin/meta/DoctorScreen.jsx:146
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:135
+#: src/js/admin/app/settings/sections.js:275
+#: src/js/admin/meta/DoctorScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Workplace"
 msgstr "பணியிடம்"
 
-#: src/js/admin/app/settings/sections.js:123
+#: src/js/admin/app/settings/sections.js:135
 msgid "Hospital or practice name."
 msgstr "மருத்துவமனை அல்லது கிளினிக் பெயர்."
 
-#: src/js/admin/app/settings/sections.js:124
-#: src/js/admin/app/settings/sections.js:264
-#: src/js/admin/meta/DoctorScreen.jsx:145
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:136
+#: src/js/admin/app/settings/sections.js:276
+#: src/js/admin/meta/DoctorScreen.jsx:142
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Degrees"
 msgstr "பட்டங்கள்"
 
-#: src/js/admin/app/settings/sections.js:124
+#: src/js/admin/app/settings/sections.js:136
 msgid "For example MBBS, FCPS."
 msgstr "எடுத்துக்காட்டாக MBBS, FCPS."
 
-#: src/js/admin/app/settings/sections.js:125
+#: src/js/admin/app/settings/sections.js:137
+msgid "Social Links"
+msgstr "சமூக இணைப்புகள்"
+
+#: src/js/admin/app/settings/sections.js:137
 msgid "Icons for the doctor's profiles."
 msgstr "மருத்துவரின் சுயவிவரங்களுக்கான ஐகான்கள்."
 
-#: src/js/admin/app/settings/sections.js:129
-#: src/js/admin/app/settings/sections.js:182
-#: src/js/admin/meta/ShortcodeScreen.jsx:282
+#: src/js/admin/app/settings/sections.js:141
+msgid "Doctor Photos"
+msgstr "மருத்துவர் படங்கள்"
+
+#: src/js/admin/app/settings/sections.js:141
+#: src/js/admin/app/settings/sections.js:194
+#: src/js/admin/meta/ShortcodeScreen.jsx:281
 msgid "Photos"
 msgstr "படங்கள்"
 
-#: src/js/admin/app/settings/sections.js:129
-#: src/js/admin/app/settings/sections.js:182
+#: src/js/admin/app/settings/sections.js:141
+#: src/js/admin/app/settings/sections.js:194
 #: src/js/admin/meta/ShortcodeScreen.jsx:233
-#: src/js/admin/meta/ShortcodeScreen.jsx:291
+#: src/js/admin/meta/ShortcodeScreen.jsx:290
 msgid "Size of the photo on each card."
 msgstr "ஒவ்வொரு அட்டையிலும் படத்தின் அளவு."
 
-#: src/js/admin/app/settings/sections.js:131
-#: src/js/admin/app/settings/sections.js:184
+#: src/js/admin/app/settings/sections.js:143
+#: src/js/admin/app/settings/sections.js:196
 #: src/js/admin/meta/ShortcodeScreen.jsx:238
 msgid "Width (px)"
 msgstr "அகலம் (px)"
 
-#: src/js/admin/app/settings/sections.js:132
-#: src/js/admin/app/settings/sections.js:185
+#: src/js/admin/app/settings/sections.js:144
+#: src/js/admin/app/settings/sections.js:197
 #: src/js/admin/meta/ShortcodeScreen.jsx:239
 msgid "Height (px)"
 msgstr "உயரம் (px)"
 
-#: src/js/admin/app/settings/sections.js:133
-#: src/js/admin/app/settings/sections.js:186
+#: src/js/admin/app/settings/sections.js:145
+#: src/js/admin/app/settings/sections.js:198
+#: src/js/admin/meta/ShortcodeScreen.jsx:240
+msgid "Crop to Exactly This Size"
+msgstr "சரியாக இந்த அளவுக்கு வெட்டு"
+
+#: src/js/admin/app/settings/sections.js:145
+#: src/js/admin/app/settings/sections.js:198
 msgid "Off keeps the whole photo and may leave the cards different heights."
 msgstr "அணைத்தால் முழுப் படமும் இருக்கும், அட்டைகளின் உயரம் மாறுபடலாம்."
 
-#: src/js/admin/app/settings/sections.js:136
-#: src/js/admin/app/settings/sections.js:189
+#: src/js/admin/app/settings/sections.js:146
+#: src/js/admin/app/settings/sections.js:199
+msgid "Border Width (px)"
+msgstr "எல்லை அகலம் (px)"
+
+#: src/js/admin/app/settings/sections.js:147
+#: src/js/admin/app/settings/sections.js:200
+#: src/js/admin/app/settings/sections.js:261
+#: src/js/admin/meta/ShortcodeScreen.jsx:246
+msgid "Border Colour"
+msgstr "எல்லை நிறம்"
+
+#: src/js/admin/app/settings/sections.js:148
+#: src/js/admin/app/settings/sections.js:201
 msgid "None – e.g. 12px or 0 15px 15px 15px"
 msgstr "எதுவுமில்லை – எ.கா. 12px அல்லது 0 15px 15px 15px"
 
-#: src/js/admin/app/settings/sections.js:136
+#: src/js/admin/app/settings/sections.js:148
+#: src/js/admin/app/settings/sections.js:201
+#: src/js/admin/meta/ShortcodeScreen.jsx:247
+msgid "Corner Rounding"
+msgstr "மூலை வளைவு"
+
+#: src/js/admin/app/settings/sections.js:148
 msgid "One value for all corners, or four: top-left, top-right, bottom-right, bottom-left."
 msgstr "எல்லா மூலைகளுக்கும் ஒரு மதிப்பு, அல்லது நான்கு: மேல்-இடது, மேல்-வலது, கீழ்-வலது, கீழ்-இடது."
 
-#: src/js/admin/app/settings/sections.js:140
+#: src/js/admin/app/settings/sections.js:152
+msgid "Which Doctors to List"
+msgstr "பட்டியலிட வேண்டிய மருத்துவர்கள்"
+
+#: src/js/admin/app/settings/sections.js:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:280
+msgid "Which Doctors"
+msgstr "எந்த மருத்துவர்கள்"
+
+#: src/js/admin/app/settings/sections.js:152
 msgid "Leave these empty to list every doctor."
 msgstr "அனைத்து மருத்துவர்களையும் பட்டியலிட இவற்றைக் காலியாக விடவும்."
 
-#: src/js/admin/app/settings/sections.js:142
-#: src/js/admin/app/settings/sections.js:143
+#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These Doctors"
+msgstr "இந்த மருத்துவர்கள் மட்டும்"
+
+#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/app/settings/sections.js:155
 msgid "Add a doctor…"
 msgstr "மருத்துவரைச் சேர்…"
 
-#: src/js/admin/app/settings/sections.js:144
+#: src/js/admin/app/settings/sections.js:155
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These Doctors"
+msgstr "இந்த மருத்துவர்கள் வேண்டாம்"
+
+#: src/js/admin/app/settings/sections.js:156
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
+msgid "Only These Departments"
+msgstr "இந்தத் துறைகள் மட்டும்"
+
+#: src/js/admin/app/settings/sections.js:156
 msgid "Add a department…"
 msgstr "துறையைச் சேர்…"
 
-#: src/js/admin/app/settings/sections.js:152
+#: src/js/admin/app/settings/sections.js:157
+#: src/js/admin/app/settings/sections.js:209
+#: src/js/admin/meta/ShortcodeScreen.jsx:222
+#: src/js/admin/meta/ShortcodeScreen.jsx:224
+msgid "Sort By"
+msgstr "வரிசைப்படுத்து"
+
+#: src/js/admin/app/settings/sections.js:161
+msgid "Each Doctor's Own Page"
+msgstr "ஒவ்வொரு மருத்துவரின் தனிப் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:161
+msgid "Doctor Page"
+msgstr "மருத்துவர் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:164
+msgid "Show the Weekly Schedule"
+msgstr "வாராந்திர நேர அட்டவணையைக் காட்டு"
+
+#: src/js/admin/app/settings/sections.js:164
 msgid "Days, times and clinics on the doctor's page."
 msgstr "மருத்துவர் பக்கத்தில் நாட்கள், நேரங்கள் மற்றும் கிளினிக்குகள்."
 
-#: src/js/admin/app/settings/sections.js:153
+#: src/js/admin/app/settings/sections.js:165
+msgid "Say Which Times Can Be Booked"
+msgstr "எந்த நேரங்களை முன்பதிவு செய்யலாம் என்று சொல்லுங்கள்"
+
+#: src/js/admin/app/settings/sections.js:165
 msgid "Adds \"Bookable\" next to times patients can book online."
 msgstr "நோயாளிகள் ஆன்லைனில் முன்பதிவு செய்யக்கூடிய நேரங்களுக்கு அருகில் \"முன்பதிவு செய்யலாம்\" என்று சேர்க்கும்."
 
-#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/app/settings/sections.js:166
+msgid "Show a \"Call to Book\" Number"
+msgstr "\"முன்பதிவுக்கு அழைக்கவும்\" எண்ணைக் காட்டு"
+
+#: src/js/admin/app/settings/sections.js:166
 msgid "The clinic's phone number beside the schedule."
 msgstr "நேர அட்டவணைக்கு அருகில் கிளினிக்கின் தொலைபேசி எண்."
 
-#: src/js/admin/app/settings/sections.js:161
+#: src/js/admin/app/settings/sections.js:173
 msgid "How clinics are listed and what their pages show."
 msgstr "கிளினிக்குகள் எப்படிப் பட்டியலிடப்படுகின்றன, அவற்றின் பக்கங்கள் என்ன காட்டுகின்றன."
 
-#: src/js/admin/app/settings/sections.js:164
+#: src/js/admin/app/settings/sections.js:176
+msgid "Clinics List"
+msgstr "கிளினிக்குகள் பட்டியல்"
+
+#: src/js/admin/app/settings/sections.js:176
 msgid "How the page with all clinics looks."
 msgstr "அனைத்து கிளினிக்குகளும் உள்ள பக்கம் எப்படித் தோன்றும்."
 
-#: src/js/admin/app/settings/sections.js:175
+#: src/js/admin/app/settings/sections.js:179
+msgid "Clinics per Page"
+msgstr "ஒரு பக்கத்தில் கிளினிக்குகள்"
+
+#: src/js/admin/app/settings/sections.js:185
+msgid "What Each Clinic Card Shows"
+msgstr "ஒவ்வொரு கிளினிக் அட்டையும் காட்டுவது"
+
+#: src/js/admin/app/settings/sections.js:187
 msgid "The first lines about the clinic."
 msgstr "கிளினிக் பற்றிய முதல் வரிகள்."
 
-#: src/js/admin/app/settings/sections.js:177
+#: src/js/admin/app/settings/sections.js:189
+#: src/js/admin/app/settings/sections.js:289
+#: src/js/admin/meta/ShortcodeScreen.jsx:155
+msgid "Map Button"
+msgstr "வரைபட பட்டன்"
+
+#: src/js/admin/app/settings/sections.js:189
 msgid "Opens the clinic's location on a map."
 msgstr "கிளினிக்கின் இருப்பிடத்தை வரைபடத்தில் திறக்கும்."
 
-#: src/js/admin/app/settings/sections.js:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: src/js/admin/app/settings/sections.js:190
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "View Location Map"
 msgstr "இருப்பிட வரைபடத்தைப் பார்"
 
-#: src/js/admin/app/settings/sections.js:182
-#: src/js/admin/meta/ClinicScreen.jsx:243
+#: src/js/admin/app/settings/sections.js:190
+msgid "Map Button Text"
+msgstr "வரைபட பட்டன் உரை"
+
+#: src/js/admin/app/settings/sections.js:194
+#: src/js/admin/meta/ClinicScreen.jsx:251
 msgid "Clinic photos"
 msgstr "கிளினிக் படங்கள்"
 
-#: src/js/admin/app/settings/sections.js:193
+#: src/js/admin/app/settings/sections.js:205
+msgid "Which Clinics to List"
+msgstr "பட்டியலிட வேண்டிய கிளினிக்குகள்"
+
+#: src/js/admin/app/settings/sections.js:205
+#: src/js/admin/meta/ShortcodeScreen.jsx:280
+msgid "Which Clinics"
+msgstr "எந்தக் கிளினிக்குகள்"
+
+#: src/js/admin/app/settings/sections.js:205
 msgid "Leave these empty to list every clinic."
 msgstr "அனைத்து கிளினிக்குகளையும் பட்டியலிட இவற்றைக் காலியாக விடவும்."
 
-#: src/js/admin/app/settings/sections.js:195
-#: src/js/admin/app/settings/sections.js:196
+#: src/js/admin/app/settings/sections.js:207
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These Clinics"
+msgstr "இந்தக் கிளினிக்குகள் மட்டும்"
+
+#: src/js/admin/app/settings/sections.js:207
+#: src/js/admin/app/settings/sections.js:208
 msgid "Add a clinic…"
 msgstr "கிளினிக்கைச் சேர்…"
 
-#: src/js/admin/app/settings/sections.js:204
+#: src/js/admin/app/settings/sections.js:208
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These Clinics"
+msgstr "இந்தக் கிளினிக்குகள் வேண்டாம்"
+
+#: src/js/admin/app/settings/sections.js:213
+msgid "Each Clinic's Own Page"
+msgstr "ஒவ்வொரு கிளினிக்கின் தனிப் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:213
+msgid "Clinic Page"
+msgstr "கிளினிக் பக்கம்"
+
+#: src/js/admin/app/settings/sections.js:216
 msgid "Slider"
 msgstr "ஸ்லைடர்"
 
-#: src/js/admin/app/settings/sections.js:204
+#: src/js/admin/app/settings/sections.js:216
 msgid "Grid"
 msgstr "கட்டம்"
 
-#: src/js/admin/app/settings/sections.js:214
+#: src/js/admin/app/settings/sections.js:216
+#: src/js/admin/meta/ClinicScreen.jsx:240
+#: src/js/admin/meta/ClinicScreen.jsx:283
+msgid "Photo Gallery"
+msgstr "படத் தொகுப்பு"
+
+#: src/js/admin/app/settings/sections.js:217
+msgid "Move On by Itself"
+msgstr "தானாக நகரும்"
+
+#: src/js/admin/app/settings/sections.js:218
+msgid "Start Again After the Last Photo"
+msgstr "கடைசிப் படத்திற்குப் பின் மீண்டும் தொடங்கு"
+
+#: src/js/admin/app/settings/sections.js:219
+msgid "Centre the Current Photo"
+msgstr "தற்போதைய படத்தை மையப்படுத்து"
+
+#: src/js/admin/app/settings/sections.js:220
+msgid "Photos Visible at Once"
+msgstr "ஒரே நேரத்தில் தெரியும் படங்கள்"
+
+#: src/js/admin/app/settings/sections.js:226
 msgid "Booking Rules"
 msgstr "முன்பதிவு விதிகள்"
 
-#: src/js/admin/app/settings/sections.js:215
+#: src/js/admin/app/settings/sections.js:227
 msgid "Booking limits, reminder emails and cancelling."
 msgstr "முன்பதிவு வரம்புகள், நினைவூட்டல் மின்னஞ்சல்கள் மற்றும் ரத்துசெய்தல்."
 
-#: src/js/admin/app/settings/sections.js:220
+#: src/js/admin/app/settings/sections.js:230
+msgid "When Patients Can Book Online"
+msgstr "நோயாளிகள் ஆன்லைனில் எப்போது முன்பதிவு செய்யலாம்"
+
+#: src/js/admin/app/settings/sections.js:232
 msgid "days ahead"
 msgstr "நாட்கள் முன்னதாக"
 
-#: src/js/admin/app/settings/sections.js:220
+#: src/js/admin/app/settings/sections.js:232
+msgid "How Far Ahead"
+msgstr "எவ்வளவு முன்னதாக"
+
+#: src/js/admin/app/settings/sections.js:232
 msgid "0 means no limit. The calendar only shows days up to this."
 msgstr "0 என்றால் வரம்பு இல்லை. காலெண்டர் இதுவரையிலான நாட்களை மட்டுமே காட்டும்."
 
-#: src/js/admin/app/settings/sections.js:221
+#: src/js/admin/app/settings/sections.js:233
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:419
 msgid "hours"
 msgstr "மணிநேரம்"
 
-#: src/js/admin/app/settings/sections.js:221
+#: src/js/admin/app/settings/sections.js:233
+#: src/js/admin/components/settings-page/DoctorSettings.jsx:412
+msgid "Minimum Notice"
+msgstr "குறைந்தபட்ச முன்னறிவிப்பு"
+
+#: src/js/admin/app/settings/sections.js:233
 msgid "With 2, at 10:15 the earliest time a patient can pick is 12:15. 0 allows any time that has not passed."
 msgstr "2 என வைத்தால், 10:15 மணிக்கு நோயாளி தேர்வுசெய்யக்கூடிய முதல் நேரம் 12:15. 0 என்றால் கடந்துவிடாத எந்த நேரமும் சரி."
 
-#: src/js/admin/app/settings/sections.js:225
+#: src/js/admin/app/settings/sections.js:237
+msgid "Reminder Emails"
+msgstr "நினைவூட்டல் மின்னஞ்சல்கள்"
+
+#: src/js/admin/app/settings/sections.js:237
 msgid "Sent about a day before the appointment."
 msgstr "சந்திப்புக்குச் சுமார் ஒரு நாள் முன்பு அனுப்பப்படும்."
 
-#: src/js/admin/app/settings/sections.js:227
+#: src/js/admin/app/settings/sections.js:239
+msgid "Remind the Patient"
+msgstr "நோயாளிக்கு நினைவூட்டு"
+
+#: src/js/admin/app/settings/sections.js:239
 msgid "With the clinic address and a link to cancel. Not sent for bookings made less than a day ahead."
 msgstr "கிளினிக் முகவரி மற்றும் ரத்துசெய்யும் இணைப்புடன். ஒரு நாளுக்கும் குறைவான முன்னதாகச் செய்த முன்பதிவுகளுக்கு அனுப்பப்படாது."
 
-#: src/js/admin/app/settings/sections.js:228
+#: src/js/admin/app/settings/sections.js:240
+msgid "Remind the Doctor"
+msgstr "மருத்துவருக்கு நினைவூட்டு"
+
+#: src/js/admin/app/settings/sections.js:240
 msgid "With the patient's name and phone, to the email on the doctor's profile."
 msgstr "நோயாளியின் பெயர் மற்றும் தொலைபேசியுடன், மருத்துவர் சுயவிவரத்தில் உள்ள மின்னஞ்சலுக்கு."
 
-#: src/js/admin/app/settings/sections.js:232
+#: src/js/admin/app/settings/sections.js:244
 msgid "Cancelling"
 msgstr "ரத்துசெய்கிறது"
 
-#: src/js/admin/app/settings/sections.js:234
+#: src/js/admin/app/settings/sections.js:246
+msgid "Patients Can Cancel from Their Email"
+msgstr "நோயாளிகள் தங்கள் மின்னஞ்சலிலிருந்து ரத்துசெய்யலாம்"
+
+#: src/js/admin/app/settings/sections.js:246
 msgid "The time then opens up for other patients. Bookings paid online can only be cancelled by the clinic."
 msgstr "அந்த நேரம் பின்னர் மற்ற நோயாளிகளுக்குத் திறக்கும். ஆன்லைனில் செலுத்திய முன்பதிவுகளைக் கிளினிக் மட்டுமே ரத்துசெய்ய முடியும்."
 
-#: src/js/admin/app/settings/sections.js:235
+#: src/js/admin/app/settings/sections.js:247
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:481
 msgid "hours before"
 msgstr "மணிநேரம் முன்பு"
 
-#: src/js/admin/app/settings/sections.js:235
+#: src/js/admin/app/settings/sections.js:247
+msgid "Allow Cancelling Up To"
+msgstr "இதுவரை ரத்துசெய்ய அனுமதி"
+
+#: src/js/admin/app/settings/sections.js:247
 msgid "After this, the link tells the patient to call the clinic. 0 allows cancelling until the appointment starts."
 msgstr "இதற்குப் பின், கிளினிக்கை அழைக்குமாறு இணைப்பு நோயாளிக்குச் சொல்லும். 0 என்றால் சந்திப்பு தொடங்கும் வரை ரத்துசெய்யலாம்."
 
-#: src/js/admin/app/settings/sections.js:241
-#: src/js/admin/meta/ShortcodeScreen.jsx:283
+#: src/js/admin/app/settings/sections.js:253
+#: src/js/admin/meta/ShortcodeScreen.jsx:282
 msgid "Style"
 msgstr "பாணி"
 
-#: src/js/admin/app/settings/sections.js:242
+#: src/js/admin/app/settings/sections.js:254
 msgid "Colours and text on doctor and clinic cards."
 msgstr "மருத்துவர் மற்றும் கிளினிக் அட்டைகளில் நிறங்களும் உரையும்."
 
-#: src/js/admin/app/settings/sections.js:245
+#: src/js/admin/app/settings/sections.js:257
 msgid "Colours"
 msgstr "நிறங்கள்"
 
-#: src/js/admin/app/settings/sections.js:245
+#: src/js/admin/app/settings/sections.js:257
 msgid "Used across doctor and clinic pages, buttons and the booking form."
 msgstr "மருத்துவர் மற்றும் கிளினிக் பக்கங்கள், பட்டன்கள் மற்றும் முன்பதிவுப் படிவத்தில் பயன்படும்."
 
-#: src/js/admin/app/settings/sections.js:247
+#: src/js/admin/app/settings/sections.js:259
+msgid "Main Colour"
+msgstr "முதன்மை நிறம்"
+
+#: src/js/admin/app/settings/sections.js:259
 msgid "Buttons, links and highlights."
 msgstr "பட்டன்கள், இணைப்புகள் மற்றும் சிறப்பம்சங்கள்."
 
-#: src/js/admin/app/settings/sections.js:248
+#: src/js/admin/app/settings/sections.js:260
+msgid "Second Colour"
+msgstr "இரண்டாம் நிறம்"
+
+#: src/js/admin/app/settings/sections.js:260
 msgid "Soft backgrounds and tags."
 msgstr "மென்மையான பின்னணிகள் மற்றும் குறிச்சொற்கள்."
 
-#: src/js/admin/app/settings/sections.js:249
+#: src/js/admin/app/settings/sections.js:261
 msgid "Lines around cards and boxes."
 msgstr "அட்டைகள் மற்றும் பெட்டிகளைச் சுற்றியுள்ள கோடுகள்."
 
-#: src/js/admin/app/settings/sections.js:258
-#: src/js/admin/app/settings/sections.js:275
-#: src/js/admin/meta/ClinicScreen.jsx:190
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
+#: src/js/admin/app/settings/sections.js:265
+msgid "Doctor Cards"
+msgstr "மருத்துவர் அட்டைகள்"
+
+#: src/js/admin/app/settings/sections.js:267
+#: src/js/admin/app/settings/sections.js:284
+#: src/js/admin/meta/ShortcodeScreen.jsx:256
+msgid "Card Background"
+msgstr "அட்டை பின்னணி"
+
+#: src/js/admin/app/settings/sections.js:270
+#: src/js/admin/app/settings/sections.js:287
+#: src/js/admin/meta/ClinicScreen.jsx:198
 #: src/js/admin/meta/ShortcodeScreen.jsx:124
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Name"
 msgstr "பெயர்"
 
-#: src/js/admin/app/settings/sections.js:285
+#: src/js/admin/app/settings/sections.js:282
+msgid "Clinic Cards"
+msgstr "கிளினிக் அட்டைகள்"
+
+#: src/js/admin/app/settings/sections.js:297
 msgid "Payments"
 msgstr "கட்டணங்கள்"
 
-#: src/js/admin/app/settings/sections.js:286
+#: src/js/admin/app/settings/sections.js:298
 msgid "Take payment by card when patients book."
 msgstr "நோயாளிகள் முன்பதிவு செய்யும்போது அட்டை மூலம் கட்டணம் பெறு."
 
-#: src/js/admin/app/settings/sections.js:289
+#: src/js/admin/app/settings/sections.js:301
+msgid "Online Payment"
+msgstr "ஆன்லைன் கட்டணம்"
+
+#: src/js/admin/app/settings/sections.js:301
 msgid "Patients pay when they book."
 msgstr "முன்பதிவின்போதே நோயாளிகள் செலுத்துவார்கள்."
 
-#: src/js/admin/app/settings/sections.js:291
+#: src/js/admin/app/settings/sections.js:302
+msgid "The keys for this payment service are missing, so patients pay at the clinic for now. Add both keys below to take payment online."
+msgstr "இந்தக் கட்டணச் சேவைக்கான விசைகள் இல்லை, எனவே தற்போது நோயாளிகள் கிளினிக்கில் செலுத்துவார்கள். ஆன்லைனில் கட்டணம் பெற கீழே இரண்டு விசைகளையும் சேர்க்கவும்."
+
+#: src/js/admin/app/settings/sections.js:304
+msgid "Take Payment Online"
+msgstr "ஆன்லைனில் கட்டணம் பெறு"
+
+#: src/js/admin/app/settings/sections.js:304
 msgid "Patients pay by card when they book."
 msgstr "முன்பதிவின்போது நோயாளிகள் அட்டை மூலம் செலுத்துவர்."
 
-#: src/js/admin/app/settings/sections.js:293
+#: src/js/admin/app/settings/sections.js:305
+msgid "Payment Service"
+msgstr "கட்டணச் சேவை"
+
+#: src/js/admin/app/settings/sections.js:306
 msgid "Mode"
 msgstr "முறை"
 
-#: src/js/admin/app/settings/sections.js:294
+#: src/js/admin/app/settings/sections.js:307
+msgid "Let Patients Pay at the Clinic Instead"
+msgstr "நோயாளிகள் கிளினிக்கிலும் செலுத்த அனுமதி"
+
+#: src/js/admin/app/settings/sections.js:307
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:192
 msgid "Patients choose: pay online now, or pay at the clinic on the day. When off, they must pay online."
 msgstr "நோயாளிகள் தேர்வுசெய்வர்: இப்போதே ஆன்லைனில் செலுத்துவது, அல்லது அன்று கிளினிக்கில் செலுத்துவது. அணைத்தால், ஆன்லைனில் செலுத்த வேண்டும்."
 
-#: src/js/admin/app/settings/sections.js:300
+#: src/js/admin/app/settings/sections.js:313
 msgid "SMS & OTP"
 msgstr "SMS & OTP"
 
-#: src/js/admin/app/settings/sections.js:301
+#: src/js/admin/app/settings/sections.js:314
 msgid "Text message login codes and booking confirmations."
 msgstr "குறுஞ்செய்தி உள்நுழைவுக் குறியீடுகள் மற்றும் முன்பதிவு உறுதிப்படுத்தல்கள்."
 
-#: src/js/admin/app/settings/sections.js:304
+#: src/js/admin/app/settings/sections.js:317
+msgid "Text Messages (SMS)"
+msgstr "குறுஞ்செய்திகள் (SMS)"
+
+#: src/js/admin/app/settings/sections.js:317
 msgid "Sends login codes for the lab reports page and booking confirmations by text."
 msgstr "ஆய்வக அறிக்கைகள் பக்கத்திற்கான உள்நுழைவுக் குறியீடுகளையும் முன்பதிவு உறுதிப்படுத்தல்களையும் குறுஞ்செய்தியில் அனுப்பும்."
 
-#: src/js/admin/app/settings/sections.js:306
+#: src/js/admin/app/settings/sections.js:319
+msgid "Send Text Messages"
+msgstr "குறுஞ்செய்திகளை அனுப்பு"
+
+#: src/js/admin/app/settings/sections.js:319
 msgid "On. Codes and confirmations go out through the service below."
 msgstr "இயக்கத்தில். குறியீடுகளும் உறுதிப்படுத்தல்களும் கீழே உள்ள சேவை மூலம் அனுப்பப்படும்."
 
-#: src/js/admin/app/settings/sections.js:306
-msgid "Off. Patients can't get report login codes by text."
-msgstr "அணைக்கப்பட்டுள்ளது. நோயாளிகள் அறிக்கை உள்நுழைவுக் குறியீடுகளைக் குறுஞ்செய்தியில் பெற முடியாது."
+#: src/js/admin/app/settings/sections.js:319
+msgid "Off. Report login codes are emailed to the patient instead."
+msgstr "முடக்கப்பட்டது. அறிக்கை உள்நுழைவுக் குறியீடுகள் நோயாளிக்கு மின்னஞ்சலில் அனுப்பப்படுகின்றன."
 
-#: src/js/admin/app/settings/sections.js:307
+#: src/js/admin/app/settings/sections.js:320
+msgid "SMS Service Address"
+msgstr "SMS சேவை முகவரி"
+
+#: src/js/admin/app/settings/sections.js:320
 msgid "Your SMS service gives you this address."
 msgstr "உங்கள் SMS சேவை இந்த முகவரியைத் தரும்."
 
-#: src/js/admin/app/settings/sections.js:308
+#: src/js/admin/app/settings/sections.js:321
+msgid "How to Send"
+msgstr "அனுப்பும் முறை"
+
+#: src/js/admin/app/settings/sections.js:321
 msgid "The message is added to the address."
 msgstr "செய்தி முகவரியுடன் சேர்க்கப்படும்."
 
-#: src/js/admin/app/settings/sections.js:308
+#: src/js/admin/app/settings/sections.js:321
 msgid "The message is sent in the request body."
 msgstr "செய்தி கோரிக்கை உள்ளடக்கத்தில் அனுப்பப்படும்."
 
-#: src/js/admin/app/settings/sections.js:309
+#: src/js/admin/app/settings/sections.js:322
 msgid "Headers"
 msgstr "தலைப்புகள்"
 
-#: src/js/admin/app/settings/sections.js:309
+#: src/js/admin/app/settings/sections.js:322
 msgid "Sent with every message, for example your API key."
 msgstr "ஒவ்வொரு செய்தியுடனும் அனுப்பப்படும், எடுத்துக்காட்டாக உங்கள் API key."
 
-#: src/js/admin/app/settings/sections.js:311
+#: src/js/admin/app/settings/sections.js:323
+msgid "Request Template"
+msgstr "கோரிக்கை டெம்ப்ளேட்"
+
+#: src/js/admin/app/settings/sections.js:324
+msgid "Treat as Sent When"
+msgstr "அனுப்பப்பட்டதாகக் கருதும்போது"
+
+#: src/js/admin/app/settings/sections.js:324
 msgid "Leave empty to treat any OK reply as sent."
 msgstr "எந்த OK பதிலையும் அனுப்பப்பட்டதாகக் கருத காலியாக விடவும்."
 
-#: src/js/admin/app/settings/sections.js:318
+#: src/js/admin/app/settings/sections.js:328
+msgid "Message Wording"
+msgstr "செய்தி வாசகங்கள்"
+
+#: src/js/admin/app/settings/sections.js:331
+msgid "Login Code Message"
+msgstr "உள்நுழைவுக் குறியீடு செய்தி"
+
+#: src/js/admin/app/settings/sections.js:331
 msgid "The code has 6 digits."
 msgstr "குறியீட்டில் 6 இலக்கங்கள் உள்ளன."
 
-#: src/js/admin/app/settings/sections.js:319
+#: src/js/admin/app/settings/sections.js:332
+msgid "Booking Confirmation Message"
+msgstr "முன்பதிவு உறுதிப்படுத்தல் செய்தி"
+
+#: src/js/admin/app/settings/sections.js:332
 msgid "Sent right after a booking is made."
 msgstr "முன்பதிவு செய்தவுடன் அனுப்பப்படும்."
 
-#: src/js/admin/app/settings/sections.js:325
+#: src/js/admin/app/settings/sections.js:338
 #: src/js/admin/components/settings-page/MainHeader.jsx:72
 msgid "Clinic Staff"
 msgstr "கிளினிக் பணியாளர்கள்"
 
-#: src/js/admin/app/settings/sections.js:326
+#: src/js/admin/app/settings/sections.js:339
 msgid "Logins for clinic managers and the front desk."
 msgstr "கிளினிக் மேலாளர்கள் மற்றும் வரவேற்புக்கான உள்நுழைவுகள்."
 
-#: src/js/admin/app/settings/sections.js:329
+#: src/js/admin/app/settings/sections.js:342
+msgid "Staff Accounts"
+msgstr "பணியாளர் கணக்குகள்"
+
+#: src/js/admin/app/settings/sections.js:342
 msgid "You can already run as many clinics as you need. These add logins for clinic staff."
 msgstr "தேவையான அளவு கிளினிக்குகளை ஏற்கெனவே நடத்தலாம். இவை கிளினிக் பணியாளர்களுக்கு உள்நுழைவுகளைச் சேர்க்கின்றன."
 
-#: src/js/admin/app/settings/sections.js:331
+#: src/js/admin/app/settings/sections.js:344
+#: src/js/admin/components/settings-page/MultiClinicSettings.jsx:52
+msgid "Clinic Managers"
+msgstr "கிளினிக் மேலாளர்கள்"
+
+#: src/js/admin/app/settings/sections.js:344
 msgid "Each manager gets a dashboard for their own clinic: its doctors, bookings and details."
 msgstr "ஒவ்வொரு மேலாளருக்கும் தங்கள் கிளினிக்கிற்கான டாஷ்போர்டு கிடைக்கும்: அதன் மருத்துவர்கள், முன்பதிவுகள் மற்றும் விவரங்கள்."
 
-#: src/js/admin/app/settings/sections.js:331
+#: src/js/admin/app/settings/sections.js:344
 msgid "clinic dashboard page"
 msgstr "கிளினிக் டாஷ்போர்டு பக்கம்"
 
-#: src/js/admin/app/settings/sections.js:332
+#: src/js/admin/app/settings/sections.js:345
+msgid "Front Desk (Receptionists)"
+msgstr "வரவேற்பு (வரவேற்பாளர்கள்)"
+
+#: src/js/admin/app/settings/sections.js:345
 msgid "A front-desk dashboard for patients, visits, test orders and lab reports."
 msgstr "நோயாளிகள், வருகைகள், சோதனை ஆர்டர்கள் மற்றும் ஆய்வக அறிக்கைகளுக்கான வரவேற்பு டாஷ்போர்டு."
 
-#: src/js/admin/app/settings/sections.js:332
+#: src/js/admin/app/settings/sections.js:345
 msgid "front desk page"
 msgstr "வரவேற்புப் பக்கம்"
 
-#: src/js/admin/app/settings/sections.js:338
+#: src/js/admin/app/settings/sections.js:349
+msgid "Lab Reports"
+msgstr "ஆய்வக அறிக்கைகள்"
+
+#: src/js/admin/app/settings/sections.js:351
 msgid "days"
 msgstr "நாட்கள்"
 
-#: src/js/admin/app/settings/sections.js:338
+#: src/js/admin/app/settings/sections.js:351
+msgid "Delete Uploaded Reports After"
+msgstr "பதிவேற்றிய அறிக்கைகளை இதற்குப் பின் நீக்கு"
+
+#: src/js/admin/app/settings/sections.js:351
 msgid "Counted from the day the report is uploaded."
 msgstr "அறிக்கை பதிவேற்றிய நாளிலிருந்து கணக்கிடப்படும்."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:57
+#: src/js/admin/app/settings/SettingsPage.jsx:63
 msgid "The settings could not be loaded. Reload the page to try again."
 msgstr "அமைப்புகளை ஏற்ற முடியவில்லை. மீண்டும் முயல பக்கத்தை மீண்டும் ஏற்றவும்."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:120
+#: src/js/admin/app/settings/SettingsPage.jsx:130
 msgid "Settings saved. Updating the menu…"
 msgstr "அமைப்புகள் சேமிக்கப்பட்டன. மெனுவைப் புதுப்பிக்கிறது…"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:129
+#: src/js/admin/app/settings/SettingsPage.jsx:139
 msgid "The settings could not be saved. Please try again."
 msgstr "அமைப்புகளைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:154
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "You have unsaved changes."
 msgstr "சேமிக்காத மாற்றங்கள் உள்ளன."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:154
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "All changes saved."
 msgstr "எல்லா மாற்றங்களும் சேமிக்கப்பட்டன."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:156
+#: src/js/admin/app/settings/SettingsPage.jsx:166
 msgid "Undo changes"
 msgstr "மாற்றங்களைத் திரும்பப்பெறு"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:157
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Save settings"
 msgstr "அமைப்புகளைச் சேமி"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:169
+#: src/js/admin/app/settings/SettingsPage.jsx:179
 msgid "This comes with DocBooker Pro"
 msgstr "இது DocBooker Pro-வுடன் வருகிறது"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:170
+#: src/js/admin/app/settings/SettingsPage.jsx:180
 msgid "You can look around. The settings unlock when Pro is active."
 msgstr "சுற்றிப் பார்க்கலாம். Pro செயலில் இருக்கும்போது அமைப்புகள் திறக்கும்."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:172
-#: src/js/admin/meta/ui.jsx:70
+#: src/js/admin/app/settings/SettingsPage.jsx:182
+#: src/js/admin/meta/ui.jsx:73
 msgid "See what Pro adds"
 msgstr "Pro என்ன சேர்க்கிறது என்று பார்"
 
@@ -4807,129 +5272,138 @@ msgstr "அமைப்புகளில் தேடு…"
 msgid "No setting matches “%s”."
 msgstr "“%s” உடன் பொருந்தும் அமைப்பு இல்லை."
 
-#: src/js/admin/app/Shell.jsx:140
+#: src/js/admin/app/Shell.jsx:142
 msgid "DocBooker menu"
 msgstr "DocBooker மெனு"
 
-#: src/js/admin/app/Shell.jsx:143
+#: src/js/admin/app/Shell.jsx:145
 msgid "Clinic bookings"
 msgstr "கிளினிக் முன்பதிவுகள்"
 
-#: src/js/admin/app/Shell.jsx:144
+#: src/js/admin/app/Shell.jsx:146
 msgid "Expand menu"
 msgstr "மெனுவை விரி"
 
-#: src/js/admin/app/Shell.jsx:144
+#: src/js/admin/app/Shell.jsx:146
 msgid "Collapse menu"
 msgstr "மெனுவைச் சுருக்கு"
 
-#: src/js/admin/app/Shell.jsx:154
+#: src/js/admin/app/Shell.jsx:156
 #, js-format
 msgid "%d new"
 msgstr "%d புதியவை"
 
-#: src/js/admin/app/Shell.jsx:155
+#: src/js/admin/app/Shell.jsx:157
 msgid "Manage"
 msgstr "நிர்வகி"
 
-#: src/js/admin/app/Shell.jsx:175
+#: src/js/admin/app/Shell.jsx:177
 msgid "Unlock payments, staff and more"
 msgstr "கட்டணங்கள், பணியாளர்கள் மற்றும் பலவற்றைத் திறக்கவும்"
 
-#: src/js/admin/app/Shell.jsx:182
+#: src/js/admin/app/Shell.jsx:184
 msgid "Open menu"
 msgstr "மெனுவைத் திற"
 
-#: src/js/admin/app/Shell.jsx:183
+#: src/js/admin/app/Shell.jsx:185
 msgid "Breadcrumb"
 msgstr "பிரெட்க்ரம்ப்"
 
-#: src/js/admin/app/Shell.jsx:184
+#: src/js/admin/app/Shell.jsx:186
 msgid "DocBooker home"
 msgstr "DocBooker முகப்பு"
 
-#: src/js/admin/app/Shell.jsx:193
+#: src/js/admin/app/Shell.jsx:195
 msgid "Help and guides"
 msgstr "உதவி மற்றும் வழிகாட்டிகள்"
 
-#: src/js/admin/app/Shell.jsx:193
+#: src/js/admin/app/Shell.jsx:195
 msgid "Help and guides (opens in a new tab)"
 msgstr "உதவி மற்றும் வழிகாட்டிகள் (புதிய தாவலில் திறக்கும்)"
 
-#: src/js/admin/app/Shell.jsx:194
+#: src/js/admin/app/Shell.jsx:196
 msgid "View your site"
 msgstr "உங்கள் தளத்தைப் பார்"
 
-#: src/js/admin/app/Shell.jsx:194
+#: src/js/admin/app/Shell.jsx:196
 msgid "View your site (opens in a new tab)"
 msgstr "உங்கள் தளத்தைப் பார் (புதிய தாவலில் திறக்கும்)"
 
-#: src/js/admin/app/Shell.jsx:195
+#: src/js/admin/app/Shell.jsx:197
 #, js-format
 msgid "Signed in as %s"
 msgstr "%s ஆக உள்நுழைந்துள்ளீர்கள்"
 
-#: src/js/admin/app/Shell.jsx:212
+#: src/js/admin/app/Shell.jsx:214
 msgid "Lab tests and patient portal"
 msgstr "ஆய்வக சோதனைகள் மற்றும் நோயாளி போர்டல்"
 
-#: src/js/admin/app/Shell.jsx:213
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:215
+#: src/js/admin/meta/ui.jsx:300
 msgid "21 blocks and 10 templates"
 msgstr "21 பிளாக்குகள் மற்றும் 10 டெம்ப்ளேட்கள்"
 
-#: src/js/admin/app/Shell.jsx:214
+#: src/js/admin/app/Shell.jsx:216
 msgid "And more…"
 msgstr "மேலும் பல…"
 
-#: src/js/admin/app/Shell.jsx:219
+#: src/js/admin/app/Shell.jsx:221
 msgid "DocBooker Pro"
 msgstr "DocBooker Pro"
 
-#: src/js/admin/app/Shell.jsx:223
-#: src/js/admin/meta/ui.jsx:268
+#: src/js/admin/app/Shell.jsx:225
+#: src/js/admin/meta/ui.jsx:296
 msgid "Run the whole clinic on WordPress"
 msgstr "முழு கிளினிக்கையும் WordPress-இல் நடத்துங்கள்"
 
-#: src/js/admin/app/Shell.jsx:234
+#: src/js/admin/app/Shell.jsx:229
+#: src/js/admin/meta/ui.jsx:298
+msgid "Pro Features"
+msgstr "Pro அம்சங்கள்"
+
+#: src/js/admin/app/Shell.jsx:235
+msgid "Need Help?"
+msgstr "உதவி வேண்டுமா?"
+
+#: src/js/admin/app/Shell.jsx:236
 msgid "Read the setup guide or ask in the support forum."
 msgstr "அமைப்பு வழிகாட்டியைப் படிக்கவும் அல்லது உதவி மன்றத்தில் கேட்கவும்."
 
-#: src/js/admin/app/Shell.jsx:235
+#: src/js/admin/app/Shell.jsx:237
 msgid "Open the guide"
 msgstr "வழிகாட்டியைத் திற"
 
-#: src/js/admin/app/ui.jsx:55
+#: src/js/admin/app/ui.jsx:56
 msgid "No earlier figures to compare"
 msgstr "ஒப்பிட முந்தைய எண்ணிக்கைகள் இல்லை"
 
-#: src/js/admin/app/ui.jsx:106
+#: src/js/admin/app/ui.jsx:107
 msgid "Pagination"
 msgstr "பக்க எண்ணிடல்"
 
-#: src/js/admin/app/ui.jsx:108
+#: src/js/admin/app/ui.jsx:109
 #, js-format
 msgid "Showing %1$s–%2$s of %3$s"
 msgstr "%3$s இல் %1$s–%2$s காட்டப்படுகிறது"
 
-#: src/js/admin/app/ui.jsx:118
+#: src/js/admin/app/ui.jsx:119
 #, js-format
 msgid "%1$s / %2$s"
 msgstr "%1$s / %2$s"
 
-#: src/js/admin/app/ui.jsx:124
+#: src/js/admin/app/ui.jsx:125
 msgid "Rows per page"
 msgstr "ஒரு பக்கத்தில் வரிசைகள்"
 
-#: src/js/admin/app/ui.jsx:190
+#: src/js/admin/app/ui.jsx:189
 msgid "Keep it"
 msgstr "வைத்திரு"
 
-#: src/js/admin/app/ui.jsx:191
+#: src/js/admin/app/ui.jsx:190
 msgid "Working…"
 msgstr "செயலாக்குகிறது…"
 
-#: src/js/admin/app/ui.jsx:232
+#: src/js/admin/app/ui.jsx:231
 msgid "PRO"
 msgstr "PRO"
 
@@ -4955,7 +5429,7 @@ msgstr "நோயாளி பெயர்"
 #: src/js/admin/components/ExpandedRowRender.jsx:33
 #: src/js/admin/components/ExpandedRowRender.jsx:60
 #: src/js/public/components/Booking/BookingSummary.jsx:47
-#: src/js/public/components/DoctorDetailsBooking.jsx:575
+#: src/js/public/components/DoctorDetailsBooking.jsx:580
 msgid "Pay at the clinic"
 msgstr "கிளினிக்கில் செலுத்துங்கள்"
 
@@ -4965,8 +5439,8 @@ msgstr "எங்கே"
 
 #: src/js/admin/components/BookingFilters.jsx:177
 #: src/js/admin/components/BookingFilters.jsx:315
-#: src/js/admin/meta/ShortcodeScreen.jsx:67
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
+#: src/js/admin/meta/ShortcodeScreen.jsx:69
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
 msgid "All departments"
 msgstr "அனைத்து துறைகள்"
 
@@ -5063,6 +5537,7 @@ msgid "Network response was not ok."
 msgstr "நெட்வொர்க் பதில் சரியில்லை."
 
 #: src/js/admin/components/BookingManagement.jsx:90
+#: src/js/admin/shared/Select.jsx:252
 msgid "No results"
 msgstr "முடிவுகள் இல்லை"
 
@@ -5114,6 +5589,8 @@ msgid "Search booking ID, name, email, phone"
 msgstr "முன்பதிவு ID, பெயர், மின்னஞ்சல், தொலைபேசியைத் தேடு"
 
 #: src/js/admin/components/BookingManagement.jsx:266
+#: src/js/admin/shared/Select.jsx:213
+#: src/js/admin/shared/Select.jsx:214
 msgid "Search"
 msgstr "தேடு"
 
@@ -5174,14 +5651,6 @@ msgstr "முன்பதிவு சேர்க்கப்பட்டத�
 msgid "WordPress media library is not available."
 msgstr "WordPress மீடியா நூலகம் கிடைக்கவில்லை."
 
-#: src/js/admin/components/ClinicGalleryImages.jsx:46
-#: src/js/admin/meta/ClinicScreen.jsx:194
-#: src/js/admin/meta/ClinicScreen.jsx:260
-#: src/js/admin/meta/DoctorScreen.jsx:34
-#: src/js/admin/meta/DoctorScreen.jsx:196
-msgid "Remove"
-msgstr "அகற்று"
-
 #: src/js/admin/components/ClinicGalleryImages.jsx:68
 msgid "Add Image"
 msgstr "படம் சேர்"
@@ -5226,7 +5695,7 @@ msgid "Clinic Type"
 msgstr "கிளினிக் வகை"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:89
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "Tagline"
 msgstr "குறிக்கோள் வாசகம்"
 
@@ -5235,7 +5704,7 @@ msgid "One-line specialty focus, shown under the clinic name."
 msgstr "கிளினிக் பெயருக்குக் கீழே காட்டப்படும் ஒரு வரி சிறப்புத் துறை."
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:90
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "e.g. Comprehensive care, all under one roof"
 msgstr "எ.கா. முழுமையான சிகிச்சை, ஒரே கூரையின் கீழ்"
 
@@ -5268,10 +5737,10 @@ msgid "24/7 Emergency"
 msgstr "24/7 அவசர சிகிச்சை"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:114
-#: src/js/admin/meta/ClinicScreen.jsx:187
+#: src/js/admin/meta/ClinicScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:204
 #: src/js/admin/meta/DoctorScreen.jsx:207
-#: src/js/admin/meta/DoctorScreen.jsx:210
-#: src/js/admin/meta/DoctorScreen.jsx:225
+#: src/js/admin/meta/DoctorScreen.jsx:222
 msgid "Services"
 msgstr "சேவைகள்"
 
@@ -5284,7 +5753,7 @@ msgid "Select or type a service…"
 msgstr "சேவையைத் தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு செய்யவும்…"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:121
-#: src/js/admin/meta/ClinicScreen.jsx:188
+#: src/js/admin/meta/ClinicScreen.jsx:196
 msgid "Accreditations"
 msgstr "அங்கீகாரங்கள்"
 
@@ -5297,12 +5766,12 @@ msgid "Issuer"
 msgstr "வழங்கியவர்"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:126
-#: src/js/admin/meta/ClinicScreen.jsx:190
+#: src/js/admin/meta/ClinicScreen.jsx:198
 msgid "Year"
 msgstr "ஆண்டு"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:199
+#: src/js/admin/meta/ClinicScreen.jsx:207
 msgid "Add accreditation"
 msgstr "அங்கீகாரம் சேர்"
 
@@ -5312,7 +5781,7 @@ msgstr "கிளினிக் நேரங்கள்"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:141
 #: src/js/admin/components/DoctorSchedule.jsx:220
-#: src/js/admin/meta/ClinicScreen.jsx:216
+#: src/js/admin/meta/ClinicScreen.jsx:224
 msgid "Closed"
 msgstr "மூடப்பட்டது"
 
@@ -5460,6 +5929,7 @@ msgid "Separate each service with a comma."
 msgstr "ஒவ்வொரு சேவையையும் காற்புள்ளியால் பிரிக்கவும்."
 
 #: src/js/admin/components/DoctorProfileExtended.jsx:54
+#: src/js/admin/meta/DoctorScreen.jsx:163
 msgid "Years of Experience"
 msgstr "அனுபவ ஆண்டுகள்"
 
@@ -5508,7 +5978,7 @@ msgid "Alma Mater"
 msgstr "பயின்ற கல்லூரி"
 
 #: src/js/admin/components/DoctorProfileExtended.jsx:114
-#: src/js/admin/meta/DoctorScreen.jsx:170
+#: src/js/admin/meta/DoctorScreen.jsx:167
 msgid "e.g. Harvard Medical School"
 msgstr "எ.கா. சென்னை மருத்துவக் கல்லூரி"
 
@@ -5542,12 +6012,12 @@ msgstr "மருத்துவரின் சொந்த வார்த்�
 
 #: src/js/admin/components/DoctorSchedule.jsx:57
 #: src/js/admin/components/DoctorSchedule.jsx:58
-#: src/js/admin/meta/ScheduleEditor.jsx:77
+#: src/js/admin/meta/ScheduleEditor.jsx:78
 msgid "Every"
 msgstr "ஒவ்வொரு"
 
 #: src/js/admin/components/DoctorSchedule.jsx:59
-#: src/js/admin/meta/ScheduleEditor.jsx:77
+#: src/js/admin/meta/ScheduleEditor.jsx:78
 #, js-format
 msgid "%d min"
 msgstr "%d நிமி"
@@ -5569,6 +6039,8 @@ msgstr "இந்த நேரங்களைச் சேர்"
 
 #: src/js/admin/components/DoctorSchedule.jsx:74
 #: src/js/admin/components/DoctorSchedule.jsx:75
+#: src/js/admin/meta/ScheduleEditor.jsx:72
+#: src/js/admin/meta/ScheduleEditor.jsx:74
 msgid "Fill Times"
 msgstr "நேரங்களை நிரப்பு"
 
@@ -5577,12 +6049,12 @@ msgid "Their clinics and times are replaced with this day's."
 msgstr "அவர்களின் கிளினிக்குகளும் நேரங்களும் இந்த நாளுடையவற்றால் மாற்றப்படும்."
 
 #: src/js/admin/components/DoctorSchedule.jsx:92
-#: src/js/admin/meta/ScheduleEditor.jsx:99
+#: src/js/admin/meta/ScheduleEditor.jsx:100
 msgid "Weekdays"
 msgstr "வார நாட்கள்"
 
 #: src/js/admin/components/DoctorSchedule.jsx:102
-#: src/js/admin/meta/ScheduleEditor.jsx:94
+#: src/js/admin/meta/ScheduleEditor.jsx:95
 #, js-format
 msgid "Copy %s to"
 msgstr "%s-ஐ இதற்கு நகலெடு"
@@ -5788,11 +6260,6 @@ msgstr "கட்ட நெடுவரிசைகள்"
 #: src/js/admin/components/settings-page/ClinicSettings.jsx:144
 msgid "you can select clinic archive page grid columns"
 msgstr "கிளினிக் பட்டியல் பக்கக் கட்ட நெடுவரிசைகளைத் தேர்ந்தெடுக்கலாம்"
-
-#: src/js/admin/components/settings-page/ClinicSettings.jsx:149
-#: src/js/admin/components/settings-page/DoctorSettings.jsx:168
-msgid "Page Layout"
-msgstr "பக்க அமைப்பு"
 
 #: src/js/admin/components/settings-page/ClinicSettings.jsx:173
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:192
@@ -6103,10 +6570,6 @@ msgstr "முன்கூட்டிய முன்பதிவுக் க�
 msgid "Maximum number of days customers can schedule bookings in advance. The checkout calendar will only allow selecting dates within this range. Set to 0 for no limit."
 msgstr "வாடிக்கையாளர்கள் எத்தனை நாட்கள் முன்னதாக முன்பதிவு செய்யலாம் என்பதற்கான அதிகபட்சம். இந்த வரம்புக்குள் உள்ள தேதிகளை மட்டுமே காலெண்டரில் தேர்ந்தெடுக்க முடியும். வரம்பு இல்லாமல் இருக்க 0 என அமைக்கவும்."
 
-#: src/js/admin/components/settings-page/DoctorSettings.jsx:412
-msgid "Minimum Notice"
-msgstr "குறைந்தபட்ச முன்னறிவிப்பு"
-
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:424
 msgid "How far ahead patients must book online. With 2, at 10:15 the earliest time they can pick is 12:15 or later. Set to 0 to allow any time that has not passed."
 msgstr "நோயாளிகள் எவ்வளவு முன்னதாக ஆன்லைனில் முன்பதிவு செய்ய வேண்டும். 2 என வைத்தால், 10:15 மணிக்கு அவர்கள் தேர்வுசெய்யக்கூடிய முதல் நேரம் 12:15 அல்லது அதற்குப் பின். கடந்துவிடாத எந்த நேரத்தையும் அனுமதிக்க 0 என அமைக்கவும்."
@@ -6277,10 +6740,6 @@ msgstr "பக்க அமைப்புகள்"
 msgid "Permalinks Settings"
 msgstr "நிரந்தர இணைப்பு அமைப்புகள்"
 
-#: src/js/admin/components/settings-page/MultiClinicSettings.jsx:52
-msgid "Clinic Managers"
-msgstr "கிளினிக் மேலாளர்கள்"
-
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:60
 msgid "You can already run as many clinics as you need. This adds logins for clinic staff: assign users to a clinic, and each manager gets their own dashboard limited to that clinic's doctors, bookings and details."
 msgstr "தேவையான அளவு கிளினிக்குகளை ஏற்கெனவே நடத்தலாம். இது கிளினிக் பணியாளர்களுக்கு உள்நுழைவுகளைச் சேர்க்கிறது: பயனர்களை ஒரு கிளினிக்குடன் இணைக்கவும், ஒவ்வொரு மேலாளருக்கும் அந்தக் கிளினிக்கின் மருத்துவர்கள், முன்பதிவுகள் மற்றும் விவரங்களுக்கு மட்டுமான டாஷ்போர்டு கிடைக்கும்."
@@ -6364,18 +6823,6 @@ msgstr "நோயாளி அறிக்கை போர்டல் பக்
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:180
 msgid "Pick a Patient Report Portal page in Page Settings to expose the online-report login form."
 msgstr "ஆன்லைன் அறிக்கை உள்நுழைவுப் படிவத்தைக் காட்ட, பக்க அமைப்புகளில் நோயாளி அறிக்கை போர்டல் பக்கத்தைத் தேர்ந்தெடுக்கவும்."
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:104
-msgid "Doctors Page"
-msgstr "மருத்துவர்கள் பக்கம்"
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:123
-msgid "Clinics Page"
-msgstr "கிளினிக்குகள் பக்கம்"
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:143
-msgid "Clinic Dashboard Page"
-msgstr "கிளினிக் டாஷ்போர்டு பக்கம்"
 
 #: src/js/admin/components/settings-page/PageSettings.jsx:156
 msgid "Pick a page that will host the front-end Clinic Dashboard. Clinic managers will be redirected here after login."
@@ -6589,762 +7036,881 @@ msgstr "சமூக ஊடகத்தை அகற்று"
 msgid "Add Social"
 msgstr "சமூக ஊடகம் சேர்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:56
+#: src/js/admin/meta/ClinicScreen.jsx:57
 msgid "Search for the address, or click the map to place the pin."
 msgstr "முகவரியைத் தேடவும், அல்லது பின்னை வைக்க வரைபடத்தில் கிளிக் செய்யவும்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:56
+#: src/js/admin/meta/ClinicScreen.jsx:57
 msgid "Drag the pin to the right door if needed."
 msgstr "தேவைப்பட்டால் பின்னைச் சரியான வாசலுக்கு இழுக்கவும்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:272
+#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:278
 msgid "Contact"
 msgstr "தொடர்பு"
 
-#: src/js/admin/meta/ClinicScreen.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:282
+#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:288
 msgid "Shown on the clinic's page and in booking emails."
 msgstr "கிளினிக் பக்கத்திலும் முன்பதிவு மின்னஞ்சல்களிலும் காட்டப்படும்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:142
+msgid "Address & Map"
+msgstr "முகவரி & வரைபடம்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:142
 msgid "Search for the address, then drag the pin to the right door if needed."
 msgstr "முகவரியைத் தேடவும், பின் தேவைப்பட்டால் பின்னைச் சரியான வாசலுக்கு இழுக்கவும்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:143
+#: src/js/admin/meta/ClinicScreen.jsx:149
 msgid "Searching…"
 msgstr "தேடுகிறது…"
 
-#: src/js/admin/meta/ClinicScreen.jsx:143
+#: src/js/admin/meta/ClinicScreen.jsx:149
 msgid "Find on map"
 msgstr "வரைபடத்தில் தேடு"
 
-#: src/js/admin/meta/ClinicScreen.jsx:147
+#: src/js/admin/meta/ClinicScreen.jsx:153
 msgid "Places found"
 msgstr "கிடைத்த இடங்கள்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:148
+#: src/js/admin/meta/ClinicScreen.jsx:154
 msgid "Pinned the best match. Not right? Pick another:"
 msgstr "மிகப் பொருத்தமான இடத்தில் பின் வைக்கப்பட்டது. சரியில்லையா? வேறொன்றைத் தேர்ந்தெடுக்கவும்:"
 
-#: src/js/admin/meta/ClinicScreen.jsx:151
+#: src/js/admin/meta/ClinicScreen.jsx:158
+msgid "Couldn't reach the map search. Check the internet connection, or click the map to place the pin."
+msgstr "வரைபடத் தேடலை அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும், அல்லது பின்னை வைக்க வரைபடத்தில் கிளிக் செய்யவும்."
+
+#: src/js/admin/meta/ClinicScreen.jsx:159
 msgid "No place found. Try fewer words, or click the map to place the pin."
 msgstr "இடம் எதுவும் கிடைக்கவில்லை. குறைவான சொற்களை முயற்சிக்கவும், அல்லது பின்னை வைக்க வரைபடத்தில் கிளிக் செய்யவும்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:152
+#: src/js/admin/meta/ClinicScreen.jsx:160
 msgid "Patients see this address on the clinic's page and in their booking email."
 msgstr "நோயாளிகள் இந்த முகவரியைக் கிளினிக் பக்கத்திலும் தங்கள் முன்பதிவு மின்னஞ்சலிலும் பார்ப்பார்கள்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:157
+#: src/js/admin/meta/ClinicScreen.jsx:165
 msgid "No location yet — the clinic page shows no map."
 msgstr "இன்னும் இருப்பிடம் இல்லை — கிளினிக் பக்கத்தில் வரைபடம் காட்டப்படாது."
 
-#: src/js/admin/meta/ClinicScreen.jsx:159
+#: src/js/admin/meta/ClinicScreen.jsx:167
 msgid "Pin at"
 msgstr "பின் இருக்குமிடம்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:160
+#: src/js/admin/meta/ClinicScreen.jsx:168
 msgid "Use the address at the pin"
 msgstr "பின் உள்ள இடத்தின் முகவரியைப் பயன்படுத்து"
 
-#: src/js/admin/meta/ClinicScreen.jsx:161
+#: src/js/admin/meta/ClinicScreen.jsx:169
 msgid "Clear location"
 msgstr "இருப்பிடத்தை அழி"
 
-#: src/js/admin/meta/ClinicScreen.jsx:175
+#: src/js/admin/meta/ClinicScreen.jsx:178
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "About the Clinic"
+msgstr "கிளினிக் பற்றி"
+
+#: src/js/admin/meta/ClinicScreen.jsx:183
 msgid "Type"
 msgstr "வகை"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Hospital"
 msgstr "மருத்துவமனை"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Urgent care"
 msgstr "உடனடி சிகிச்சை"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Specialty centre"
 msgstr "சிறப்பு மையம்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Pavilion"
 msgstr "பெவிலியன்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "Under the clinic's name"
 msgstr "கிளினிக் பெயருக்குக் கீழே"
 
-#: src/js/admin/meta/ClinicScreen.jsx:178
+#: src/js/admin/meta/ClinicScreen.jsx:186
 msgid "Facts"
 msgstr "முக்கியத் தகவல்கள்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:180
+#: src/js/admin/meta/ClinicScreen.jsx:188
 msgid "Founded"
 msgstr "நிறுவப்பட்டது"
 
-#: src/js/admin/meta/ClinicScreen.jsx:181
+#: src/js/admin/meta/ClinicScreen.jsx:189
 msgid "Beds / rooms"
 msgstr "படுக்கைகள் / அறைகள்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:182
+#: src/js/admin/meta/ClinicScreen.jsx:190
 msgid "Specialists"
 msgstr "நிபுணர்கள்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:182
+#: src/js/admin/meta/ClinicScreen.jsx:190
 msgid "Auto"
 msgstr "தானியங்கி"
 
-#: src/js/admin/meta/ClinicScreen.jsx:184
+#: src/js/admin/meta/ClinicScreen.jsx:192
 msgid "Leave Specialists empty to count this clinic's doctors."
 msgstr "இந்தக் கிளினிக்கின் மருத்துவர்களை எண்ண, நிபுணர்கள் புலத்தைக் காலியாக விடவும்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:186
+#: src/js/admin/meta/ClinicScreen.jsx:194
+msgid "Open 24/7 for Emergencies"
+msgstr "அவசர சிகிச்சைக்கு 24/7 திறந்திருக்கும்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:194
 #: src/js/admin/utils/data.js:379
 #: src/js/admin/utils/data.js:389
 msgid "Yes"
 msgstr "ஆம்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:186
+#: src/js/admin/meta/ClinicScreen.jsx:194
 #: src/js/admin/utils/data.js:380
 #: src/js/admin/utils/data.js:390
 msgid "No"
 msgstr "இல்லை"
 
-#: src/js/admin/meta/ClinicScreen.jsx:187
-#: src/js/admin/meta/DoctorScreen.jsx:168
+#: src/js/admin/meta/ClinicScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:165
 msgid "Type and press Enter"
 msgstr "தட்டச்சு செய்து Enter அழுத்தவும்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:201
+#: src/js/admin/meta/ClinicScreen.jsx:198
+msgid "Issued By"
+msgstr "வழங்கியவர்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:209
 msgid "Credits"
 msgstr "நன்றிக் குறிப்புகள்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:203
+#: src/js/admin/meta/ClinicScreen.jsx:211
 msgid "Building by…"
 msgstr "கட்டட வடிவமைப்பு…"
 
-#: src/js/admin/meta/ClinicScreen.jsx:203
+#: src/js/admin/meta/ClinicScreen.jsx:211
 msgid "Architect credit"
 msgstr "கட்டடக் கலைஞர் பெயர்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:204
+#: src/js/admin/meta/ClinicScreen.jsx:212
 msgid "Photos by…"
 msgstr "புகைப்படம் எடுத்தவர்…"
 
-#: src/js/admin/meta/ClinicScreen.jsx:204
+#: src/js/admin/meta/ClinicScreen.jsx:212
 msgid "Photographer credit"
 msgstr "புகைப்படக் கலைஞர் பெயர்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:209
+#: src/js/admin/meta/ClinicScreen.jsx:216
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "Opening Hours"
+msgstr "திறந்திருக்கும் நேரம்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:217
 msgid "Not set yet — nothing is saved until you change something here."
 msgstr "இன்னும் அமைக்கப்படவில்லை — இங்கே எதையாவது மாற்றும் வரை எதுவும் சேமிக்கப்படாது."
 
-#: src/js/admin/meta/ClinicScreen.jsx:210
+#: src/js/admin/meta/ClinicScreen.jsx:218
 msgid "Copy Monday to weekdays"
 msgstr "திங்களை வார நாட்களுக்கு நகலெடு"
 
-#: src/js/admin/meta/ClinicScreen.jsx:219
+#: src/js/admin/meta/ClinicScreen.jsx:227
 #, js-format
 msgid "%s opens"
 msgstr "%s திறக்கும் நேரம்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:221
+#: src/js/admin/meta/ClinicScreen.jsx:229
 #, js-format
 msgid "%s closes"
 msgstr "%s மூடும் நேரம்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:232
+#: src/js/admin/meta/ClinicScreen.jsx:240
 msgid "The first photo is the cover. Drag photos to change the order."
 msgstr "முதல் படமே முகப்புப் படம். வரிசையை மாற்றப் படங்களை இழுக்கவும்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:239
+#: src/js/admin/meta/ClinicScreen.jsx:247
 msgid "Cover"
 msgstr "முகப்புப் படம்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:240
+#: src/js/admin/meta/ClinicScreen.jsx:248
 msgid "Remove photo"
 msgstr "படத்தை அகற்று"
 
-#: src/js/admin/meta/ClinicScreen.jsx:243
+#: src/js/admin/meta/ClinicScreen.jsx:251
 msgid "Add photos"
 msgstr "படங்களைச் சேர்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:249
-#: src/js/admin/meta/DoctorScreen.jsx:21
+#: src/js/admin/meta/ClinicScreen.jsx:254
+#: src/js/admin/meta/ClinicScreen.jsx:283
+#: src/js/admin/meta/DoctorScreen.jsx:201
+#: src/js/admin/meta/DoctorScreen.jsx:222
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+msgid "Profile Links"
+msgstr "சுயவிவர இணைப்புகள்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:257
+#: src/js/admin/meta/DoctorScreen.jsx:22
 msgid "No links yet."
 msgstr "இன்னும் இணைப்புகள் இல்லை."
 
-#: src/js/admin/meta/ClinicScreen.jsx:252
-#: src/js/admin/meta/DoctorScreen.jsx:24
+#: src/js/admin/meta/ClinicScreen.jsx:260
+#: src/js/admin/meta/DoctorScreen.jsx:25
 msgid "Site"
 msgstr "தளம்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:253
-#: src/js/admin/meta/DoctorScreen.jsx:26
+#: src/js/admin/meta/ClinicScreen.jsx:260
+#: src/js/admin/meta/ClinicScreen.jsx:261
+#: src/js/admin/meta/DoctorScreen.jsx:25
+#: src/js/admin/meta/DoctorScreen.jsx:27
 msgid "Choose a site"
 msgstr "தளத்தைத் தேர்ந்தெடு"
 
-#: src/js/admin/meta/ClinicScreen.jsx:257
-#: src/js/admin/meta/DoctorScreen.jsx:30
+#: src/js/admin/meta/ClinicScreen.jsx:263
+#: src/js/admin/meta/DoctorScreen.jsx:29
 msgid "Link"
 msgstr "இணைப்பு"
 
-#: src/js/admin/meta/ClinicScreen.jsx:258
-#: src/js/admin/meta/DoctorScreen.jsx:32
-#: src/js/admin/meta/ShortcodeScreen.jsx:187
+#: src/js/admin/meta/ClinicScreen.jsx:264
+#: src/js/admin/meta/DoctorScreen.jsx:31
+#: src/js/admin/meta/ShortcodeScreen.jsx:189
 msgid "Start the link with https://"
 msgstr "இணைப்பை https:// என்று தொடங்கவும்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:263
-#: src/js/admin/meta/DoctorScreen.jsx:37
+#: src/js/admin/meta/ClinicScreen.jsx:269
+#: src/js/admin/meta/DoctorScreen.jsx:36
 msgid "Add link"
 msgstr "இணைப்பைச் சேர்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:273
+#: src/js/admin/meta/ClinicScreen.jsx:279
 msgid "Location"
 msgstr "இருப்பிடம்"
 
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "Profile & Hours"
+msgstr "சுயவிவரம் & நேரங்கள்"
+
 #: src/js/admin/meta/ClinicScreen.jsx:283
+msgid "Photos & Links"
+msgstr "படங்கள் & இணைப்புகள்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:289
 msgid "Where the clinic is, for the map and directions."
 msgstr "வரைபடம் மற்றும் வழிகாட்டலுக்காக, கிளினிக் எங்கே உள்ளது."
 
-#: src/js/admin/meta/ClinicScreen.jsx:284
+#: src/js/admin/meta/ClinicScreen.jsx:290
 msgid "Type, facts, services and opening hours."
 msgstr "வகை, முக்கியத் தகவல்கள், சேவைகள் மற்றும் திறந்திருக்கும் நேரம்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:285
+#: src/js/admin/meta/ClinicScreen.jsx:291
 msgid "Gallery and profile links."
 msgstr "கேலரி மற்றும் சுயவிவர இணைப்புகள்."
 
-#: src/js/admin/meta/ClinicScreen.jsx:298
+#: src/js/admin/meta/ClinicScreen.jsx:300
+#: src/js/admin/meta/DoctorScreen.jsx:242
+msgid "How Patients See It"
+msgstr "நோயாளிகளுக்கு எப்படித் தெரியும்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:304
 msgid "Clinic name"
 msgstr "கிளினிக் பெயர்"
 
-#: src/js/admin/meta/ClinicScreen.jsx:308
-#: src/js/admin/meta/DoctorScreen.jsx:258
+#: src/js/admin/meta/ClinicScreen.jsx:311
+msgid "Phone and Email"
+msgstr "தொலைபேசி மற்றும் மின்னஞ்சல்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:313
+msgid "Place It on the Map"
+msgstr "வரைபடத்தில் குறியிடுங்கள்"
+
+#: src/js/admin/meta/ClinicScreen.jsx:314
+#: src/js/admin/meta/DoctorScreen.jsx:255
 msgid "Photo"
 msgstr "படம்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:53
+#: src/js/admin/meta/DoctorScreen.jsx:52
 #, js-format
 msgid "Clinic #%s"
 msgstr "கிளினிக் #%s"
 
-#: src/js/admin/meta/DoctorScreen.jsx:58
+#: src/js/admin/meta/DoctorScreen.jsx:57
+msgid "Clinics This Doctor Works At"
+msgstr "இந்த மருத்துவர் பணிபுரியும் கிளினிக்குகள்"
+
+#: src/js/admin/meta/DoctorScreen.jsx:57
 msgid "Taken from the weekly schedule. Add a number patients can call, and mark dates the doctor is away."
 msgstr "வாராந்திர நேர அட்டவணையிலிருந்து எடுக்கப்பட்டது. நோயாளிகள் அழைக்க ஒரு எண்ணைச் சேர்க்கவும், மருத்துவர் விடுப்பில் இருக்கும் தேதிகளைக் குறிக்கவும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:60
+#: src/js/admin/meta/DoctorScreen.jsx:59
 msgid "No clinics yet — add working days in the weekly schedule."
 msgstr "இன்னும் கிளினிக்குகள் இல்லை — வாராந்திர நேர அட்டவணையில் பணி நாட்களைச் சேர்க்கவும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:69
+#: src/js/admin/meta/DoctorScreen.jsx:68
 msgid "Not in the weekly schedule"
 msgstr "வாராந்திர நேர அட்டவணையில் இல்லை"
 
-#: src/js/admin/meta/DoctorScreen.jsx:70
+#: src/js/admin/meta/DoctorScreen.jsx:69
 #, js-format
 msgid "Away %1$s – %2$s"
 msgstr "விடுப்பு %1$s – %2$s"
 
-#: src/js/admin/meta/DoctorScreen.jsx:71
+#: src/js/admin/meta/DoctorScreen.jsx:70
 msgid "Taking bookings"
 msgstr "முன்பதிவுகள் ஏற்கப்படுகின்றன"
 
-#: src/js/admin/meta/DoctorScreen.jsx:74
+#: src/js/admin/meta/DoctorScreen.jsx:73
 msgid "Call-to-book number"
 msgstr "முன்பதிவுக்கான அழைப்பு எண்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:76
+#: src/js/admin/meta/DoctorScreen.jsx:75
 msgid "Without a number the page shows no call button for this clinic."
 msgstr "எண் இல்லாவிட்டால், இந்தக் கிளினிக்குக்கு அழைப்பு பட்டன் பக்கத்தில் காட்டப்படாது."
 
-#: src/js/admin/meta/DoctorScreen.jsx:79
+#: src/js/admin/meta/DoctorScreen.jsx:78
 msgid "Away"
 msgstr "விடுப்பு"
 
-#: src/js/admin/meta/DoctorScreen.jsx:83
+#: src/js/admin/meta/DoctorScreen.jsx:82
 msgid "Away from"
 msgstr "விடுப்பு தொடக்கம்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:85
+#: src/js/admin/meta/DoctorScreen.jsx:84
 msgid "Away until"
 msgstr "விடுப்பு முடிவு"
 
-#: src/js/admin/meta/DoctorScreen.jsx:87
+#: src/js/admin/meta/DoctorScreen.jsx:86
 msgid "Pick the dates the doctor is away."
 msgstr "மருத்துவர் விடுப்பில் இருக்கும் தேதிகளைத் தேர்ந்தெடுக்கவும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:89
+#: src/js/admin/meta/DoctorScreen.jsx:88
 msgid "Patients can't book at this clinic on the dates you set."
 msgstr "நீங்கள் அமைக்கும் தேதிகளில் நோயாளிகள் இந்தக் கிளினிக்கில் முன்பதிவு செய்ய முடியாது."
 
-#: src/js/admin/meta/DoctorScreen.jsx:97
+#: src/js/admin/meta/DoctorScreen.jsx:95
 msgid "Add a clinic that isn't in the schedule…"
 msgstr "நேர அட்டவணையில் இல்லாத கிளினிக்கைச் சேர்…"
 
-#: src/js/admin/meta/DoctorScreen.jsx:100
-#: src/js/admin/meta/ScheduleEditor.jsx:124
+#: src/js/admin/meta/DoctorScreen.jsx:97
+#: src/js/admin/meta/ScheduleEditor.jsx:125
 msgid "Add"
 msgstr "சேர்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:142
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:139
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "About"
 msgstr "அறிமுகம்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:142
+#: src/js/admin/meta/DoctorScreen.jsx:139
 msgid "Shown under the name on cards and on the doctor's page."
 msgstr "அட்டைகளிலும் மருத்துவர் பக்கத்திலும் பெயருக்குக் கீழே காட்டப்படும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:143
+#: src/js/admin/meta/DoctorScreen.jsx:140
 msgid "e.g. Senior Cardiologist"
 msgstr "எ.கா. மூத்த இதய நிபுணர்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:144
+#: src/js/admin/meta/DoctorScreen.jsx:141
 msgid "What the doctor treats most"
 msgstr "மருத்துவர் அதிகம் சிகிச்சை அளிப்பவை"
 
-#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:142
 msgid "e.g. MBBS, MD (Cardiology)"
 msgstr "எ.கா. MBBS, MD (இதயவியல்)"
 
-#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:142
 msgid "Separate with commas. Shown on one line."
 msgstr "காற்புள்ளியால் பிரிக்கவும். ஒரே வரியில் காட்டப்படும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:148
+#: src/js/admin/meta/DoctorScreen.jsx:145
 msgid "Emails and the fee patients see when they book."
 msgstr "மின்னஞ்சல்களும், முன்பதிவின்போது நோயாளிகள் பார்க்கும் கட்டணமும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:149
+#: src/js/admin/meta/DoctorScreen.jsx:146
 msgid "Not shown to patients"
 msgstr "நோயாளிகளுக்குக் காட்டப்படாது"
 
-#: src/js/admin/meta/DoctorScreen.jsx:151
+#: src/js/admin/meta/DoctorScreen.jsx:148
 msgid "Without an email this doctor gets no booking, cancellation or reminder emails."
 msgstr "மின்னஞ்சல் இல்லாவிட்டால், இந்த மருத்துவருக்கு முன்பதிவு, ரத்து அல்லது நினைவூட்டல் மின்னஞ்சல்கள் வராது."
 
-#: src/js/admin/meta/DoctorScreen.jsx:153
-#: src/js/public/components/Booking/BookingSummary.jsx:46
-msgid "Booking fee"
+#: src/js/admin/meta/DoctorScreen.jsx:150
+msgid "Booking Fee"
 msgstr "முன்பதிவுக் கட்டணம்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:155
+#: src/js/admin/meta/DoctorScreen.jsx:152
 msgid "Patients see it when booking and pay it online (or at the clinic, if you allow it). Leave empty for no fee."
 msgstr "முன்பதிவின்போது நோயாளிகள் இதைப் பார்த்து ஆன்லைனில் செலுத்துவர் (நீங்கள் அனுமதித்தால் கிளினிக்கிலும்). கட்டணம் இல்லையெனில் காலியாக விடவும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:155
+#: src/js/admin/meta/DoctorScreen.jsx:152
 msgid "Patients see it when booking and pay at the clinic. Leave empty for no fee."
 msgstr "முன்பதிவின்போது நோயாளிகள் இதைப் பார்த்து கிளினிக்கில் செலுத்துவர். கட்டணம் இல்லையெனில் காலியாக விடவும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:163
+#: src/js/admin/meta/DoctorScreen.jsx:160
+msgid "Card and Page Extras"
+msgstr "அட்டை மற்றும் பக்கக் கூடுதல் விவரங்கள்"
+
+#: src/js/admin/meta/DoctorScreen.jsx:160
 msgid "Shown as badges and facts on the card and the doctor's page."
 msgstr "அட்டையிலும் மருத்துவர் பக்கத்திலும் பேட்ஜ்களாகவும் தகவல்களாகவும் காட்டப்படும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "Ribbon"
 msgstr "ரிப்பன்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "Up to 32 characters"
 msgstr "அதிகபட்சம் 32 எழுத்துகள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "e.g. Top-rated 2026"
 msgstr "எ.கா. சிறந்த மதிப்பீடு 2026"
 
-#: src/js/admin/meta/DoctorScreen.jsx:168
+#: src/js/admin/meta/DoctorScreen.jsx:165
 msgid "Languages"
 msgstr "மொழிகள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "Credentials"
 msgstr "தகுதிகள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "Shown next to the name"
 msgstr "பெயருக்கு அருகில் காட்டப்படும்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "e.g. FACC"
 msgstr "எ.கா. FACC"
 
-#: src/js/admin/meta/DoctorScreen.jsx:173
+#: src/js/admin/meta/DoctorScreen.jsx:167
+msgid "Studied At"
+msgstr "படித்த இடம்"
+
+#: src/js/admin/meta/DoctorScreen.jsx:168
+msgid "Reviews & Patients"
+msgstr "மதிப்புரைகள் & நோயாளிகள்"
+
+#: src/js/admin/meta/DoctorScreen.jsx:170
 msgid "Rating (0–5)"
 msgstr "மதிப்பீடு (0–5)"
 
-#: src/js/admin/meta/DoctorScreen.jsx:174
+#: src/js/admin/meta/DoctorScreen.jsx:171
 msgid "Reviews"
 msgstr "மதிப்புரைகள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:175
+#: src/js/admin/meta/DoctorScreen.jsx:172
 msgid "Patients"
 msgstr "நோயாளிகள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:177
+#: src/js/admin/meta/DoctorScreen.jsx:174
 msgid "Rating and reviews show only when the rating is above 0."
 msgstr "மதிப்பீடு 0-க்கு மேல் இருந்தால் மட்டுமே மதிப்பீடும் மதிப்புரைகளும் காட்டப்படும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:179
+#: src/js/admin/meta/DoctorScreen.jsx:176
 msgid "Quote"
 msgstr "மேற்கோள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:179
+#: src/js/admin/meta/DoctorScreen.jsx:176
 msgid "One sentence in the doctor's own words."
 msgstr "மருத்துவரின் சொந்த வார்த்தைகளில் ஒரு வாக்கியம்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:184
-#: src/js/admin/meta/DoctorScreen.jsx:225
+#: src/js/admin/meta/DoctorScreen.jsx:181
+#: src/js/admin/meta/DoctorScreen.jsx:222
 msgid "Awards"
 msgstr "விருதுகள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:184
+#: src/js/admin/meta/DoctorScreen.jsx:181
 msgid "Shown on the doctor's page, with an optional badge image."
 msgstr "மருத்துவர் பக்கத்தில், விருப்பமான பேட்ஜ் படத்துடன் காட்டப்படும்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:187
+#: src/js/admin/meta/DoctorScreen.jsx:184
 msgid "No awards yet."
 msgstr "இன்னும் விருதுகள் இல்லை."
 
-#: src/js/admin/meta/DoctorScreen.jsx:191
+#: src/js/admin/meta/DoctorScreen.jsx:188
 msgid "Award name"
 msgstr "விருதின் பெயர்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Award image"
 msgstr "விருதுப் படம்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Change image"
 msgstr "படத்தை மாற்று"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Add image"
 msgstr "படம் சேர்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:196
+#: src/js/admin/meta/DoctorScreen.jsx:193
 msgid "award"
 msgstr "விருது"
 
-#: src/js/admin/meta/DoctorScreen.jsx:201
+#: src/js/admin/meta/DoctorScreen.jsx:198
 msgid "Add award"
 msgstr "விருது சேர்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:204
+#: src/js/admin/meta/DoctorScreen.jsx:201
 msgid "Icons under the doctor's name."
 msgstr "மருத்துவர் பெயருக்குக் கீழே ஐகான்கள்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:207
+#: src/js/admin/meta/DoctorScreen.jsx:204
 msgid "What patients can come in for."
 msgstr "நோயாளிகள் எதற்காக வரலாம்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:210
+#: src/js/admin/meta/DoctorScreen.jsx:207
 msgid "Type a service and press Enter"
 msgstr "ஒரு சேவையைத் தட்டச்சு செய்து Enter அழுத்தவும்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "Profile"
 msgstr "சுயவிவரம்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:224
+#: src/js/admin/meta/DoctorScreen.jsx:217
+#: src/js/admin/meta/DoctorScreen.jsx:256
+msgid "Weekly Schedule"
+msgstr "வாராந்திர நேர அட்டவணை"
+
+#: src/js/admin/meta/DoctorScreen.jsx:218
+msgid "Clinics & Time Off"
+msgstr "கிளினிக்குகள் & விடுப்பு"
+
+#: src/js/admin/meta/DoctorScreen.jsx:221
 msgid "Highlights"
 msgstr "சிறப்பம்சங்கள்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:230
+#: src/js/admin/meta/DoctorScreen.jsx:222
+msgid "Awards, Links & Services"
+msgstr "விருதுகள், இணைப்புகள் & சேவைகள்"
+
+#: src/js/admin/meta/DoctorScreen.jsx:227
 msgid "What patients read about this doctor, and the email and fee used for bookings."
 msgstr "இந்த மருத்துவரைப் பற்றி நோயாளிகள் படிப்பவை, முன்பதிவுகளுக்கான மின்னஞ்சல் மற்றும் கட்டணம்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:231
+#: src/js/admin/meta/DoctorScreen.jsx:228
 msgid "The days, clinics and times patients can book."
 msgstr "நோயாளிகள் முன்பதிவு செய்யக்கூடிய நாட்கள், கிளினிக்குகள் மற்றும் நேரங்கள்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:232
+#: src/js/admin/meta/DoctorScreen.jsx:229
 msgid "A number to call at each clinic, and dates the doctor is away."
 msgstr "ஒவ்வொரு கிளினிக்கிலும் அழைக்க ஒரு எண், மற்றும் மருத்துவர் விடுப்பில் இருக்கும் தேதிகள்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:233
+#: src/js/admin/meta/DoctorScreen.jsx:230
 msgid "Extra details that make the doctor's card and page stand out."
 msgstr "மருத்துவரின் அட்டையையும் பக்கத்தையும் தனித்துக் காட்டும் கூடுதல் விவரங்கள்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:234
+#: src/js/admin/meta/DoctorScreen.jsx:231
 msgid "Recognition, profile links and what patients can come in for."
 msgstr "அங்கீகாரம், சுயவிவர இணைப்புகள் மற்றும் நோயாளிகள் எதற்காக வரலாம்."
 
-#: src/js/admin/meta/DoctorScreen.jsx:249
+#: src/js/admin/meta/DoctorScreen.jsx:246
 msgid "Doctor name"
 msgstr "மருத்துவர் பெயர்"
 
-#: src/js/admin/meta/DoctorScreen.jsx:260
+#: src/js/admin/meta/DoctorScreen.jsx:254
+msgid "Job Title and Speciality"
+msgstr "பதவி மற்றும் சிறப்புத் துறை"
+
+#: src/js/admin/meta/DoctorScreen.jsx:257
 msgid "Email for booking emails"
 msgstr "முன்பதிவு மின்னஞ்சல்களுக்கான மின்னஞ்சல்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:24
+#: src/js/admin/meta/DoctorScreen.jsx:257
+msgid "Add an Email for Booking Emails"
+msgstr "முன்பதிவு மின்னஞ்சல்களுக்கு ஒரு மின்னஞ்சலைச் சேர்க்கவும்"
+
+#: src/js/admin/meta/DoctorScreen.jsx:258
+msgid "Call-to-Book Number for Each Clinic"
+msgstr "ஒவ்வொரு கிளினிக்குக்கும் முன்பதிவுக்கான அழைப்பு எண்"
+
+#: src/js/admin/meta/ScheduleEditor.jsx:25
 msgid "No time"
 msgstr "நேரம் இல்லை"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:81
+#: src/js/admin/meta/ScheduleEditor.jsx:82
 #, js-format
 msgid "Add %d time"
 msgid_plural "Add %d times"
 msgstr[0] "%d நேரத்தைச் சேர்"
 msgstr[1] "%d நேரங்களைச் சேர்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:92
+#: src/js/admin/meta/ScheduleEditor.jsx:93
 msgid "Copy to other days"
 msgstr "மற்ற நாட்களுக்கு நகலெடு"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:103
+#: src/js/admin/meta/ScheduleEditor.jsx:104
 msgid "Replaces those days' clinics and times."
 msgstr "அந்த நாட்களின் கிளினிக்குகளையும் நேரங்களையும் மாற்றும்."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:113
+#: src/js/admin/meta/ScheduleEditor.jsx:114
 msgid "Add time"
 msgstr "நேரத்தைச் சேர்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:123
+#: src/js/admin/meta/ScheduleEditor.jsx:124
 msgid "New time"
 msgstr "புதிய நேரம்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:140
+#: src/js/admin/meta/ScheduleEditor.jsx:141
 msgid "Add a clinic first (DocBooker → Clinics); each working day needs one."
 msgstr "முதலில் ஒரு கிளினிக்கைச் சேர்க்கவும் (DocBooker → கிளினிக்குகள்); ஒவ்வொரு பணி நாளுக்கும் ஒன்று தேவை."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:141
+#: src/js/admin/meta/ScheduleEditor.jsx:142
 msgid "Choose the days this doctor works, the clinic for each day and the times patients can pick. Filled times can be booked online; dashed times show on the page as \"call to book\" — click a time to switch."
 msgstr "இந்த மருத்துவர் பணிபுரியும் நாட்கள், ஒவ்வொரு நாளுக்கான கிளினிக் மற்றும் நோயாளிகள் தேர்ந்தெடுக்கக்கூடிய நேரங்களைத் தேர்ந்தெடுக்கவும். நிரப்பப்பட்ட நேரங்களை ஆன்லைனில் முன்பதிவு செய்யலாம்; கோடிட்ட நேரங்கள் பக்கத்தில் \"முன்பதிவுக்கு அழைக்கவும்\" எனக் காட்டப்படும் — மாற்ற ஒரு நேரத்தைக் கிளிக் செய்யவும்."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:148
+#: src/js/admin/meta/ScheduleEditor.jsx:149
 #, js-format
 msgid "%d time"
 msgid_plural "%d times"
 msgstr[0] "%d நேரம்"
 msgstr[1] "%d நேரங்கள்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:148
+#: src/js/admin/meta/ScheduleEditor.jsx:149
 msgid "Off"
 msgstr "அணை"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:155
+#: src/js/admin/meta/ScheduleEditor.jsx:156
 msgid "Not working"
 msgstr "பணி நாள் அல்ல"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:155
+#: src/js/admin/meta/ScheduleEditor.jsx:156
 msgid "Pick a clinic"
 msgstr "கிளினிக்கைத் தேர்ந்தெடு"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:173
+#: src/js/admin/meta/ScheduleEditor.jsx:174
 #, js-format
 msgid "Clinic on %s"
 msgstr "%s அன்று கிளினிக்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:175
+#: src/js/admin/meta/ScheduleEditor.jsx:174
+#: src/js/admin/meta/ScheduleEditor.jsx:176
 msgid "Choose a clinic"
 msgstr "கிளினிக்கைத் தேர்ந்தெடு"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:183
+#: src/js/admin/meta/ScheduleEditor.jsx:182
 msgid "Remove clinic"
 msgstr "கிளினிக்கை அகற்று"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:185
+#: src/js/admin/meta/ScheduleEditor.jsx:184
 msgid "Choose a clinic to add times."
 msgstr "நேரங்களைச் சேர்க்க ஒரு கிளினிக்கைத் தேர்ந்தெடுக்கவும்."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:190
+#: src/js/admin/meta/ScheduleEditor.jsx:189
 msgid "Can be booked online — click for call to book only"
 msgstr "ஆன்லைனில் முன்பதிவு செய்யலாம் — அழைத்து மட்டுமே முன்பதிவுக்குக் கிளிக் செய்யவும்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:190
+#: src/js/admin/meta/ScheduleEditor.jsx:189
 msgid "Call to book only — click to allow online booking"
 msgstr "அழைத்து மட்டுமே முன்பதிவு — ஆன்லைன் முன்பதிவை அனுமதிக்கக் கிளிக் செய்யவும்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:191
+#: src/js/admin/meta/ScheduleEditor.jsx:190
 #, js-format
 msgid "%s: can be booked online"
 msgstr "%s: ஆன்லைனில் முன்பதிவு செய்யலாம்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:191
+#: src/js/admin/meta/ScheduleEditor.jsx:190
 #, js-format
 msgid "%s: call to book only"
 msgstr "%s: அழைத்து மட்டுமே முன்பதிவு"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:198
+#: src/js/admin/meta/ScheduleEditor.jsx:197
 msgid "That time is already there."
 msgstr "அந்த நேரம் ஏற்கனவே உள்ளது."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:208
+#: src/js/admin/meta/ScheduleEditor.jsx:207
 #, js-format
 msgid "Add another clinic for %s"
 msgstr "%s-க்கு மற்றொரு கிளினிக்கைச் சேர்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 msgid "Can be booked online"
 msgstr "ஆன்லைனில் முன்பதிவு செய்யலாம்"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 msgid "Call to book only"
 msgstr "அழைத்து மட்டுமே முன்பதிவு"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 #, js-format
 msgid "%d time in total"
 msgid_plural "%d times in total"
 msgstr[0] "மொத்தம் %d நேரம்"
 msgstr[1] "மொத்தம் %d நேரங்கள்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Load more"
 msgstr "மேலும் ஏற்று"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More load as you scroll"
 msgstr "ஸ்க்ரோல் செய்யும்போது மேலும் ஏற்றப்படும்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:61
+#: src/js/admin/meta/ShortcodeScreen.jsx:63
 msgid "How the list looks on the page. Your theme's fonts and spacing apply on the site."
 msgstr "பக்கத்தில் பட்டியல் எப்படித் தோன்றும். தளத்தில் உங்கள் தீமின் எழுத்துருக்களும் இடைவெளியும் பொருந்தும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d in the list"
 msgid_plural "%d in the list"
 msgstr[0] "பட்டியலில் %d"
 msgstr[1] "பட்டியலில் %d"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d per row"
 msgid_plural "%d per row"
 msgstr[0] "ஒரு வரிசையில் %d"
 msgstr[1] "ஒரு வரிசையில் %d"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d fit here"
 msgstr "இங்கே %d பொருந்தும்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "No published doctors yet."
 msgstr "இன்னும் வெளியிடப்பட்ட மருத்துவர்கள் இல்லை."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "No published clinics yet."
 msgstr "இன்னும் வெளியிடப்பட்ட கிளினிக்குகள் இல்லை."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "Nothing matches these choices."
 msgstr "இந்தத் தேர்வுகளுக்குப் பொருந்துவது எதுவுமில்லை."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:90
+#: src/js/admin/meta/ShortcodeScreen.jsx:92
 #, js-format
 msgid "+ %d more on the page"
 msgid_plural "+ %d more on the page"
 msgstr[0] "+ பக்கத்தில் மேலும் %d"
 msgstr[1] "+ பக்கத்தில் மேலும் %d"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:142
+#: src/js/admin/meta/ShortcodeScreen.jsx:144
 msgid "Photo on top"
 msgstr "மேலே படம்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Round photo, details beside it"
 msgstr "வட்டப் படம், அருகில் விவரங்கள்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Photo and details"
 msgstr "படமும் விவரங்களும்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Filter bar above the list"
 msgstr "பட்டியலுக்கு மேலே வடிகட்டிப் பட்டை"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:157
-#: src/js/admin/meta/ShortcodeScreen.jsx:289
+#: src/js/admin/meta/ShortcodeScreen.jsx:159
+#: src/js/admin/meta/ShortcodeScreen.jsx:288
 msgid "Card design, how many cards and what comes after the list."
 msgstr "அட்டை வடிவமைப்பு, எத்தனை அட்டைகள், பட்டியலுக்குப் பின் என்ன வரும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:172
+#: src/js/admin/meta/ShortcodeScreen.jsx:160
+#: src/js/admin/meta/ShortcodeScreen.jsx:161
+msgid "Card Design"
+msgstr "அட்டை வடிவமைப்பு"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:174
 msgid "The directory row shows at most 2 per row."
 msgstr "அடைவு வரிசை அமைப்பில் ஒரு வரிசையில் அதிகபட்சம் 2 காட்டப்படும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:177
-#: src/js/admin/meta/ShortcodeScreen.jsx:180
-msgid "Below the list"
+#: src/js/admin/meta/ShortcodeScreen.jsx:176
+msgid "How Many to Show"
+msgstr "எத்தனை காட்ட வேண்டும்"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:179
+#: src/js/admin/meta/ShortcodeScreen.jsx:182
+msgid "Below the List"
 msgstr "பட்டியலுக்குக் கீழே"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:181
+#: src/js/admin/meta/ShortcodeScreen.jsx:183
 msgid "Nothing"
 msgstr "எதுவுமில்லை"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:181
+#: src/js/admin/meta/ShortcodeScreen.jsx:183
 msgid "\"More\" button"
 msgstr "\"மேலும்\" பட்டன்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Page numbers"
 msgstr "பக்க எண்கள்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Infinite scroll"
 msgstr "தொடர் ஸ்க்ரோல்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 #, js-format
 msgid "Shows the first %s only."
 msgstr "முதல் %s மட்டுமே காட்டும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "Shows the list, then a button to another page."
 msgstr "பட்டியலைக் காட்டி, பின் மற்றொரு பக்கத்துக்கான பட்டனைக் காட்டும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "Splits the list into pages."
 msgstr "பட்டியலைப் பக்கங்களாகப் பிரிக்கும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "A button loads the next ones."
 msgstr "ஒரு பட்டன் அடுத்தவற்றை ஏற்றும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "More load as the visitor scrolls."
 msgstr "பார்வையாளர் ஸ்க்ரோல் செய்யும்போது மேலும் ஏற்றப்படும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text (More Doctors)"
 msgstr "பட்டன் உரை (மேலும் மருத்துவர்கள்)"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text (More Clinics)"
 msgstr "பட்டன் உரை (மேலும் கிளினிக்குகள்)"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text"
 msgstr "பட்டன் உரை"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:186
+#: src/js/admin/meta/ShortcodeScreen.jsx:188
 msgid "Button link"
 msgstr "பட்டன் இணைப்பு"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:211
-#: src/js/admin/meta/ShortcodeScreen.jsx:290
+#: src/js/admin/meta/ShortcodeScreen.jsx:192
+msgid "Per Page"
+msgstr "ஒரு பக்கத்தில்"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:213
+#: src/js/admin/meta/ShortcodeScreen.jsx:289
 msgid "Leave these empty to list them all."
 msgstr "அனைத்தையும் காட்ட இவற்றைக் காலியாக விடவும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These"
+msgstr "இவை மட்டும்"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These"
+msgstr "இவற்றைத் தவிர"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "ID"
 msgstr "ID"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:225
+#: src/js/admin/meta/ShortcodeScreen.jsx:226
 msgid "Order"
 msgstr "வரிசை"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:226
+#: src/js/admin/meta/ShortcodeScreen.jsx:227
 msgid "A to Z / oldest first"
 msgstr "A முதல் Z / பழையது முதலில்"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:226
+#: src/js/admin/meta/ShortcodeScreen.jsx:227
 msgid "Z to A / newest first"
 msgstr "Z முதல் A / புதியது முதலில்"
 
@@ -7385,50 +7951,72 @@ msgid "%s weight"
 msgstr "%s தடிமன்"
 
 #: src/js/admin/meta/ShortcodeScreen.jsx:267
-#: src/js/admin/meta/ShortcodeScreen.jsx:268
 #, js-format
 msgid "%s alignment"
 msgstr "%s சீரமைப்பு"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:274
+#: src/js/admin/meta/ShortcodeScreen.jsx:273
 msgid "Job title, speciality, workplace and degrees appear here when the cards show them."
 msgstr "அட்டைகள் காட்டும்போது பதவி, சிறப்புத் துறை, பணியிடம் மற்றும் பட்டங்கள் இங்கே தோன்றும்."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:280
+#: src/js/admin/meta/ShortcodeScreen.jsx:278
+#: src/js/admin/meta/ShortcodeScreen.jsx:287
+msgid "Doctor List"
+msgstr "மருத்துவர் பட்டியல்"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:278
+#: src/js/admin/meta/ShortcodeScreen.jsx:287
+msgid "Clinic List"
+msgstr "கிளினிக் பட்டியல்"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:279
 msgid "Layout"
 msgstr "அமைப்பு"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:292
+#: src/js/admin/meta/ShortcodeScreen.jsx:284
+msgid "What Each Card Shows"
+msgstr "ஒவ்வொரு அட்டையும் காட்டுவது"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:291
 msgid "Colours, sizes and weights of the texts."
 msgstr "உரைகளின் நிறங்கள், அளவுகள் மற்றும் தடிமன்."
 
 #: src/js/admin/meta/ShortcodeScreen.jsx:310
+msgid "Use It on a Page"
+msgstr "பக்கத்தில் பயன்படுத்துங்கள்"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:311
 msgid "Paste the shortcode into a page or post, or use the PHP line in a theme file."
 msgstr "ஷார்ட்கோடை ஒரு பக்கம் அல்லது பதிவில் ஒட்டவும், அல்லது தீம் கோப்பில் PHP வரியைப் பயன்படுத்தவும்."
 
-#: src/js/admin/meta/ui.jsx:70
+#: src/js/admin/meta/ui.jsx:73
 msgid "Available with DocBooker Pro."
 msgstr "DocBooker Pro-வில் கிடைக்கும்."
 
-#: src/js/admin/meta/ui.jsx:149
+#: src/js/admin/meta/ui.jsx:151
 msgid "Add…"
 msgstr "சேர்…"
 
-#: src/js/admin/meta/ui.jsx:174
+#: src/js/admin/meta/ui.jsx:175
 msgid "Use these"
 msgstr "இவற்றைப் பயன்படுத்து"
 
-#: src/js/admin/meta/ui.jsx:214
+#: src/js/admin/meta/ui.jsx:242
 msgid "Sections"
 msgstr "பிரிவுகள்"
 
-#: src/js/admin/meta/ui.jsx:216
+#: src/js/admin/meta/ui.jsx:244
 msgid "Search fields…"
 msgstr "புலங்களைத் தேடு…"
 
-#: src/js/admin/meta/ui.jsx:216
+#: src/js/admin/meta/ui.jsx:244
 msgid "Search fields"
 msgstr "தேடல் புலங்கள்"
+
+#: src/js/admin/meta/ui.jsx:314
+#, js-format
+msgid "Profile %d%% Complete"
+msgstr "சுயவிவரம் %d%% நிறைவு"
 
 #: src/js/admin/utils/data.js:71
 #: src/js/admin/utils/data.js:355
@@ -7634,6 +8222,10 @@ msgstr "உங்கள் மின்னஞ்சல் முகவரிய�
 msgid "To pay at the clinic"
 msgstr "கிளினிக்கில் செலுத்த வேண்டியது"
 
+#: src/js/public/components/Booking/BookingSummary.jsx:46
+msgid "Booking fee"
+msgstr "முன்பதிவுக் கட்டணம்"
+
 #: src/js/public/components/Booking/LoadingSpinner.jsx:4
 #: src/js/public/components/Skeletons.jsx:13
 #: src/js/public/components/Skeletons.jsx:81
@@ -7793,7 +8385,7 @@ msgid "Failed to load payment configuration.  Please contact support."
 msgstr "கட்டண அமைப்பை ஏற்ற முடியவில்லை. உதவிக் குழுவைத் தொடர்புகொள்ளவும்."
 
 #: src/js/public/components/BookingForm.jsx:137
-#: src/js/public/components/DoctorDetailsBooking.jsx:253
+#: src/js/public/components/DoctorDetailsBooking.jsx:258
 msgid "Failed to create booking"
 msgstr "முன்பதிவை உருவாக்க முடியவில்லை"
 
@@ -7802,7 +8394,7 @@ msgid "Failed to create booking.  Please try again."
 msgstr "முன்பதிவை உருவாக்க முடியவில்லை. மீண்டும் முயலவும்."
 
 #: src/js/public/components/BookingForm.jsx:158
-#: src/js/public/components/DoctorDetailsBooking.jsx:289
+#: src/js/public/components/DoctorDetailsBooking.jsx:294
 msgid "Invalid payment intent ID"
 msgstr "தவறான payment intent ID"
 
@@ -7840,12 +8432,12 @@ msgid "Test mode: no real money is taken."
 msgstr "சோதனை முறை: உண்மையான பணம் எடுக்கப்படாது."
 
 #: src/js/public/components/BookingForm.jsx:271
-#: src/js/public/components/DoctorDetailsBooking.jsx:531
+#: src/js/public/components/DoctorDetailsBooking.jsx:536
 msgid "How Would You Like to Pay?"
 msgstr "எப்படிச் செலுத்த விரும்புகிறீர்கள்?"
 
 #: src/js/public/components/BookingForm.jsx:274
-#: src/js/public/components/DoctorDetailsBooking.jsx:534
+#: src/js/public/components/DoctorDetailsBooking.jsx:539
 msgid "Pay Online Now"
 msgstr "இப்போதே ஆன்லைனில் செலுத்துங்கள்"
 
@@ -7854,7 +8446,7 @@ msgid "Card payment on the next screen"
 msgstr "அடுத்த திரையில் அட்டை மூலம் கட்டணம்"
 
 #: src/js/public/components/BookingForm.jsx:278
-#: src/js/public/components/DoctorDetailsBooking.jsx:535
+#: src/js/public/components/DoctorDetailsBooking.jsx:540
 msgid "Pay at the Clinic"
 msgstr "கிளினிக்கில் செலுத்துங்கள்"
 
@@ -7871,7 +8463,7 @@ msgid "Continue to Payment"
 msgstr "கட்டணத்திற்குத் தொடரவும்"
 
 #: src/js/public/components/BookingForm.jsx:287
-#: src/js/public/components/DoctorDetailsBooking.jsx:563
+#: src/js/public/components/DoctorDetailsBooking.jsx:568
 msgid "Confirm Booking"
 msgstr "முன்பதிவை உறுதிசெய்"
 
@@ -7943,114 +8535,118 @@ msgstr "நேரம் முன்பதிவானது"
 msgid "Failed to fetch doctor schedule"
 msgstr "மருத்துவர் நேர அட்டவணையைப் பெற முடியவில்லை"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:214
+#: src/js/public/components/DoctorDetailsBooking.jsx:145
+msgid "This doctor has no booking times yet. Please call the clinic to book."
+msgstr "இந்த மருத்துவருக்கு இன்னும் முன்பதிவு நேரங்கள் இல்லை. முன்பதிவு செய்ய கிளினிக்கை அழைக்கவும்."
+
+#: src/js/public/components/DoctorDetailsBooking.jsx:219
 msgid "Please select a time slot"
 msgstr "நேரத்தைத் தேர்ந்தெடுக்கவும்"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:280
+#: src/js/public/components/DoctorDetailsBooking.jsx:285
 msgid "Failed to book appointment. Please try again."
 msgstr "சந்திப்பை முன்பதிவு செய்ய முடியவில்லை. மீண்டும் முயலவும்."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:300
+#: src/js/public/components/DoctorDetailsBooking.jsx:305
 msgid "Payment succeeded but booking failed. Please contact support."
 msgstr "கட்டணம் வெற்றி, ஆனால் முன்பதிவு தோல்வி. உதவிக் குழுவைத் தொடர்புகொள்ளவும்."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:328
+#: src/js/public/components/DoctorDetailsBooking.jsx:333
 msgid "Doctor Appointment Booking"
 msgstr "மருத்துவர் சந்திப்பு முன்பதிவு"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:339
+#: src/js/public/components/DoctorDetailsBooking.jsx:344
 msgid "Select Date"
 msgstr "தேதியைத் தேர்ந்தெடு"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:362
+#: src/js/public/components/DoctorDetailsBooking.jsx:367
 msgid "Available Clinics"
 msgstr "கிடைக்கும் கிளினிக்குகள்"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:376
+#: src/js/public/components/DoctorDetailsBooking.jsx:381
 msgid "On holiday"
 msgstr "விடுப்பில்"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:439
+#: src/js/public/components/DoctorDetailsBooking.jsx:444
 msgid "Patient Information"
 msgstr "நோயாளி தகவல்"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:450
+#: src/js/public/components/DoctorDetailsBooking.jsx:455
 msgid "Full Name *"
 msgstr "முழுப் பெயர் *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:467
+#: src/js/public/components/DoctorDetailsBooking.jsx:472
 msgid "Phone Number *"
 msgstr "தொலைபேசி எண் *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:484
+#: src/js/public/components/DoctorDetailsBooking.jsx:489
 msgid "Email *"
 msgstr "மின்னஞ்சல் *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:501
+#: src/js/public/components/DoctorDetailsBooking.jsx:506
 msgid "Notes"
 msgstr "குறிப்புகள்"
 
 #. translators: 1: date, 2: time, 3: clinic name.
-#: src/js/public/components/DoctorDetailsBooking.jsx:524
+#: src/js/public/components/DoctorDetailsBooking.jsx:529
 #, js-format
 msgid "Selected: <b>%1$s, %2$s</b> at <b>%3$s</b>"
 msgstr "தேர்வு: <b>%1$s, %2$s</b>, <b>%3$s</b> மணிக்கு"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:554
+#: src/js/public/components/DoctorDetailsBooking.jsx:559
 msgid "Processing..."
 msgstr "செயலாக்குகிறது..."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:559
+#: src/js/public/components/DoctorDetailsBooking.jsx:564
 msgid "Proceed to Payment"
 msgstr "கட்டணத்திற்குச் செல்"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:570
-#: src/js/public/components/DoctorDetailsBooking.jsx:675
+#: src/js/public/components/DoctorDetailsBooking.jsx:575
+#: src/js/public/components/DoctorDetailsBooking.jsx:680
 msgid "Booking fee:"
 msgstr "முன்பதிவுக் கட்டணம்:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:587
+#: src/js/public/components/DoctorDetailsBooking.jsx:592
 msgid "Booking Successful!"
 msgstr "முன்பதிவு வெற்றிகரமாக முடிந்தது!"
 
 #. translators: 1: date, 2: time.
-#: src/js/public/components/DoctorDetailsBooking.jsx:595
+#: src/js/public/components/DoctorDetailsBooking.jsx:600
 #, js-format
 msgid "Your appointment has been booked for %1$s at %2$s."
 msgstr "உங்கள் சந்திப்பு %1$s அன்று %2$s மணிக்கு முன்பதிவு செய்யப்பட்டுள்ளது."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:601
+#: src/js/public/components/DoctorDetailsBooking.jsx:606
 msgid "A confirmation has been sent to your contact information."
 msgstr "உங்கள் தொடர்பு விவரங்களுக்கு உறுதிப்படுத்தல் அனுப்பப்பட்டுள்ளது."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:609
+#: src/js/public/components/DoctorDetailsBooking.jsx:614
 #, js-format
 msgid "Please pay %s at the clinic."
 msgstr "கிளினிக்கில் %s செலுத்தவும்."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:621
+#: src/js/public/components/DoctorDetailsBooking.jsx:626
 #: src/js/public/components/SuccessMessage.jsx:51
 msgid "Can’t make it? You can cancel from the link in your email."
 msgstr "வர முடியவில்லையா? உங்கள் மின்னஞ்சலில் உள்ள இணைப்பிலிருந்து ரத்துசெய்யலாம்."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:654
+#: src/js/public/components/DoctorDetailsBooking.jsx:659
 msgid "Back to Details"
 msgstr "விவரங்களுக்குத் திரும்பு"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:659
+#: src/js/public/components/DoctorDetailsBooking.jsx:664
 msgid "Payment Details"
 msgstr "கட்டண விவரங்கள்"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:664
+#: src/js/public/components/DoctorDetailsBooking.jsx:669
 msgid "Date:"
 msgstr "தேதி:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:668
+#: src/js/public/components/DoctorDetailsBooking.jsx:673
 msgid "Time:"
 msgstr "நேரம்:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:671
+#: src/js/public/components/DoctorDetailsBooking.jsx:676
 msgid "Clinic:"
 msgstr "கிளினிக்:"
 
@@ -8072,10 +8668,6 @@ msgstr "இந்தத் துறையில் இன்னும் எந
 #: src/js/public/components/GlobalDoctorBooking.jsx:50
 msgid "This list could not be loaded. Please check your connection and try again."
 msgstr "இந்தப் பட்டியலை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்."
-
-#: src/js/public/components/GlobalDoctorBooking.jsx:217
-msgid "Change"
-msgstr "மாற்று"
 
 #: src/js/public/components/PaymentForm.jsx:130
 msgid "Card Number *"
@@ -8195,550 +8787,3 @@ msgstr "கிளினிக்குகள் எதுவும் இல்�
 #: src/js/public/wpd-doc-booker.js:76
 msgid "No Doctors Found"
 msgstr "மருத்துவர்கள் எதுவும் இல்லை"
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "This clinic is not taking bookings."
-msgstr "இந்தக் கிளினிக் முன்பதிவுகளை ஏற்கவில்லை."
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "This doctor has no booking times yet. Please call the clinic to book."
-msgstr "இந்த மருத்துவருக்கு இன்னும் முன்பதிவு நேரங்கள் இல்லை. முன்பதிவு செய்ய கிளினிக்கை அழைக்கவும்."
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "Off. Report login codes are emailed to the patient instead."
-msgstr "முடக்கப்பட்டது. அறிக்கை உள்நுழைவுக் குறியீடுகள் நோயாளிக்கு மின்னஞ்சலில் அனுப்பப்படுகின்றன."
-
-#: app/Controllers/Admin/Api/RestApi.php
-msgid "Bookings can only be made up to %d day in advance."
-msgid_plural "Bookings can only be made up to %d days in advance."
-msgstr[0] "அதிகபட்சம் %d நாள் முன்பே முன்பதிவு செய்யலாம்."
-msgstr[1] "அதிகபட்சம் %d நாட்கள் முன்பே முன்பதிவு செய்யலாம்."
-
-#: app/Controllers/Admin/Api/RestApi.php
-msgid "This date is too far ahead. Bookings open %d day in advance."
-msgid_plural "This date is too far ahead. Bookings open %d days in advance."
-msgstr[0] "இந்தத் தேதி மிகவும் தொலைவில் உள்ளது. முன்பதிவு %d நாள் முன்பே திறக்கும்."
-msgstr[1] "இந்தத் தேதி மிகவும் தொலைவில் உள்ளது. முன்பதிவு %d நாட்கள் முன்பே திறக்கும்."
-
-#: src/js/admin/meta/ClinicScreen.jsx
-msgid "Couldn't reach the map search. Check the internet connection, or click the map to place the pin."
-msgstr "வரைபடத் தேடலை அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும், அல்லது பின்னை வைக்க வரைபடத்தில் கிளிக் செய்யவும்."
-
-#: src/js/admin/app/settings/sections.js
-msgid "The keys for this payment service are missing, so patients pay at the clinic for now. Add both keys below to take payment online."
-msgstr "இந்தக் கட்டணச் சேவைக்கான விசைகள் இல்லை, எனவே தற்போது நோயாளிகள் கிளினிக்கில் செலுத்துவார்கள். ஆன்லைனில் கட்டணம் பெற கீழே இரண்டு விசைகளையும் சேர்க்கவும்."
-
-#: src/js/admin/app/settings/sections.js:95
-msgid "Doctor Pages"
-msgstr "மருத்துவர் பக்கங்கள்"
-
-#: src/js/admin/app/settings/sections.js:140
-msgid "Which Doctors to List"
-msgstr "பட்டியலிட வேண்டிய மருத்துவர்கள்"
-
-#: src/js/admin/app/settings/sections.js:142
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These Doctors"
-msgstr "இந்த மருத்துவர்கள் மட்டும்"
-
-#: src/js/admin/app/settings/sections.js:304
-msgid "Text Messages (SMS)"
-msgstr "குறுஞ்செய்திகள் (SMS)"
-
-#: src/js/admin/app/settings/sections.js:129
-msgid "Doctor Photos"
-msgstr "மருத்துவர் படங்கள்"
-
-#: src/js/admin/app/settings/sections.js:270
-msgid "Clinic Cards"
-msgstr "கிளினிக் அட்டைகள்"
-
-#: src/js/admin/app/settings/sections.js:109
-#: src/js/admin/app/settings/sections.js:166
-msgid "Card Style"
-msgstr "அட்டை பாணி"
-
-#: src/js/admin/app/settings/sections.js:225
-msgid "Reminder Emails"
-msgstr "நினைவூட்டல் மின்னஞ்சல்கள்"
-
-#: src/js/admin/app/settings/sections.js:143
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These Doctors"
-msgstr "இந்த மருத்துவர்கள் வேண்டாம்"
-
-#: src/js/admin/app/settings/sections.js:145
-#: src/js/admin/app/settings/sections.js:197
-#: src/js/admin/meta/ShortcodeScreen.jsx:220
-#: src/js/admin/meta/ShortcodeScreen.jsx:222
-msgid "Sort By"
-msgstr "வரிசைப்படுத்து"
-
-#: src/js/admin/app/settings/sections.js:135
-#: src/js/admin/app/settings/sections.js:188
-#: src/js/admin/app/settings/sections.js:249
-#: src/js/admin/meta/ShortcodeScreen.jsx:246
-msgid "Border Colour"
-msgstr "எல்லை நிறம்"
-
-#: src/js/admin/app/settings/sections.js:116
-#: src/js/admin/app/settings/sections.js:173
-msgid "What Cards Show"
-msgstr "அட்டைகளில் காட்டுவது"
-
-#: src/js/admin/app/settings/sections.js:255
-#: src/js/admin/app/settings/sections.js:272
-#: src/js/admin/meta/ShortcodeScreen.jsx:256
-msgid "Card Background"
-msgstr "அட்டை பின்னணி"
-
-#: src/js/admin/app/settings/sections.js:228
-msgid "Remind the Doctor"
-msgstr "மருத்துவருக்கு நினைவூட்டு"
-
-#: src/js/admin/app/settings/sections.js:96
-msgid "Department Pages"
-msgstr "துறைப் பக்கங்கள்"
-
-#: src/js/admin/app/settings/sections.js:59
-msgid "Booking Form"
-msgstr "முன்பதிவுப் படிவம்"
-
-#: src/js/admin/app/settings/sections.js:116
-msgid "What Each Doctor Card Shows"
-msgstr "ஒவ்வொரு மருத்துவர் அட்டையும் காட்டுவது"
-
-#: src/js/admin/app/settings/sections.js:110
-msgid "Doctors per Page"
-msgstr "ஒரு பக்கத்தில் மருத்துவர்கள்"
-
-#: src/js/admin/app/settings/sections.js:310
-msgid "Request Template"
-msgstr "கோரிக்கை டெம்ப்ளேட்"
-
-#: src/js/admin/app/settings/sections.js:338
-msgid "Delete Uploaded Reports After"
-msgstr "பதிவேற்றிய அறிக்கைகளை இதற்குப் பின் நீக்கு"
-
-#: src/js/admin/app/settings/sections.js:136
-#: src/js/admin/app/settings/sections.js:189
-#: src/js/admin/meta/ShortcodeScreen.jsx:247
-msgid "Corner Rounding"
-msgstr "மூலை வளைவு"
-
-#: src/js/admin/app/settings/sections.js:218
-msgid "When Patients Can Book Online"
-msgstr "நோயாளிகள் ஆன்லைனில் எப்போது முன்பதிவு செய்யலாம்"
-
-#: src/js/admin/app/settings/sections.js:306
-msgid "Send Text Messages"
-msgstr "குறுஞ்செய்திகளை அனுப்பு"
-
-#: src/js/admin/app/settings/sections.js:149
-msgid "Each Doctor's Own Page"
-msgstr "ஒவ்வொரு மருத்துவரின் தனிப் பக்கம்"
-
-#: src/js/admin/app/settings/sections.js:196
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These Clinics"
-msgstr "இந்தக் கிளினிக்குகள் வேண்டாம்"
-
-#: src/js/admin/app/settings/sections.js:173
-msgid "What Each Clinic Card Shows"
-msgstr "ஒவ்வொரு கிளினிக் அட்டையும் காட்டுவது"
-
-#: src/js/admin/app/settings/sections.js:140
-#: src/js/admin/meta/ShortcodeScreen.jsx:281
-msgid "Which Doctors"
-msgstr "எந்த மருத்துவர்கள்"
-
-#: src/js/admin/app/settings/sections.js:144
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
-msgid "Only These Departments"
-msgstr "இந்தத் துறைகள் மட்டும்"
-
-#: src/js/admin/app/settings/sections.js:207
-msgid "Centre the Current Photo"
-msgstr "தற்போதைய படத்தை மையப்படுத்து"
-
-#: src/js/admin/app/settings/sections.js:227
-msgid "Remind the Patient"
-msgstr "நோயாளிக்கு நினைவூட்டு"
-
-#: src/js/admin/app/settings/sections.js:111
-#: src/js/admin/app/settings/sections.js:168
-#: src/js/admin/meta/ShortcodeScreen.jsx:169
-#: src/js/admin/meta/ShortcodeScreen.jsx:171
-msgid "Cards in a Row"
-msgstr "ஒரு வரிசையில் அட்டைகள்"
-
-#: src/js/admin/app/settings/sections.js:55
-msgid "Where the Symbol Goes"
-msgstr "குறியீடு இருக்கும் இடம்"
-
-#: src/js/admin/app/settings/sections.js:208
-msgid "Photos Visible at Once"
-msgstr "ஒரே நேரத்தில் தெரியும் படங்கள்"
-
-#: src/js/admin/app/settings/sections.js:307
-msgid "SMS Service Address"
-msgstr "SMS சேவை முகவரி"
-
-#: src/js/admin/app/settings/sections.js:294
-msgid "Let Patients Pay at the Clinic Instead"
-msgstr "நோயாளிகள் கிளினிக்கிலும் செலுத்த அனுமதி"
-
-#: src/js/admin/app/settings/sections.js:82
-msgid "Lab Reports Page"
-msgstr "ஆய்வக அறிக்கைகள் பக்கம்"
-
-#: src/js/admin/app/settings/sections.js:81
-msgid "Front Desk Page"
-msgstr "வரவேற்புப் பக்கம்"
-
-#: src/js/admin/app/settings/sections.js:220
-msgid "How Far Ahead"
-msgstr "எவ்வளவு முன்னதாக"
-
-#: src/js/admin/app/settings/sections.js:154
-msgid "Show a \"Call to Book\" Number"
-msgstr "\"முன்பதிவுக்கு அழைக்கவும்\" எண்ணைக் காட்டு"
-
-#: src/js/admin/app/settings/sections.js:253
-msgid "Doctor Cards"
-msgstr "மருத்துவர் அட்டைகள்"
-
-#: src/js/admin/app/settings/sections.js:61
-msgid "Put This on Any Page"
-msgstr "எந்தப் பக்கத்திலும் இதை வைக்கலாம்"
-
-#: src/js/admin/app/settings/sections.js:336
-msgid "Lab Reports"
-msgstr "ஆய்வக அறிக்கைகள்"
-
-#: src/js/admin/app/settings/sections.js:291
-msgid "Take Payment Online"
-msgstr "ஆன்லைனில் கட்டணம் பெறு"
-
-#: src/js/admin/app/settings/sections.js:204
-#: src/js/admin/meta/ClinicScreen.jsx:232
-#: src/js/admin/meta/ClinicScreen.jsx:277
-msgid "Photo Gallery"
-msgstr "படத் தொகுப்பு"
-
-#: src/js/admin/app/settings/sections.js:193
-msgid "Which Clinics to List"
-msgstr "பட்டியலிட வேண்டிய கிளினிக்குகள்"
-
-#: src/js/admin/app/settings/sections.js:97
-msgid "Clinic Pages"
-msgstr "கிளினிக் பக்கங்கள்"
-
-#: src/js/admin/app/settings/sections.js:329
-msgid "Staff Accounts"
-msgstr "பணியாளர் கணக்குகள்"
-
-#: src/js/admin/app/settings/sections.js:195
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These Clinics"
-msgstr "இந்தக் கிளினிக்குகள் மட்டும்"
-
-#: src/js/admin/app/settings/sections.js:292
-msgid "Payment Service"
-msgstr "கட்டணச் சேவை"
-
-#: src/js/admin/app/settings/sections.js:177
-#: src/js/admin/app/settings/sections.js:277
-#: src/js/admin/meta/ShortcodeScreen.jsx:153
-msgid "Map Button"
-msgstr "வரைபட பட்டன்"
-
-#: src/js/admin/app/settings/sections.js:121
-#: src/js/admin/app/settings/sections.js:261
-#: src/js/admin/meta/DoctorScreen.jsx:143
-#: src/js/admin/meta/DoctorScreen.jsx:250
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-msgid "Job Title"
-msgstr "பணிப் பெயர்"
-
-#: src/js/admin/app/settings/sections.js:248
-msgid "Second Colour"
-msgstr "இரண்டாம் நிறம்"
-
-#: src/js/admin/app/settings/sections.js:319
-msgid "Booking Confirmation Message"
-msgstr "முன்பதிவு உறுதிப்படுத்தல் செய்தி"
-
-#: src/js/admin/app/settings/sections.js:235
-msgid "Allow Cancelling Up To"
-msgstr "இதுவரை ரத்துசெய்ய அனுமதி"
-
-#: src/js/admin/app/settings/sections.js:234
-msgid "Patients Can Cancel from Their Email"
-msgstr "நோயாளிகள் தங்கள் மின்னஞ்சலிலிருந்து ரத்துசெய்யலாம்"
-
-#: src/js/admin/app/settings/sections.js:247
-msgid "Main Colour"
-msgstr "முதன்மை நிறம்"
-
-#: src/js/admin/app/settings/sections.js:311
-msgid "Treat as Sent When"
-msgstr "அனுப்பப்பட்டதாகக் கருதும்போது"
-
-#: src/js/admin/app/settings/sections.js:206
-msgid "Start Again After the Last Photo"
-msgstr "கடைசிப் படத்திற்குப் பின் மீண்டும் தொடங்கு"
-
-#: src/js/admin/app/settings/sections.js:201
-msgid "Each Clinic's Own Page"
-msgstr "ஒவ்வொரு கிளினிக்கின் தனிப் பக்கம்"
-
-#: src/js/admin/app/settings/sections.js:152
-msgid "Show the Weekly Schedule"
-msgstr "வாராந்திர நேர அட்டவணையைக் காட்டு"
-
-#: src/js/admin/app/settings/sections.js:167
-msgid "Clinics per Page"
-msgstr "ஒரு பக்கத்தில் கிளினிக்குகள்"
-
-#: src/js/admin/app/settings/sections.js:308
-msgid "How to Send"
-msgstr "அனுப்பும் முறை"
-
-#: src/js/admin/app/settings/sections.js:149
-msgid "Doctor Page"
-msgstr "மருத்துவர் பக்கம்"
-
-#: src/js/admin/app/settings/sections.js:107
-msgid "Doctors List"
-msgstr "மருத்துவர்கள் பட்டியல்"
-
-#: src/js/admin/app/settings/sections.js:118
-#: src/js/admin/app/settings/sections.js:175
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-#: src/js/admin/meta/ShortcodeScreen.jsx:153
-msgid "Short Description"
-msgstr "சுருக்கமான விளக்கம்"
-
-#: src/js/admin/app/settings/sections.js:315
-msgid "Message Wording"
-msgstr "செய்தி வாசகங்கள்"
-
-#: src/js/admin/app/settings/sections.js:318
-msgid "Login Code Message"
-msgstr "உள்நுழைவுக் குறியீடு செய்தி"
-
-#: src/js/admin/app/settings/sections.js:205
-msgid "Move On by Itself"
-msgstr "தானாக நகரும்"
-
-#: src/js/admin/app/settings/sections.js:134
-#: src/js/admin/app/settings/sections.js:187
-msgid "Border Width (px)"
-msgstr "எல்லை அகலம் (px)"
-
-#: src/js/admin/app/settings/sections.js:193
-#: src/js/admin/meta/ShortcodeScreen.jsx:281
-msgid "Which Clinics"
-msgstr "எந்தக் கிளினிக்குகள்"
-
-#: src/js/admin/app/settings/sections.js:133
-#: src/js/admin/app/settings/sections.js:186
-#: src/js/admin/meta/ShortcodeScreen.jsx:240
-msgid "Crop to Exactly This Size"
-msgstr "சரியாக இந்த அளவுக்கு வெட்டு"
-
-#: src/js/admin/app/settings/sections.js:78
-msgid "Staff and Patient Pages"
-msgstr "பணியாளர் மற்றும் நோயாளி பக்கங்கள்"
-
-#: src/js/admin/app/settings/sections.js:178
-msgid "Map Button Text"
-msgstr "வரைபட பட்டன் உரை"
-
-#: src/js/admin/app/settings/sections.js:201
-msgid "Clinic Page"
-msgstr "கிளினிக் பக்கம்"
-
-#: src/js/admin/app/settings/sections.js:289
-msgid "Online Payment"
-msgstr "ஆன்லைன் கட்டணம்"
-
-#: src/js/admin/app/settings/sections.js:153
-msgid "Say Which Times Can Be Booked"
-msgstr "எந்த நேரங்களை முன்பதிவு செய்யலாம் என்று சொல்லுங்கள்"
-
-#: src/js/admin/app/settings/sections.js:164
-msgid "Clinics List"
-msgstr "கிளினிக்குகள் பட்டியல்"
-
-#: src/js/admin/app/settings/sections.js:125
-msgid "Social Links"
-msgstr "சமூக இணைப்புகள்"
-
-#: src/js/admin/app/settings/sections.js:119
-#: src/js/admin/app/settings/sections.js:176
-#: src/js/admin/meta/ShortcodeScreen.jsx:204
-#: src/js/admin/meta/ShortcodeScreen.jsx:205
-msgid "Description Length"
-msgstr "விளக்க நீளம்"
-
-#: src/js/admin/app/settings/sections.js:332
-msgid "Front Desk (Receptionists)"
-msgstr "வரவேற்பு (வரவேற்பாளர்கள்)"
-
-#: src/js/admin/meta/ClinicScreen.jsx:136
-msgid "Address & Map"
-msgstr "முகவரி & வரைபடம்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:246
-#: src/js/admin/meta/ClinicScreen.jsx:277
-#: src/js/admin/meta/DoctorScreen.jsx:204
-#: src/js/admin/meta/DoctorScreen.jsx:225
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-msgid "Profile Links"
-msgstr "சுயவிவர இணைப்புகள்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:186
-msgid "Open 24/7 for Emergencies"
-msgstr "அவசர சிகிச்சைக்கு 24/7 திறந்திருக்கும்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:208
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "Opening Hours"
-msgstr "திறந்திருக்கும் நேரம்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "Profile & Hours"
-msgstr "சுயவிவரம் & நேரங்கள்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:277
-msgid "Photos & Links"
-msgstr "படங்கள் & இணைப்புகள்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:170
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "About the Clinic"
-msgstr "கிளினிக் பற்றி"
-
-#: src/js/admin/meta/DoctorScreen.jsx:221
-msgid "Clinics & Time Off"
-msgstr "கிளினிக்குகள் & விடுப்பு"
-
-#: src/js/admin/meta/DoctorScreen.jsx:163
-msgid "Card and Page Extras"
-msgstr "அட்டை மற்றும் பக்கக் கூடுதல் விவரங்கள்"
-
-#: src/js/admin/meta/DoctorScreen.jsx:220
-#: src/js/admin/meta/DoctorScreen.jsx:259
-msgid "Weekly Schedule"
-msgstr "வாராந்திர நேர அட்டவணை"
-
-#: src/js/admin/meta/DoctorScreen.jsx:225
-msgid "Awards, Links & Services"
-msgstr "விருதுகள், இணைப்புகள் & சேவைகள்"
-
-#: src/js/admin/meta/DoctorScreen.jsx:58
-msgid "Clinics This Doctor Works At"
-msgstr "இந்த மருத்துவர் பணிபுரியும் கிளினிக்குகள்"
-
-#: src/js/admin/meta/DoctorScreen.jsx:170
-msgid "Studied At"
-msgstr "படித்த இடம்"
-
-#: src/js/admin/meta/DoctorScreen.jsx:171
-msgid "Reviews & Patients"
-msgstr "மதிப்புரைகள் & நோயாளிகள்"
-
-#: src/js/admin/meta/DoctorScreen.jsx:153
-#: src/js/public/components/Booking/BookingSummary.jsx:46
-msgid "Booking Fee"
-msgstr "முன்பதிவுக் கட்டணம்"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:285
-msgid "What Each Card Shows"
-msgstr "ஒவ்வொரு அட்டையும் காட்டுவது"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These"
-msgstr "இவற்றைத் தவிர"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:174
-msgid "How Many to Show"
-msgstr "எத்தனை காட்ட வேண்டும்"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:177
-#: src/js/admin/meta/ShortcodeScreen.jsx:180
-msgid "Below the List"
-msgstr "பட்டியலுக்குக் கீழே"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:158
-#: src/js/admin/meta/ShortcodeScreen.jsx:159
-msgid "Card Design"
-msgstr "அட்டை வடிவமைப்பு"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These"
-msgstr "இவை மட்டும்"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:190
-msgid "Per Page"
-msgstr "ஒரு பக்கத்தில்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:190
-msgid "Issued By"
-msgstr "வழங்கியவர்"
-
-#: src/js/admin/app/Shell.jsx:227
-#: src/js/admin/meta/ui.jsx:270
-msgid "Pro Features"
-msgstr "Pro அம்சங்கள்"
-
-#: src/js/admin/app/Shell.jsx:233
-msgid "Need Help?"
-msgstr "உதவி வேண்டுமா?"
-
-#: src/js/admin/meta/ClinicScreen.jsx:294
-#: src/js/admin/meta/DoctorScreen.jsx:245
-msgid "How Patients See It"
-msgstr "நோயாளிகளுக்கு எப்படித் தெரியும்"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:309
-msgid "Use It on a Page"
-msgstr "பக்கத்தில் பயன்படுத்துங்கள்"
-
-#: src/js/admin/meta/ui.jsx:286
-#, js-format
-msgid "Profile %d%% Complete"
-msgstr "சுயவிவரம் %d%% நிறைவு"
-
-#: src/js/admin/meta/DoctorScreen.jsx:257
-msgid "Job Title and Speciality"
-msgstr "பதவி மற்றும் சிறப்புத் துறை"
-
-#: src/js/admin/meta/DoctorScreen.jsx:260
-msgid "Add an Email for Booking Emails"
-msgstr "முன்பதிவு மின்னஞ்சல்களுக்கு ஒரு மின்னஞ்சலைச் சேர்க்கவும்"
-
-#: src/js/admin/meta/DoctorScreen.jsx:261
-msgid "Call-to-Book Number for Each Clinic"
-msgstr "ஒவ்வொரு கிளினிக்குக்கும் முன்பதிவுக்கான அழைப்பு எண்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:305
-msgid "Phone and Email"
-msgstr "தொலைபேசி மற்றும் மின்னஞ்சல்"
-
-#: src/js/admin/meta/ClinicScreen.jsx:307
-msgid "Place It on the Map"
-msgstr "வரைபடத்தில் குறியிடுங்கள்"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:279
-#: src/js/admin/meta/ShortcodeScreen.jsx:288
-msgid "Doctor List"
-msgstr "மருத்துவர் பட்டியல்"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:279
-#: src/js/admin/meta/ShortcodeScreen.jsx:288
-msgid "Clinic List"
-msgstr "கிளினிக் பட்டியல்"

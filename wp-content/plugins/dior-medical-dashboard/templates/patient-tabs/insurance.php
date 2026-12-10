@@ -1,26 +1,10 @@
 <section class="dior-tab-panel dior-ic-44a70a0420" id="tab-insurance">
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0 24px;">
+    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">Insurance & Claims</h4>
         </div>
-        <div>
-            <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size:14px;color:#4F46E5;"></i></a></li>
-                <li><span style="color:#94A3B8;">/</span></li>
-                <li class="active"><span>Insurance & Claims</span></li>
-            </ul>
-        </div>
-    </div>
 
-    <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-3 px-md-4 mb-4">
-        <button type="button" class="dior-subtab-pill btn" data-patient-tab="payments" onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('payments');">
-            <i class="fas fa-wallet"></i> Billing & Payments
-        </button>
-        <button type="button" class="dior-subtab-pill btn active" data-patient-tab="insurance" onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('insurance');">
-            <i class="fas fa-shield-heart"></i> Insurance Claims
-        </button>
     </div>
 
     <div class="master-table-wrapper">
@@ -40,16 +24,16 @@
                             </div>
                             <div class="action-buttons">
                                 <button type="button" aria-label="Delete selected items"
-                                    class="docs-icon-btn docs-btn-danger btn" title="Delete Selected"
-                                    onclick="diorBulkDeleteStaticRows(this)">
+                                    class="docs-icon-btn docs-btn-danger btn" title="Delete Selected">
                                     <i class="fas fa-trash"></i>
                                 </button>
                                 <button type="button" aria-label="Add new record"
                                     class="docs-icon-btn docs-btn-primary btn" title="Add Insurance Policy">
                                     <i class="fas fa-plus"></i>
                                 </button>
-                                <button type="button" aria-label="Export to CSV" class="docs-icon-btn docs-btn-success btn"
-                                    title="Export to CSV" onclick="diorDownloadInsuranceCSV()">
+                                <button type="button" aria-label="Export to CSV"
+                                    class="docs-icon-btn docs-btn-success btn" title="Export to CSV"
+                                    onclick="diorDownloadInsuranceCSV()">
                                     <i class="fas fa-file-arrow-down"></i>
                                 </button>
                                 <button type="button" aria-label="Refresh data" class="docs-icon-btn docs-btn-info btn"
@@ -80,13 +64,27 @@
                         </thead>
                         <tbody id="dior-insurance-tbody">
                             <?php
-                            $user_id = !empty($user_id) ? (int)$user_id : get_current_user_id();
                             $insurance_claims = get_user_meta($user_id, 'dior_insurance_claims', true);
                             $insurance_claims = is_array($insurance_claims) ? $insurance_claims : [];
                             ?>
                             <?php if (!empty($insurance_claims)): ?>
                                 <?php foreach ($insurance_claims as $claim): ?>
-                                    <tr>
+                                    <?php
+                                    /* Carry the claim on the row so the eye button has real
+                                       data to show. It previously had no handler at all. */
+                                    $claim_args = sprintf(
+                                        "'%s','%s','%s','%s','%s','%s','%s','%s'",
+                                        esc_js($claim['claim_id'] ?? ''),
+                                        esc_js($claim['policy_id'] ?? ''),
+                                        esc_js($claim['claim_date'] ?? ''),
+                                        esc_js($claim['claim_type'] ?? ''),
+                                        esc_js($claim['claim_amount'] ?? ''),
+                                        esc_js($claim['approved_amount'] ?? ''),
+                                        esc_js($claim['submitted'] ?? ''),
+                                        esc_js($claim['status'] ?? 'Under Review')
+                                    );
+                                    ?>
+                                    <tr data-record-id="<?php echo esc_attr($claim['claim_id'] ?? ''); ?>">
                                         <td><input type="checkbox" class="dior-ic-52ff4d551f form-check-input"></td>
                                         <td><span class="cell-text"><?php echo esc_html($claim['claim_id'] ?? '—'); ?></span>
                                         </td>
@@ -107,12 +105,15 @@
                                         <td>
                                             <div class="cell-content">
                                                 <div class="badge-solid col-indigo">
-                                                    <?php echo esc_html($claim['status'] ?? 'Under Review'); ?></div>
+                                                    <?php echo esc_html($claim['status'] ?? 'Under Review'); ?>
+                                                </div>
                                             </div>
                                         </td>
                                         <td>
                                             <div class="cell-actions"><button type="button" class="action-icon-btn edit-btn btn"
-                                                    title="View"><i class="fas fa-eye text-primary"></i></button></div>
+                                                    title="View Claim"
+                                                    onclick="diorOpenInsuranceModal(<?php echo $claim_args; ?>)">
+                                                    <i class="fas fa-eye text-primary"></i></button></div>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -136,6 +137,105 @@
     </div>
 
 </section>
+
+<div class="dior-billing-modal-backdrop dior-insurance-modal-backdrop" id="diorInsuranceModal" role="dialog"
+    aria-modal="true" aria-labelledby="diorInsuranceModalTitle">
+    <div class="modal-content dior-ic-7903a9dded">
+        <div class="modal-header details-modal-header dior-ic-feb0429751">
+            <div class="header-left dior-ic-fbd29a13bb">
+                <div class="header-icon-wrapper dior-ic-01e9887431"><i class="fas fa-shield-halved"></i></div>
+                <div class="header-title-wrapper">
+                    <h4 class="modal-title dior-ic-515659bf18" id="diorInsuranceModalTitle">Claim Details</h4>
+                </div>
+            </div>
+            <button type="button" class="btn dior-ic-7a752f6c0e" onclick="diorCloseInsuranceModal()"
+                aria-label="Close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body details-modal-body dior-ic-602bae732d">
+            <div class="details-grid-container">
+                <div class="row g-3 dior-ic-bd41a014a7">
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Claim
+                                    ID</span></div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalClaimId"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Policy
+                                    ID</span></div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalPolicyId"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Claim
+                                    Date</span></div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalDate"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Claim
+                                    Type</span></div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalType"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Claim
+                                    Amount</span></div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalAmount"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Approved
+                                    Amount</span></div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalApproved"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Submitted</span>
+                            </div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalSubmitted"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Status</span>
+                            </div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-3b2d8e2576"
+                                    id="insModalStatus"></span></div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="detail-field-card dior-ic-57d219ccba">
+                            <div class="field-label-group dior-ic-b85bb26d7d"><span class="field-label">Out of
+                                    Pocket</span></div>
+                            <div class="field-value-wrapper"><span class="field-value dior-ic-e304798bad"
+                                    id="insModalOop">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer details-modal-footer dior-ic-a11f69ed01">
+            <button type="button" class="btn btn-light dior-ic-ce5cec6499"
+                onclick="diorCloseInsuranceModal()">Close</button>
+        </div>
+    </div>
+</div>
+
 <!-- ============================================================== -->
 <!-- 4. DOCS & MEDS (Documents + Prescriptions) TAB -->
 <!-- ============================================================== -->

@@ -42,10 +42,18 @@ class Ai1wm_Rest_Controller {
 		// Regex bounds:
 		//   job_id — ai1wm_storage_folder() emits uniqid() = 13 lowercase hex chars;
 		//     allow {13,40} as a small safety margin for future changes.
-		//   name — bound the overall match to 255 chars (common filesystem limit)
-		//     including the .wpress suffix.
+		//   name: a backup name as listed by GET /backups, which can include
+		//     subfolders. Validated by validate_backup_name(), and handlers only
+		//     accept names that are listed.
 		$job_id_path = '(?P<job_id>[a-f0-9]{13,40})';
-		$name_path   = '(?P<name>[a-zA-Z0-9._-]{1,247}\.wpress)';
+		$name_path   = '(?P<name>.+\.wpress)';
+
+		$name_arg = array(
+			'name' => array(
+				'type'              => 'string',
+				'validate_callback' => array( __CLASS__, 'validate_backup_name' ),
+			),
+		);
 
 		$secret_key_arg = array(
 			'secret_key' => array(
@@ -226,6 +234,7 @@ class Ai1wm_Rest_Controller {
 				'methods'             => 'GET',
 				'callback'            => array( __CLASS__, 'get_backup' ),
 				'permission_callback' => array( __CLASS__, 'can_export' ),
+				'args'                => $name_arg,
 			)
 		);
 
@@ -236,13 +245,16 @@ class Ai1wm_Rest_Controller {
 				'methods'             => 'PATCH',
 				'callback'            => array( __CLASS__, 'update_backup_label' ),
 				'permission_callback' => array( __CLASS__, 'can_import' ),
-				'args'                => array(
-					'label' => array(
-						'type'              => 'string',
-						'required'          => false,
-						'sanitize_callback' => 'sanitize_text_field',
-						'validate_callback' => array( __CLASS__, 'validate_label_length' ),
-					),
+				'args'                => array_merge(
+					$name_arg,
+					array(
+						'label' => array(
+							'type'              => 'string',
+							'required'          => false,
+							'sanitize_callback' => 'sanitize_text_field',
+							'validate_callback' => array( __CLASS__, 'validate_label_length' ),
+						),
+					)
 				),
 			)
 		);
@@ -254,6 +266,7 @@ class Ai1wm_Rest_Controller {
 				'methods'             => 'DELETE',
 				'callback'            => array( __CLASS__, 'delete_backup' ),
 				'permission_callback' => array( __CLASS__, 'can_import' ),
+				'args'                => $name_arg,
 			)
 		);
 
@@ -264,6 +277,7 @@ class Ai1wm_Rest_Controller {
 				'methods'             => 'GET',
 				'callback'            => array( __CLASS__, 'download_backup' ),
 				'permission_callback' => array( __CLASS__, 'can_export' ),
+				'args'                => $name_arg,
 			)
 		);
 
@@ -274,6 +288,7 @@ class Ai1wm_Rest_Controller {
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'restore_backup' ),
 				'permission_callback' => array( __CLASS__, 'can_import' ),
+				'args'                => $name_arg,
 			)
 		);
 	}
@@ -343,6 +358,20 @@ class Ai1wm_Rest_Controller {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Validate a backup name with the same rules as ai1wm_backup_path()
+	 *
+	 * @param  mixed $name
+	 * @return bool|WP_Error
+	 */
+	public static function validate_backup_name( $name ) {
+		if ( is_string( $name ) && ai1wm_validate_file( $name ) === 0 && ai1wm_is_filename_supported( $name ) ) {
+			return true;
+		}
+
+		return new WP_Error( 'invalid_backup_name', __( 'Backup name must be a .wpress file inside the backups folder and must not contain < > : " | ? * or a null byte.', 'all-in-one-wp-migration' ), array( 'status' => 400 ) );
 	}
 
 	/**
@@ -799,7 +828,7 @@ class Ai1wm_Rest_Controller {
 
 		// Extract config metadata from archive
 		try {
-			$config = self::extract_backup_config( $name );
+			$config = self::extract_backup_config( $backup_file['filename'] );
 			if ( $config !== false ) {
 				$backup['config'] = $config;
 			}
@@ -820,7 +849,8 @@ class Ai1wm_Rest_Controller {
 		$name = $request->get_param( 'name' );
 
 		// Verify backup exists
-		if ( self::find_backup( $name ) === false ) {
+		$backup_file = self::find_backup( $name );
+		if ( $backup_file === false ) {
 			return new WP_Error( 'not_found', __( 'Backup not found.', 'all-in-one-wp-migration' ), array( 'status' => 404 ) );
 		}
 
@@ -828,9 +858,9 @@ class Ai1wm_Rest_Controller {
 		$label = ! empty( $label ) ? sanitize_text_field( $label ) : '';
 
 		if ( empty( $label ) ) {
-			Ai1wm_Backups::delete_label( $name );
+			Ai1wm_Backups::delete_label( $backup_file['filename'] );
 		} else {
-			Ai1wm_Backups::set_label( $name, $label );
+			Ai1wm_Backups::set_label( $backup_file['filename'], $label );
 		}
 
 		return new WP_REST_Response(
@@ -852,13 +882,14 @@ class Ai1wm_Rest_Controller {
 		$name = $request->get_param( 'name' );
 
 		// Verify backup exists
-		if ( self::find_backup( $name ) === false ) {
+		$backup_file = self::find_backup( $name );
+		if ( $backup_file === false ) {
 			return new WP_Error( 'not_found', __( 'Backup not found.', 'all-in-one-wp-migration' ), array( 'status' => 404 ) );
 		}
 
 		try {
-			Ai1wm_Backups::delete_file( $name );
-			Ai1wm_Backups::delete_label( $name );
+			Ai1wm_Backups::delete_file( $backup_file['filename'] );
+			Ai1wm_Backups::delete_label( $backup_file['filename'] );
 		} catch ( Exception $e ) {
 			return new WP_Error( 'delete_failed', $e->getMessage(), array( 'status' => 500 ) );
 		}
@@ -890,7 +921,7 @@ class Ai1wm_Rest_Controller {
 
 		return new WP_REST_Response(
 			array(
-				'name'         => $backup_file['filename'],
+				'name'         => self::backup_name( $backup_file ),
 				'download_url' => ai1wm_backup_url( array( 'archive' => $backup_file['filename'] ) ),
 				'size'         => $backup_file['size'],
 				'size_human'   => size_format( $backup_file['size'] ),
@@ -1111,7 +1142,7 @@ class Ai1wm_Rest_Controller {
 	 */
 	private static function format_backup( $file, $labels, $downloadable ) {
 		$backup = array(
-			'name'         => $file['filename'],
+			'name'         => self::backup_name( $file ),
 			'size'         => $file['size'],
 			'size_human'   => size_format( $file['size'] ),
 			'created_at'   => gmdate( 'Y-m-d\TH:i:s\Z', $file['mtime'] ),
@@ -1127,15 +1158,25 @@ class Ai1wm_Rest_Controller {
 	}
 
 	/**
-	 * Find a backup file by name
+	 * Get the backup name used by the REST API, with forward slashes on every OS
 	 *
-	 * @param  string                     $name Backup filename
+	 * @param  array<string, mixed> $file Backup file from Ai1wm_Backups::get_files()
+	 * @return string
+	 */
+	private static function backup_name( $file ) {
+		return ai1wm_replace_directory_separator_with_forward_slash( $file['filename'] );
+	}
+
+	/**
+	 * Find a listed backup file by its REST API name
+	 *
+	 * @param  string                     $name Backup name as returned by GET /backups
 	 * @return array<string, mixed>|false       Backup file info or false
 	 */
 	private static function find_backup( $name ) {
 		$files = Ai1wm_Backups::get_files();
 		foreach ( $files as $file ) {
-			if ( $file['filename'] === $name ) {
+			if ( self::backup_name( $file ) === $name ) {
 				return $file;
 			}
 		}

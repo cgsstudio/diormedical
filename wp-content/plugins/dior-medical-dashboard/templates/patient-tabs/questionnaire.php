@@ -1,21 +1,15 @@
 <section class="dior-tab-panel" id="tab-questionnaire">
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0 24px;">
+    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">Clinical Intake & Medical Questionnaires
             </h4>
         </div>
-        <div>
-            <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size:14px;color:#4F46E5;"></i></a></li>
-                <li><span style="color:#94A3B8;">/</span></li>
-                <li class="active"><span>Clinical Intake & Medical Questionnaires</span></li>
-            </ul>
-        </div>
+
     </div>
 
     <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-3 px-md-4 mb-4">
+    <div class="dior-subtab-nav-bar px-0 mb-4">
         <button type="button" class="dior-subtab-pill btn" data-patient-tab="medical_record" onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('medical_record');">
             <i class="fas fa-notes-medical"></i> Medical Record
         </button>
@@ -430,19 +424,20 @@
 
             <!-- DocBooker Consultation Trigger Card -->
             <div class="dior-booking-banner-card"
-                style="background: linear-gradient(135deg, #0b1120 0%, #00346C 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+                style="background: linear-gradient(135deg, #00346C 0%, #00346C 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
                 <div style="display: flex; align-items: center; gap: 16px;">
                     <div
-                        style="width: 52px; height: 52px; border-radius: 12px; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.45); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #d4af37;">
+                        style="width: 52px; height: 52px; border-radius: 12px; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.45); display: flex; align-items: center; justify-content: center; font-size: 24px; color: #1A528E;">
                         <i class="fa-solid fa-calendar-check"></i>
                     </div>
                     <div>
                         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                             <span
-                                style="display: inline-block; padding: 2px 8px; background: rgba(212, 175, 55, 0.2); color: #d4af37; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">DocBooker
+                                style="display: inline-block; padding: 2px 8px; background: rgba(212, 175, 55, 0.2); color: #1A528E; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">DocBooker
                                 Live</span>
                             <span
-                                style="display: inline-block; padding: 2px 8px; background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Choose a provider</span>
+                                style="display: inline-block; padding: 2px 8px; background: rgba(16, 185, 129, 0.2); color: #059669; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Dr.
+                                Marcus Sterling, DO</span>
                         </div>
                         <h4 style="margin: 0 0 4px 0; color: #ffffff; font-size: 17px; font-weight: 700;">Schedule
                             Telehealth Consultation</h4>
@@ -450,8 +445,8 @@
                                 Visit (HD)</strong> or <strong>Phone Consultation</strong>.</p>
                     </div>
                 </div>
-                <button type="button" onclick="diorOpenDocBookerModal();" class="dior-btn-gold-primary btn"
-                    style="background: linear-gradient(135deg, #d4af37 0%, #b89628 100%); color: #0f172a; border: none; font-weight: 700; padding: 12px 22px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35); transition: all 0.2s ease;">
+                <button type="button" onclick="diorGoToDocBookerPage();" class="dior-btn-gold-primary btn"
+                    style="background: linear-gradient(135deg, #1A528E 0%, #1A528E 100%); color: #0f172a; border: none; font-weight: 700; padding: 12px 22px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35); transition: all 0.2s ease;">
                     <i class="fa-solid fa-calendar-plus"></i> Open Appointment Booking
                 </button>
             </div>
@@ -593,9 +588,25 @@
                                 endforeach;
                             else:
                                 ?>
-                                <div class="dior-empty-state text-center py-4" role="status">
-                                    <i class="fas fa-user-doctor mb-2" aria-hidden="true"></i>
-                                    <p class="mb-0">No telehealth providers are currently available. Please contact the care team for assistance.</p>
+                                <div class="dior-doc-select-card dior-ic-5c149fb4c3" data-doc-id="1957"
+                                    data-doc-name="Dr. James Chen, DO" data-doc-spec="Primary Care &amp; Urgent Care"
+                                    onclick="diorInSelectDoctor(1957, 'Dr. James Chen, DO', 'Primary Care &amp; Urgent Care')">
+                                    <div class="dior-ic-b4deef6f98">
+                                        <div class="dior-ic-7bd92c469d">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="dior-ic-b8390d3bcb">
+                                                Dr. James Chen, DO</h5>
+                                            <span class="dior-ic-56fdd6b556">Primary
+                                                Care &amp; Urgent Care</span>
+                                        </div>
+                                    </div>
+                                    <div class="dior-ic-181e1087c6">
+                                        <span><i class="far fa-clock"></i> Next Available:
+                                            Today</span>
+                                        <span class="dior-ic-a669b3acb9">Select &rarr;</span>
+                                    </div>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -658,7 +669,7 @@
                         <div class="dior-ic-78c1dc59f7">
                             <button type="button" class="dior-btn-gold-primary dior-ic-4a76c84446 btn"
                                 id="btn-in-confirm-booking" onclick="diorInSubmitBooking()">
-                                <i class="fas fa-video me-1" style="color:#22c55e;"></i> Confirm &amp; Schedule
+                                <i class="fas fa-video me-1" style="color:#059669;"></i> Confirm &amp; Schedule
                                 Telehealth
                                 Visit
                             </button>

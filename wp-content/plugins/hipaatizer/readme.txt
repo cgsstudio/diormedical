@@ -8,7 +8,7 @@ Donate link: N/A
 Requires PHP: 5.6
 Requires at least: 4.6
 Tested up to: 7.1
-Stable tag: 1.3.10
+Stable tag: 1.3.11
 
 Whether you are enhancing a new or existing website, HIPAAtizer delivers a seamless, flexible HIPAA‑Compliant form solution. Always free for developers.
 
@@ -161,6 +161,9 @@ If you are a developer, you can create as many forms as you want for free. Also,
 15. PHI access log
 
 == Changelog ==
+
+= 1.3.11 =
+* Fixed: on accounts using a white-label domain, embedded forms were served from app.hipaatizer.com instead of the white-label domain. The form now loads from the white-label domain as expected.
 
 = 1.3.10 =
 * Added compatibility with WordPress 7.1.

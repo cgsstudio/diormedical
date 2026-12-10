@@ -1,5 +1,102 @@
 
 <div class="dior-wrap dior-doctor-wrap" id="dior-doctor-app">
+<style id="dior-doctor-sidebar-desktop-width">
+/* Expanded desktop layout: wider sidebar and main content fills the remaining space. */
+@media (min-width: 1025px) {
+    #dior-doctor-app .dior-app {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #dior-doctor-app .dior-app:not(.dior-sidebar-collapsed) > #dior-doc-sidebar {
+        box-sizing: border-box !important;
+        width: 280px !important;
+        min-width: 280px !important;
+        max-width: 280px !important;
+        flex: 0 0 280px !important;
+    }
+
+    #dior-doctor-app .dior-app:not(.dior-sidebar-collapsed) > .dior-main-content {
+        box-sizing: border-box !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: 1 1 0 !important;
+    }
+}
+
+/* Increased inner spacing for visible Doctor Dashboard tab panels. */
+@media (min-width: 1025px) {
+    #dior-doctor-app #dior-doc-content > section {
+        box-sizing: border-box !important;
+        padding: 30px 40px 34px !important;
+    }
+}
+@media (max-width: 1024.98px) {
+    #dior-doctor-app #dior-doc-content > section {
+        box-sizing: border-box !important;
+        padding: 20px 18px 26px !important;
+    }
+}
+
+/* Consistent inner gutter for Doctor Dashboard body content (wins over global responsive padding overrides). */
+@media (min-width: 1025px) {
+    #dior-doctor-app #dior-doc-content {
+        padding-left: 28px !important;
+        padding-right: 28px !important;
+    }
+}
+
+/* Doctor dashboard page body spacing: keep tab panels clear of the sidebar and give content breathing room. */
+#dior-doctor-app .dior-main-content > .dior-tab-content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 22px 24px 28px !important;
+    margin: 0 !important;
+}
+@media (max-width: 767.98px) {
+    #dior-doctor-app .dior-main-content > .dior-tab-content {
+        padding: 16px 14px 22px !important;
+    }
+}
+
+/* Collapsed state overrides the expanded flex basis on the inner app layout. */
+@media (min-width: 1025px) {
+    #dior-doctor-app.dior-sidebar-collapsed .dior-app > #dior-doc-sidebar {
+        box-sizing: border-box !important;
+        width: 72px !important;
+        min-width: 72px !important;
+        max-width: 72px !important;
+        flex: 0 0 72px !important;
+    }
+    #dior-doctor-app.dior-sidebar-collapsed .dior-app > .dior-main-content {
+        box-sizing: border-box !important;
+        width: calc(100% - 72px) !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        flex: 1 1 0 !important;
+        /* Sidebar is position:fixed, so reserve its collapsed width in the content flow. */
+        margin-left: 72px !important;
+        width: calc(100% - 72px) !important;
+        max-width: calc(100% - 72px) !important;
+    }
+}
+
+/* Compact doctor navigation on medium desktop widths (including 1280px). */
+@media (min-width: 1025px) and (max-width: 1366px) {
+    #dior-doctor-app .dior-app:not(.dior-sidebar-collapsed) > #dior-doc-sidebar {
+        width: 240px !important;
+        min-width: 240px !important;
+        max-width: 240px !important;
+        flex: 0 0 240px !important;
+    }
+}
+</style>
+
 
     <div class="dior-drawer-backdrop" id="dior-doc-backdrop" onclick="diorDocCloseMobile()"></div>
 
@@ -20,9 +117,6 @@
                         <?php endif; ?>
                     </a>
                 </div>
-                <button type="button" class="dior-side-close btn" onclick="diorDocCloseMobile()" aria-label="Close navigation menu">
-                    <i class="fas fa-xmark" aria-hidden="true"></i>
-                </button>
             </div>
 
             <!-- Doctor Identity Card Removed -->
@@ -32,12 +126,12 @@
                 <div class="grp">
                     <span class="grp-title">PROVIDER MENU</span>
 
-                    <button type="button" class="dior-nav-btn active btn" data-tab="doc-overview"><i
+                    <button type="button" class="dior-nav-btn active btn" data-tab="doc-overview" title="Dashboard"><i
                             class="fas fa-gauge-high"></i><span class="nav-label">Dashboard</span></button>
 
                     <div class="dior-nav-item has-submenu" id="appointments-menu-item">
                         <button type="button" class="dior-nav-btn btn"
-                            onclick="diorToggleSubmenu(event, 'appointments-menu-item')">
+                            onclick="diorToggleSubmenu(event, 'appointments-menu-item')" title="Appointments">
                             <i class="far fa-calendar"></i><span class="nav-label">Appointments</span>
                             <i class="fas fa-minus submenu-icon"></i>
                         </button>
@@ -58,7 +152,7 @@
                     </div>
                     <div class="dior-nav-item has-submenu" id="patients-menu-item">
                         <button type="button" class="dior-nav-btn btn"
-                            onclick="diorToggleSubmenu(event, 'patients-menu-item')">
+                            onclick="diorToggleSubmenu(event, 'patients-menu-item')" title="Patients">
                             <i class="fas fa-users"></i><span class="nav-label">Patients</span>
                             <i class="fas fa-minus submenu-icon"></i>
                         </button>
@@ -81,9 +175,11 @@
                         </div>
                     </div>
                     
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-analytics" title="Analytics"><i
+                            class="fas fa-chart-line"></i><span class="nav-label">Analytics</span></button>
                     <div class="dior-nav-item has-submenu" id="accounts-menu-item">
                         <button type="button" class="dior-nav-btn btn"
-                            onclick="diorToggleSubmenu(event, 'accounts-menu-item')">
+                            onclick="diorToggleSubmenu(event, 'accounts-menu-item')" title="Accounts">
                             <i class="fas fa-wallet"></i><span class="nav-label">Accounts</span>
                             <i class="fas fa-minus submenu-icon"></i>
                         </button>
@@ -91,14 +187,8 @@
                             <button type="button" class="dior-nav-btn submenu-btn btn" data-tab="doc-accounts-bill-list">
                                 <i class="fas fa-receipt"></i><span class="nav-label">Bill List</span>
                             </button>
-                            <button type="button" class="dior-nav-btn submenu-btn btn" data-tab="doc-accounts-add-bill">
-                                <i class="fas fa-file-invoice-dollar"></i><span class="nav-label">Add Bill</span>
-                            </button>
                             <button type="button" class="dior-nav-btn submenu-btn btn" data-tab="doc-accounts-income">
                                 <i class="fas fa-arrow-trend-up"></i><span class="nav-label">Income</span>
-                            </button>
-                            <button type="button" class="dior-nav-btn submenu-btn btn" data-tab="doc-accounts-expenses">
-                                <i class="fas fa-arrow-trend-down"></i><span class="nav-label">Expenses</span>
                             </button>
                             <button type="button" class="dior-nav-btn submenu-btn btn"
                                 data-tab="doc-accounts-income-report">
@@ -109,15 +199,15 @@
                             </button>
                         </div>
                     </div>
-                    <button type="button" class="dior-nav-btn btn" data-tab="doc-consultation-notes"><i
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-consultation-notes" title="Consultations Notes"><i
                             class="fas fa-notes-medical"></i><span class="nav-label">Consultations
                             Notes</span></button>
-                    <button type="button" class="dior-nav-btn btn" data-tab="doc-e-prescriptions"><i
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-e-prescriptions" title="E - Prescriptions"><i
                             class="fas fa-prescription-bottle-medical"></i><span class="nav-label">E -
                             Prescriptions</span></button>
                     <div class="dior-nav-item has-submenu" id="pharmacy-menu-item">
                         <button type="button" class="dior-nav-btn btn"
-                            onclick="diorToggleSubmenu(event, 'pharmacy-menu-item')">
+                            onclick="diorToggleSubmenu(event, 'pharmacy-menu-item')" title="Pharmacy">
                             <i class="fas fa-pills"></i><span class="nav-label">Pharmacy</span>
                             <i class="fas fa-minus submenu-icon"></i>
                         </button>
@@ -130,28 +220,12 @@
                             </button>
                         </div>
                     </div>
-                    <div class="dior-nav-item has-submenu" id="documents-menu-item">
-                        <button type="button" class="dior-nav-btn btn"
-                            onclick="diorToggleSubmenu(event, 'documents-menu-item')">
-                            <i class="fas fa-file-medical"></i><span class="nav-label">Documents & Report</span>
-                            <i class="fas fa-minus submenu-icon"></i>
-                        </button>
-                        <div class="dior-submenu">
-                            <button type="button" class="dior-nav-btn submenu-btn btn"
-                                data-tab="doc-documents-upload">
-                                <i class="fas fa-file-arrow-up"></i><span class="nav-label">Upload Documents</span>
-                            </button>
-                            <button type="button" class="dior-nav-btn submenu-btn btn" data-tab="doc-documents-templates">
-                                <i class="fas fa-file-lines"></i><span class="nav-label">Consent Templates</span>
-                            </button>
-                            <button type="button" class="dior-nav-btn submenu-btn btn" data-tab="doc-documents-signed">
-                                <i class="fas fa-file-signature"></i><span class="nav-label">Signed Consent</span>
-                            </button>
-                        </div>
-                    </div>
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-documents-upload" title="Upload Documents">
+                        <i class="fas fa-file-medical"></i><span class="nav-label">Document</span>
+                    </button>
                     <div class="dior-nav-item has-submenu" id="telemedicine-menu-item">
                         <button type="button" class="dior-nav-btn btn"
-                            onclick="diorToggleSubmenu(event, 'telemedicine-menu-item')">
+                            onclick="diorToggleSubmenu(event, 'telemedicine-menu-item')" title="Telemedicine">
                             <i class="fas fa-video"></i><span class="nav-label">Telemedicine</span>
                             <i class="fas fa-minus submenu-icon"></i>
                         </button>
@@ -164,15 +238,21 @@
                             </button>
                         </div>
                     </div>
-                    <button type="button" class="dior-nav-btn btn" data-tab="doc-patient-review"><i
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-chat" title="Messages"><i class="fas fa-comments"></i><span class="nav-label">Messages</span></button>
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-patient-review" title="Feedback & Reviews"><i
                             class="fas fa-star"></i><span class="nav-label">Feedback &amp; Reviews</span></button>
-                    <button type="button" class="dior-nav-btn btn" data-tab="doc-notifications-system">
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-notifications-system" title="Notifications">
                         <i class="fas fa-bell"></i><span class="nav-label">Notifications</span>
                     </button>
-                    <button type="button" class="dior-nav-btn btn" data-tab="doc-consultation"><i
-                            class="fas fa-door-open"></i><span class="nav-label">Consultation Room</span></button>
-                    <button type="button" class="dior-nav-btn btn" data-tab="doc-settings"><i
+                    <button type="button" class="dior-nav-btn btn" data-tab="doc-settings" title="Settings"><i
                             class="fas fa-gear"></i><span class="nav-label">Settings</span></button>
+
+                    <!-- Collapse / Expand Sidebar Toggle (ChatGPT, Cloud, WordPress style) -->
+                    <button type="button" class="dior-nav-btn dior-doc-collapse-btn btn" id="dior-doc-sidebar-toggle"
+                        onclick="diorToggleDoctorSidebarCollapse(event)" title="Collapse Menu">
+                        <i class="fas fa-angles-left collapse-icon" id="dior-doc-collapse-icon"></i>
+                        <span class="nav-label">Collapse Menu</span>
+                    </button>
                 </div>
             </nav>
             <script>
@@ -205,6 +285,71 @@
                         }
                     }
                 }
+
+                function diorToggleDoctorSidebarCollapse(e) {
+                    if (e) {
+                        if (e.preventDefault) e.preventDefault();
+                        if (e.stopPropagation) e.stopPropagation();
+                    }
+                    var app = document.getElementById('dior-doctor-app');
+                    if (!app) return;
+
+                    var isCollapsed = app.classList.toggle('dior-sidebar-collapsed');
+                    var icon = document.getElementById('dior-doc-collapse-icon');
+                    var btn = document.getElementById('dior-doc-sidebar-toggle');
+
+                    if (icon) {
+                        if (isCollapsed) {
+                            icon.classList.remove('fa-angles-left');
+                            icon.classList.add('fa-angles-right');
+                        } else {
+                            icon.classList.remove('fa-angles-right');
+                            icon.classList.add('fa-angles-left');
+                        }
+                    }
+                    if (btn) {
+                        var label = btn.querySelector('.nav-label');
+                        if (isCollapsed) {
+                            btn.setAttribute('title', 'Expand Menu');
+                            if (label) label.textContent = 'Expand Menu';
+                        } else {
+                            btn.setAttribute('title', 'Collapse Menu');
+                            if (label) label.textContent = 'Collapse Menu';
+                        }
+                    }
+
+                    try {
+                        localStorage.setItem('dior_doctor_sidebar_collapsed', isCollapsed ? '1' : '0');
+                    } catch (err) {}
+
+                    // Trigger resize so responsive tables and charts re-fit smoothly
+                    setTimeout(function () {
+                        window.dispatchEvent(new Event('resize'));
+                    }, 280);
+                }
+
+                // Restore saved sidebar collapsed state on load
+                (function () {
+                    try {
+                        if (localStorage.getItem('dior_doctor_sidebar_collapsed') === '1' && window.innerWidth >= 1025) {
+                            var app = document.getElementById('dior-doctor-app');
+                            if (app) {
+                                app.classList.add('dior-sidebar-collapsed');
+                                var icon = document.getElementById('dior-doc-collapse-icon');
+                                var btn = document.getElementById('dior-doc-sidebar-toggle');
+                                if (icon) {
+                                    icon.classList.remove('fa-angles-left');
+                                    icon.classList.add('fa-angles-right');
+                                }
+                                if (btn) {
+                                    btn.setAttribute('title', 'Expand Menu');
+                                    var label = btn.querySelector('.nav-label');
+                                    if (label) label.textContent = 'Expand Menu';
+                                }
+                            }
+                        }
+                    } catch (e) {}
+                })();
             </script>
         </aside>
 
@@ -216,7 +361,7 @@
             <!-- Topbar -->
             <header class="dior-topbar">
                 <div class="dior-topbar-left">
-                    <button type="button" class="dior-mobile-menu-toggle btn" onclick="diorDocOpenMobile()" aria-label="Open navigation menu" aria-controls="dior-doc-sidebar" aria-expanded="false">
+                    <button type="button" class="dior-mobile-menu-toggle btn" onclick="diorDocOpenMobile()">
                         <i class="fas fa-bars"></i>
                     </button>
                     <div class="dior-top-search">
@@ -227,11 +372,8 @@
                     </div>
                 </div>
                 <div class="dior-topbar-right">
-                    <button type="button" class="dior-msg-btn dior-ic-fa44d4cb47 btn" aria-label="Messages">
-                        <i class="far fa-envelope"></i>
-                    </button>
                     <div class="dior-notif-wrap">
-                        <button type="button" class="dior-notif-btn btn" onclick="diorDocToggleNotif(event)" aria-label="Notifications">
+                        <button type="button" class="dior-notif-btn btn" onclick="diorDocToggleNotif(event)">
                             <i class="far fa-bell"></i>
                             <?php if ($unread_count > 0): ?>
                                 <span class="dior-notif-indicator doc-unread-badge"><?php echo $unread_count; ?></span>
@@ -245,7 +387,12 @@
                             <div class="dior-notif-list">
                                 <?php foreach (array_slice($notifications, 0, 5) as $n): ?>
                                     <div class="dior-notif-item <?php echo !$n['is_read'] ? 'unread' : ''; ?>"
-                                        data-notif-id="<?php echo esc_attr($n['id']); ?>">
+                                        data-notif-id="<?php echo esc_attr($n['id']); ?>"
+                                        data-action-url="<?php echo esc_attr($n['action_url'] ?? ''); ?>"
+                                        data-title="<?php echo esc_attr($n['title'] ?? ''); ?>"
+                                        data-message="<?php echo esc_attr($n['message'] ?? ''); ?>"
+                                        data-icon="<?php echo esc_attr($n['icon'] ?? ''); ?>"
+                                        style="cursor:pointer;">
                                         <div class="notif-icon"><i class="fas <?php echo esc_attr($n['icon']); ?>"></i>
                                         </div>
                                         <div class="notif-body">
@@ -291,7 +438,7 @@
                                     </button>
                                 </li>
                                 <li>
-                                    <a href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>"
+                                    <a href="<?php echo esc_url(wp_logout_url(dior_portal_login_url())); ?>"
                                         class="dior-logout-text-btn">
                                         <i class="fas fa-arrow-right-from-bracket"></i> Logout
                                     </a>
@@ -320,8 +467,8 @@
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/edit-patient.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/patient-records.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/patient-profile.php'; ?>
+                <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/analytics.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/bill-list.php'; ?>
-                <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/add-bill.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/income.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/expenses.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/income-report.php'; ?>
@@ -332,9 +479,9 @@
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/documents.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/telemedicine-video.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/telemedicine-records.php'; ?>
+                <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/chat.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/patient-review.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/notifications-system.php'; ?>
-                <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/consultation-room.php'; ?>
                 <?php include DIOR_PORTAL_PATH . 'templates/doctor-tabs/settings.php'; ?>
             </div><!-- /tab-content -->
         </main>

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.1.1\n"
+"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doc-booker\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-08T12:10:01+00:00\n"
+"POT-Creation-Date: 2026-11-08T05:43:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: doc-booker\n"
@@ -41,23 +41,23 @@ msgstr "Wp Dreamers"
 msgid "https://wpdreamers.com/"
 msgstr "https://wpdreamers.com/"
 
-#: app/Controllers/Abstracts/Discount/Discount.php:186
+#: app/Controllers/Abstracts/Discount/Discount.php:187
 msgid "See Pro features"
 msgstr "Pro सुविधाएँ देखें"
 
-#: app/Controllers/Abstracts/Discount/Discount.php:187
-#: src/js/admin/app/ui.jsx:221
+#: app/Controllers/Abstracts/Discount/Discount.php:188
+#: src/js/admin/app/ui.jsx:220
 #: src/js/public/components/Booking/ErrorAlert.jsx:10
 msgid "Dismiss"
 msgstr "हटाएँ"
 
-#: app/Controllers/Admin/Api/AppApi.php:174
+#: app/Controllers/Admin/Api/AppApi.php:175
 #: app/Controllers/AjaxControllers.php:205
 msgid "Booking not found."
 msgstr "बुकिंग नहीं मिली।"
 
-#: app/Controllers/Admin/Api/AppApi.php:212
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: app/Controllers/Admin/Api/AppApi.php:213
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/app/dashboard/DashboardPage.jsx:239
 #: src/js/admin/app/dashboard/DashboardPage.jsx:250
 #: src/js/admin/components/AddBooking.jsx:15
@@ -65,46 +65,46 @@ msgstr "बुकिंग नहीं मिली।"
 msgid "Booked"
 msgstr "बुक हो गया"
 
-#: app/Controllers/Admin/Api/AppApi.php:213
+#: app/Controllers/Admin/Api/AppApi.php:214
 msgid "added by staff"
 msgstr "स्टाफ़ ने जोड़ी"
 
-#: app/Controllers/Admin/Api/AppApi.php:213
+#: app/Controllers/Admin/Api/AppApi.php:214
 msgid "by the patient online"
 msgstr "मरीज़ ने ऑनलाइन"
 
-#: app/Controllers/Admin/Api/AppApi.php:218
+#: app/Controllers/Admin/Api/AppApi.php:219
 msgid "Confirmation email sent"
 msgstr "कन्फ़र्मेशन ईमेल भेजा गया"
 
 #. translators: %s: email address
-#: app/Controllers/Admin/Api/AppApi.php:220
+#: app/Controllers/Admin/Api/AppApi.php:221
 #, php-format
 msgid "to %s"
 msgstr "%s तक"
 
 #. translators: %s: amount
-#: app/Controllers/Admin/Api/AppApi.php:229
+#: app/Controllers/Admin/Api/AppApi.php:230
 #, php-format
 msgid "Paid online · %s"
 msgstr "ऑनलाइन भुगतान · %s"
 
-#: app/Controllers/Admin/Api/AppApi.php:233
+#: app/Controllers/Admin/Api/AppApi.php:234
 msgid "Online payment failed"
 msgstr "ऑनलाइन भुगतान विफल"
 
-#: app/Controllers/Admin/Api/AppApi.php:237
+#: app/Controllers/Admin/Api/AppApi.php:238
 msgid "Reminder email sent"
 msgstr "रिमाइंडर ईमेल भेजा गया"
 
-#: app/Controllers/Admin/Api/AppApi.php:237
+#: app/Controllers/Admin/Api/AppApi.php:238
 msgid "About a day before"
 msgstr "लगभग एक दिन पहले"
 
-#: app/Controllers/Admin/Api/AppApi.php:240
+#: app/Controllers/Admin/Api/AppApi.php:241
 #: src/js/admin/app/bookings/badges.jsx:7
-#: src/js/admin/app/bookings/BookingsPage.jsx:156
-#: src/js/admin/app/bookings/BookingsPage.jsx:212
+#: src/js/admin/app/bookings/BookingsPage.jsx:157
+#: src/js/admin/app/bookings/BookingsPage.jsx:211
 #: src/js/admin/app/dashboard/DashboardPage.jsx:241
 #: src/js/admin/app/dashboard/DashboardPage.jsx:250
 #: src/js/admin/utils/data.js:72
@@ -112,62 +112,82 @@ msgstr "लगभग एक दिन पहले"
 msgid "Cancelled"
 msgstr "रद्द"
 
-#: app/Controllers/Admin/Api/AppApi.php:242
+#: app/Controllers/Admin/Api/AppApi.php:243
 #: src/js/admin/app/bookings/badges.jsx:15
 #: src/js/admin/utils/data.js:84
 msgid "Refunded"
 msgstr "रिफ़ंड हो गया"
 
-#: app/Controllers/Admin/Api/AppApi.php:245
+#: app/Controllers/Admin/Api/AppApi.php:246
 msgid "Appointment time passed"
 msgstr "अपॉइंटमेंट का समय निकल गया"
 
 #. translators: %s: time since booking, e.g. "12 mins"
-#: app/Controllers/Admin/Api/AppApi.php:283
+#: app/Controllers/Admin/Api/AppApi.php:284
 #, php-format
 msgid "%s ago"
 msgstr "%s पहले"
 
-#: app/Controllers/Admin/Api/RestApi.php:352
-#: app/Controllers/Admin/Api/RestApi.php:382
+#: app/Controllers/Admin/Api/RestApi.php:372
+#: app/Controllers/Admin/Api/RestApi.php:402
 msgid "You are not allowed to access this endpoint."
 msgstr "आपको इस एंडपॉइंट को एक्सेस करने की अनुमति नहीं है।"
 
-#: app/Controllers/Admin/Api/RestApi.php:483
+#: app/Controllers/Admin/Api/RestApi.php:516
 msgid "Please choose a date for the appointment."
 msgstr "कृपया अपॉइंटमेंट के लिए तारीख चुनें।"
 
-#: app/Controllers/Admin/Api/RestApi.php:496
+#: app/Controllers/Admin/Api/RestApi.php:523
+msgid "This clinic is not taking bookings."
+msgstr "यह क्लिनिक बुकिंग नहीं ले रहा है।"
+
+#: app/Controllers/Admin/Api/RestApi.php:535
 #: src/js/public/components/booking-ui.js:70
 #: src/js/public/components/Booking/patientError.js:11
 msgid "Please enter your full name."
 msgstr "कृपया अपना पूरा नाम डालें।"
 
-#: app/Controllers/Admin/Api/RestApi.php:499
+#: app/Controllers/Admin/Api/RestApi.php:538
 #: src/js/public/components/booking-ui.js:73
 #: src/js/public/components/Booking/patientError.js:14
 msgid "Please enter your phone number."
 msgstr "कृपया अपना फ़ोन नंबर डालें।"
 
-#: app/Controllers/Admin/Api/RestApi.php:504
+#: app/Controllers/Admin/Api/RestApi.php:543
 #: src/js/public/components/booking-ui.js:79
 #: src/js/public/components/Booking/patientError.js:20
 msgid "Please enter a valid email address."
 msgstr "कृपया सही ईमेल पता डालें।"
 
-#: app/Controllers/Admin/Api/RestApi.php:532
+#: app/Controllers/Admin/Api/RestApi.php:571
 msgid "This time is too soon to book online. Please choose a later time."
 msgstr "ऑनलाइन बुक करने के लिए यह समय बहुत जल्दी है। कृपया बाद का समय चुनें।"
 
-#: app/Controllers/Admin/Api/RestApi.php:625
+#. translators: %d: how many days ahead patients may book
+#: app/Controllers/Admin/Api/RestApi.php:581
+#, php-format
+msgid "Bookings can only be made up to %d day in advance."
+msgid_plural "Bookings can only be made up to %d days in advance."
+msgstr[0] "बुकिंग अधिकतम %d दिन पहले की जा सकती है।"
+msgstr[1] "बुकिंग अधिकतम %d दिन पहले की जा सकती है।"
+
+#: app/Controllers/Admin/Api/RestApi.php:668
 msgid "This time slot is being booked right now. Please try again."
 msgstr "यह समय अभी कोई और बुक कर रहा है। कृपया फिर कोशिश करें।"
+
+#. translators: %d: how many days ahead patients may book
+#: app/Controllers/Admin/Api/RestApi.php:864
+#, php-format
+msgid "This date is too far ahead. Bookings open %d day in advance."
+msgid_plural "This date is too far ahead. Bookings open %d days in advance."
+msgstr[0] "यह तारीख बहुत आगे की है। बुकिंग %d दिन पहले खुलती है।"
+msgstr[1] "यह तारीख बहुत आगे की है। बुकिंग %d दिन पहले खुलती है।"
 
 #: app/Controllers/Admin/AppPage.php:54
 #: src/js/admin/app/App.jsx:51
 #: src/js/admin/app/dashboard/DashboardPage.jsx:175
-#: src/js/admin/app/Shell.jsx:116
-#: src/js/admin/app/Shell.jsx:153
+#: src/js/admin/app/Shell.jsx:118
+#: src/js/admin/app/Shell.jsx:155
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
@@ -176,9 +196,9 @@ msgstr "डैशबोर्ड"
 #: app/Controllers/Admin/SubMenu.php:20
 #: app/Controllers/Admin/SubMenu.php:21
 #: src/js/admin/app/App.jsx:51
-#: src/js/admin/app/Shell.jsx:115
-#: src/js/admin/app/Shell.jsx:143
-#: src/js/admin/app/Shell.jsx:165
+#: src/js/admin/app/Shell.jsx:117
+#: src/js/admin/app/Shell.jsx:145
+#: src/js/admin/app/Shell.jsx:167
 msgid "Settings"
 msgstr "सेटिंग्स"
 
@@ -188,19 +208,20 @@ msgstr "सेटिंग्स"
 msgid "Booking Management"
 msgstr "बुकिंग मैनेजमेंट"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:59
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:60
 msgid "Activate DocBooker Pro"
 msgstr "DocBooker Pro एक्टिवेट करें"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:62
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:63
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:43
 msgid "Open Plugins"
 msgstr "प्लगइन खोलें"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:67
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:68
 msgid "DocBooker Pro is inactive"
 msgstr "DocBooker Pro निष्क्रिय है"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:68
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:69
 msgid "One or more published pages use DocBooker Pro blocks (e.g. the Booking Form). While Pro is inactive those blocks render as nothing, so booking and payment will not appear on the front end."
 msgstr "एक या ज़्यादा प्रकाशित पेज DocBooker Pro ब्लॉक (जैसे बुकिंग फ़ॉर्म) इस्तेमाल करते हैं। Pro निष्क्रिय रहने तक ये ब्लॉक कुछ नहीं दिखाते, इसलिए साइट पर बुकिंग और भुगतान नहीं दिखेंगे।"
 
@@ -211,6 +232,16 @@ msgstr "DocBooker Pro के साथ और करें"
 #: app/Controllers/Admin/Notice/ProNotice.php:18
 msgid "Take payments online with Stripe or Razorpay, give your front desk and clinic managers their own dashboards, print bills, share lab reports with patients and start from ready-made clinic website designs."
 msgstr "Stripe या Razorpay से ऑनलाइन भुगतान लें, रिसेप्शन और क्लिनिक मैनेजरों को उनके अपने डैशबोर्ड दें, बिल प्रिंट करें, मरीज़ों के साथ लैब रिपोर्ट शेयर करें और तैयार क्लिनिक वेबसाइट डिज़ाइन से शुरुआत करें।"
+
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:33
+msgid "DocBooker Pro needs an update"
+msgstr "DocBooker Pro को अपडेट की ज़रूरत है"
+
+#. translators: 1: lowest DocBooker Pro version that works, 2: the installed DocBooker Pro version
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:37
+#, php-format
+msgid "This version of DocBooker works with DocBooker Pro %1$s or later, and you have %2$s. Pro features are switched off until you update it: go to Plugins and click \"Update now\" under DocBooker Pro."
+msgstr "DocBooker का यह वर्ज़न DocBooker Pro %1$s या उसके बाद के वर्ज़न के साथ काम करता है, और आपके पास %2$s है। अपडेट करने तक Pro फ़ीचर बंद रहेंगे: प्लगइन में जाएँ और DocBooker Pro के नीचे \"अभी अपडेट करें\" पर क्लिक करें।"
 
 #: app/Controllers/Admin/Notice/ReviewNotice.php:117
 msgid "Is DocBooker helping your clinic?"
@@ -244,14 +275,14 @@ msgstr "डेमो"
 msgid "Documentation"
 msgstr "डॉक्यूमेंटेशन"
 
-#: app/Controllers/Admin/PluginRow.php:42
+#: app/Controllers/Admin/PluginRow.php:43
 #: src/js/admin/app/settings/GetProPage.jsx:21
-#: src/js/admin/app/Shell.jsx:115
+#: src/js/admin/app/Shell.jsx:117
 #: src/js/admin/components/settings-page/MainHeader.jsx:78
 msgid "Get Pro"
 msgstr "Pro लें"
 
-#: app/Controllers/Admin/PluginRow.php:65
+#: app/Controllers/Admin/PluginRow.php:66
 msgid "Support"
 msgstr "सहायता"
 
@@ -326,7 +357,7 @@ msgstr "लोड हो रहा है…"
 
 #: app/Controllers/Admin/PostMeta.php:150
 #: app/Controllers/Admin/Setup/SetupWizard.php:274
-#: src/js/admin/app/settings/sections.js:285
+#: src/js/admin/app/settings/sections.js:297
 msgid "Online Payments"
 msgstr "ऑनलाइन भुगतान"
 
@@ -392,7 +423,7 @@ msgstr "एडवांस्ड फ़िल्टरिंग, ब्रां
 
 #: app/Controllers/Admin/PostMeta.php:182
 #: src/js/admin/app/settings/GetProPage.jsx:23
-#: src/js/admin/app/Shell.jsx:222
+#: src/js/admin/app/Shell.jsx:224
 #: src/js/admin/components/settings-page/ProFeatures.jsx:81
 msgid "DOCBOOKER PRO"
 msgstr "DOCBOOKER PRO"
@@ -404,7 +435,7 @@ msgstr "DocBooker को पूरे हॉस्पिटल मैनेज�
 
 #: app/Controllers/Admin/PostMeta.php:195
 #: app/Controllers/Admin/TemplatesPage.php:115
-#: src/js/admin/app/Shell.jsx:175
+#: src/js/admin/app/Shell.jsx:177
 msgid "Upgrade to Pro"
 msgstr "Pro पर अपग्रेड करें"
 
@@ -413,19 +444,15 @@ msgid "30-day money-back guarantee · terms & conditions apply"
 msgstr "30 दिन की मनी-बैक गारंटी · नियम और शर्तें लागू"
 
 #: app/Controllers/Admin/RegisterPostType.php:69
-msgctxt "Taxonomy General Name"
-msgid "Doctor Department"
-msgstr "डॉक्टर विभाग"
+#: app/Controllers/Admin/RegisterPostType.php:71
+#: src/js/admin/app/Shell.jsx:159
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
+msgid "Departments"
+msgstr "विभाग"
 
 #: app/Controllers/Admin/RegisterPostType.php:70
 msgctxt "Taxonomy Singular Name"
 msgid "Department"
-msgstr "विभाग"
-
-#: app/Controllers/Admin/RegisterPostType.php:71
-#: src/js/admin/app/Shell.jsx:157
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
-msgid "Departments"
 msgstr "विभाग"
 
 #: app/Controllers/Admin/RegisterPostType.php:72
@@ -529,18 +556,18 @@ msgstr "ट्रैश में कोई डॉक्टर नहीं म�
 
 #: app/Controllers/Admin/RegisterPostType.php:152
 #: templates/booking/manage.php:118
-#: src/js/admin/app/bookings/AddBooking.jsx:102
+#: src/js/admin/app/bookings/AddBooking.jsx:103
 #: src/js/admin/app/bookings/BookingDrawer.jsx:92
-#: src/js/admin/app/bookings/BookingsPage.jsx:235
-#: src/js/admin/app/bookings/BookingsPage.jsx:268
-#: src/js/admin/app/bookings/BookingsPage.jsx:294
+#: src/js/admin/app/bookings/BookingsPage.jsx:232
+#: src/js/admin/app/bookings/BookingsPage.jsx:260
+#: src/js/admin/app/bookings/BookingsPage.jsx:286
 #: src/js/admin/app/dashboard/DashboardPage.jsx:188
 #: src/js/admin/components/AddBooking.jsx:145
 #: src/js/admin/components/AddBooking.jsx:153
 #: src/js/admin/components/BookingFilters.jsx:188
 #: src/js/admin/components/BookingFilters.jsx:328
-#: src/js/admin/meta/DoctorScreen.jsx:218
-#: src/js/admin/meta/DoctorScreen.jsx:229
+#: src/js/admin/meta/DoctorScreen.jsx:215
+#: src/js/admin/meta/DoctorScreen.jsx:226
 #: src/js/public/components/ProgressBar.jsx:8
 msgid "Doctor"
 msgstr "डॉक्टर"
@@ -553,162 +580,162 @@ msgstr "डॉक्टर अपडेट करें"
 msgid "DocBooker"
 msgstr "DocBooker"
 
-#: app/Controllers/Admin/RegisterPostType.php:187
-#: app/Controllers/Admin/RegisterPostType.php:203
-#: app/Controllers/Admin/RegisterPostType.php:206
+#: app/Controllers/Admin/RegisterPostType.php:189
+#: app/Controllers/Admin/RegisterPostType.php:205
 #: app/Controllers/Admin/RegisterPostType.php:208
+#: app/Controllers/Admin/RegisterPostType.php:210
 #: app/Controllers/Installation.php:77
 #: templates/booking/manage.php:124
 #: src/js/admin/app/bookings/BookingDrawer.jsx:93
-#: src/js/admin/app/bookings/BookingsPage.jsx:230
+#: src/js/admin/app/bookings/BookingsPage.jsx:229
 #: src/js/admin/app/dashboard/DashboardPage.jsx:187
 #: src/js/admin/components/BookingFilters.jsx:159
 #: src/js/admin/components/BookingFilters.jsx:296
 #: src/js/admin/components/DoctorSchedule.jsx:260
-#: src/js/admin/meta/ClinicScreen.jsx:176
-#: src/js/admin/meta/ClinicScreen.jsx:271
-#: src/js/admin/meta/ClinicScreen.jsx:281
-#: src/js/admin/meta/DoctorScreen.jsx:96
+#: src/js/admin/meta/ClinicScreen.jsx:184
+#: src/js/admin/meta/ClinicScreen.jsx:277
+#: src/js/admin/meta/ClinicScreen.jsx:287
+#: src/js/admin/meta/DoctorScreen.jsx:95
 #: src/js/public/components/Booking/BookingSummary.jsx:26
 msgid "Clinic"
 msgstr "क्लिनिक"
 
 #. Translators: %s is the post type name (e.g., "Clinic").
-#: app/Controllers/Admin/RegisterPostType.php:192
+#: app/Controllers/Admin/RegisterPostType.php:194
 #, php-format
 msgctxt "post type general name"
 msgid "%s"
 msgstr "%s"
 
 #. Translators: %s is the post type name (e.g., "Clinic").
-#: app/Controllers/Admin/RegisterPostType.php:194
+#: app/Controllers/Admin/RegisterPostType.php:196
 #, php-format
 msgctxt "post type singular name"
 msgid "%s"
 msgstr "%s"
 
-#: app/Controllers/Admin/RegisterPostType.php:197
+#: app/Controllers/Admin/RegisterPostType.php:199
 msgid "Add New"
 msgstr "नया जोड़ें"
 
-#: app/Controllers/Admin/RegisterPostType.php:205
 #: app/Controllers/Admin/RegisterPostType.php:207
 #: app/Controllers/Admin/RegisterPostType.php:209
+#: app/Controllers/Admin/RegisterPostType.php:211
 #: app/Controllers/Helper/Helper.php:600
-#: src/js/admin/app/settings/sections.js:160
-#: src/js/admin/app/Shell.jsx:158
+#: src/js/admin/app/settings/sections.js:172
+#: src/js/admin/app/Shell.jsx:160
 msgid "Clinics"
 msgstr "क्लिनिक"
 
-#: app/Controllers/Admin/RegisterPostType.php:210
+#: app/Controllers/Admin/RegisterPostType.php:212
 msgid "Add New Clinic"
 msgstr "नया क्लिनिक जोड़ें"
 
-#: app/Controllers/Admin/RegisterPostType.php:211
+#: app/Controllers/Admin/RegisterPostType.php:213
 msgid "New Clinic"
 msgstr "नया क्लिनिक"
 
-#: app/Controllers/Admin/RegisterPostType.php:212
+#: app/Controllers/Admin/RegisterPostType.php:214
 msgid "Edit Clinic"
 msgstr "क्लिनिक एडिट करें"
 
-#: app/Controllers/Admin/RegisterPostType.php:213
+#: app/Controllers/Admin/RegisterPostType.php:215
 msgid "Update Clinic"
 msgstr "क्लिनिक अपडेट करें"
 
-#: app/Controllers/Admin/RegisterPostType.php:214
+#: app/Controllers/Admin/RegisterPostType.php:216
 msgid "View Clinic"
 msgstr "क्लिनिक देखें"
 
-#: app/Controllers/Admin/RegisterPostType.php:215
+#: app/Controllers/Admin/RegisterPostType.php:217
 msgid "Search Clinics"
 msgstr "क्लिनिक खोजें"
 
-#: app/Controllers/Admin/RegisterPostType.php:216
+#: app/Controllers/Admin/RegisterPostType.php:218
 msgid "No clinics found"
 msgstr "कोई क्लिनिक नहीं मिला"
 
-#: app/Controllers/Admin/RegisterPostType.php:217
+#: app/Controllers/Admin/RegisterPostType.php:219
 msgid "No clinics found in Trash"
 msgstr "ट्रैश में कोई क्लिनिक नहीं मिला"
 
-#: app/Controllers/Admin/RegisterPostType.php:228
+#: app/Controllers/Admin/RegisterPostType.php:230
 #: src/js/admin/app/dashboard/DashboardPage.jsx:48
 msgid "Nothing found."
 msgstr "कुछ नहीं मिला।"
 
-#: app/Controllers/Admin/RegisterPostType.php:229
+#: app/Controllers/Admin/RegisterPostType.php:231
 msgid "Nothing found in Trash."
 msgstr "ट्रैश में कुछ नहीं मिला।"
 
-#: app/Controllers/Admin/RegisterPostType.php:235
-#: src/js/admin/app/settings/sections.js:259
-#: src/js/admin/app/settings/sections.js:276
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
+#: app/Controllers/Admin/RegisterPostType.php:237
+#: src/js/admin/app/settings/sections.js:271
+#: src/js/admin/app/settings/sections.js:288
 #: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
 msgid "Description"
 msgstr "विवरण"
 
-#: app/Controllers/Admin/RegisterPostType.php:258
-#: app/Controllers/Admin/RegisterPostType.php:259
-#: app/Controllers/Admin/RegisterPostType.php:270
+#: app/Controllers/Admin/RegisterPostType.php:260
+#: app/Controllers/Admin/RegisterPostType.php:261
+#: app/Controllers/Admin/RegisterPostType.php:272
 msgid "Doctor Shortcode"
 msgstr "डॉक्टर शॉर्टकोड"
 
-#: app/Controllers/Admin/RegisterPostType.php:260
-#: app/Controllers/Admin/RegisterPostType.php:292
+#: app/Controllers/Admin/RegisterPostType.php:262
+#: app/Controllers/Admin/RegisterPostType.php:294
 #: app/Controllers/Admin/Shortcode/ShortcodeInit.php:29
 #: app/Controllers/Admin/Shortcode/ShortcodeInit.php:34
-#: src/js/admin/meta/ShortcodeScreen.jsx:311
+#: src/js/admin/meta/ShortcodeScreen.jsx:312
 msgid "Shortcode"
 msgstr "शॉर्टकोड"
 
-#: app/Controllers/Admin/RegisterPostType.php:261
-#: app/Controllers/Admin/RegisterPostType.php:293
+#: app/Controllers/Admin/RegisterPostType.php:263
+#: app/Controllers/Admin/RegisterPostType.php:295
 msgid "Edit Shortcode"
 msgstr "शॉर्टकोड एडिट करें"
 
-#: app/Controllers/Admin/RegisterPostType.php:262
-#: app/Controllers/Admin/RegisterPostType.php:294
+#: app/Controllers/Admin/RegisterPostType.php:264
+#: app/Controllers/Admin/RegisterPostType.php:296
 msgid "New Shortcode"
 msgstr "नया शॉर्टकोड"
 
-#: app/Controllers/Admin/RegisterPostType.php:263
-#: app/Controllers/Admin/RegisterPostType.php:295
+#: app/Controllers/Admin/RegisterPostType.php:265
+#: app/Controllers/Admin/RegisterPostType.php:297
 msgid "Add New Shortcode"
 msgstr "नया शॉर्टकोड जोड़ें"
 
-#: app/Controllers/Admin/RegisterPostType.php:264
-#: app/Controllers/Admin/RegisterPostType.php:296
+#: app/Controllers/Admin/RegisterPostType.php:266
+#: app/Controllers/Admin/RegisterPostType.php:298
 msgid "View Shortcode"
 msgstr "शॉर्टकोड देखें"
 
-#: app/Controllers/Admin/RegisterPostType.php:265
-#: app/Controllers/Admin/RegisterPostType.php:297
+#: app/Controllers/Admin/RegisterPostType.php:267
+#: app/Controllers/Admin/RegisterPostType.php:299
 msgid "Shortcode Locations"
 msgstr "शॉर्टकोड कहाँ लगे हैं"
 
-#: app/Controllers/Admin/RegisterPostType.php:266
-#: app/Controllers/Admin/RegisterPostType.php:298
+#: app/Controllers/Admin/RegisterPostType.php:268
+#: app/Controllers/Admin/RegisterPostType.php:300
 msgid "No Shortcode found."
 msgstr "कोई शॉर्टकोड नहीं मिला।"
 
-#: app/Controllers/Admin/RegisterPostType.php:267
-#: app/Controllers/Admin/RegisterPostType.php:299
+#: app/Controllers/Admin/RegisterPostType.php:269
+#: app/Controllers/Admin/RegisterPostType.php:301
 msgid "No Shortcode found in trash."
 msgstr "ट्रैश में कोई शॉर्टकोड नहीं मिला।"
 
-#: app/Controllers/Admin/RegisterPostType.php:271
+#: app/Controllers/Admin/RegisterPostType.php:273
 msgid "Doctor Shortcode Generator"
 msgstr "डॉक्टर शॉर्टकोड जनरेटर"
 
-#: app/Controllers/Admin/RegisterPostType.php:290
-#: app/Controllers/Admin/RegisterPostType.php:291
-#: app/Controllers/Admin/RegisterPostType.php:302
+#: app/Controllers/Admin/RegisterPostType.php:292
+#: app/Controllers/Admin/RegisterPostType.php:293
+#: app/Controllers/Admin/RegisterPostType.php:304
 msgid "Clinic Shortcode"
 msgstr "क्लिनिक शॉर्टकोड"
 
-#: app/Controllers/Admin/RegisterPostType.php:303
+#: app/Controllers/Admin/RegisterPostType.php:305
 msgid "Clinic Shortcode Generator"
 msgstr "क्लिनिक शॉर्टकोड जनरेटर"
 
@@ -1398,8 +1425,8 @@ msgstr "सेटअप हो रहा है"
 
 #: app/Controllers/Admin/Setup/SetupWizard.php:187
 #: src/js/admin/app/bookings/badges.jsx:6
-#: src/js/admin/app/bookings/BookingsPage.jsx:155
-#: src/js/admin/app/bookings/BookingsPage.jsx:211
+#: src/js/admin/app/bookings/BookingsPage.jsx:156
+#: src/js/admin/app/bookings/BookingsPage.jsx:210
 msgid "Done"
 msgstr "पूरी हुई"
 
@@ -1522,12 +1549,12 @@ msgstr "आपके डॉक्टर"
 #: app/Controllers/Admin/Setup/SetupWizard.php:224
 #: app/Controllers/Admin/Setup/wizard-page.php:95
 #: src/js/admin/app/bookings/BookingDrawer.jsx:108
-#: src/js/admin/app/settings/sections.js:120
-#: src/js/admin/app/settings/sections.js:260
+#: src/js/admin/app/settings/sections.js:132
+#: src/js/admin/app/settings/sections.js:272
 #: src/js/admin/components/BookingFilters.jsx:174
 #: src/js/admin/components/BookingFilters.jsx:312
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 #: src/js/public/components/ProgressBar.jsx:7
 msgid "Department"
 msgstr "विभाग"
@@ -1563,7 +1590,7 @@ msgid "Book Appointment"
 msgstr "अपॉइंटमेंट बुक करें"
 
 #: app/Controllers/Admin/Setup/SetupWizard.php:236
-#: app/Controllers/Hooks/ActionHooks.php:107
+#: app/Controllers/Hooks/ActionHooks.php:124
 #: src/js/public/components/CalendarPicker.jsx:112
 #: src/js/public/components/CalendarPicker.jsx:218
 msgid "Available"
@@ -1851,20 +1878,20 @@ msgid "(optional)"
 msgstr "(वैकल्पिक)"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:67
-#: src/js/admin/meta/ClinicScreen.jsx:131
-#: src/js/admin/meta/DoctorScreen.jsx:75
+#: src/js/admin/meta/ClinicScreen.jsx:137
+#: src/js/admin/meta/DoctorScreen.jsx:74
 #: src/js/public/components/Booking/PatientDetailsForm.jsx:38
 msgid "e.g. +1 555 0100"
 msgstr "जैसे +91 98765 43210"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:68
-#: src/js/admin/meta/ClinicScreen.jsx:139
-#: src/js/admin/meta/ClinicScreen.jsx:306
+#: src/js/admin/meta/ClinicScreen.jsx:145
+#: src/js/admin/meta/ClinicScreen.jsx:312
 msgid "Address"
 msgstr "पता"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:68
-#: src/js/admin/meta/ClinicScreen.jsx:141
+#: src/js/admin/meta/ClinicScreen.jsx:147
 msgid "e.g. 12 High Street, Springfield"
 msgstr "जैसे 12 एमजी रोड, बेंगलुरु"
 
@@ -1912,11 +1939,11 @@ msgid "e.g. Dr. Sarah Khan"
 msgstr "जैसे डॉ. सारा खान"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:96
-#: src/js/admin/app/settings/sections.js:122
-#: src/js/admin/app/settings/sections.js:262
-#: src/js/admin/meta/DoctorScreen.jsx:144
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:134
+#: src/js/admin/app/settings/sections.js:274
+#: src/js/admin/meta/DoctorScreen.jsx:141
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Speciality"
 msgstr "विशेषज्ञता"
 
@@ -1925,11 +1952,11 @@ msgid "e.g. Family physician"
 msgstr "जैसे फ़ैमिली फ़िज़िशियन"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:102
-#: src/js/admin/app/bookings/BookingsPage.jsx:336
+#: src/js/admin/app/bookings/BookingsPage.jsx:328
 #: src/js/admin/app/dashboard/DashboardPage.jsx:199
 #: src/js/admin/components/DoctorSchedule.jsx:51
 #: src/js/admin/components/DoctorSchedule.jsx:52
-#: src/js/admin/meta/ScheduleEditor.jsx:75
+#: src/js/admin/meta/ScheduleEditor.jsx:76
 msgid "From"
 msgstr "से"
 
@@ -2089,24 +2116,25 @@ msgid "Hover to preview"
 msgstr "प्रीव्यू के लिए होवर करें"
 
 #: app/Controllers/Admin/TemplatesPage.php:94
-#: src/js/admin/app/Shell.jsx:118
-#: src/js/admin/app/Shell.jsx:167
+#: src/js/admin/app/Shell.jsx:120
+#: src/js/admin/app/Shell.jsx:169
 #: src/js/admin/components/BookingFilters.jsx:23
 #: src/js/admin/components/BookingManagement.jsx:368
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:258
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:55
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:115
-#: src/js/admin/meta/ClinicScreen.jsx:275
-#: src/js/admin/meta/DoctorScreen.jsx:223
-#: src/js/admin/meta/ShortcodeScreen.jsx:285
-#: src/js/admin/meta/ui.jsx:228
+#: src/js/admin/meta/ClinicScreen.jsx:281
+#: src/js/admin/meta/DoctorScreen.jsx:220
+#: src/js/admin/meta/ShortcodeScreen.jsx:284
+#: src/js/admin/meta/ui.jsx:256
 msgid "Pro"
 msgstr "Pro"
 
 #: app/Controllers/Admin/TemplatesPage.php:95
-#: src/js/admin/app/bookings/AddBooking.jsx:95
-#: src/js/admin/app/bookings/BookingsPage.jsx:341
+#: src/js/admin/app/bookings/AddBooking.jsx:96
+#: src/js/admin/app/bookings/BookingsPage.jsx:333
 #: src/js/admin/app/dashboard/DashboardPage.jsx:202
+#: src/js/admin/app/settings/fields.jsx:91
 #: src/js/admin/components/AddBooking.jsx:136
 #: src/js/admin/components/DoctorSchedule.jsx:69
 #: src/js/admin/components/DoctorSchedule.jsx:97
@@ -2114,13 +2142,13 @@ msgid "Cancel"
 msgstr "रद्द करें"
 
 #: app/Controllers/Admin/TemplatesPage.php:96
-#: src/js/admin/app/ui.jsx:162
-#: src/js/admin/meta/ClinicScreen.jsx:148
+#: src/js/admin/app/ui.jsx:161
+#: src/js/admin/meta/ClinicScreen.jsx:154
 msgid "Close"
 msgstr "बंद करें"
 
 #: app/Controllers/Admin/TemplatesPage.php:97
-#: src/js/admin/app/bookings/BookingsPage.jsx:258
+#: src/js/admin/app/bookings/BookingsPage.jsx:250
 #: src/js/admin/app/dashboard/DashboardPage.jsx:227
 msgid "Try again"
 msgstr "फिर कोशिश करें"
@@ -2158,7 +2186,7 @@ msgid "Edit the page"
 msgstr "पेज एडिट करें"
 
 #: app/Controllers/Admin/TemplatesPage.php:106
-#: src/js/admin/meta/ShortcodeScreen.jsx:61
+#: src/js/admin/meta/ShortcodeScreen.jsx:63
 msgid "Preview"
 msgstr "प्रीव्यू"
 
@@ -2200,7 +2228,7 @@ msgid "Maybe later"
 msgstr "बाद में"
 
 #: app/Controllers/AjaxControllers.php:53
-#: src/js/admin/app/settings/SettingsPage.jsx:126
+#: src/js/admin/app/settings/SettingsPage.jsx:136
 msgid "Settings saved."
 msgstr "सेटिंग्स सेव हो गईं।"
 
@@ -2253,12 +2281,12 @@ msgid "Invalid template name."
 msgstr "अमान्य टेम्पलेट नाम।"
 
 #: app/Controllers/Helper/Helper.php:342
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More Doctors"
 msgstr "और डॉक्टर"
 
 #: app/Controllers/Helper/Helper.php:364
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More Clinics"
 msgstr "और क्लिनिक"
 
@@ -2277,8 +2305,8 @@ msgid "&nbsp;&ndash; Page %s"
 msgstr "&nbsp;&ndash; पेज %s"
 
 #: app/Controllers/Helper/Helper.php:596
-#: src/js/admin/app/settings/sections.js:103
-#: src/js/admin/app/Shell.jsx:156
+#: src/js/admin/app/settings/sections.js:115
+#: src/js/admin/app/Shell.jsx:158
 msgid "Doctors"
 msgstr "डॉक्टर"
 
@@ -2595,44 +2623,45 @@ msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
 #: app/Controllers/Hooks/ActionHooks.php:49
+#: app/Controllers/Hooks/ActionHooks.php:101
 msgid "No schedule available"
 msgstr "कोई समय-सारणी उपलब्ध नहीं"
 
-#: app/Controllers/Hooks/ActionHooks.php:91
+#: app/Controllers/Hooks/ActionHooks.php:107
 msgid "Doctor Schedule"
 msgstr "डॉक्टर की समय-सारणी"
 
-#: app/Controllers/Hooks/ActionHooks.php:107
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: app/Controllers/Hooks/ActionHooks.php:124
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:14
 #: src/js/public/components/DoctorDetailsBooking.jsx:14
 #: src/js/public/components/ScheduleSelection.jsx:14
 msgid "Not available"
 msgstr "उपलब्ध नहीं"
 
-#: app/Controllers/Hooks/ActionHooks.php:130
+#: app/Controllers/Hooks/ActionHooks.php:147
 msgid "Call For Booking:"
 msgstr "बुकिंग के लिए कॉल करें:"
 
-#: app/Controllers/Hooks/ActionHooks.php:148
+#: app/Controllers/Hooks/ActionHooks.php:169
 msgid "Clinic Holiday Schedule"
 msgstr "क्लिनिक छुट्टियों का कैलेंडर"
 
 #. translators: 1: clinic name, 2: first holiday date, 3: last holiday date
-#: app/Controllers/Hooks/ActionHooks.php:159
+#: app/Controllers/Hooks/ActionHooks.php:180
 #, php-format
 msgid "%1$s is on holiday from %2$s to %3$s"
 msgstr "%1$s %2$s से %3$s तक छुट्टी पर हैं"
 
-#: app/Controllers/Hooks/ActionHooks.php:210
+#: app/Controllers/Hooks/ActionHooks.php:231
 msgid "Our Hotline:"
 msgstr "हमारी हॉटलाइन:"
 
-#: app/Controllers/Hooks/ActionHooks.php:217
+#: app/Controllers/Hooks/ActionHooks.php:238
 msgid "Our Email:"
 msgstr "हमारा ईमेल:"
 
-#: app/Controllers/Hooks/ActionHooks.php:252
+#: app/Controllers/Hooks/ActionHooks.php:273
 msgid "Our Address:"
 msgstr "हमारा पता:"
 
@@ -2647,22 +2676,22 @@ msgid "View profile of %s"
 msgstr "%s की प्रोफ़ाइल देखें"
 
 #: app/Controllers/Hooks/TemplateHooks.php:160
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "View Profile"
 msgstr "प्रोफ़ाइल देखें"
 
-#: app/Controllers/Hooks/TemplateHooks.php:161
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: app/Controllers/Hooks/TemplateHooks.php:163
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "Book Now"
 msgstr "अभी बुक करें"
 
-#: app/Controllers/Hooks/TemplateHooks.php:177
+#: app/Controllers/Hooks/TemplateHooks.php:180
 #: src/js/public/components/DoctorSelection.jsx:52
 msgid "Working days"
 msgstr "कामकाजी दिन"
 
-#: app/Controllers/Hooks/TemplateHooks.php:246
-#: app/Controllers/Model/Clinic.php:56
+#: app/Controllers/Hooks/TemplateHooks.php:249
+#: app/Controllers/Model/Clinic.php:65
 msgid "Hotline:"
 msgstr "हॉटलाइन:"
 
@@ -2678,37 +2707,37 @@ msgstr "%s के साथ अपॉइंटमेंट"
 msgid "Booking ID: %s"
 msgstr "बुकिंग ID: %s"
 
-#: app/Controllers/Model/Doctor.php:106
+#: app/Controllers/Model/Doctor.php:107
 #: src/js/public/components/booking-ui.js:29
 msgid "Mon"
 msgstr "सोम"
 
-#: app/Controllers/Model/Doctor.php:107
+#: app/Controllers/Model/Doctor.php:108
 #: src/js/public/components/booking-ui.js:30
 msgid "Tue"
 msgstr "मंगल"
 
-#: app/Controllers/Model/Doctor.php:108
+#: app/Controllers/Model/Doctor.php:109
 #: src/js/public/components/booking-ui.js:31
 msgid "Wed"
 msgstr "बुध"
 
-#: app/Controllers/Model/Doctor.php:109
+#: app/Controllers/Model/Doctor.php:110
 #: src/js/public/components/booking-ui.js:32
 msgid "Thu"
 msgstr "गुरु"
 
-#: app/Controllers/Model/Doctor.php:110
+#: app/Controllers/Model/Doctor.php:111
 #: src/js/public/components/booking-ui.js:33
 msgid "Fri"
 msgstr "शुक्र"
 
-#: app/Controllers/Model/Doctor.php:111
+#: app/Controllers/Model/Doctor.php:112
 #: src/js/public/components/booking-ui.js:34
 msgid "Sat"
 msgstr "शनि"
 
-#: app/Controllers/Model/Doctor.php:112
+#: app/Controllers/Model/Doctor.php:113
 #: src/js/public/components/booking-ui.js:35
 msgid "Sun"
 msgstr "रवि"
@@ -2867,7 +2896,7 @@ msgid "Here are the details of your booking."
 msgstr "आपकी बुकिंग की जानकारी यह रही।"
 
 #: templates/booking/manage.php:120
-#: src/js/admin/app/bookings/AddBooking.jsx:109
+#: src/js/admin/app/bookings/AddBooking.jsx:108
 #: src/js/admin/components/AddBooking.jsx:156
 #: src/js/admin/components/AddBooking.jsx:165
 #: src/js/public/components/Booking/BookingSummary.jsx:22
@@ -2875,7 +2904,7 @@ msgid "Date"
 msgstr "तारीख"
 
 #: templates/booking/manage.php:122
-#: src/js/admin/app/bookings/AddBooking.jsx:116
+#: src/js/admin/app/bookings/AddBooking.jsx:115
 #: src/js/admin/components/AddBooking.jsx:168
 #: src/js/admin/components/DoctorSchedule.jsx:283
 #: src/js/admin/utils/data.js:345
@@ -2885,8 +2914,8 @@ msgstr "समय"
 
 #: templates/booking/manage.php:130
 #: src/js/admin/app/bookings/BookingDrawer.jsx:94
-#: src/js/admin/app/bookings/BookingsPage.jsx:270
-#: src/js/admin/app/bookings/BookingsPage.jsx:296
+#: src/js/admin/app/bookings/BookingsPage.jsx:262
+#: src/js/admin/app/bookings/BookingsPage.jsx:288
 #: src/js/public/components/Booking/BookingSummary.jsx:35
 msgid "Fee"
 msgstr "फ़ीस"
@@ -2897,19 +2926,19 @@ msgid "Booking ID"
 msgstr "बुकिंग ID"
 
 #: templates/booking/manage.php:138
-#: src/js/public/components/DoctorDetailsBooking.jsx:614
+#: src/js/public/components/DoctorDetailsBooking.jsx:619
 #: src/js/public/components/SuccessMessage.jsx:44
 msgid "Add to your calendar:"
 msgstr "अपने कैलेंडर में जोड़ें:"
 
 #: templates/booking/manage.php:139
-#: src/js/public/components/DoctorDetailsBooking.jsx:615
+#: src/js/public/components/DoctorDetailsBooking.jsx:620
 #: src/js/public/components/SuccessMessage.jsx:45
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
 #: templates/booking/manage.php:140
-#: src/js/public/components/DoctorDetailsBooking.jsx:616
+#: src/js/public/components/DoctorDetailsBooking.jsx:621
 #: src/js/public/components/SuccessMessage.jsx:46
 msgid "Apple / Outlook"
 msgstr "Apple / Outlook"
@@ -2935,7 +2964,7 @@ msgid "Nothing changes until you press the button."
 msgstr "जब तक आप बटन नहीं दबाते, कुछ नहीं बदलता।"
 
 #: templates/booking/manage.php:159
-#: src/js/public/components/DoctorDetailsBooking.jsx:635
+#: src/js/public/components/DoctorDetailsBooking.jsx:640
 #: src/js/public/components/SuccessMessage.jsx:55
 msgid "Book Another Appointment"
 msgstr "एक और अपॉइंटमेंट बुक करें"
@@ -2951,162 +2980,163 @@ msgid "Page navigation"
 msgstr "पेज नेविगेशन"
 
 #: templates/global/pagination.php:20
-#: src/js/admin/app/ui.jsx:111
+#: src/js/admin/app/ui.jsx:112
 msgid "Previous page"
 msgstr "पिछला पेज"
 
 #: templates/global/pagination.php:34
-#: src/js/admin/app/ui.jsx:119
+#: src/js/admin/app/ui.jsx:120
 msgid "Next page"
 msgstr "अगला पेज"
 
 #: src/js/admin/app/App.jsx:51
-#: src/js/admin/app/bookings/BookingsPage.jsx:174
-#: src/js/admin/app/bookings/BookingsPage.jsx:262
+#: src/js/admin/app/bookings/BookingsPage.jsx:175
+#: src/js/admin/app/bookings/BookingsPage.jsx:254
 #: src/js/admin/app/dashboard/DashboardPage.jsx:117
-#: src/js/admin/app/Shell.jsx:116
-#: src/js/admin/app/Shell.jsx:154
+#: src/js/admin/app/Shell.jsx:118
+#: src/js/admin/app/Shell.jsx:156
 msgid "Bookings"
 msgstr "बुकिंग"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:12
 #: src/js/public/components/ScheduleSelection.jsx:11
 msgid "Passed"
 msgstr "बीत गया"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:13
 #: src/js/public/components/DoctorDetailsBooking.jsx:12
 #: src/js/public/components/ScheduleSelection.jsx:12
 msgid "Clinic closed"
 msgstr "क्लिनिक बंद"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:38
+#: src/js/admin/app/bookings/AddBooking.jsx:39
 #: src/js/admin/components/AddBooking.jsx:66
 msgid "The doctor does not work on this day."
 msgstr "डॉक्टर इस दिन काम नहीं करते।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:38
+#: src/js/admin/app/bookings/AddBooking.jsx:39
 #: src/js/admin/components/AddBooking.jsx:66
 msgid "No times found for this day."
 msgstr "इस दिन कोई समय नहीं मिला।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:59
+#: src/js/admin/app/bookings/AddBooking.jsx:60
 #: src/js/admin/components/AddBooking.jsx:90
 msgid "Pick a time."
 msgstr "समय चुनें।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:60
+#: src/js/admin/app/bookings/AddBooking.jsx:61
 #: src/js/admin/components/AddBooking.jsx:91
 msgid "Enter the patient’s name."
 msgstr "मरीज़ का नाम डालें।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:61
+#: src/js/admin/app/bookings/AddBooking.jsx:62
 #: src/js/admin/components/AddBooking.jsx:92
 msgid "Enter the patient’s phone number."
 msgstr "मरीज़ का फ़ोन नंबर डालें।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:62
+#: src/js/admin/app/bookings/AddBooking.jsx:63
 #: src/js/admin/components/AddBooking.jsx:93
 msgid "This email address is not valid."
 msgstr "यह ईमेल पता सही नहीं है।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:83
+#: src/js/admin/app/bookings/AddBooking.jsx:84
 #: src/js/admin/components/AddBooking.jsx:113
 msgid "The booking could not be saved."
 msgstr "बुकिंग सेव नहीं हो सकी।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:92
-#: src/js/admin/app/bookings/BookingsPage.jsx:189
+#: src/js/admin/app/bookings/AddBooking.jsx:93
+#: src/js/admin/app/bookings/BookingsPage.jsx:188
 #: src/js/admin/app/dashboard/DashboardPage.jsx:176
 msgid "Add booking"
 msgstr "बुकिंग जोड़ें"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:93
+#: src/js/admin/app/bookings/AddBooking.jsx:94
 #: src/js/admin/components/AddBooking.jsx:142
 msgid "For bookings made by phone or at the front desk. The doctor gets the usual booking email."
 msgstr "फ़ोन या रिसेप्शन पर हुई बुकिंग के लिए। डॉक्टर को सामान्य बुकिंग ईमेल मिलता है।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:96
-#: src/js/admin/app/settings/SettingsPage.jsx:154
-#: src/js/admin/app/settings/SettingsPage.jsx:157
+#: src/js/admin/app/bookings/AddBooking.jsx:97
+#: src/js/admin/app/settings/SettingsPage.jsx:164
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Saving…"
 msgstr "सेव हो रहा है…"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:96
+#: src/js/admin/app/bookings/AddBooking.jsx:97
 msgid "Save booking"
 msgstr "बुकिंग सेव करें"
 
 #: src/js/admin/app/bookings/AddBooking.jsx:104
+#: src/js/admin/app/bookings/AddBooking.jsx:105
 #: src/js/admin/components/AddBooking.jsx:149
 msgid "Choose a doctor"
 msgstr "डॉक्टर चुनें"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:118
+#: src/js/admin/app/bookings/AddBooking.jsx:117
 #: src/js/admin/components/AddBooking.jsx:170
 msgid "Choose a doctor and a date to see the free times."
 msgstr "खाली समय देखने के लिए डॉक्टर और तारीख चुनें।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:128
+#: src/js/admin/app/bookings/AddBooking.jsx:127
 #: src/js/admin/components/AddBooking.jsx:181
 msgid "Closed on this day."
 msgstr "इस दिन बंद है।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:144
+#: src/js/admin/app/bookings/AddBooking.jsx:143
 #: src/js/admin/components/AddBooking.jsx:204
 msgid "No free times on this day."
 msgstr "इस दिन कोई खाली समय नहीं।"
 
 #. translators: 1: date, 2: time, 3: clinic
-#: src/js/admin/app/bookings/AddBooking.jsx:152
+#: src/js/admin/app/bookings/AddBooking.jsx:151
 #: src/js/admin/components/AddBooking.jsx:212
 #, js-format
 msgid "%1$s at %2$s · %3$s"
 msgstr "%1$s, %2$s · %3$s"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:158
+#: src/js/admin/app/bookings/AddBooking.jsx:157
 msgid "Patient name"
 msgstr "मरीज़ का नाम"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:163
+#: src/js/admin/app/bookings/AddBooking.jsx:162
 #: src/js/admin/app/bookings/BookingDrawer.jsx:106
 #: src/js/admin/components/AddBooking.jsx:219
-#: src/js/admin/meta/ClinicScreen.jsx:131
-#: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ClinicScreen.jsx:137
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
 msgid "Phone"
 msgstr "फ़ोन"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:169
+#: src/js/admin/app/bookings/AddBooking.jsx:168
 #: src/js/admin/app/bookings/BookingDrawer.jsx:107
 #: src/js/admin/components/AddBooking.jsx:223
-#: src/js/admin/meta/ClinicScreen.jsx:132
-#: src/js/admin/meta/DoctorScreen.jsx:149
+#: src/js/admin/meta/ClinicScreen.jsx:138
+#: src/js/admin/meta/DoctorScreen.jsx:146
 msgid "Email"
 msgstr "ईमेल"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:171
+#: src/js/admin/app/bookings/AddBooking.jsx:170
 #: src/js/admin/components/AddBooking.jsx:223
 msgid "Optional. Needed for the confirmation and reminder emails."
 msgstr "वैकल्पिक। कन्फ़र्मेशन और रिमाइंडर ईमेल के लिए ज़रूरी।"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:174
+#: src/js/admin/app/bookings/AddBooking.jsx:173
 #: src/js/admin/components/AddBooking.jsx:226
 msgid "Note"
 msgstr "नोट"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:179
+#: src/js/admin/app/bookings/AddBooking.jsx:178
 #: src/js/admin/components/AddBooking.jsx:230
 msgid "Email the booking confirmation to the patient"
 msgstr "मरीज़ को बुकिंग कन्फ़र्मेशन ईमेल करें"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:179
+#: src/js/admin/app/bookings/AddBooking.jsx:178
 msgid "Add an email address first."
 msgstr "पहले ईमेल पता जोड़ें।"
 
 #: src/js/admin/app/bookings/badges.jsx:5
-#: src/js/admin/app/bookings/BookingsPage.jsx:154
-#: src/js/admin/app/bookings/BookingsPage.jsx:205
+#: src/js/admin/app/bookings/BookingsPage.jsx:155
+#: src/js/admin/app/bookings/BookingsPage.jsx:204
 #: src/js/admin/utils/data.js:76
 #: src/js/admin/utils/data.js:362
 msgid "Upcoming"
@@ -3121,7 +3151,7 @@ msgid "No charge"
 msgstr "कोई शुल्क नहीं"
 
 #: src/js/admin/app/bookings/badges.jsx:14
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 msgid "Paid online"
 msgstr "ऑनलाइन भुगतान हुआ"
 
@@ -3134,7 +3164,7 @@ msgid "Awaiting payment"
 msgstr "भुगतान बाकी"
 
 #: src/js/admin/app/bookings/badges.jsx:21
-#: src/js/admin/app/bookings/BookingsPage.jsx:243
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "At the clinic"
 msgstr "क्लिनिक पर"
 
@@ -3181,25 +3211,25 @@ msgstr "%s उसी दिन क्लिनिक पर लेना है�
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:75
 #: src/js/admin/app/bookings/BookingDrawer.jsx:104
-#: src/js/admin/app/bookings/BookingsPage.jsx:266
-#: src/js/admin/app/bookings/BookingsPage.jsx:283
+#: src/js/admin/app/bookings/BookingsPage.jsx:258
+#: src/js/admin/app/bookings/BookingsPage.jsx:275
 msgid "Patient"
 msgstr "मरीज़"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:75
-#: src/js/admin/meta/DoctorScreen.jsx:148
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "Booking"
 msgstr "बुकिंग"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:80
-#: src/js/admin/app/bookings/BookingsPage.jsx:287
+#: src/js/admin/app/bookings/BookingsPage.jsx:279
 #: src/js/admin/app/dashboard/DashboardPage.jsx:260
 msgid "NEW"
 msgstr "नया"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:80
-#: src/js/admin/app/bookings/BookingsPage.jsx:288
+#: src/js/admin/app/bookings/BookingsPage.jsx:280
 #, js-format
 msgid "Booked %s"
 msgstr "%s बुक हुई"
@@ -3229,9 +3259,9 @@ msgid "Delete"
 msgstr "हटाएँ"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:109
-#: src/js/admin/app/bookings/BookingsPage.jsx:240
-#: src/js/admin/app/bookings/BookingsPage.jsx:269
-#: src/js/admin/app/bookings/BookingsPage.jsx:295
+#: src/js/admin/app/bookings/BookingsPage.jsx:235
+#: src/js/admin/app/bookings/BookingsPage.jsx:261
+#: src/js/admin/app/bookings/BookingsPage.jsx:287
 #: src/js/admin/components/BookingFilters.jsx:232
 #: src/js/public/components/BookingForm.jsx:208
 msgid "Payment"
@@ -3270,88 +3300,88 @@ msgstr "मरीज़"
 msgid "It is removed for good, with its history. The patient is not told. To keep a record, cancel it instead."
 msgstr "यह अपने इतिहास के साथ हमेशा के लिए हट जाती है। मरीज़ को नहीं बताया जाता। रिकॉर्ड रखना हो तो इसे रद्द करें।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:98
+#: src/js/admin/app/bookings/BookingsPage.jsx:99
 msgid "The bookings could not be loaded."
 msgstr "बुकिंग लोड नहीं हो सकीं।"
 
 #. translators: 1: cancelled count, 2: skipped count
 #. translators: 1: success count, 2: failed count
-#: src/js/admin/app/bookings/BookingsPage.jsx:138
+#: src/js/admin/app/bookings/BookingsPage.jsx:139
 #: src/js/admin/components/BookingManagement.jsx:220
 #, js-format
 msgid "%1$d cancelled, %2$d skipped."
 msgstr "%1$d रद्द, %2$d छोड़ी गईं।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:143
+#: src/js/admin/app/bookings/BookingsPage.jsx:144
 #: src/js/admin/components/BookingManagement.jsx:231
 msgid "Bulk cancel failed."
 msgstr "एक साथ रद्द करना विफल रहा।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:153
+#: src/js/admin/app/bookings/BookingsPage.jsx:154
 msgid "New"
 msgstr "नई"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:157
+#: src/js/admin/app/bookings/BookingsPage.jsx:158
 #: src/js/admin/components/DoctorSchedule.jsx:93
-#: src/js/admin/meta/ScheduleEditor.jsx:100
+#: src/js/admin/meta/ScheduleEditor.jsx:101
 msgid "All"
 msgstr "सभी"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 msgid "Any date"
 msgstr "कोई भी तारीख"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 #: src/js/admin/app/dashboard/DashboardPage.jsx:10
 #: src/js/admin/app/dashboard/DashboardPage.jsx:235
 msgid "Today"
 msgstr "आज"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 msgid "Tomorrow"
 msgstr "कल"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 #: src/js/admin/app/dashboard/DashboardPage.jsx:237
 msgid "Next 7 days"
 msgstr "अगले 7 दिन"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 #: src/js/admin/app/dashboard/DashboardPage.jsx:12
 msgid "This month"
 msgstr "इस महीने"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 msgid "Earlier"
 msgstr "पिछली"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 msgid "Custom…"
 msgstr "कस्टम…"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:174
+#: src/js/admin/app/bookings/BookingsPage.jsx:175
 msgid "Every appointment: who is coming, when, with which doctor, and whether it is paid."
 msgstr "हर अपॉइंटमेंट: कौन आ रहा है, कब, किस डॉक्टर के पास, और भुगतान हुआ या नहीं।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:178
+#: src/js/admin/app/bookings/BookingsPage.jsx:179
 #: src/js/admin/components/BookingFilters.jsx:147
 msgid "Date range"
 msgstr "तारीख की सीमा"
 
+#: src/js/admin/app/bookings/BookingsPage.jsx:186
 #: src/js/admin/app/bookings/BookingsPage.jsx:187
-#: src/js/admin/app/bookings/BookingsPage.jsx:188
 #: src/js/admin/components/BookingManagement.jsx:367
 msgid "Export CSV"
 msgstr "CSV एक्सपोर्ट करें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:188
-#: src/js/admin/app/bookings/BookingsPage.jsx:231
+#: src/js/admin/app/bookings/BookingsPage.jsx:187
+#: src/js/admin/app/bookings/BookingsPage.jsx:230
+#: src/js/admin/app/bookings/BookingsPage.jsx:233
 #: src/js/admin/app/bookings/BookingsPage.jsx:236
-#: src/js/admin/app/bookings/BookingsPage.jsx:241
 msgid "Comes with DocBooker Pro"
 msgstr "DocBooker Pro के साथ आता है"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:196
+#: src/js/admin/app/bookings/BookingsPage.jsx:195
 #: src/js/admin/app/dashboard/DashboardPage.jsx:220
 #, js-format
 msgid "%d new booking"
@@ -3359,228 +3389,228 @@ msgid_plural "%d new bookings"
 msgstr[0] "%d नई बुकिंग"
 msgstr[1] "%d नई बुकिंग"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:196
+#: src/js/admin/app/bookings/BookingsPage.jsx:195
 #: src/js/admin/app/dashboard/DashboardPage.jsx:220
 msgid "since you last looked. They stay green until someone opens them."
 msgstr "आपके पिछली बार देखने के बाद। किसी के खोलने तक ये हरी रहती हैं।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:198
+#: src/js/admin/app/bookings/BookingsPage.jsx:197
 #: src/js/admin/app/dashboard/DashboardPage.jsx:222
 msgid "Show new bookings"
 msgstr "नई बुकिंग दिखाएँ"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:199
+#: src/js/admin/app/bookings/BookingsPage.jsx:198
 #: src/js/admin/app/dashboard/DashboardPage.jsx:223
 msgid "Mark all as seen"
 msgstr "सभी को देखा गया मार्क करें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:206
+#: src/js/admin/app/bookings/BookingsPage.jsx:205
 #, js-format
 msgid "%1$d today · %2$d tomorrow"
 msgstr "आज %1$d · कल %2$d"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:207
+#: src/js/admin/app/bookings/BookingsPage.jsx:206
 #: src/js/admin/app/dashboard/DashboardPage.jsx:287
 msgid "To collect at the clinic"
 msgstr "क्लिनिक पर लेना है"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:208
+#: src/js/admin/app/bookings/BookingsPage.jsx:207
 #, js-format
 msgid "%d upcoming booking"
 msgid_plural "%d upcoming bookings"
 msgstr[0] "%d आने वाली बुकिंग"
 msgstr[1] "%d आने वाली बुकिंग"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 #, js-format
 msgid "%d payment failed"
 msgid_plural "%d payments failed"
 msgstr[0] "%d भुगतान विफल"
 msgstr[1] "%d भुगतान विफल"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 msgid "No failed payments"
 msgstr "कोई विफल भुगतान नहीं"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:211
+#: src/js/admin/app/bookings/BookingsPage.jsx:210
 msgid "Appointments that have passed"
 msgstr "बीत चुके अपॉइंटमेंट"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:213
+#: src/js/admin/app/bookings/BookingsPage.jsx:212
 #, js-format
 msgid "%s%% of bookings"
 msgstr "%s%% बुकिंग"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:218
+#: src/js/admin/app/bookings/BookingsPage.jsx:217
 msgid "Show"
 msgstr "दिखाएँ"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:227
+#: src/js/admin/app/bookings/BookingsPage.jsx:226
 msgid "Search bookings"
 msgstr "बुकिंग खोजें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:228
+#: src/js/admin/app/bookings/BookingsPage.jsx:227
 msgid "Search name, booking ID, email or phone"
 msgstr "नाम, बुकिंग ID, ईमेल या फ़ोन खोजें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:232
+#: src/js/admin/app/bookings/BookingsPage.jsx:231
 #: src/js/admin/components/BookingFilters.jsx:162
 #: src/js/admin/components/BookingFilters.jsx:299
-#: src/js/admin/meta/ShortcodeScreen.jsx:67
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
+#: src/js/admin/meta/ShortcodeScreen.jsx:69
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
 msgid "All clinics"
 msgstr "सभी क्लिनिक"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:237
+#: src/js/admin/app/bookings/BookingsPage.jsx:234
 #: src/js/admin/components/BookingFilters.jsx:191
 #: src/js/admin/components/BookingFilters.jsx:331
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
 msgid "All doctors"
 msgstr "सभी डॉक्टर"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:242
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "Any payment"
 msgstr "कोई भी भुगतान"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:244
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "Online"
 msgstr "ऑनलाइन"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:246
+#: src/js/admin/app/bookings/BookingsPage.jsx:238
 msgid "Filter by clinic, doctor and payment"
 msgstr "क्लिनिक, डॉक्टर और भुगतान से फ़िल्टर करें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:251
+#: src/js/admin/app/bookings/BookingsPage.jsx:243
 #, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
 msgstr[0] "%d चुना गया"
 msgstr[1] "%d चुने गए"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:252
+#: src/js/admin/app/bookings/BookingsPage.jsx:244
 #: src/js/admin/components/BookingManagement.jsx:384
 msgid "Export selected"
 msgstr "चुनी हुई एक्सपोर्ट करें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:253
+#: src/js/admin/app/bookings/BookingsPage.jsx:245
 #: src/js/admin/components/BookingManagement.jsx:394
 msgid "Cancel selected"
 msgstr "चुनी हुई रद्द करें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:254
+#: src/js/admin/app/bookings/BookingsPage.jsx:246
 msgid "Clear selection"
 msgstr "चुनाव हटाएँ"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:265
+#: src/js/admin/app/bookings/BookingsPage.jsx:257
 #: src/js/admin/components/BookingManagement.jsx:254
 msgid "Select all bookings on this page"
 msgstr "इस पेज की सभी बुकिंग चुनें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:267
-#: src/js/admin/app/bookings/BookingsPage.jsx:293
+#: src/js/admin/app/bookings/BookingsPage.jsx:259
+#: src/js/admin/app/bookings/BookingsPage.jsx:285
 msgid "Appointment"
 msgstr "अपॉइंटमेंट"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:271
-#: src/js/admin/app/bookings/BookingsPage.jsx:297
+#: src/js/admin/app/bookings/BookingsPage.jsx:263
+#: src/js/admin/app/bookings/BookingsPage.jsx:289
 #: src/js/admin/components/BookingFilters.jsx:205
 #: src/js/admin/utils/data.js:352
 msgid "Status"
 msgstr "स्थिति"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:272
+#: src/js/admin/app/bookings/BookingsPage.jsx:264
 msgid "Open"
 msgstr "खोलें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:282
+#: src/js/admin/app/bookings/BookingsPage.jsx:274
 #: src/js/public/components/DoctorSelection.jsx:59
 msgid "Select"
 msgstr "चुनें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:282
+#: src/js/admin/app/bookings/BookingsPage.jsx:274
 #, js-format
 msgid "Select %s"
 msgstr "%s चुनें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:298
+#: src/js/admin/app/bookings/BookingsPage.jsx:290
 #, js-format
 msgid "Open %s's booking"
 msgstr "%s की बुकिंग खोलें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "No bookings match"
 msgstr "कोई बुकिंग मेल नहीं खाती"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "Clear search and filters"
 msgstr "खोज और फ़िल्टर हटाएँ"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "Try another name or date, or clear the search."
 msgstr "कोई दूसरा नाम या तारीख आज़माएँ, या खोज हटाएँ।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No new bookings"
 msgstr "कोई नई बुकिंग नहीं"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No upcoming bookings"
 msgstr "कोई आने वाली बुकिंग नहीं"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No past appointments yet"
 msgstr "अभी कोई पिछला अपॉइंटमेंट नहीं"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No cancelled bookings"
 msgstr "कोई रद्द बुकिंग नहीं"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No bookings yet"
 msgstr "अभी कोई बुकिंग नहीं"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "Bookings appear here when patients book online, or when you add one."
 msgstr "जब मरीज़ ऑनलाइन बुक करते हैं या आप कोई बुकिंग जोड़ते हैं, तो वह यहाँ दिखती है।"
 
 #. translators: %s: booking ID such as #WPDB-12345678
-#: src/js/admin/app/bookings/BookingsPage.jsx:311
+#: src/js/admin/app/bookings/BookingsPage.jsx:303
 #: src/js/admin/app/dashboard/DashboardPage.jsx:297
 #: src/js/admin/components/BookingManagement.jsx:425
 #, js-format
 msgid "Booking %s is saved."
 msgstr "बुकिंग %s सेव हो गई।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 #: src/js/admin/components/BookingManagement.jsx:387
 msgid "Cancel the selected bookings?"
 msgstr "चुनी हुई बुकिंग रद्द करें?"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 msgid "Each patient gets an email saying the appointment is cancelled, and the times become free again."
 msgstr "हर मरीज़ को ईमेल जाएगा कि अपॉइंटमेंट रद्द हो गया है, और वे समय फिर से खाली हो जाएँगे।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 msgid "Cancel bookings"
 msgstr "बुकिंग रद्द करें"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:331
+#: src/js/admin/app/bookings/BookingsPage.jsx:323
 msgid "Choose both dates."
 msgstr "दोनों तारीखें चुनें।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:332
+#: src/js/admin/app/bookings/BookingsPage.jsx:324
 msgid "The start date must be on or before the end date."
 msgstr "शुरुआती तारीख अंतिम तारीख या उससे पहले की होनी चाहिए।"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:337
+#: src/js/admin/app/bookings/BookingsPage.jsx:329
 #: src/js/admin/app/dashboard/DashboardPage.jsx:200
 #: src/js/admin/components/DoctorSchedule.jsx:54
 #: src/js/admin/components/DoctorSchedule.jsx:55
-#: src/js/admin/meta/ScheduleEditor.jsx:76
+#: src/js/admin/meta/ScheduleEditor.jsx:77
 msgid "To"
 msgstr "तक"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:342
+#: src/js/admin/app/bookings/BookingsPage.jsx:334
 #: src/js/admin/app/dashboard/DashboardPage.jsx:201
 #: src/js/admin/components/BookingManagement.jsx:342
 msgid "Apply"
@@ -3648,11 +3678,11 @@ msgid "compared with %s"
 msgstr "%s की तुलना में"
 
 #: src/js/admin/app/dashboard/DashboardPage.jsx:210
-#: src/js/admin/app/settings/fields.jsx:202
-#: src/js/admin/meta/DoctorScreen.jsx:196
-#: src/js/admin/meta/ScheduleEditor.jsx:194
-#: src/js/admin/meta/ui.jsx:126
-#: src/js/admin/meta/ui.jsx:146
+#: src/js/admin/app/settings/fields.jsx:253
+#: src/js/admin/meta/DoctorScreen.jsx:193
+#: src/js/admin/meta/ScheduleEditor.jsx:193
+#: src/js/admin/meta/ui.jsx:129
+#: src/js/admin/meta/ui.jsx:149
 #, js-format
 msgid "Remove %s"
 msgstr "%s हटाएँ"
@@ -3757,16 +3787,55 @@ msgstr[1] "ऑनलाइन भुगतान: %1$s · %2$d बुकिं�
 msgid "This page could not load. Reload the page; if it stays like this, update DocBooker and DocBooker Pro."
 msgstr "यह पेज लोड नहीं हो सका। पेज दोबारा लोड करें; अगर फिर भी ऐसा ही रहे, तो DocBooker और DocBooker Pro अपडेट करें।"
 
-#: src/js/admin/app/settings/fields.jsx:58
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Hide key"
+msgstr "की छिपाएँ"
+
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Show key"
+msgstr "की दिखाएँ"
+
+#: src/js/admin/app/settings/fields.jsx:75
+msgid "This key will be removed when you save."
+msgstr "सेव करने पर यह की हटा दी जाएगी।"
+
+#: src/js/admin/app/settings/fields.jsx:76
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+#: src/js/admin/app/settings/fields.jsx:84
+msgid "Leave it empty to keep the saved key."
+msgstr "पहले से सेव की रखने के लिए इसे खाली छोड़ें।"
+
+#: src/js/admin/app/settings/fields.jsx:87
+msgid "Paste the new key"
+msgstr "नई की पेस्ट करें"
+
+#: src/js/admin/app/settings/fields.jsx:100
+#: src/js/public/components/GlobalDoctorBooking.jsx:217
+msgid "Change"
+msgstr "बदलें"
+
+#: src/js/admin/app/settings/fields.jsx:101
+#: src/js/admin/components/ClinicGalleryImages.jsx:46
+#: src/js/admin/meta/ClinicScreen.jsx:202
+#: src/js/admin/meta/ClinicScreen.jsx:266
+#: src/js/admin/meta/DoctorScreen.jsx:33
+#: src/js/admin/meta/DoctorScreen.jsx:193
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: src/js/admin/app/settings/fields.jsx:113
 msgid "Less"
 msgstr "कम"
 
-#: src/js/admin/app/settings/fields.jsx:60
+#: src/js/admin/app/settings/fields.jsx:115
 #: src/js/admin/app/settings/GetProPage.jsx:15
 msgid "More"
 msgstr "और"
 
-#: src/js/admin/app/settings/fields.jsx:110
+#: src/js/admin/app/settings/fields.jsx:162
+#: src/js/admin/app/settings/fields.jsx:163
 #: src/js/admin/components/settings-page/PageSettings.jsx:110
 #: src/js/admin/components/settings-page/PageSettings.jsx:129
 #: src/js/admin/components/settings-page/PageSettings.jsx:149
@@ -3775,13 +3844,13 @@ msgstr "और"
 msgid "Choose a page"
 msgstr "पेज चुनें"
 
-#: src/js/admin/app/settings/fields.jsx:134
-#: src/js/admin/app/settings/fields.jsx:145
-#: src/js/admin/app/settings/fields.jsx:363
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
+#: src/js/admin/app/settings/fields.jsx:185
+#: src/js/admin/app/settings/fields.jsx:196
+#: src/js/admin/app/settings/fields.jsx:411
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
 #: src/js/admin/meta/ShortcodeScreen.jsx:245
 #: src/js/admin/meta/ShortcodeScreen.jsx:265
 #: src/js/admin/meta/ShortcodeScreen.jsx:266
@@ -3789,315 +3858,312 @@ msgstr "पेज चुनें"
 msgid "None"
 msgstr "कोई नहीं"
 
-#: src/js/admin/app/settings/fields.jsx:143
+#: src/js/admin/app/settings/fields.jsx:194
 msgid "Pick a colour"
 msgstr "रंग चुनें"
 
-#: src/js/admin/app/settings/fields.jsx:145
+#: src/js/admin/app/settings/fields.jsx:196
 msgid "Colour code"
 msgstr "कलर कोड"
 
-#: src/js/admin/app/settings/fields.jsx:146
+#: src/js/admin/app/settings/fields.jsx:197
 msgid "Clear colour"
 msgstr "रंग हटाएँ"
 
-#: src/js/admin/app/settings/fields.jsx:148
+#: src/js/admin/app/settings/fields.jsx:199
 #, js-format
 msgid "Use %s"
 msgstr "%s इस्तेमाल करें"
 
-#: src/js/admin/app/settings/fields.jsx:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:142
+#: src/js/admin/app/settings/fields.jsx:229
+#: src/js/admin/meta/ShortcodeScreen.jsx:144
 msgid "Portrait card"
 msgstr "पोर्ट्रेट कार्ड"
 
-#: src/js/admin/app/settings/fields.jsx:178
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "Photo on top, name and details below. Several cards in a row."
 msgstr "ऊपर फ़ोटो, नीचे नाम और जानकारी। एक पंक्ति में कई कार्ड।"
 
-#: src/js/admin/app/settings/fields.jsx:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/app/settings/fields.jsx:229
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Directory row"
 msgstr "डायरेक्टरी पंक्ति"
 
-#: src/js/admin/app/settings/fields.jsx:178
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "One doctor per line with a round photo and a side column."
 msgstr "हर लाइन में एक डॉक्टर, गोल फ़ोटो और साइड कॉलम के साथ।"
 
-#: src/js/admin/app/settings/fields.jsx:179
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/app/settings/fields.jsx:230
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Card"
 msgstr "कार्ड"
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Photo on top with the address and map button."
 msgstr "ऊपर फ़ोटो, साथ में पता और मैप बटन।"
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Row"
 msgstr "पंक्ति"
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "A wide row with the photo on the left."
 msgstr "बाईं ओर फ़ोटो के साथ चौड़ी पंक्ति।"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:18
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "As added"
 msgstr "जोड़ने के क्रम में"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:19
 msgid "Name, A to Z"
 msgstr "नाम, A से Z"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:22
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Date added"
 msgstr "जोड़ने की तारीख"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:20
 msgid "Post ID"
 msgstr "पोस्ट ID"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:21
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Address name"
 msgstr "पते का नाम"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:23
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Page order"
 msgstr "पेज का क्रम"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:24
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Random"
 msgstr "रैंडम"
 
-#: src/js/admin/app/settings/fields.jsx:219
+#: src/js/admin/app/settings/fields.jsx:267
 msgid "Direction"
 msgstr "दिशा"
 
-#: src/js/admin/app/settings/fields.jsx:220
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:205
 msgid "Ascending"
 msgstr "बढ़ते क्रम में"
 
-#: src/js/admin/app/settings/fields.jsx:221
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:209
 msgid "Descending"
 msgstr "घटते क्रम में"
 
-#: src/js/admin/app/settings/fields.jsx:243
-#: src/js/admin/meta/ShortcodeScreen.jsx:315
+#: src/js/admin/app/settings/fields.jsx:293
+#: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copied"
 msgstr "कॉपी हो गया"
 
-#: src/js/admin/app/settings/fields.jsx:244
+#: src/js/admin/app/settings/fields.jsx:294
+#: src/js/admin/app/settings/fields.jsx:297
 #: src/js/admin/components/DoctorSchedule.jsx:96
-#: src/js/admin/meta/ScheduleEditor.jsx:101
-#: src/js/admin/meta/ShortcodeScreen.jsx:315
+#: src/js/admin/meta/ScheduleEditor.jsx:102
+#: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copy"
 msgstr "कॉपी करें"
 
-#: src/js/admin/app/settings/fields.jsx:255
+#: src/js/admin/app/settings/fields.jsx:308
 msgid "Add to the message"
 msgstr "मैसेज में जोड़ें"
 
-#: src/js/admin/app/settings/fields.jsx:266
+#: src/js/admin/app/settings/fields.jsx:320
+msgid "Saved secret values show as dots and stay as they are. To change one, type the new value in its place."
+msgstr "सेव किए गए गुप्त मान बिंदुओं के रूप में दिखते हैं और वैसे ही रहते हैं। किसी को बदलने के लिए उसकी जगह नया मान लिखें।"
+
+#: src/js/admin/app/settings/fields.jsx:321
 msgid "This is not valid. It must look like {\"Name\":\"value\"}. The last valid headers are kept until you fix it."
 msgstr "यह सही नहीं है। यह {\"Name\":\"value\"} जैसा दिखना चाहिए। ठीक करने तक पिछले सही हेडर रखे जाते हैं।"
 
-#: src/js/admin/app/settings/fields.jsx:274
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, Apple Pay and Google Pay."
 msgstr "कार्ड, Apple Pay और Google Pay।"
 
-#: src/js/admin/app/settings/fields.jsx:274
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, UPI and netbanking in India."
 msgstr "भारत में कार्ड, UPI और नेटबैंकिंग।"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live publishable key"
 msgstr "लाइव पब्लिशेबल की"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test publishable key"
 msgstr "टेस्ट पब्लिशेबल की"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live key ID"
 msgstr "लाइव की ID"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test key ID"
 msgstr "टेस्ट की ID"
 
-#: src/js/admin/app/settings/fields.jsx:291
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Live secret key"
 msgstr "लाइव सीक्रेट की"
 
-#: src/js/admin/app/settings/fields.jsx:291
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Test secret key"
 msgstr "टेस्ट सीक्रेट की"
 
-#: src/js/admin/app/settings/fields.jsx:292
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Stripe dashboard → Developers → API keys."
 msgstr "ये आपको Stripe डैशबोर्ड → Developers → API keys में मिलेंगी।"
 
-#: src/js/admin/app/settings/fields.jsx:292
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Razorpay dashboard → Account & Settings → API keys."
 msgstr "ये आपको Razorpay डैशबोर्ड → Account & Settings → API keys में मिलेंगी।"
 
-#: src/js/admin/app/settings/fields.jsx:295
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Real payments. Use your live keys."
 msgstr "असली भुगतान। अपनी लाइव की इस्तेमाल करें।"
 
-#: src/js/admin/app/settings/fields.jsx:295
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Use test cards to try a booking. No money moves."
 msgstr "बुकिंग आज़माने के लिए टेस्ट कार्ड इस्तेमाल करें। कोई पैसा नहीं कटता।"
 
-#: src/js/admin/app/settings/fields.jsx:297
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Test (no real money)"
 msgstr "टेस्ट (असली पैसे नहीं)"
 
-#: src/js/admin/app/settings/fields.jsx:297
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Live"
 msgstr "लाइव"
 
-#: src/js/admin/app/settings/fields.jsx:308
-msgid "Hide key"
-msgstr "की छिपाएँ"
-
-#: src/js/admin/app/settings/fields.jsx:308
-msgid "Show key"
-msgstr "की दिखाएँ"
-
-#: src/js/admin/app/settings/fields.jsx:324
+#: src/js/admin/app/settings/fields.jsx:372
 msgid "Staff go to the page you picked after they log in."
 msgstr "लॉग इन के बाद स्टाफ़ आपके चुने पेज पर जाता है।"
 
-#: src/js/admin/app/settings/fields.jsx:325
+#: src/js/admin/app/settings/fields.jsx:373
 #, js-format
 msgid "Pick the %s first. Until then staff see a placeholder after they log in."
 msgstr "पहले %s चुनें। तब तक लॉग इन के बाद स्टाफ़ को एक खाली पेज दिखेगा।"
 
-#: src/js/admin/app/settings/fields.jsx:325
-#: src/js/admin/app/settings/fields.jsx:331
+#: src/js/admin/app/settings/fields.jsx:373
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a page"
 msgstr "पेज चुनें"
 
-#: src/js/admin/app/settings/fields.jsx:331
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a lab reports page so patients can log in and see their reports."
 msgstr "लैब रिपोर्ट पेज चुनें ताकि मरीज़ लॉग इन करके अपनी रिपोर्ट देख सकें।"
 
-#: src/js/admin/app/settings/fields.jsx:349
-#: src/js/admin/app/settings/sections.js:257
-#: src/js/admin/app/settings/sections.js:274
+#: src/js/admin/app/settings/fields.jsx:397
+#: src/js/admin/app/settings/sections.js:269
+#: src/js/admin/app/settings/sections.js:286
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Text"
 msgstr "टेक्स्ट"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Colour"
 msgstr "रंग"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 msgid "Size (px)"
 msgstr "साइज़ (px)"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Weight"
 msgstr "मोटाई"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/components/fields/StyleControlRow.jsx:140
 #: src/js/admin/components/settings-page/SettingsStyleControlRowtest.jsx:98
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Alignment"
 msgstr "अलाइनमेंट"
 
-#: src/js/admin/app/settings/fields.jsx:356
-#: src/js/admin/meta/ui.jsx:166
+#: src/js/admin/app/settings/fields.jsx:404
+#: src/js/admin/meta/ui.jsx:167
 #, js-format
 msgid "%s – no colour"
 msgstr "%s – कोई रंग नहीं"
 
-#: src/js/admin/app/settings/fields.jsx:362
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "colour"
 msgstr "रंग"
 
-#: src/js/admin/app/settings/fields.jsx:362
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "hover colour"
 msgstr "होवर रंग"
 
-#: src/js/admin/app/settings/fields.jsx:363
+#: src/js/admin/app/settings/fields.jsx:411
 msgid "size"
 msgstr "आकार"
 
-#: src/js/admin/app/settings/fields.jsx:365
+#: src/js/admin/app/settings/fields.jsx:413
 msgid "weight"
 msgstr "मोटाई"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Light"
 msgstr "हल्का"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Regular"
 msgstr "सामान्य"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Medium"
 msgstr "मध्यम"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Semi-bold"
 msgstr "सेमी-बोल्ड"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Bold"
 msgstr "बोल्ड"
 
-#: src/js/admin/app/settings/fields.jsx:371
+#: src/js/admin/app/settings/fields.jsx:418
 msgid "alignment"
 msgstr "अलाइनमेंट"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:297
 msgid "Left"
 msgstr "बाएँ"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 msgid "Centre"
 msgstr "बीच में"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:305
 msgid "Right"
 msgstr "दाएँ"
 
 #: src/js/admin/app/settings/GetProPage.jsx:8
-#: src/js/admin/app/Shell.jsx:208
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:210
+#: src/js/admin/meta/ui.jsx:300
 msgid "Online payments"
 msgstr "ऑनलाइन भुगतान"
 
@@ -4114,8 +4180,8 @@ msgid "Test and live modes, any currency"
 msgstr "टेस्ट और लाइव मोड, कोई भी मुद्रा"
 
 #: src/js/admin/app/settings/GetProPage.jsx:9
-#: src/js/admin/app/Shell.jsx:209
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:211
+#: src/js/admin/meta/ui.jsx:300
 msgid "Clinic staff logins"
 msgstr "क्लिनिक स्टाफ़ लॉगिन"
 
@@ -4132,8 +4198,8 @@ msgid "Front-end clinic dashboard"
 msgstr "साइट पर क्लिनिक डैशबोर्ड"
 
 #: src/js/admin/app/settings/GetProPage.jsx:10
-#: src/js/admin/app/Shell.jsx:210
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:212
+#: src/js/admin/meta/ui.jsx:300
 msgid "Patients and visits"
 msgstr "मरीज़ और विज़िट"
 
@@ -4150,8 +4216,8 @@ msgid "Beds, admission and discharge"
 msgstr "बेड, भर्ती और डिस्चार्ज"
 
 #: src/js/admin/app/settings/GetProPage.jsx:11
-#: src/js/admin/app/Shell.jsx:211
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:213
+#: src/js/admin/meta/ui.jsx:300
 msgid "Bills and invoices"
 msgstr "बिल और इनवॉइस"
 
@@ -4240,8 +4306,8 @@ msgid "Online payments, staff logins, OPD/IPD visits, bills and invoices, lab te
 msgstr "ऑनलाइन भुगतान, स्टाफ़ लॉगिन, OPD/IPD विज़िट, बिल और इनवॉइस, लैब टेस्ट, मरीज़ पोर्टल और पेज बिल्डर।"
 
 #: src/js/admin/app/settings/GetProPage.jsx:26
-#: src/js/admin/app/Shell.jsx:229
-#: src/js/admin/meta/ui.jsx:274
+#: src/js/admin/app/Shell.jsx:231
+#: src/js/admin/meta/ui.jsx:302
 msgid "Get DocBooker Pro"
 msgstr "DocBooker Pro लें"
 
@@ -4271,526 +4337,925 @@ msgstr[1] "%d कॉलम"
 
 #. translators: %d: number of text lines shown.
 #: src/js/admin/app/settings/sections.js:16
-#: src/js/admin/meta/ShortcodeScreen.jsx:205
+#: src/js/admin/meta/ShortcodeScreen.jsx:207
 #, js-format
 msgid "%d line"
 msgid_plural "%d lines"
 msgstr[0] "%d लाइन"
 msgstr[1] "%d लाइनें"
 
-#: src/js/admin/app/settings/sections.js:48
-#: src/js/admin/app/Shell.jsx:115
+#: src/js/admin/app/settings/sections.js:60
+#: src/js/admin/app/Shell.jsx:117
 msgid "General"
 msgstr "सामान्य"
 
-#: src/js/admin/app/settings/sections.js:49
+#: src/js/admin/app/settings/sections.js:61
 msgid "Currency and the booking form."
 msgstr "मुद्रा और बुकिंग फ़ॉर्म।"
 
-#: src/js/admin/app/settings/sections.js:52
+#: src/js/admin/app/settings/sections.js:64
 msgid "Money"
 msgstr "कीमत"
 
-#: src/js/admin/app/settings/sections.js:52
+#: src/js/admin/app/settings/sections.js:64
 msgid "How fees are written on the site."
 msgstr "साइट पर फ़ीस कैसे लिखी जाए।"
 
-#: src/js/admin/app/settings/sections.js:54
+#: src/js/admin/app/settings/sections.js:66
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:200
 msgid "Currency"
 msgstr "मुद्रा"
 
-#: src/js/admin/app/settings/sections.js:54
+#: src/js/admin/app/settings/sections.js:66
 msgid "Used for each doctor's fee."
 msgstr "हर डॉक्टर की फ़ीस के लिए।"
 
-#: src/js/admin/app/settings/sections.js:55
+#: src/js/admin/app/settings/sections.js:67
+msgid "Where the Symbol Goes"
+msgstr "चिह्न कहाँ लगे"
+
+#: src/js/admin/app/settings/sections.js:67
 msgid "Without online payment, patients see the fee and pay at the clinic."
 msgstr "ऑनलाइन भुगतान के बिना मरीज़ फ़ीस देखते हैं और क्लिनिक पर भुगतान करते हैं।"
 
-#: src/js/admin/app/settings/sections.js:59
+#: src/js/admin/app/settings/sections.js:71
+msgid "Booking Form"
+msgstr "बुकिंग फ़ॉर्म"
+
+#: src/js/admin/app/settings/sections.js:71
 msgid "The full booking form: department, doctor, time, then the patient's details."
 msgstr "पूरा बुकिंग फ़ॉर्म: विभाग, डॉक्टर, समय, फिर मरीज़ की जानकारी।"
 
-#: src/js/admin/app/settings/sections.js:61
+#: src/js/admin/app/settings/sections.js:73
+msgid "Put This on Any Page"
+msgstr "इसे किसी भी पेज पर लगाएँ"
+
+#: src/js/admin/app/settings/sections.js:73
 msgid "Open the page in the editor, add a Shortcode block and paste it in."
 msgstr "पेज को एडिटर में खोलें, Shortcode ब्लॉक जोड़ें और इसे पेस्ट करें।"
 
-#: src/js/admin/app/settings/sections.js:67
+#: src/js/admin/app/settings/sections.js:79
 msgid "Pages"
 msgstr "पेज"
 
-#: src/js/admin/app/settings/sections.js:68
+#: src/js/admin/app/settings/sections.js:80
 msgid "Which pages show your lists and dashboards."
 msgstr "कौन-से पेज आपकी सूचियाँ और डैशबोर्ड दिखाते हैं।"
 
-#: src/js/admin/app/settings/sections.js:71
+#: src/js/admin/app/settings/sections.js:83
 msgid "Lists"
 msgstr "सूचियाँ"
 
-#: src/js/admin/app/settings/sections.js:71
+#: src/js/admin/app/settings/sections.js:83
 msgid "Which page shows each list. Pick from pages you already have."
 msgstr "कौन-सा पेज कौन-सी सूची दिखाए। अपने मौजूदा पेजों में से चुनें।"
 
-#: src/js/admin/app/settings/sections.js:73
+#: src/js/admin/app/settings/sections.js:85
+#: src/js/admin/components/settings-page/PageSettings.jsx:104
+msgid "Doctors Page"
+msgstr "डॉक्टर पेज"
+
+#: src/js/admin/app/settings/sections.js:85
 #: src/js/admin/components/settings-page/PageSettings.jsx:118
 msgid "The page that lists all doctors."
 msgstr "वह पेज जहाँ सभी डॉक्टर दिखते हैं।"
 
-#: src/js/admin/app/settings/sections.js:74
+#: src/js/admin/app/settings/sections.js:86
+#: src/js/admin/components/settings-page/PageSettings.jsx:123
+msgid "Clinics Page"
+msgstr "क्लिनिक पेज"
+
+#: src/js/admin/app/settings/sections.js:86
 #: src/js/admin/components/settings-page/PageSettings.jsx:137
 msgid "The page that lists all clinics."
 msgstr "वह पेज जहाँ सभी क्लिनिक दिखते हैं।"
 
-#: src/js/admin/app/settings/sections.js:78
+#: src/js/admin/app/settings/sections.js:90
+msgid "Staff and Patient Pages"
+msgstr "स्टाफ़ और मरीज़ पेज"
+
+#: src/js/admin/app/settings/sections.js:90
 msgid "Front-end pages for clinic staff, and for patients to see their lab reports."
 msgstr "क्लिनिक स्टाफ़ के लिए और मरीज़ों के लिए लैब रिपोर्ट देखने के पेज।"
 
-#: src/js/admin/app/settings/sections.js:80
+#: src/js/admin/app/settings/sections.js:92
+#: src/js/admin/components/settings-page/PageSettings.jsx:143
+msgid "Clinic Dashboard Page"
+msgstr "क्लिनिक डैशबोर्ड पेज"
+
+#: src/js/admin/app/settings/sections.js:92
 msgid "Clinic managers go here after they log in."
 msgstr "लॉग इन के बाद क्लिनिक मैनेजर यहाँ आते हैं।"
 
-#: src/js/admin/app/settings/sections.js:80
+#: src/js/admin/app/settings/sections.js:92
 msgid "Used once clinic manager accounts are on (Settings → Clinic Staff)."
 msgstr "क्लिनिक मैनेजर अकाउंट चालू होने पर इस्तेमाल होता है (सेटिंग्स → क्लिनिक स्टाफ़)।"
 
-#: src/js/admin/app/settings/sections.js:81
+#: src/js/admin/app/settings/sections.js:93
+msgid "Front Desk Page"
+msgstr "रिसेप्शन पेज"
+
+#: src/js/admin/app/settings/sections.js:93
 msgid "Receptionists go here after they log in."
 msgstr "लॉग इन के बाद रिसेप्शनिस्ट यहाँ आते हैं।"
 
-#: src/js/admin/app/settings/sections.js:81
+#: src/js/admin/app/settings/sections.js:93
 msgid "Used once receptionist accounts are on (Settings → Clinic Staff)."
 msgstr "रिसेप्शनिस्ट अकाउंट चालू होने पर इस्तेमाल होता है (सेटिंग्स → क्लिनिक स्टाफ़)।"
 
-#: src/js/admin/app/settings/sections.js:82
+#: src/js/admin/app/settings/sections.js:94
+msgid "Lab Reports Page"
+msgstr "लैब रिपोर्ट पेज"
+
+#: src/js/admin/app/settings/sections.js:94
 msgid "Patients enter their mobile number and invoice code here to see their reports."
 msgstr "अपनी रिपोर्ट देखने के लिए मरीज़ यहाँ अपना मोबाइल नंबर और इनवॉइस कोड डालते हैं।"
 
-#: src/js/admin/app/settings/sections.js:88
+#: src/js/admin/app/settings/sections.js:100
+#: src/js/admin/app/settings/sections.js:104
 msgid "Web Addresses"
 msgstr "वेब पते"
 
-#: src/js/admin/app/settings/sections.js:89
+#: src/js/admin/app/settings/sections.js:101
 msgid "The links to doctor, department and clinic pages."
 msgstr "डॉक्टर, विभाग और क्लिनिक पेजों के लिंक।"
 
-#: src/js/admin/app/settings/sections.js:92
+#: src/js/admin/app/settings/sections.js:104
 msgid "The word in the link before each doctor, department or clinic name."
 msgstr "लिंक में हर डॉक्टर, विभाग या क्लिनिक के नाम से पहले आने वाला शब्द।"
 
-#: src/js/admin/app/settings/sections.js:93
+#: src/js/admin/app/settings/sections.js:105
 msgid "Changing a word breaks links people have saved or shared. Change it before the site goes live."
 msgstr "शब्द बदलने से लोगों के सेव या शेयर किए लिंक टूट जाते हैं। साइट लाइव होने से पहले बदलें।"
 
-#: src/js/admin/app/settings/sections.js:104
+#: src/js/admin/app/settings/sections.js:107
+msgid "Doctor Pages"
+msgstr "डॉक्टर पेज"
+
+#: src/js/admin/app/settings/sections.js:108
+msgid "Department Pages"
+msgstr "विभाग पेज"
+
+#: src/js/admin/app/settings/sections.js:109
+msgid "Clinic Pages"
+msgstr "क्लिनिक पेज"
+
+#: src/js/admin/app/settings/sections.js:116
 msgid "How doctors are listed and what their pages show."
 msgstr "डॉक्टर कैसे दिखाए जाएँ और उनके पेज पर क्या दिखे।"
 
-#: src/js/admin/app/settings/sections.js:107
+#: src/js/admin/app/settings/sections.js:119
+msgid "Doctors List"
+msgstr "डॉक्टर सूची"
+
+#: src/js/admin/app/settings/sections.js:119
 msgid "How the page with all doctors looks."
 msgstr "सभी डॉक्टर वाला पेज कैसा दिखे।"
 
-#: src/js/admin/app/settings/sections.js:116
-#: src/js/admin/meta/ShortcodeScreen.jsx:197
-#: src/js/admin/meta/ShortcodeScreen.jsx:293
+#: src/js/admin/app/settings/sections.js:121
+#: src/js/admin/app/settings/sections.js:178
+msgid "Card Style"
+msgstr "कार्ड स्टाइल"
+
+#: src/js/admin/app/settings/sections.js:122
+msgid "Doctors per Page"
+msgstr "प्रति पेज डॉक्टर"
+
+#: src/js/admin/app/settings/sections.js:123
+#: src/js/admin/app/settings/sections.js:180
+#: src/js/admin/meta/ShortcodeScreen.jsx:171
+#: src/js/admin/meta/ShortcodeScreen.jsx:173
+msgid "Cards in a Row"
+msgstr "एक पंक्ति में कार्ड"
+
+#: src/js/admin/app/settings/sections.js:124
+#: src/js/admin/app/settings/sections.js:163
+#: src/js/admin/app/settings/sections.js:181
+#: src/js/admin/app/settings/sections.js:215
+#: src/js/admin/components/settings-page/ClinicSettings.jsx:149
+#: src/js/admin/components/settings-page/DoctorSettings.jsx:168
+msgid "Page Layout"
+msgstr "पेज लेआउट"
+
+#: src/js/admin/app/settings/sections.js:128
+msgid "What Each Doctor Card Shows"
+msgstr "हर डॉक्टर कार्ड में क्या दिखे"
+
+#: src/js/admin/app/settings/sections.js:128
+#: src/js/admin/app/settings/sections.js:185
+msgid "What Cards Show"
+msgstr "कार्ड में क्या दिखे"
+
+#: src/js/admin/app/settings/sections.js:128
+#: src/js/admin/meta/ShortcodeScreen.jsx:199
+#: src/js/admin/meta/ShortcodeScreen.jsx:292
 msgid "Turn parts of the card on or off."
 msgstr "कार्ड के हिस्से चालू या बंद करें।"
 
-#: src/js/admin/app/settings/sections.js:118
+#: src/js/admin/app/settings/sections.js:130
+#: src/js/admin/app/settings/sections.js:187
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+#: src/js/admin/meta/ShortcodeScreen.jsx:155
+msgid "Short Description"
+msgstr "छोटा विवरण"
+
+#: src/js/admin/app/settings/sections.js:130
 msgid "The first lines of the doctor's bio."
 msgstr "डॉक्टर के परिचय की शुरुआती लाइनें।"
 
-#: src/js/admin/app/settings/sections.js:120
+#: src/js/admin/app/settings/sections.js:131
+#: src/js/admin/app/settings/sections.js:188
+#: src/js/admin/meta/ShortcodeScreen.jsx:206
+#: src/js/admin/meta/ShortcodeScreen.jsx:207
+msgid "Description Length"
+msgstr "विवरण की लंबाई"
+
+#: src/js/admin/app/settings/sections.js:132
 msgid "For example Cardiology."
 msgstr "जैसे कार्डियोलॉजी।"
 
-#: src/js/admin/app/settings/sections.js:121
+#: src/js/admin/app/settings/sections.js:133
+#: src/js/admin/app/settings/sections.js:273
+#: src/js/admin/meta/DoctorScreen.jsx:140
+#: src/js/admin/meta/DoctorScreen.jsx:247
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+msgid "Job Title"
+msgstr "पद"
+
+#: src/js/admin/app/settings/sections.js:133
 msgid "For example Senior Consultant."
 msgstr "जैसे सीनियर कंसल्टेंट।"
 
-#: src/js/admin/app/settings/sections.js:122
+#: src/js/admin/app/settings/sections.js:134
 msgid "What the doctor treats most."
 msgstr "डॉक्टर सबसे ज़्यादा किसका इलाज करते हैं।"
 
-#: src/js/admin/app/settings/sections.js:123
-#: src/js/admin/app/settings/sections.js:263
-#: src/js/admin/meta/DoctorScreen.jsx:146
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:135
+#: src/js/admin/app/settings/sections.js:275
+#: src/js/admin/meta/DoctorScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Workplace"
 msgstr "कार्यस्थल"
 
-#: src/js/admin/app/settings/sections.js:123
+#: src/js/admin/app/settings/sections.js:135
 msgid "Hospital or practice name."
 msgstr "हॉस्पिटल या क्लिनिक का नाम।"
 
-#: src/js/admin/app/settings/sections.js:124
-#: src/js/admin/app/settings/sections.js:264
-#: src/js/admin/meta/DoctorScreen.jsx:145
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:136
+#: src/js/admin/app/settings/sections.js:276
+#: src/js/admin/meta/DoctorScreen.jsx:142
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Degrees"
 msgstr "डिग्रियाँ"
 
-#: src/js/admin/app/settings/sections.js:124
+#: src/js/admin/app/settings/sections.js:136
 msgid "For example MBBS, FCPS."
 msgstr "जैसे MBBS, FCPS।"
 
-#: src/js/admin/app/settings/sections.js:125
+#: src/js/admin/app/settings/sections.js:137
+msgid "Social Links"
+msgstr "सोशल लिंक"
+
+#: src/js/admin/app/settings/sections.js:137
 msgid "Icons for the doctor's profiles."
 msgstr "डॉक्टर की प्रोफ़ाइल के आइकन।"
 
-#: src/js/admin/app/settings/sections.js:129
-#: src/js/admin/app/settings/sections.js:182
-#: src/js/admin/meta/ShortcodeScreen.jsx:282
+#: src/js/admin/app/settings/sections.js:141
+msgid "Doctor Photos"
+msgstr "डॉक्टर की फ़ोटो"
+
+#: src/js/admin/app/settings/sections.js:141
+#: src/js/admin/app/settings/sections.js:194
+#: src/js/admin/meta/ShortcodeScreen.jsx:281
 msgid "Photos"
 msgstr "फ़ोटो"
 
-#: src/js/admin/app/settings/sections.js:129
-#: src/js/admin/app/settings/sections.js:182
+#: src/js/admin/app/settings/sections.js:141
+#: src/js/admin/app/settings/sections.js:194
 #: src/js/admin/meta/ShortcodeScreen.jsx:233
-#: src/js/admin/meta/ShortcodeScreen.jsx:291
+#: src/js/admin/meta/ShortcodeScreen.jsx:290
 msgid "Size of the photo on each card."
 msgstr "हर कार्ड पर फ़ोटो का साइज़।"
 
-#: src/js/admin/app/settings/sections.js:131
-#: src/js/admin/app/settings/sections.js:184
+#: src/js/admin/app/settings/sections.js:143
+#: src/js/admin/app/settings/sections.js:196
 #: src/js/admin/meta/ShortcodeScreen.jsx:238
 msgid "Width (px)"
 msgstr "चौड़ाई (px)"
 
-#: src/js/admin/app/settings/sections.js:132
-#: src/js/admin/app/settings/sections.js:185
+#: src/js/admin/app/settings/sections.js:144
+#: src/js/admin/app/settings/sections.js:197
 #: src/js/admin/meta/ShortcodeScreen.jsx:239
 msgid "Height (px)"
 msgstr "ऊँचाई (px)"
 
-#: src/js/admin/app/settings/sections.js:133
-#: src/js/admin/app/settings/sections.js:186
+#: src/js/admin/app/settings/sections.js:145
+#: src/js/admin/app/settings/sections.js:198
+#: src/js/admin/meta/ShortcodeScreen.jsx:240
+msgid "Crop to Exactly This Size"
+msgstr "ठीक इसी साइज़ में क्रॉप करें"
+
+#: src/js/admin/app/settings/sections.js:145
+#: src/js/admin/app/settings/sections.js:198
 msgid "Off keeps the whole photo and may leave the cards different heights."
 msgstr "बंद रखने पर पूरी फ़ोटो दिखती है, पर कार्ड की ऊँचाई अलग-अलग हो सकती है।"
 
-#: src/js/admin/app/settings/sections.js:136
-#: src/js/admin/app/settings/sections.js:189
+#: src/js/admin/app/settings/sections.js:146
+#: src/js/admin/app/settings/sections.js:199
+msgid "Border Width (px)"
+msgstr "बॉर्डर चौड़ाई (px)"
+
+#: src/js/admin/app/settings/sections.js:147
+#: src/js/admin/app/settings/sections.js:200
+#: src/js/admin/app/settings/sections.js:261
+#: src/js/admin/meta/ShortcodeScreen.jsx:246
+msgid "Border Colour"
+msgstr "बॉर्डर रंग"
+
+#: src/js/admin/app/settings/sections.js:148
+#: src/js/admin/app/settings/sections.js:201
 msgid "None – e.g. 12px or 0 15px 15px 15px"
 msgstr "कोई नहीं – जैसे 12px या 0 15px 15px 15px"
 
-#: src/js/admin/app/settings/sections.js:136
+#: src/js/admin/app/settings/sections.js:148
+#: src/js/admin/app/settings/sections.js:201
+#: src/js/admin/meta/ShortcodeScreen.jsx:247
+msgid "Corner Rounding"
+msgstr "कोनों की गोलाई"
+
+#: src/js/admin/app/settings/sections.js:148
 msgid "One value for all corners, or four: top-left, top-right, bottom-right, bottom-left."
 msgstr "सभी कोनों के लिए एक मान, या चार: ऊपर-बाएँ, ऊपर-दाएँ, नीचे-दाएँ, नीचे-बाएँ।"
 
-#: src/js/admin/app/settings/sections.js:140
+#: src/js/admin/app/settings/sections.js:152
+msgid "Which Doctors to List"
+msgstr "कौन-से डॉक्टर दिखाएँ"
+
+#: src/js/admin/app/settings/sections.js:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:280
+msgid "Which Doctors"
+msgstr "कौन-से डॉक्टर"
+
+#: src/js/admin/app/settings/sections.js:152
 msgid "Leave these empty to list every doctor."
 msgstr "सभी डॉक्टर दिखाने के लिए इन्हें खाली छोड़ें।"
 
-#: src/js/admin/app/settings/sections.js:142
-#: src/js/admin/app/settings/sections.js:143
+#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These Doctors"
+msgstr "सिर्फ़ ये डॉक्टर"
+
+#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/app/settings/sections.js:155
 msgid "Add a doctor…"
 msgstr "डॉक्टर जोड़ें…"
 
-#: src/js/admin/app/settings/sections.js:144
+#: src/js/admin/app/settings/sections.js:155
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These Doctors"
+msgstr "ये डॉक्टर कभी नहीं"
+
+#: src/js/admin/app/settings/sections.js:156
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
+msgid "Only These Departments"
+msgstr "सिर्फ़ ये विभाग"
+
+#: src/js/admin/app/settings/sections.js:156
 msgid "Add a department…"
 msgstr "विभाग जोड़ें…"
 
-#: src/js/admin/app/settings/sections.js:152
+#: src/js/admin/app/settings/sections.js:157
+#: src/js/admin/app/settings/sections.js:209
+#: src/js/admin/meta/ShortcodeScreen.jsx:222
+#: src/js/admin/meta/ShortcodeScreen.jsx:224
+msgid "Sort By"
+msgstr "क्रम"
+
+#: src/js/admin/app/settings/sections.js:161
+msgid "Each Doctor's Own Page"
+msgstr "हर डॉक्टर का अपना पेज"
+
+#: src/js/admin/app/settings/sections.js:161
+msgid "Doctor Page"
+msgstr "डॉक्टर पेज"
+
+#: src/js/admin/app/settings/sections.js:164
+msgid "Show the Weekly Schedule"
+msgstr "हफ़्ते की समय-सारणी दिखाएँ"
+
+#: src/js/admin/app/settings/sections.js:164
 msgid "Days, times and clinics on the doctor's page."
 msgstr "डॉक्टर के पेज पर दिन, समय और क्लिनिक।"
 
-#: src/js/admin/app/settings/sections.js:153
+#: src/js/admin/app/settings/sections.js:165
+msgid "Say Which Times Can Be Booked"
+msgstr "बताएँ कि कौन-से समय बुक हो सकते हैं"
+
+#: src/js/admin/app/settings/sections.js:165
 msgid "Adds \"Bookable\" next to times patients can book online."
 msgstr "जिन समय को मरीज़ ऑनलाइन बुक कर सकते हैं, उनके पास \"बुक हो सकता है\" जोड़ता है।"
 
-#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/app/settings/sections.js:166
+msgid "Show a \"Call to Book\" Number"
+msgstr "\"बुक करने के लिए कॉल करें\" नंबर दिखाएँ"
+
+#: src/js/admin/app/settings/sections.js:166
 msgid "The clinic's phone number beside the schedule."
 msgstr "समय-सारणी के पास क्लिनिक का फ़ोन नंबर।"
 
-#: src/js/admin/app/settings/sections.js:161
+#: src/js/admin/app/settings/sections.js:173
 msgid "How clinics are listed and what their pages show."
 msgstr "क्लिनिक कैसे दिखाए जाएँ और उनके पेज पर क्या दिखे।"
 
-#: src/js/admin/app/settings/sections.js:164
+#: src/js/admin/app/settings/sections.js:176
+msgid "Clinics List"
+msgstr "क्लिनिक सूची"
+
+#: src/js/admin/app/settings/sections.js:176
 msgid "How the page with all clinics looks."
 msgstr "सभी क्लिनिक वाला पेज कैसा दिखे।"
 
-#: src/js/admin/app/settings/sections.js:175
+#: src/js/admin/app/settings/sections.js:179
+msgid "Clinics per Page"
+msgstr "प्रति पेज क्लिनिक"
+
+#: src/js/admin/app/settings/sections.js:185
+msgid "What Each Clinic Card Shows"
+msgstr "हर क्लिनिक कार्ड में क्या दिखे"
+
+#: src/js/admin/app/settings/sections.js:187
 msgid "The first lines about the clinic."
 msgstr "क्लिनिक के बारे में शुरुआती लाइनें।"
 
-#: src/js/admin/app/settings/sections.js:177
+#: src/js/admin/app/settings/sections.js:189
+#: src/js/admin/app/settings/sections.js:289
+#: src/js/admin/meta/ShortcodeScreen.jsx:155
+msgid "Map Button"
+msgstr "मैप बटन"
+
+#: src/js/admin/app/settings/sections.js:189
 msgid "Opens the clinic's location on a map."
 msgstr "क्लिनिक की लोकेशन मैप पर खोलता है।"
 
-#: src/js/admin/app/settings/sections.js:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: src/js/admin/app/settings/sections.js:190
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "View Location Map"
 msgstr "लोकेशन मैप देखें"
 
-#: src/js/admin/app/settings/sections.js:182
-#: src/js/admin/meta/ClinicScreen.jsx:243
+#: src/js/admin/app/settings/sections.js:190
+msgid "Map Button Text"
+msgstr "मैप बटन टेक्स्ट"
+
+#: src/js/admin/app/settings/sections.js:194
+#: src/js/admin/meta/ClinicScreen.jsx:251
 msgid "Clinic photos"
 msgstr "क्लिनिक की फ़ोटो"
 
-#: src/js/admin/app/settings/sections.js:193
+#: src/js/admin/app/settings/sections.js:205
+msgid "Which Clinics to List"
+msgstr "कौन-से क्लिनिक दिखाएँ"
+
+#: src/js/admin/app/settings/sections.js:205
+#: src/js/admin/meta/ShortcodeScreen.jsx:280
+msgid "Which Clinics"
+msgstr "कौन-से क्लिनिक"
+
+#: src/js/admin/app/settings/sections.js:205
 msgid "Leave these empty to list every clinic."
 msgstr "सभी क्लिनिक दिखाने के लिए इन्हें खाली छोड़ें।"
 
-#: src/js/admin/app/settings/sections.js:195
-#: src/js/admin/app/settings/sections.js:196
+#: src/js/admin/app/settings/sections.js:207
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These Clinics"
+msgstr "सिर्फ़ ये क्लिनिक"
+
+#: src/js/admin/app/settings/sections.js:207
+#: src/js/admin/app/settings/sections.js:208
 msgid "Add a clinic…"
 msgstr "क्लिनिक जोड़ें…"
 
-#: src/js/admin/app/settings/sections.js:204
+#: src/js/admin/app/settings/sections.js:208
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These Clinics"
+msgstr "ये क्लिनिक कभी नहीं"
+
+#: src/js/admin/app/settings/sections.js:213
+msgid "Each Clinic's Own Page"
+msgstr "हर क्लिनिक का अपना पेज"
+
+#: src/js/admin/app/settings/sections.js:213
+msgid "Clinic Page"
+msgstr "क्लिनिक पेज"
+
+#: src/js/admin/app/settings/sections.js:216
 msgid "Slider"
 msgstr "स्लाइडर"
 
-#: src/js/admin/app/settings/sections.js:204
+#: src/js/admin/app/settings/sections.js:216
 msgid "Grid"
 msgstr "ग्रिड"
 
-#: src/js/admin/app/settings/sections.js:214
+#: src/js/admin/app/settings/sections.js:216
+#: src/js/admin/meta/ClinicScreen.jsx:240
+#: src/js/admin/meta/ClinicScreen.jsx:283
+msgid "Photo Gallery"
+msgstr "फ़ोटो गैलरी"
+
+#: src/js/admin/app/settings/sections.js:217
+msgid "Move On by Itself"
+msgstr "अपने आप आगे बढ़े"
+
+#: src/js/admin/app/settings/sections.js:218
+msgid "Start Again After the Last Photo"
+msgstr "आख़िरी फ़ोटो के बाद फिर से शुरू करें"
+
+#: src/js/admin/app/settings/sections.js:219
+msgid "Centre the Current Photo"
+msgstr "मौजूदा फ़ोटो बीच में रखें"
+
+#: src/js/admin/app/settings/sections.js:220
+msgid "Photos Visible at Once"
+msgstr "एक बार में दिखने वाली फ़ोटो"
+
+#: src/js/admin/app/settings/sections.js:226
 msgid "Booking Rules"
 msgstr "बुकिंग नियम"
 
-#: src/js/admin/app/settings/sections.js:215
+#: src/js/admin/app/settings/sections.js:227
 msgid "Booking limits, reminder emails and cancelling."
 msgstr "बुकिंग सीमाएँ, रिमाइंडर ईमेल और रद्द करना।"
 
-#: src/js/admin/app/settings/sections.js:220
+#: src/js/admin/app/settings/sections.js:230
+msgid "When Patients Can Book Online"
+msgstr "मरीज़ ऑनलाइन कब बुक कर सकते हैं"
+
+#: src/js/admin/app/settings/sections.js:232
 msgid "days ahead"
 msgstr "दिन पहले तक"
 
-#: src/js/admin/app/settings/sections.js:220
+#: src/js/admin/app/settings/sections.js:232
+msgid "How Far Ahead"
+msgstr "कितने दिन पहले तक"
+
+#: src/js/admin/app/settings/sections.js:232
 msgid "0 means no limit. The calendar only shows days up to this."
 msgstr "0 का मतलब कोई सीमा नहीं। कैलेंडर सिर्फ़ इतने दिन आगे तक दिखाता है।"
 
-#: src/js/admin/app/settings/sections.js:221
+#: src/js/admin/app/settings/sections.js:233
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:419
 msgid "hours"
 msgstr "घंटे"
 
-#: src/js/admin/app/settings/sections.js:221
+#: src/js/admin/app/settings/sections.js:233
+#: src/js/admin/components/settings-page/DoctorSettings.jsx:412
+msgid "Minimum Notice"
+msgstr "न्यूनतम नोटिस"
+
+#: src/js/admin/app/settings/sections.js:233
 msgid "With 2, at 10:15 the earliest time a patient can pick is 12:15. 0 allows any time that has not passed."
 msgstr "2 रखने पर, 10:15 बजे मरीज़ सबसे जल्दी 12:15 का समय चुन सकता है। 0 रखने पर कोई भी आने वाला समय चुना जा सकता है।"
 
-#: src/js/admin/app/settings/sections.js:225
+#: src/js/admin/app/settings/sections.js:237
+msgid "Reminder Emails"
+msgstr "रिमाइंडर ईमेल"
+
+#: src/js/admin/app/settings/sections.js:237
 msgid "Sent about a day before the appointment."
 msgstr "अपॉइंटमेंट से लगभग एक दिन पहले भेजा जाता है।"
 
-#: src/js/admin/app/settings/sections.js:227
+#: src/js/admin/app/settings/sections.js:239
+msgid "Remind the Patient"
+msgstr "मरीज़ को याद दिलाएँ"
+
+#: src/js/admin/app/settings/sections.js:239
 msgid "With the clinic address and a link to cancel. Not sent for bookings made less than a day ahead."
 msgstr "क्लिनिक के पते और रद्द करने के लिंक के साथ। एक दिन से कम पहले की गई बुकिंग पर नहीं भेजा जाता।"
 
-#: src/js/admin/app/settings/sections.js:228
+#: src/js/admin/app/settings/sections.js:240
+msgid "Remind the Doctor"
+msgstr "डॉक्टर को याद दिलाएँ"
+
+#: src/js/admin/app/settings/sections.js:240
 msgid "With the patient's name and phone, to the email on the doctor's profile."
 msgstr "मरीज़ के नाम और फ़ोन के साथ, डॉक्टर की प्रोफ़ाइल वाले ईमेल पर।"
 
-#: src/js/admin/app/settings/sections.js:232
+#: src/js/admin/app/settings/sections.js:244
 msgid "Cancelling"
 msgstr "रद्द हो रहा है"
 
-#: src/js/admin/app/settings/sections.js:234
+#: src/js/admin/app/settings/sections.js:246
+msgid "Patients Can Cancel from Their Email"
+msgstr "मरीज़ अपने ईमेल से रद्द कर सकते हैं"
+
+#: src/js/admin/app/settings/sections.js:246
 msgid "The time then opens up for other patients. Bookings paid online can only be cancelled by the clinic."
 msgstr "फिर यह समय दूसरे मरीज़ों के लिए खुल जाता है। ऑनलाइन भुगतान वाली बुकिंग सिर्फ़ क्लिनिक रद्द कर सकता है।"
 
-#: src/js/admin/app/settings/sections.js:235
+#: src/js/admin/app/settings/sections.js:247
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:481
 msgid "hours before"
 msgstr "घंटे पहले"
 
-#: src/js/admin/app/settings/sections.js:235
+#: src/js/admin/app/settings/sections.js:247
+msgid "Allow Cancelling Up To"
+msgstr "कब तक रद्द करने दें"
+
+#: src/js/admin/app/settings/sections.js:247
 msgid "After this, the link tells the patient to call the clinic. 0 allows cancelling until the appointment starts."
 msgstr "इसके बाद लिंक मरीज़ को क्लिनिक को कॉल करने के लिए कहता है। 0 रखने पर अपॉइंटमेंट शुरू होने तक रद्द किया जा सकता है।"
 
-#: src/js/admin/app/settings/sections.js:241
-#: src/js/admin/meta/ShortcodeScreen.jsx:283
+#: src/js/admin/app/settings/sections.js:253
+#: src/js/admin/meta/ShortcodeScreen.jsx:282
 msgid "Style"
 msgstr "स्टाइल"
 
-#: src/js/admin/app/settings/sections.js:242
+#: src/js/admin/app/settings/sections.js:254
 msgid "Colours and text on doctor and clinic cards."
 msgstr "डॉक्टर और क्लिनिक कार्ड के रंग और टेक्स्ट।"
 
-#: src/js/admin/app/settings/sections.js:245
+#: src/js/admin/app/settings/sections.js:257
 msgid "Colours"
 msgstr "रंग"
 
-#: src/js/admin/app/settings/sections.js:245
+#: src/js/admin/app/settings/sections.js:257
 msgid "Used across doctor and clinic pages, buttons and the booking form."
 msgstr "डॉक्टर और क्लिनिक पेजों, बटनों और बुकिंग फ़ॉर्म में इस्तेमाल होता है।"
 
-#: src/js/admin/app/settings/sections.js:247
+#: src/js/admin/app/settings/sections.js:259
+msgid "Main Colour"
+msgstr "मुख्य रंग"
+
+#: src/js/admin/app/settings/sections.js:259
 msgid "Buttons, links and highlights."
 msgstr "बटन, लिंक और हाइलाइट।"
 
-#: src/js/admin/app/settings/sections.js:248
+#: src/js/admin/app/settings/sections.js:260
+msgid "Second Colour"
+msgstr "दूसरा रंग"
+
+#: src/js/admin/app/settings/sections.js:260
 msgid "Soft backgrounds and tags."
 msgstr "हल्के बैकग्राउंड और टैग।"
 
-#: src/js/admin/app/settings/sections.js:249
+#: src/js/admin/app/settings/sections.js:261
 msgid "Lines around cards and boxes."
 msgstr "कार्ड और बॉक्स के आसपास की लाइनें।"
 
-#: src/js/admin/app/settings/sections.js:258
-#: src/js/admin/app/settings/sections.js:275
-#: src/js/admin/meta/ClinicScreen.jsx:190
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
+#: src/js/admin/app/settings/sections.js:265
+msgid "Doctor Cards"
+msgstr "डॉक्टर कार्ड"
+
+#: src/js/admin/app/settings/sections.js:267
+#: src/js/admin/app/settings/sections.js:284
+#: src/js/admin/meta/ShortcodeScreen.jsx:256
+msgid "Card Background"
+msgstr "कार्ड बैकग्राउंड"
+
+#: src/js/admin/app/settings/sections.js:270
+#: src/js/admin/app/settings/sections.js:287
+#: src/js/admin/meta/ClinicScreen.jsx:198
 #: src/js/admin/meta/ShortcodeScreen.jsx:124
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Name"
 msgstr "नाम"
 
-#: src/js/admin/app/settings/sections.js:285
+#: src/js/admin/app/settings/sections.js:282
+msgid "Clinic Cards"
+msgstr "क्लिनिक कार्ड"
+
+#: src/js/admin/app/settings/sections.js:297
 msgid "Payments"
 msgstr "भुगतान"
 
-#: src/js/admin/app/settings/sections.js:286
+#: src/js/admin/app/settings/sections.js:298
 msgid "Take payment by card when patients book."
 msgstr "मरीज़ों के बुक करते समय कार्ड से भुगतान लें।"
 
-#: src/js/admin/app/settings/sections.js:289
+#: src/js/admin/app/settings/sections.js:301
+msgid "Online Payment"
+msgstr "ऑनलाइन भुगतान"
+
+#: src/js/admin/app/settings/sections.js:301
 msgid "Patients pay when they book."
 msgstr "मरीज़ बुक करते समय भुगतान करते हैं।"
 
-#: src/js/admin/app/settings/sections.js:291
+#: src/js/admin/app/settings/sections.js:302
+msgid "The keys for this payment service are missing, so patients pay at the clinic for now. Add both keys below to take payment online."
+msgstr "इस भुगतान सेवा की कुंजियाँ नहीं हैं, इसलिए अभी मरीज़ क्लिनिक में भुगतान करेंगे। ऑनलाइन भुगतान लेने के लिए नीचे दोनों कुंजियाँ जोड़ें।"
+
+#: src/js/admin/app/settings/sections.js:304
+msgid "Take Payment Online"
+msgstr "ऑनलाइन भुगतान लें"
+
+#: src/js/admin/app/settings/sections.js:304
 msgid "Patients pay by card when they book."
 msgstr "मरीज़ बुक करते समय कार्ड से भुगतान करते हैं।"
 
-#: src/js/admin/app/settings/sections.js:293
+#: src/js/admin/app/settings/sections.js:305
+msgid "Payment Service"
+msgstr "पेमेंट सेवा"
+
+#: src/js/admin/app/settings/sections.js:306
 msgid "Mode"
 msgstr "मोड"
 
-#: src/js/admin/app/settings/sections.js:294
+#: src/js/admin/app/settings/sections.js:307
+msgid "Let Patients Pay at the Clinic Instead"
+msgstr "मरीज़ों को क्लिनिक पर भुगतान करने दें"
+
+#: src/js/admin/app/settings/sections.js:307
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:192
 msgid "Patients choose: pay online now, or pay at the clinic on the day. When off, they must pay online."
 msgstr "मरीज़ चुनते हैं: अभी ऑनलाइन भुगतान करें, या उसी दिन क्लिनिक पर। बंद होने पर उन्हें ऑनलाइन भुगतान करना होगा।"
 
-#: src/js/admin/app/settings/sections.js:300
+#: src/js/admin/app/settings/sections.js:313
 msgid "SMS & OTP"
 msgstr "SMS और OTP"
 
-#: src/js/admin/app/settings/sections.js:301
+#: src/js/admin/app/settings/sections.js:314
 msgid "Text message login codes and booking confirmations."
 msgstr "टेक्स्ट मैसेज से लॉगिन कोड और बुकिंग कन्फ़र्मेशन।"
 
-#: src/js/admin/app/settings/sections.js:304
+#: src/js/admin/app/settings/sections.js:317
+msgid "Text Messages (SMS)"
+msgstr "टेक्स्ट मैसेज (SMS)"
+
+#: src/js/admin/app/settings/sections.js:317
 msgid "Sends login codes for the lab reports page and booking confirmations by text."
 msgstr "लैब रिपोर्ट पेज के लॉगिन कोड और बुकिंग कन्फ़र्मेशन SMS से भेजता है।"
 
-#: src/js/admin/app/settings/sections.js:306
+#: src/js/admin/app/settings/sections.js:319
+msgid "Send Text Messages"
+msgstr "टेक्स्ट मैसेज भेजें"
+
+#: src/js/admin/app/settings/sections.js:319
 msgid "On. Codes and confirmations go out through the service below."
 msgstr "चालू। कोड और कन्फ़र्मेशन नीचे दी गई सेवा से भेजे जाते हैं।"
 
-#: src/js/admin/app/settings/sections.js:306
-msgid "Off. Patients can't get report login codes by text."
-msgstr "बंद। मरीज़ों को रिपोर्ट लॉगिन कोड SMS से नहीं मिलेंगे।"
+#: src/js/admin/app/settings/sections.js:319
+msgid "Off. Report login codes are emailed to the patient instead."
+msgstr "बंद। रिपोर्ट लॉगिन कोड इसके बजाय मरीज़ को ईमेल किए जाते हैं।"
 
-#: src/js/admin/app/settings/sections.js:307
+#: src/js/admin/app/settings/sections.js:320
+msgid "SMS Service Address"
+msgstr "SMS सेवा का पता"
+
+#: src/js/admin/app/settings/sections.js:320
 msgid "Your SMS service gives you this address."
 msgstr "यह पता आपकी SMS सेवा देती है।"
 
-#: src/js/admin/app/settings/sections.js:308
+#: src/js/admin/app/settings/sections.js:321
+msgid "How to Send"
+msgstr "कैसे भेजें"
+
+#: src/js/admin/app/settings/sections.js:321
 msgid "The message is added to the address."
 msgstr "मैसेज पते में जोड़ा जाता है।"
 
-#: src/js/admin/app/settings/sections.js:308
+#: src/js/admin/app/settings/sections.js:321
 msgid "The message is sent in the request body."
 msgstr "मैसेज रिक्वेस्ट बॉडी में भेजा जाता है।"
 
-#: src/js/admin/app/settings/sections.js:309
+#: src/js/admin/app/settings/sections.js:322
 msgid "Headers"
 msgstr "हेडर"
 
-#: src/js/admin/app/settings/sections.js:309
+#: src/js/admin/app/settings/sections.js:322
 msgid "Sent with every message, for example your API key."
 msgstr "हर मैसेज के साथ भेजा जाता है, जैसे आपकी API की।"
 
-#: src/js/admin/app/settings/sections.js:311
+#: src/js/admin/app/settings/sections.js:323
+msgid "Request Template"
+msgstr "रिक्वेस्ट टेम्पलेट"
+
+#: src/js/admin/app/settings/sections.js:324
+msgid "Treat as Sent When"
+msgstr "भेजा हुआ मानें जब"
+
+#: src/js/admin/app/settings/sections.js:324
 msgid "Leave empty to treat any OK reply as sent."
 msgstr "किसी भी OK जवाब को भेजा हुआ मानने के लिए खाली छोड़ें।"
 
-#: src/js/admin/app/settings/sections.js:318
+#: src/js/admin/app/settings/sections.js:328
+msgid "Message Wording"
+msgstr "मैसेज के शब्द"
+
+#: src/js/admin/app/settings/sections.js:331
+msgid "Login Code Message"
+msgstr "लॉगिन कोड मैसेज"
+
+#: src/js/admin/app/settings/sections.js:331
 msgid "The code has 6 digits."
 msgstr "कोड 6 अंकों का है।"
 
-#: src/js/admin/app/settings/sections.js:319
+#: src/js/admin/app/settings/sections.js:332
+msgid "Booking Confirmation Message"
+msgstr "बुकिंग कन्फ़र्मेशन मैसेज"
+
+#: src/js/admin/app/settings/sections.js:332
 msgid "Sent right after a booking is made."
 msgstr "बुकिंग होते ही भेजा जाता है।"
 
-#: src/js/admin/app/settings/sections.js:325
+#: src/js/admin/app/settings/sections.js:338
 #: src/js/admin/components/settings-page/MainHeader.jsx:72
 msgid "Clinic Staff"
 msgstr "क्लिनिक स्टाफ़"
 
-#: src/js/admin/app/settings/sections.js:326
+#: src/js/admin/app/settings/sections.js:339
 msgid "Logins for clinic managers and the front desk."
 msgstr "क्लिनिक मैनेजर और रिसेप्शन के लिए लॉगिन।"
 
-#: src/js/admin/app/settings/sections.js:329
+#: src/js/admin/app/settings/sections.js:342
+msgid "Staff Accounts"
+msgstr "स्टाफ़ अकाउंट"
+
+#: src/js/admin/app/settings/sections.js:342
 msgid "You can already run as many clinics as you need. These add logins for clinic staff."
 msgstr "आप पहले से जितने चाहें उतने क्लिनिक चला सकते हैं। ये क्लिनिक स्टाफ़ के लिए लॉगिन जोड़ते हैं।"
 
-#: src/js/admin/app/settings/sections.js:331
+#: src/js/admin/app/settings/sections.js:344
+#: src/js/admin/components/settings-page/MultiClinicSettings.jsx:52
+msgid "Clinic Managers"
+msgstr "क्लिनिक मैनेजर"
+
+#: src/js/admin/app/settings/sections.js:344
 msgid "Each manager gets a dashboard for their own clinic: its doctors, bookings and details."
 msgstr "हर मैनेजर को अपने क्लिनिक का डैशबोर्ड मिलता है: उसके डॉक्टर, बुकिंग और जानकारी।"
 
-#: src/js/admin/app/settings/sections.js:331
+#: src/js/admin/app/settings/sections.js:344
 msgid "clinic dashboard page"
 msgstr "क्लिनिक डैशबोर्ड पेज"
 
-#: src/js/admin/app/settings/sections.js:332
+#: src/js/admin/app/settings/sections.js:345
+msgid "Front Desk (Receptionists)"
+msgstr "रिसेप्शन (रिसेप्शनिस्ट)"
+
+#: src/js/admin/app/settings/sections.js:345
 msgid "A front-desk dashboard for patients, visits, test orders and lab reports."
 msgstr "मरीज़ों, विज़िट, टेस्ट ऑर्डर और लैब रिपोर्ट के लिए रिसेप्शन डैशबोर्ड।"
 
-#: src/js/admin/app/settings/sections.js:332
+#: src/js/admin/app/settings/sections.js:345
 msgid "front desk page"
 msgstr "रिसेप्शन पेज"
 
-#: src/js/admin/app/settings/sections.js:338
+#: src/js/admin/app/settings/sections.js:349
+msgid "Lab Reports"
+msgstr "लैब रिपोर्ट"
+
+#: src/js/admin/app/settings/sections.js:351
 msgid "days"
 msgstr "दिन"
 
-#: src/js/admin/app/settings/sections.js:338
+#: src/js/admin/app/settings/sections.js:351
+msgid "Delete Uploaded Reports After"
+msgstr "अपलोड की गई रिपोर्ट इतने समय बाद हटाएँ"
+
+#: src/js/admin/app/settings/sections.js:351
 msgid "Counted from the day the report is uploaded."
 msgstr "रिपोर्ट अपलोड होने के दिन से गिना जाता है।"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:57
+#: src/js/admin/app/settings/SettingsPage.jsx:63
 msgid "The settings could not be loaded. Reload the page to try again."
 msgstr "सेटिंग्स लोड नहीं हो सकीं। फिर कोशिश करने के लिए पेज रीलोड करें।"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:120
+#: src/js/admin/app/settings/SettingsPage.jsx:130
 msgid "Settings saved. Updating the menu…"
 msgstr "सेटिंग्स सेव हो गईं। मेनू अपडेट हो रहा है…"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:129
+#: src/js/admin/app/settings/SettingsPage.jsx:139
 msgid "The settings could not be saved. Please try again."
 msgstr "सेटिंग्स सेव नहीं हो सकीं। कृपया फिर कोशिश करें।"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:154
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "You have unsaved changes."
 msgstr "आपके कुछ बदलाव सेव नहीं हुए हैं।"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:154
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "All changes saved."
 msgstr "सभी बदलाव सेव हो गए।"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:156
+#: src/js/admin/app/settings/SettingsPage.jsx:166
 msgid "Undo changes"
 msgstr "बदलाव वापस लें"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:157
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Save settings"
 msgstr "सेटिंग्स सेव करें"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:169
+#: src/js/admin/app/settings/SettingsPage.jsx:179
 msgid "This comes with DocBooker Pro"
 msgstr "यह DocBooker Pro के साथ आता है"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:170
+#: src/js/admin/app/settings/SettingsPage.jsx:180
 msgid "You can look around. The settings unlock when Pro is active."
 msgstr "आप देख सकते हैं। Pro चालू होने पर सेटिंग्स अनलॉक होंगी।"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:172
-#: src/js/admin/meta/ui.jsx:70
+#: src/js/admin/app/settings/SettingsPage.jsx:182
+#: src/js/admin/meta/ui.jsx:73
 msgid "See what Pro adds"
 msgstr "देखें Pro में क्या है"
 
@@ -4807,129 +5272,138 @@ msgstr "सेटिंग्स खोजें…"
 msgid "No setting matches “%s”."
 msgstr "“%s” से कोई सेटिंग मेल नहीं खाती।"
 
-#: src/js/admin/app/Shell.jsx:140
+#: src/js/admin/app/Shell.jsx:142
 msgid "DocBooker menu"
 msgstr "DocBooker मेन्यू"
 
-#: src/js/admin/app/Shell.jsx:143
+#: src/js/admin/app/Shell.jsx:145
 msgid "Clinic bookings"
 msgstr "क्लिनिक बुकिंग"
 
-#: src/js/admin/app/Shell.jsx:144
+#: src/js/admin/app/Shell.jsx:146
 msgid "Expand menu"
 msgstr "मेन्यू फैलाएँ"
 
-#: src/js/admin/app/Shell.jsx:144
+#: src/js/admin/app/Shell.jsx:146
 msgid "Collapse menu"
 msgstr "मेन्यू छोटा करें"
 
-#: src/js/admin/app/Shell.jsx:154
+#: src/js/admin/app/Shell.jsx:156
 #, js-format
 msgid "%d new"
 msgstr "%d नई"
 
-#: src/js/admin/app/Shell.jsx:155
+#: src/js/admin/app/Shell.jsx:157
 msgid "Manage"
 msgstr "प्रबंधित करें"
 
-#: src/js/admin/app/Shell.jsx:175
+#: src/js/admin/app/Shell.jsx:177
 msgid "Unlock payments, staff and more"
 msgstr "भुगतान, स्टाफ़ और बहुत कुछ अनलॉक करें"
 
-#: src/js/admin/app/Shell.jsx:182
+#: src/js/admin/app/Shell.jsx:184
 msgid "Open menu"
 msgstr "मेन्यू खोलें"
 
-#: src/js/admin/app/Shell.jsx:183
+#: src/js/admin/app/Shell.jsx:185
 msgid "Breadcrumb"
 msgstr "ब्रेडक्रम्ब"
 
-#: src/js/admin/app/Shell.jsx:184
+#: src/js/admin/app/Shell.jsx:186
 msgid "DocBooker home"
 msgstr "DocBooker होम"
 
-#: src/js/admin/app/Shell.jsx:193
+#: src/js/admin/app/Shell.jsx:195
 msgid "Help and guides"
 msgstr "मदद और गाइड"
 
-#: src/js/admin/app/Shell.jsx:193
+#: src/js/admin/app/Shell.jsx:195
 msgid "Help and guides (opens in a new tab)"
 msgstr "मदद और गाइड (नए टैब में खुलेगा)"
 
-#: src/js/admin/app/Shell.jsx:194
+#: src/js/admin/app/Shell.jsx:196
 msgid "View your site"
 msgstr "अपनी साइट देखें"
 
-#: src/js/admin/app/Shell.jsx:194
+#: src/js/admin/app/Shell.jsx:196
 msgid "View your site (opens in a new tab)"
 msgstr "अपनी साइट देखें (नए टैब में खुलेगी)"
 
-#: src/js/admin/app/Shell.jsx:195
+#: src/js/admin/app/Shell.jsx:197
 #, js-format
 msgid "Signed in as %s"
 msgstr "%s के रूप में साइन इन"
 
-#: src/js/admin/app/Shell.jsx:212
+#: src/js/admin/app/Shell.jsx:214
 msgid "Lab tests and patient portal"
 msgstr "लैब टेस्ट और मरीज़ पोर्टल"
 
-#: src/js/admin/app/Shell.jsx:213
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:215
+#: src/js/admin/meta/ui.jsx:300
 msgid "21 blocks and 10 templates"
 msgstr "21 ब्लॉक और 10 टेम्पलेट"
 
-#: src/js/admin/app/Shell.jsx:214
+#: src/js/admin/app/Shell.jsx:216
 msgid "And more…"
 msgstr "और भी बहुत कुछ…"
 
-#: src/js/admin/app/Shell.jsx:219
+#: src/js/admin/app/Shell.jsx:221
 msgid "DocBooker Pro"
 msgstr "DocBooker Pro"
 
-#: src/js/admin/app/Shell.jsx:223
-#: src/js/admin/meta/ui.jsx:268
+#: src/js/admin/app/Shell.jsx:225
+#: src/js/admin/meta/ui.jsx:296
 msgid "Run the whole clinic on WordPress"
 msgstr "पूरा क्लिनिक WordPress पर चलाएँ"
 
-#: src/js/admin/app/Shell.jsx:234
+#: src/js/admin/app/Shell.jsx:229
+#: src/js/admin/meta/ui.jsx:298
+msgid "Pro Features"
+msgstr "Pro सुविधाएँ"
+
+#: src/js/admin/app/Shell.jsx:235
+msgid "Need Help?"
+msgstr "मदद चाहिए?"
+
+#: src/js/admin/app/Shell.jsx:236
 msgid "Read the setup guide or ask in the support forum."
 msgstr "सेटअप गाइड पढ़ें या सपोर्ट फ़ोरम में पूछें।"
 
-#: src/js/admin/app/Shell.jsx:235
+#: src/js/admin/app/Shell.jsx:237
 msgid "Open the guide"
 msgstr "गाइड खोलें"
 
-#: src/js/admin/app/ui.jsx:55
+#: src/js/admin/app/ui.jsx:56
 msgid "No earlier figures to compare"
 msgstr "तुलना के लिए पिछले आँकड़े नहीं"
 
-#: src/js/admin/app/ui.jsx:106
+#: src/js/admin/app/ui.jsx:107
 msgid "Pagination"
 msgstr "पेजिनेशन"
 
-#: src/js/admin/app/ui.jsx:108
+#: src/js/admin/app/ui.jsx:109
 #, js-format
 msgid "Showing %1$s–%2$s of %3$s"
 msgstr "%3$s में से %1$s–%2$s"
 
-#: src/js/admin/app/ui.jsx:118
+#: src/js/admin/app/ui.jsx:119
 #, js-format
 msgid "%1$s / %2$s"
 msgstr "%1$s / %2$s"
 
-#: src/js/admin/app/ui.jsx:124
+#: src/js/admin/app/ui.jsx:125
 msgid "Rows per page"
 msgstr "प्रति पेज पंक्तियाँ"
 
-#: src/js/admin/app/ui.jsx:190
+#: src/js/admin/app/ui.jsx:189
 msgid "Keep it"
 msgstr "रहने दें"
 
-#: src/js/admin/app/ui.jsx:191
+#: src/js/admin/app/ui.jsx:190
 msgid "Working…"
 msgstr "काम हो रहा है…"
 
-#: src/js/admin/app/ui.jsx:232
+#: src/js/admin/app/ui.jsx:231
 msgid "PRO"
 msgstr "PRO"
 
@@ -4955,7 +5429,7 @@ msgstr "मरीज़ का नाम"
 #: src/js/admin/components/ExpandedRowRender.jsx:33
 #: src/js/admin/components/ExpandedRowRender.jsx:60
 #: src/js/public/components/Booking/BookingSummary.jsx:47
-#: src/js/public/components/DoctorDetailsBooking.jsx:575
+#: src/js/public/components/DoctorDetailsBooking.jsx:580
 msgid "Pay at the clinic"
 msgstr "क्लिनिक पर भुगतान करें"
 
@@ -4965,8 +5439,8 @@ msgstr "कहाँ"
 
 #: src/js/admin/components/BookingFilters.jsx:177
 #: src/js/admin/components/BookingFilters.jsx:315
-#: src/js/admin/meta/ShortcodeScreen.jsx:67
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
+#: src/js/admin/meta/ShortcodeScreen.jsx:69
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
 msgid "All departments"
 msgstr "सभी विभाग"
 
@@ -5063,6 +5537,7 @@ msgid "Network response was not ok."
 msgstr "नेटवर्क से सही जवाब नहीं मिला।"
 
 #: src/js/admin/components/BookingManagement.jsx:90
+#: src/js/admin/shared/Select.jsx:252
 msgid "No results"
 msgstr "कोई नतीजा नहीं"
 
@@ -5114,6 +5589,8 @@ msgid "Search booking ID, name, email, phone"
 msgstr "बुकिंग ID, नाम, ईमेल, फ़ोन खोजें"
 
 #: src/js/admin/components/BookingManagement.jsx:266
+#: src/js/admin/shared/Select.jsx:213
+#: src/js/admin/shared/Select.jsx:214
 msgid "Search"
 msgstr "खोजें"
 
@@ -5174,14 +5651,6 @@ msgstr "बुकिंग जोड़ी गई"
 msgid "WordPress media library is not available."
 msgstr "WordPress मीडिया लाइब्रेरी उपलब्ध नहीं है।"
 
-#: src/js/admin/components/ClinicGalleryImages.jsx:46
-#: src/js/admin/meta/ClinicScreen.jsx:194
-#: src/js/admin/meta/ClinicScreen.jsx:260
-#: src/js/admin/meta/DoctorScreen.jsx:34
-#: src/js/admin/meta/DoctorScreen.jsx:196
-msgid "Remove"
-msgstr "हटाएँ"
-
 #: src/js/admin/components/ClinicGalleryImages.jsx:68
 msgid "Add Image"
 msgstr "इमेज जोड़ें"
@@ -5226,7 +5695,7 @@ msgid "Clinic Type"
 msgstr "क्लिनिक का प्रकार"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:89
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "Tagline"
 msgstr "टैगलाइन"
 
@@ -5235,7 +5704,7 @@ msgid "One-line specialty focus, shown under the clinic name."
 msgstr "एक लाइन में विशेषज्ञता, क्लिनिक के नाम के नीचे दिखती है।"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:90
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "e.g. Comprehensive care, all under one roof"
 msgstr "जैसे पूरी देखभाल, एक ही छत के नीचे"
 
@@ -5268,10 +5737,10 @@ msgid "24/7 Emergency"
 msgstr "24/7 इमरजेंसी"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:114
-#: src/js/admin/meta/ClinicScreen.jsx:187
+#: src/js/admin/meta/ClinicScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:204
 #: src/js/admin/meta/DoctorScreen.jsx:207
-#: src/js/admin/meta/DoctorScreen.jsx:210
-#: src/js/admin/meta/DoctorScreen.jsx:225
+#: src/js/admin/meta/DoctorScreen.jsx:222
 msgid "Services"
 msgstr "सेवाएँ"
 
@@ -5284,7 +5753,7 @@ msgid "Select or type a service…"
 msgstr "सेवा चुनें या लिखें…"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:121
-#: src/js/admin/meta/ClinicScreen.jsx:188
+#: src/js/admin/meta/ClinicScreen.jsx:196
 msgid "Accreditations"
 msgstr "मान्यताएँ"
 
@@ -5297,12 +5766,12 @@ msgid "Issuer"
 msgstr "जारीकर्ता"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:126
-#: src/js/admin/meta/ClinicScreen.jsx:190
+#: src/js/admin/meta/ClinicScreen.jsx:198
 msgid "Year"
 msgstr "वर्ष"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:199
+#: src/js/admin/meta/ClinicScreen.jsx:207
 msgid "Add accreditation"
 msgstr "मान्यता जोड़ें"
 
@@ -5312,7 +5781,7 @@ msgstr "क्लिनिक का समय"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:141
 #: src/js/admin/components/DoctorSchedule.jsx:220
-#: src/js/admin/meta/ClinicScreen.jsx:216
+#: src/js/admin/meta/ClinicScreen.jsx:224
 msgid "Closed"
 msgstr "बंद"
 
@@ -5460,6 +5929,7 @@ msgid "Separate each service with a comma."
 msgstr "हर सेवा को कॉमा से अलग करें।"
 
 #: src/js/admin/components/DoctorProfileExtended.jsx:54
+#: src/js/admin/meta/DoctorScreen.jsx:163
 msgid "Years of Experience"
 msgstr "अनुभव के वर्ष"
 
@@ -5508,7 +5978,7 @@ msgid "Alma Mater"
 msgstr "कहाँ से पढ़ाई की"
 
 #: src/js/admin/components/DoctorProfileExtended.jsx:114
-#: src/js/admin/meta/DoctorScreen.jsx:170
+#: src/js/admin/meta/DoctorScreen.jsx:167
 msgid "e.g. Harvard Medical School"
 msgstr "जैसे AIIMS नई दिल्ली"
 
@@ -5542,12 +6012,12 @@ msgstr "डॉक्टर के अपने शब्दों में ए�
 
 #: src/js/admin/components/DoctorSchedule.jsx:57
 #: src/js/admin/components/DoctorSchedule.jsx:58
-#: src/js/admin/meta/ScheduleEditor.jsx:77
+#: src/js/admin/meta/ScheduleEditor.jsx:78
 msgid "Every"
 msgstr "हर"
 
 #: src/js/admin/components/DoctorSchedule.jsx:59
-#: src/js/admin/meta/ScheduleEditor.jsx:77
+#: src/js/admin/meta/ScheduleEditor.jsx:78
 #, js-format
 msgid "%d min"
 msgstr "%d मिनट"
@@ -5569,6 +6039,8 @@ msgstr "ये समय जोड़ें"
 
 #: src/js/admin/components/DoctorSchedule.jsx:74
 #: src/js/admin/components/DoctorSchedule.jsx:75
+#: src/js/admin/meta/ScheduleEditor.jsx:72
+#: src/js/admin/meta/ScheduleEditor.jsx:74
 msgid "Fill Times"
 msgstr "समय भरें"
 
@@ -5577,12 +6049,12 @@ msgid "Their clinics and times are replaced with this day's."
 msgstr "उनके क्लिनिक और समय इस दिन वालों से बदल दिए जाते हैं।"
 
 #: src/js/admin/components/DoctorSchedule.jsx:92
-#: src/js/admin/meta/ScheduleEditor.jsx:99
+#: src/js/admin/meta/ScheduleEditor.jsx:100
 msgid "Weekdays"
 msgstr "सोम–शुक्र"
 
 #: src/js/admin/components/DoctorSchedule.jsx:102
-#: src/js/admin/meta/ScheduleEditor.jsx:94
+#: src/js/admin/meta/ScheduleEditor.jsx:95
 #, js-format
 msgid "Copy %s to"
 msgstr "%s को कॉपी करें:"
@@ -5788,11 +6260,6 @@ msgstr "ग्रिड कॉलम"
 #: src/js/admin/components/settings-page/ClinicSettings.jsx:144
 msgid "you can select clinic archive page grid columns"
 msgstr "आप क्लिनिक आर्काइव पेज के ग्रिड कॉलम चुन सकते हैं"
-
-#: src/js/admin/components/settings-page/ClinicSettings.jsx:149
-#: src/js/admin/components/settings-page/DoctorSettings.jsx:168
-msgid "Page Layout"
-msgstr "पेज लेआउट"
 
 #: src/js/admin/components/settings-page/ClinicSettings.jsx:173
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:192
@@ -6103,10 +6570,6 @@ msgstr "पहले से बुकिंग की अवधि"
 msgid "Maximum number of days customers can schedule bookings in advance. The checkout calendar will only allow selecting dates within this range. Set to 0 for no limit."
 msgstr "ग्राहक ज़्यादा से ज़्यादा कितने दिन पहले बुकिंग कर सकते हैं। चेकआउट कैलेंडर सिर्फ़ इस सीमा के अंदर की तारीखें चुनने देगा। कोई सीमा न हो तो 0 रखें।"
 
-#: src/js/admin/components/settings-page/DoctorSettings.jsx:412
-msgid "Minimum Notice"
-msgstr "न्यूनतम नोटिस"
-
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:424
 msgid "How far ahead patients must book online. With 2, at 10:15 the earliest time they can pick is 12:15 or later. Set to 0 to allow any time that has not passed."
 msgstr "मरीज़ों को कितना पहले ऑनलाइन बुक करना होगा। 2 रखने पर, 10:15 बजे वे सबसे जल्दी 12:15 या उसके बाद का समय चुन सकते हैं। कोई भी आने वाला समय चुनने देने के लिए 0 रखें।"
@@ -6277,10 +6740,6 @@ msgstr "पेज सेटिंग्स"
 msgid "Permalinks Settings"
 msgstr "पर्मालिंक सेटिंग्स"
 
-#: src/js/admin/components/settings-page/MultiClinicSettings.jsx:52
-msgid "Clinic Managers"
-msgstr "क्लिनिक मैनेजर"
-
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:60
 msgid "You can already run as many clinics as you need. This adds logins for clinic staff: assign users to a clinic, and each manager gets their own dashboard limited to that clinic's doctors, bookings and details."
 msgstr "आप पहले से जितने चाहें उतने क्लिनिक चला सकते हैं। यह क्लिनिक स्टाफ़ के लिए लॉगिन जोड़ता है: यूज़र्स को किसी क्लिनिक से जोड़ें, और हर मैनेजर को सिर्फ़ उसी क्लिनिक के डॉक्टर, बुकिंग और जानकारी वाला अपना डैशबोर्ड मिलेगा।"
@@ -6364,18 +6823,6 @@ msgstr "मरीज़ रिपोर्ट पोर्टल पेज स�
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:180
 msgid "Pick a Patient Report Portal page in Page Settings to expose the online-report login form."
 msgstr "ऑनलाइन रिपोर्ट लॉगिन फ़ॉर्म दिखाने के लिए पेज सेटिंग्स में मरीज़ रिपोर्ट पोर्टल पेज चुनें।"
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:104
-msgid "Doctors Page"
-msgstr "डॉक्टर पेज"
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:123
-msgid "Clinics Page"
-msgstr "क्लिनिक पेज"
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:143
-msgid "Clinic Dashboard Page"
-msgstr "क्लिनिक डैशबोर्ड पेज"
 
 #: src/js/admin/components/settings-page/PageSettings.jsx:156
 msgid "Pick a page that will host the front-end Clinic Dashboard. Clinic managers will be redirected here after login."
@@ -6589,762 +7036,881 @@ msgstr "सोशल हटाएँ"
 msgid "Add Social"
 msgstr "सोशल जोड़ें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:56
+#: src/js/admin/meta/ClinicScreen.jsx:57
 msgid "Search for the address, or click the map to place the pin."
 msgstr "पता खोजें, या पिन लगाने के लिए मैप पर क्लिक करें।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:56
+#: src/js/admin/meta/ClinicScreen.jsx:57
 msgid "Drag the pin to the right door if needed."
 msgstr "ज़रूरत हो तो पिन को सही दरवाज़े तक खींचें।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:272
+#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:278
 msgid "Contact"
 msgstr "संपर्क"
 
-#: src/js/admin/meta/ClinicScreen.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:282
+#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:288
 msgid "Shown on the clinic's page and in booking emails."
 msgstr "क्लिनिक के पेज पर और बुकिंग ईमेल में दिखता है।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:142
+msgid "Address & Map"
+msgstr "पता और मैप"
+
+#: src/js/admin/meta/ClinicScreen.jsx:142
 msgid "Search for the address, then drag the pin to the right door if needed."
 msgstr "पता खोजें, फिर ज़रूरत हो तो पिन को सही दरवाज़े तक खींचें।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:143
+#: src/js/admin/meta/ClinicScreen.jsx:149
 msgid "Searching…"
 msgstr "खोज रहे हैं…"
 
-#: src/js/admin/meta/ClinicScreen.jsx:143
+#: src/js/admin/meta/ClinicScreen.jsx:149
 msgid "Find on map"
 msgstr "मैप पर ढूँढें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:147
+#: src/js/admin/meta/ClinicScreen.jsx:153
 msgid "Places found"
 msgstr "मिली जगहें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:148
+#: src/js/admin/meta/ClinicScreen.jsx:154
 msgid "Pinned the best match. Not right? Pick another:"
 msgstr "सबसे सही जगह पर पिन लगा दिया। सही नहीं है? दूसरी चुनें:"
 
-#: src/js/admin/meta/ClinicScreen.jsx:151
+#: src/js/admin/meta/ClinicScreen.jsx:158
+msgid "Couldn't reach the map search. Check the internet connection, or click the map to place the pin."
+msgstr "मैप खोज तक नहीं पहुँच सके। इंटरनेट कनेक्शन जाँचें, या पिन लगाने के लिए मैप पर क्लिक करें।"
+
+#: src/js/admin/meta/ClinicScreen.jsx:159
 msgid "No place found. Try fewer words, or click the map to place the pin."
 msgstr "कोई जगह नहीं मिली। कम शब्द आज़माएँ, या पिन लगाने के लिए मैप पर क्लिक करें।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:152
+#: src/js/admin/meta/ClinicScreen.jsx:160
 msgid "Patients see this address on the clinic's page and in their booking email."
 msgstr "मरीज़ यह पता क्लिनिक के पेज पर और अपने बुकिंग ईमेल में देखते हैं।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:157
+#: src/js/admin/meta/ClinicScreen.jsx:165
 msgid "No location yet — the clinic page shows no map."
 msgstr "अभी कोई लोकेशन नहीं — क्लिनिक पेज पर मैप नहीं दिखेगा।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:159
+#: src/js/admin/meta/ClinicScreen.jsx:167
 msgid "Pin at"
 msgstr "पिन यहाँ"
 
-#: src/js/admin/meta/ClinicScreen.jsx:160
+#: src/js/admin/meta/ClinicScreen.jsx:168
 msgid "Use the address at the pin"
 msgstr "पिन वाली जगह का पता इस्तेमाल करें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:161
+#: src/js/admin/meta/ClinicScreen.jsx:169
 msgid "Clear location"
 msgstr "लोकेशन हटाएँ"
 
-#: src/js/admin/meta/ClinicScreen.jsx:175
+#: src/js/admin/meta/ClinicScreen.jsx:178
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "About the Clinic"
+msgstr "क्लिनिक के बारे में"
+
+#: src/js/admin/meta/ClinicScreen.jsx:183
 msgid "Type"
 msgstr "प्रकार"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Hospital"
 msgstr "अस्पताल"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Urgent care"
 msgstr "तुरंत इलाज"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Specialty centre"
 msgstr "स्पेशियलिटी सेंटर"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Pavilion"
 msgstr "पवेलियन"
 
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "Under the clinic's name"
 msgstr "क्लिनिक के नाम के नीचे"
 
-#: src/js/admin/meta/ClinicScreen.jsx:178
+#: src/js/admin/meta/ClinicScreen.jsx:186
 msgid "Facts"
 msgstr "मुख्य जानकारी"
 
-#: src/js/admin/meta/ClinicScreen.jsx:180
+#: src/js/admin/meta/ClinicScreen.jsx:188
 msgid "Founded"
 msgstr "स्थापना"
 
-#: src/js/admin/meta/ClinicScreen.jsx:181
+#: src/js/admin/meta/ClinicScreen.jsx:189
 msgid "Beds / rooms"
 msgstr "बेड / कमरे"
 
-#: src/js/admin/meta/ClinicScreen.jsx:182
+#: src/js/admin/meta/ClinicScreen.jsx:190
 msgid "Specialists"
 msgstr "विशेषज्ञ"
 
-#: src/js/admin/meta/ClinicScreen.jsx:182
+#: src/js/admin/meta/ClinicScreen.jsx:190
 msgid "Auto"
 msgstr "ऑटो"
 
-#: src/js/admin/meta/ClinicScreen.jsx:184
+#: src/js/admin/meta/ClinicScreen.jsx:192
 msgid "Leave Specialists empty to count this clinic's doctors."
 msgstr "इस क्लिनिक के डॉक्टर गिनने के लिए विशेषज्ञ खाली छोड़ें।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:186
+#: src/js/admin/meta/ClinicScreen.jsx:194
+msgid "Open 24/7 for Emergencies"
+msgstr "इमरजेंसी के लिए 24/7 खुला"
+
+#: src/js/admin/meta/ClinicScreen.jsx:194
 #: src/js/admin/utils/data.js:379
 #: src/js/admin/utils/data.js:389
 msgid "Yes"
 msgstr "हाँ"
 
-#: src/js/admin/meta/ClinicScreen.jsx:186
+#: src/js/admin/meta/ClinicScreen.jsx:194
 #: src/js/admin/utils/data.js:380
 #: src/js/admin/utils/data.js:390
 msgid "No"
 msgstr "नहीं"
 
-#: src/js/admin/meta/ClinicScreen.jsx:187
-#: src/js/admin/meta/DoctorScreen.jsx:168
+#: src/js/admin/meta/ClinicScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:165
 msgid "Type and press Enter"
 msgstr "लिखें और Enter दबाएँ"
 
-#: src/js/admin/meta/ClinicScreen.jsx:201
+#: src/js/admin/meta/ClinicScreen.jsx:198
+msgid "Issued By"
+msgstr "किसने दिया"
+
+#: src/js/admin/meta/ClinicScreen.jsx:209
 msgid "Credits"
 msgstr "क्रेडिट"
 
-#: src/js/admin/meta/ClinicScreen.jsx:203
+#: src/js/admin/meta/ClinicScreen.jsx:211
 msgid "Building by…"
 msgstr "इमारत का डिज़ाइन…"
 
-#: src/js/admin/meta/ClinicScreen.jsx:203
+#: src/js/admin/meta/ClinicScreen.jsx:211
 msgid "Architect credit"
 msgstr "आर्किटेक्ट का क्रेडिट"
 
-#: src/js/admin/meta/ClinicScreen.jsx:204
+#: src/js/admin/meta/ClinicScreen.jsx:212
 msgid "Photos by…"
 msgstr "फ़ोटोग्राफ़र…"
 
-#: src/js/admin/meta/ClinicScreen.jsx:204
+#: src/js/admin/meta/ClinicScreen.jsx:212
 msgid "Photographer credit"
 msgstr "फ़ोटोग्राफ़र का क्रेडिट"
 
-#: src/js/admin/meta/ClinicScreen.jsx:209
+#: src/js/admin/meta/ClinicScreen.jsx:216
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "Opening Hours"
+msgstr "खुलने का समय"
+
+#: src/js/admin/meta/ClinicScreen.jsx:217
 msgid "Not set yet — nothing is saved until you change something here."
 msgstr "अभी सेट नहीं — जब तक आप यहाँ कुछ नहीं बदलते, कुछ सेव नहीं होता।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:210
+#: src/js/admin/meta/ClinicScreen.jsx:218
 msgid "Copy Monday to weekdays"
 msgstr "सोमवार को सोम–शुक्र में कॉपी करें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:219
+#: src/js/admin/meta/ClinicScreen.jsx:227
 #, js-format
 msgid "%s opens"
 msgstr "%s खुलने का समय"
 
-#: src/js/admin/meta/ClinicScreen.jsx:221
+#: src/js/admin/meta/ClinicScreen.jsx:229
 #, js-format
 msgid "%s closes"
 msgstr "%s बंद होने का समय"
 
-#: src/js/admin/meta/ClinicScreen.jsx:232
+#: src/js/admin/meta/ClinicScreen.jsx:240
 msgid "The first photo is the cover. Drag photos to change the order."
 msgstr "पहली फ़ोटो कवर है। क्रम बदलने के लिए फ़ोटो खींचें।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:239
+#: src/js/admin/meta/ClinicScreen.jsx:247
 msgid "Cover"
 msgstr "कवर"
 
-#: src/js/admin/meta/ClinicScreen.jsx:240
+#: src/js/admin/meta/ClinicScreen.jsx:248
 msgid "Remove photo"
 msgstr "फ़ोटो हटाएँ"
 
-#: src/js/admin/meta/ClinicScreen.jsx:243
+#: src/js/admin/meta/ClinicScreen.jsx:251
 msgid "Add photos"
 msgstr "फ़ोटो जोड़ें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:249
-#: src/js/admin/meta/DoctorScreen.jsx:21
+#: src/js/admin/meta/ClinicScreen.jsx:254
+#: src/js/admin/meta/ClinicScreen.jsx:283
+#: src/js/admin/meta/DoctorScreen.jsx:201
+#: src/js/admin/meta/DoctorScreen.jsx:222
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+msgid "Profile Links"
+msgstr "प्रोफ़ाइल लिंक"
+
+#: src/js/admin/meta/ClinicScreen.jsx:257
+#: src/js/admin/meta/DoctorScreen.jsx:22
 msgid "No links yet."
 msgstr "अभी कोई लिंक नहीं।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:252
-#: src/js/admin/meta/DoctorScreen.jsx:24
+#: src/js/admin/meta/ClinicScreen.jsx:260
+#: src/js/admin/meta/DoctorScreen.jsx:25
 msgid "Site"
 msgstr "साइट"
 
-#: src/js/admin/meta/ClinicScreen.jsx:253
-#: src/js/admin/meta/DoctorScreen.jsx:26
+#: src/js/admin/meta/ClinicScreen.jsx:260
+#: src/js/admin/meta/ClinicScreen.jsx:261
+#: src/js/admin/meta/DoctorScreen.jsx:25
+#: src/js/admin/meta/DoctorScreen.jsx:27
 msgid "Choose a site"
 msgstr "साइट चुनें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:257
-#: src/js/admin/meta/DoctorScreen.jsx:30
+#: src/js/admin/meta/ClinicScreen.jsx:263
+#: src/js/admin/meta/DoctorScreen.jsx:29
 msgid "Link"
 msgstr "लिंक"
 
-#: src/js/admin/meta/ClinicScreen.jsx:258
-#: src/js/admin/meta/DoctorScreen.jsx:32
-#: src/js/admin/meta/ShortcodeScreen.jsx:187
+#: src/js/admin/meta/ClinicScreen.jsx:264
+#: src/js/admin/meta/DoctorScreen.jsx:31
+#: src/js/admin/meta/ShortcodeScreen.jsx:189
 msgid "Start the link with https://"
 msgstr "लिंक https:// से शुरू करें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:263
-#: src/js/admin/meta/DoctorScreen.jsx:37
+#: src/js/admin/meta/ClinicScreen.jsx:269
+#: src/js/admin/meta/DoctorScreen.jsx:36
 msgid "Add link"
 msgstr "लिंक जोड़ें"
 
-#: src/js/admin/meta/ClinicScreen.jsx:273
+#: src/js/admin/meta/ClinicScreen.jsx:279
 msgid "Location"
 msgstr "लोकेशन"
 
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "Profile & Hours"
+msgstr "प्रोफ़ाइल और समय"
+
 #: src/js/admin/meta/ClinicScreen.jsx:283
+msgid "Photos & Links"
+msgstr "फ़ोटो और लिंक"
+
+#: src/js/admin/meta/ClinicScreen.jsx:289
 msgid "Where the clinic is, for the map and directions."
 msgstr "मैप और रास्ते के लिए क्लिनिक कहाँ है।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:284
+#: src/js/admin/meta/ClinicScreen.jsx:290
 msgid "Type, facts, services and opening hours."
 msgstr "प्रकार, मुख्य जानकारी, सेवाएँ और खुलने का समय।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:285
+#: src/js/admin/meta/ClinicScreen.jsx:291
 msgid "Gallery and profile links."
 msgstr "गैलरी और प्रोफ़ाइल लिंक।"
 
-#: src/js/admin/meta/ClinicScreen.jsx:298
+#: src/js/admin/meta/ClinicScreen.jsx:300
+#: src/js/admin/meta/DoctorScreen.jsx:242
+msgid "How Patients See It"
+msgstr "मरीज़ों को कैसा दिखता है"
+
+#: src/js/admin/meta/ClinicScreen.jsx:304
 msgid "Clinic name"
 msgstr "क्लिनिक का नाम"
 
-#: src/js/admin/meta/ClinicScreen.jsx:308
-#: src/js/admin/meta/DoctorScreen.jsx:258
+#: src/js/admin/meta/ClinicScreen.jsx:311
+msgid "Phone and Email"
+msgstr "फ़ोन और ईमेल"
+
+#: src/js/admin/meta/ClinicScreen.jsx:313
+msgid "Place It on the Map"
+msgstr "मैप पर जगह तय करें"
+
+#: src/js/admin/meta/ClinicScreen.jsx:314
+#: src/js/admin/meta/DoctorScreen.jsx:255
 msgid "Photo"
 msgstr "फ़ोटो"
 
-#: src/js/admin/meta/DoctorScreen.jsx:53
+#: src/js/admin/meta/DoctorScreen.jsx:52
 #, js-format
 msgid "Clinic #%s"
 msgstr "क्लिनिक #%s"
 
-#: src/js/admin/meta/DoctorScreen.jsx:58
+#: src/js/admin/meta/DoctorScreen.jsx:57
+msgid "Clinics This Doctor Works At"
+msgstr "जिन क्लिनिक में ये डॉक्टर काम करते हैं"
+
+#: src/js/admin/meta/DoctorScreen.jsx:57
 msgid "Taken from the weekly schedule. Add a number patients can call, and mark dates the doctor is away."
 msgstr "हफ़्ते की समय-सारणी से लिया गया। मरीज़ों के कॉल करने के लिए नंबर जोड़ें, और डॉक्टर की छुट्टी की तारीख़ें चुनें।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:60
+#: src/js/admin/meta/DoctorScreen.jsx:59
 msgid "No clinics yet — add working days in the weekly schedule."
 msgstr "अभी कोई क्लिनिक नहीं — हफ़्ते की समय-सारणी में कामकाजी दिन जोड़ें।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:69
+#: src/js/admin/meta/DoctorScreen.jsx:68
 msgid "Not in the weekly schedule"
 msgstr "हफ़्ते की समय-सारणी में नहीं"
 
-#: src/js/admin/meta/DoctorScreen.jsx:70
+#: src/js/admin/meta/DoctorScreen.jsx:69
 #, js-format
 msgid "Away %1$s – %2$s"
 msgstr "छुट्टी %1$s – %2$s"
 
-#: src/js/admin/meta/DoctorScreen.jsx:71
+#: src/js/admin/meta/DoctorScreen.jsx:70
 msgid "Taking bookings"
 msgstr "बुकिंग ले रहे हैं"
 
-#: src/js/admin/meta/DoctorScreen.jsx:74
+#: src/js/admin/meta/DoctorScreen.jsx:73
 msgid "Call-to-book number"
 msgstr "बुकिंग के लिए कॉल नंबर"
 
-#: src/js/admin/meta/DoctorScreen.jsx:76
+#: src/js/admin/meta/DoctorScreen.jsx:75
 msgid "Without a number the page shows no call button for this clinic."
 msgstr "नंबर के बिना पेज पर इस क्लिनिक के लिए कॉल बटन नहीं दिखेगा।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:79
+#: src/js/admin/meta/DoctorScreen.jsx:78
 msgid "Away"
 msgstr "छुट्टी"
 
-#: src/js/admin/meta/DoctorScreen.jsx:83
+#: src/js/admin/meta/DoctorScreen.jsx:82
 msgid "Away from"
 msgstr "छुट्टी कब से"
 
-#: src/js/admin/meta/DoctorScreen.jsx:85
+#: src/js/admin/meta/DoctorScreen.jsx:84
 msgid "Away until"
 msgstr "छुट्टी कब तक"
 
-#: src/js/admin/meta/DoctorScreen.jsx:87
+#: src/js/admin/meta/DoctorScreen.jsx:86
 msgid "Pick the dates the doctor is away."
 msgstr "वे तारीख़ें चुनें जब डॉक्टर छुट्टी पर हैं।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:89
+#: src/js/admin/meta/DoctorScreen.jsx:88
 msgid "Patients can't book at this clinic on the dates you set."
 msgstr "आपकी तय की गई तारीख़ों पर मरीज़ इस क्लिनिक में बुक नहीं कर सकते।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:97
+#: src/js/admin/meta/DoctorScreen.jsx:95
 msgid "Add a clinic that isn't in the schedule…"
 msgstr "ऐसा क्लिनिक जोड़ें जो समय-सारणी में नहीं है…"
 
-#: src/js/admin/meta/DoctorScreen.jsx:100
-#: src/js/admin/meta/ScheduleEditor.jsx:124
+#: src/js/admin/meta/DoctorScreen.jsx:97
+#: src/js/admin/meta/ScheduleEditor.jsx:125
 msgid "Add"
 msgstr "जोड़ें"
 
-#: src/js/admin/meta/DoctorScreen.jsx:142
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:139
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "About"
 msgstr "परिचय"
 
-#: src/js/admin/meta/DoctorScreen.jsx:142
+#: src/js/admin/meta/DoctorScreen.jsx:139
 msgid "Shown under the name on cards and on the doctor's page."
 msgstr "कार्ड पर और डॉक्टर के पेज पर नाम के नीचे दिखता है।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:143
+#: src/js/admin/meta/DoctorScreen.jsx:140
 msgid "e.g. Senior Cardiologist"
 msgstr "जैसे सीनियर कार्डियोलॉजिस्ट"
 
-#: src/js/admin/meta/DoctorScreen.jsx:144
+#: src/js/admin/meta/DoctorScreen.jsx:141
 msgid "What the doctor treats most"
 msgstr "डॉक्टर सबसे ज़्यादा क्या इलाज करते हैं"
 
-#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:142
 msgid "e.g. MBBS, MD (Cardiology)"
 msgstr "जैसे MBBS, MD (कार्डियोलॉजी)"
 
-#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:142
 msgid "Separate with commas. Shown on one line."
 msgstr "कॉमा से अलग करें। एक लाइन में दिखता है।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:148
+#: src/js/admin/meta/DoctorScreen.jsx:145
 msgid "Emails and the fee patients see when they book."
 msgstr "ईमेल और वह फ़ीस जो मरीज़ बुक करते समय देखते हैं।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:149
+#: src/js/admin/meta/DoctorScreen.jsx:146
 msgid "Not shown to patients"
 msgstr "मरीज़ों को नहीं दिखता"
 
-#: src/js/admin/meta/DoctorScreen.jsx:151
+#: src/js/admin/meta/DoctorScreen.jsx:148
 msgid "Without an email this doctor gets no booking, cancellation or reminder emails."
 msgstr "ईमेल के बिना इस डॉक्टर को बुकिंग, रद्द होने या रिमाइंडर के ईमेल नहीं मिलेंगे।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:153
-#: src/js/public/components/Booking/BookingSummary.jsx:46
-msgid "Booking fee"
+#: src/js/admin/meta/DoctorScreen.jsx:150
+msgid "Booking Fee"
 msgstr "बुकिंग फ़ीस"
 
-#: src/js/admin/meta/DoctorScreen.jsx:155
+#: src/js/admin/meta/DoctorScreen.jsx:152
 msgid "Patients see it when booking and pay it online (or at the clinic, if you allow it). Leave empty for no fee."
 msgstr "मरीज़ इसे बुक करते समय देखते हैं और ऑनलाइन भुगतान करते हैं (या आप अनुमति दें तो क्लिनिक पर)। कोई फ़ीस न हो तो खाली छोड़ें।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:155
+#: src/js/admin/meta/DoctorScreen.jsx:152
 msgid "Patients see it when booking and pay at the clinic. Leave empty for no fee."
 msgstr "मरीज़ इसे बुक करते समय देखते हैं और क्लिनिक पर भुगतान करते हैं। कोई फ़ीस न हो तो खाली छोड़ें।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:163
+#: src/js/admin/meta/DoctorScreen.jsx:160
+msgid "Card and Page Extras"
+msgstr "कार्ड और पेज की अतिरिक्त जानकारी"
+
+#: src/js/admin/meta/DoctorScreen.jsx:160
 msgid "Shown as badges and facts on the card and the doctor's page."
 msgstr "कार्ड और डॉक्टर के पेज पर बैज और जानकारी के रूप में दिखता है।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "Ribbon"
 msgstr "रिबन"
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "Up to 32 characters"
 msgstr "अधिकतम 32 अक्षर"
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "e.g. Top-rated 2026"
 msgstr "जैसे टॉप-रेटेड 2026"
 
-#: src/js/admin/meta/DoctorScreen.jsx:168
+#: src/js/admin/meta/DoctorScreen.jsx:165
 msgid "Languages"
 msgstr "भाषाएँ"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "Credentials"
 msgstr "योग्यताएँ"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "Shown next to the name"
 msgstr "नाम के पास दिखता है"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "e.g. FACC"
 msgstr "जैसे FACC"
 
-#: src/js/admin/meta/DoctorScreen.jsx:173
+#: src/js/admin/meta/DoctorScreen.jsx:167
+msgid "Studied At"
+msgstr "कहाँ पढ़ाई की"
+
+#: src/js/admin/meta/DoctorScreen.jsx:168
+msgid "Reviews & Patients"
+msgstr "रिव्यू और मरीज़"
+
+#: src/js/admin/meta/DoctorScreen.jsx:170
 msgid "Rating (0–5)"
 msgstr "रेटिंग (0–5)"
 
-#: src/js/admin/meta/DoctorScreen.jsx:174
+#: src/js/admin/meta/DoctorScreen.jsx:171
 msgid "Reviews"
 msgstr "रिव्यू"
 
-#: src/js/admin/meta/DoctorScreen.jsx:175
+#: src/js/admin/meta/DoctorScreen.jsx:172
 msgid "Patients"
 msgstr "मरीज़"
 
-#: src/js/admin/meta/DoctorScreen.jsx:177
+#: src/js/admin/meta/DoctorScreen.jsx:174
 msgid "Rating and reviews show only when the rating is above 0."
 msgstr "रेटिंग और रिव्यू तभी दिखते हैं जब रेटिंग 0 से ज़्यादा हो।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:179
+#: src/js/admin/meta/DoctorScreen.jsx:176
 msgid "Quote"
 msgstr "कोट"
 
-#: src/js/admin/meta/DoctorScreen.jsx:179
+#: src/js/admin/meta/DoctorScreen.jsx:176
 msgid "One sentence in the doctor's own words."
 msgstr "डॉक्टर के अपने शब्दों में एक वाक्य।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:184
-#: src/js/admin/meta/DoctorScreen.jsx:225
+#: src/js/admin/meta/DoctorScreen.jsx:181
+#: src/js/admin/meta/DoctorScreen.jsx:222
 msgid "Awards"
 msgstr "अवॉर्ड"
 
-#: src/js/admin/meta/DoctorScreen.jsx:184
+#: src/js/admin/meta/DoctorScreen.jsx:181
 msgid "Shown on the doctor's page, with an optional badge image."
 msgstr "डॉक्टर के पेज पर दिखता है, चाहें तो बैज इमेज के साथ।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:187
+#: src/js/admin/meta/DoctorScreen.jsx:184
 msgid "No awards yet."
 msgstr "अभी कोई अवॉर्ड नहीं।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:191
+#: src/js/admin/meta/DoctorScreen.jsx:188
 msgid "Award name"
 msgstr "अवॉर्ड का नाम"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Award image"
 msgstr "अवॉर्ड की इमेज"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Change image"
 msgstr "इमेज बदलें"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Add image"
 msgstr "इमेज जोड़ें"
 
-#: src/js/admin/meta/DoctorScreen.jsx:196
+#: src/js/admin/meta/DoctorScreen.jsx:193
 msgid "award"
 msgstr "अवॉर्ड"
 
-#: src/js/admin/meta/DoctorScreen.jsx:201
+#: src/js/admin/meta/DoctorScreen.jsx:198
 msgid "Add award"
 msgstr "अवॉर्ड जोड़ें"
 
-#: src/js/admin/meta/DoctorScreen.jsx:204
+#: src/js/admin/meta/DoctorScreen.jsx:201
 msgid "Icons under the doctor's name."
 msgstr "डॉक्टर के नाम के नीचे आइकन।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:207
+#: src/js/admin/meta/DoctorScreen.jsx:204
 msgid "What patients can come in for."
 msgstr "मरीज़ किन चीज़ों के लिए आ सकते हैं।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:210
+#: src/js/admin/meta/DoctorScreen.jsx:207
 msgid "Type a service and press Enter"
 msgstr "सेवा लिखें और Enter दबाएँ"
 
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "Profile"
 msgstr "प्रोफ़ाइल"
 
-#: src/js/admin/meta/DoctorScreen.jsx:224
+#: src/js/admin/meta/DoctorScreen.jsx:217
+#: src/js/admin/meta/DoctorScreen.jsx:256
+msgid "Weekly Schedule"
+msgstr "हफ़्ते की समय-सारणी"
+
+#: src/js/admin/meta/DoctorScreen.jsx:218
+msgid "Clinics & Time Off"
+msgstr "क्लिनिक और छुट्टी"
+
+#: src/js/admin/meta/DoctorScreen.jsx:221
 msgid "Highlights"
 msgstr "ख़ास बातें"
 
-#: src/js/admin/meta/DoctorScreen.jsx:230
+#: src/js/admin/meta/DoctorScreen.jsx:222
+msgid "Awards, Links & Services"
+msgstr "अवॉर्ड, लिंक और सेवाएँ"
+
+#: src/js/admin/meta/DoctorScreen.jsx:227
 msgid "What patients read about this doctor, and the email and fee used for bookings."
 msgstr "मरीज़ इस डॉक्टर के बारे में क्या पढ़ते हैं, और बुकिंग के लिए ईमेल और फ़ीस।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:231
+#: src/js/admin/meta/DoctorScreen.jsx:228
 msgid "The days, clinics and times patients can book."
 msgstr "वे दिन, क्लिनिक और समय जिन पर मरीज़ बुक कर सकते हैं।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:232
+#: src/js/admin/meta/DoctorScreen.jsx:229
 msgid "A number to call at each clinic, and dates the doctor is away."
 msgstr "हर क्लिनिक के लिए कॉल करने का नंबर, और डॉक्टर की छुट्टी की तारीख़ें।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:233
+#: src/js/admin/meta/DoctorScreen.jsx:230
 msgid "Extra details that make the doctor's card and page stand out."
 msgstr "अतिरिक्त जानकारी जिससे डॉक्टर का कार्ड और पेज अलग दिखे।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:234
+#: src/js/admin/meta/DoctorScreen.jsx:231
 msgid "Recognition, profile links and what patients can come in for."
 msgstr "सम्मान, प्रोफ़ाइल लिंक और मरीज़ किन चीज़ों के लिए आ सकते हैं।"
 
-#: src/js/admin/meta/DoctorScreen.jsx:249
+#: src/js/admin/meta/DoctorScreen.jsx:246
 msgid "Doctor name"
 msgstr "डॉक्टर का नाम"
 
-#: src/js/admin/meta/DoctorScreen.jsx:260
+#: src/js/admin/meta/DoctorScreen.jsx:254
+msgid "Job Title and Speciality"
+msgstr "पद और विशेषज्ञता"
+
+#: src/js/admin/meta/DoctorScreen.jsx:257
 msgid "Email for booking emails"
 msgstr "बुकिंग ईमेल के लिए ईमेल"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:24
+#: src/js/admin/meta/DoctorScreen.jsx:257
+msgid "Add an Email for Booking Emails"
+msgstr "बुकिंग ईमेल के लिए एक ईमेल जोड़ें"
+
+#: src/js/admin/meta/DoctorScreen.jsx:258
+msgid "Call-to-Book Number for Each Clinic"
+msgstr "हर क्लिनिक के लिए बुकिंग कॉल नंबर"
+
+#: src/js/admin/meta/ScheduleEditor.jsx:25
 msgid "No time"
 msgstr "कोई समय नहीं"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:81
+#: src/js/admin/meta/ScheduleEditor.jsx:82
 #, js-format
 msgid "Add %d time"
 msgid_plural "Add %d times"
 msgstr[0] "%d समय जोड़ें"
 msgstr[1] "%d समय जोड़ें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:92
+#: src/js/admin/meta/ScheduleEditor.jsx:93
 msgid "Copy to other days"
 msgstr "बाकी दिनों में कॉपी करें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:103
+#: src/js/admin/meta/ScheduleEditor.jsx:104
 msgid "Replaces those days' clinics and times."
 msgstr "उन दिनों के क्लिनिक और समय बदल देता है।"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:113
+#: src/js/admin/meta/ScheduleEditor.jsx:114
 msgid "Add time"
 msgstr "समय जोड़ें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:123
+#: src/js/admin/meta/ScheduleEditor.jsx:124
 msgid "New time"
 msgstr "नया समय"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:140
+#: src/js/admin/meta/ScheduleEditor.jsx:141
 msgid "Add a clinic first (DocBooker → Clinics); each working day needs one."
 msgstr "पहले एक क्लिनिक जोड़ें (DocBooker → क्लिनिक); हर कामकाजी दिन के लिए एक क्लिनिक चाहिए।"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:141
+#: src/js/admin/meta/ScheduleEditor.jsx:142
 msgid "Choose the days this doctor works, the clinic for each day and the times patients can pick. Filled times can be booked online; dashed times show on the page as \"call to book\" — click a time to switch."
 msgstr "चुनें कि ये डॉक्टर किन दिनों काम करते हैं, हर दिन का क्लिनिक और वे समय जो मरीज़ चुन सकते हैं। भरे हुए समय ऑनलाइन बुक हो सकते हैं; डैश वाले समय पेज पर \"बुक करने के लिए कॉल करें\" के रूप में दिखते हैं — बदलने के लिए किसी समय पर क्लिक करें।"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:148
+#: src/js/admin/meta/ScheduleEditor.jsx:149
 #, js-format
 msgid "%d time"
 msgid_plural "%d times"
 msgstr[0] "%d समय"
 msgstr[1] "%d समय"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:148
+#: src/js/admin/meta/ScheduleEditor.jsx:149
 msgid "Off"
 msgstr "बंद"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:155
+#: src/js/admin/meta/ScheduleEditor.jsx:156
 msgid "Not working"
 msgstr "काम का दिन नहीं"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:155
+#: src/js/admin/meta/ScheduleEditor.jsx:156
 msgid "Pick a clinic"
 msgstr "क्लिनिक चुनें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:173
+#: src/js/admin/meta/ScheduleEditor.jsx:174
 #, js-format
 msgid "Clinic on %s"
 msgstr "%s को क्लिनिक"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:175
+#: src/js/admin/meta/ScheduleEditor.jsx:174
+#: src/js/admin/meta/ScheduleEditor.jsx:176
 msgid "Choose a clinic"
 msgstr "क्लिनिक चुनें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:183
+#: src/js/admin/meta/ScheduleEditor.jsx:182
 msgid "Remove clinic"
 msgstr "क्लिनिक हटाएँ"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:185
+#: src/js/admin/meta/ScheduleEditor.jsx:184
 msgid "Choose a clinic to add times."
 msgstr "समय जोड़ने के लिए क्लिनिक चुनें।"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:190
+#: src/js/admin/meta/ScheduleEditor.jsx:189
 msgid "Can be booked online — click for call to book only"
 msgstr "ऑनलाइन बुक हो सकता है — सिर्फ़ कॉल करके बुकिंग के लिए क्लिक करें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:190
+#: src/js/admin/meta/ScheduleEditor.jsx:189
 msgid "Call to book only — click to allow online booking"
 msgstr "सिर्फ़ कॉल करके बुकिंग — ऑनलाइन बुकिंग चालू करने के लिए क्लिक करें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:191
+#: src/js/admin/meta/ScheduleEditor.jsx:190
 #, js-format
 msgid "%s: can be booked online"
 msgstr "%s: ऑनलाइन बुक हो सकता है"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:191
+#: src/js/admin/meta/ScheduleEditor.jsx:190
 #, js-format
 msgid "%s: call to book only"
 msgstr "%s: सिर्फ़ कॉल करके बुकिंग"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:198
+#: src/js/admin/meta/ScheduleEditor.jsx:197
 msgid "That time is already there."
 msgstr "यह समय पहले से मौजूद है।"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:208
+#: src/js/admin/meta/ScheduleEditor.jsx:207
 #, js-format
 msgid "Add another clinic for %s"
 msgstr "%s के लिए एक और क्लिनिक जोड़ें"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 msgid "Can be booked online"
 msgstr "ऑनलाइन बुक हो सकता है"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 msgid "Call to book only"
 msgstr "सिर्फ़ कॉल करके बुकिंग"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 #, js-format
 msgid "%d time in total"
 msgid_plural "%d times in total"
 msgstr[0] "कुल %d समय"
 msgstr[1] "कुल %d समय"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Load more"
 msgstr "और लोड करें"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More load as you scroll"
 msgstr "स्क्रॉल करने पर और लोड होते हैं"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:61
+#: src/js/admin/meta/ShortcodeScreen.jsx:63
 msgid "How the list looks on the page. Your theme's fonts and spacing apply on the site."
 msgstr "पेज पर सूची कैसी दिखती है। साइट पर आपकी थीम के फ़ॉन्ट और स्पेसिंग लागू होते हैं।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d in the list"
 msgid_plural "%d in the list"
 msgstr[0] "सूची में %d"
 msgstr[1] "सूची में %d"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d per row"
 msgid_plural "%d per row"
 msgstr[0] "एक पंक्ति में %d"
 msgstr[1] "एक पंक्ति में %d"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d fit here"
 msgstr "यहाँ %d आते हैं"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "No published doctors yet."
 msgstr "अभी कोई प्रकाशित डॉक्टर नहीं।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "No published clinics yet."
 msgstr "अभी कोई प्रकाशित क्लिनिक नहीं।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "Nothing matches these choices."
 msgstr "इन विकल्पों से कुछ मेल नहीं खाता।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:90
+#: src/js/admin/meta/ShortcodeScreen.jsx:92
 #, js-format
 msgid "+ %d more on the page"
 msgid_plural "+ %d more on the page"
 msgstr[0] "+ पेज पर %d और"
 msgstr[1] "+ पेज पर %d और"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:142
+#: src/js/admin/meta/ShortcodeScreen.jsx:144
 msgid "Photo on top"
 msgstr "ऊपर फ़ोटो"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Round photo, details beside it"
 msgstr "गोल फ़ोटो, बगल में जानकारी"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Photo and details"
 msgstr "फ़ोटो और जानकारी"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Filter bar above the list"
 msgstr "सूची के ऊपर फ़िल्टर बार"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:157
-#: src/js/admin/meta/ShortcodeScreen.jsx:289
+#: src/js/admin/meta/ShortcodeScreen.jsx:159
+#: src/js/admin/meta/ShortcodeScreen.jsx:288
 msgid "Card design, how many cards and what comes after the list."
 msgstr "कार्ड डिज़ाइन, कितने कार्ड और सूची के बाद क्या आए।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:172
+#: src/js/admin/meta/ShortcodeScreen.jsx:160
+#: src/js/admin/meta/ShortcodeScreen.jsx:161
+msgid "Card Design"
+msgstr "कार्ड डिज़ाइन"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:174
 msgid "The directory row shows at most 2 per row."
 msgstr "डायरेक्टरी पंक्ति में एक पंक्ति में अधिकतम 2 दिखते हैं।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:177
-#: src/js/admin/meta/ShortcodeScreen.jsx:180
-msgid "Below the list"
+#: src/js/admin/meta/ShortcodeScreen.jsx:176
+msgid "How Many to Show"
+msgstr "कितने दिखाएँ"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:179
+#: src/js/admin/meta/ShortcodeScreen.jsx:182
+msgid "Below the List"
 msgstr "सूची के नीचे"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:181
+#: src/js/admin/meta/ShortcodeScreen.jsx:183
 msgid "Nothing"
 msgstr "कुछ नहीं"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:181
+#: src/js/admin/meta/ShortcodeScreen.jsx:183
 msgid "\"More\" button"
 msgstr "\"और\" बटन"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Page numbers"
 msgstr "पेज नंबर"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Infinite scroll"
 msgstr "लगातार स्क्रॉल"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 #, js-format
 msgid "Shows the first %s only."
 msgstr "सिर्फ़ पहले %s दिखाता है।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "Shows the list, then a button to another page."
 msgstr "सूची दिखाता है, फिर दूसरे पेज पर जाने का बटन।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "Splits the list into pages."
 msgstr "सूची को पेजों में बाँटता है।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "A button loads the next ones."
 msgstr "एक बटन अगले वाले लोड करता है।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "More load as the visitor scrolls."
 msgstr "विज़िटर के स्क्रॉल करने पर और लोड होते हैं।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text (More Doctors)"
 msgstr "बटन टेक्स्ट (और डॉक्टर)"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text (More Clinics)"
 msgstr "बटन टेक्स्ट (और क्लिनिक)"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text"
 msgstr "बटन टेक्स्ट"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:186
+#: src/js/admin/meta/ShortcodeScreen.jsx:188
 msgid "Button link"
 msgstr "बटन लिंक"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:211
-#: src/js/admin/meta/ShortcodeScreen.jsx:290
+#: src/js/admin/meta/ShortcodeScreen.jsx:192
+msgid "Per Page"
+msgstr "प्रति पेज"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:213
+#: src/js/admin/meta/ShortcodeScreen.jsx:289
 msgid "Leave these empty to list them all."
 msgstr "सभी दिखाने के लिए इन्हें खाली छोड़ें।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These"
+msgstr "सिर्फ़ ये"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These"
+msgstr "इन्हें छोड़कर"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "ID"
 msgstr "ID"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:225
+#: src/js/admin/meta/ShortcodeScreen.jsx:226
 msgid "Order"
 msgstr "क्रम"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:226
+#: src/js/admin/meta/ShortcodeScreen.jsx:227
 msgid "A to Z / oldest first"
 msgstr "A से Z / पुराने पहले"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:226
+#: src/js/admin/meta/ShortcodeScreen.jsx:227
 msgid "Z to A / newest first"
 msgstr "Z से A / नए पहले"
 
@@ -7385,50 +7951,72 @@ msgid "%s weight"
 msgstr "%s मोटाई"
 
 #: src/js/admin/meta/ShortcodeScreen.jsx:267
-#: src/js/admin/meta/ShortcodeScreen.jsx:268
 #, js-format
 msgid "%s alignment"
 msgstr "%s अलाइनमेंट"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:274
+#: src/js/admin/meta/ShortcodeScreen.jsx:273
 msgid "Job title, speciality, workplace and degrees appear here when the cards show them."
 msgstr "जब कार्ड में पद, विशेषज्ञता, कार्यस्थल और डिग्रियाँ दिखाई जाती हैं, तो वे यहाँ दिखती हैं।"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:280
+#: src/js/admin/meta/ShortcodeScreen.jsx:278
+#: src/js/admin/meta/ShortcodeScreen.jsx:287
+msgid "Doctor List"
+msgstr "डॉक्टर सूची"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:278
+#: src/js/admin/meta/ShortcodeScreen.jsx:287
+msgid "Clinic List"
+msgstr "क्लिनिक सूची"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:279
 msgid "Layout"
 msgstr "लेआउट"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:292
+#: src/js/admin/meta/ShortcodeScreen.jsx:284
+msgid "What Each Card Shows"
+msgstr "हर कार्ड में क्या दिखे"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:291
 msgid "Colours, sizes and weights of the texts."
 msgstr "टेक्स्ट के रंग, साइज़ और मोटाई।"
 
 #: src/js/admin/meta/ShortcodeScreen.jsx:310
+msgid "Use It on a Page"
+msgstr "पेज पर इस्तेमाल करें"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:311
 msgid "Paste the shortcode into a page or post, or use the PHP line in a theme file."
 msgstr "शॉर्टकोड को किसी पेज या पोस्ट में पेस्ट करें, या थीम फ़ाइल में PHP लाइन इस्तेमाल करें।"
 
-#: src/js/admin/meta/ui.jsx:70
+#: src/js/admin/meta/ui.jsx:73
 msgid "Available with DocBooker Pro."
 msgstr "DocBooker Pro में उपलब्ध।"
 
-#: src/js/admin/meta/ui.jsx:149
+#: src/js/admin/meta/ui.jsx:151
 msgid "Add…"
 msgstr "जोड़ें…"
 
-#: src/js/admin/meta/ui.jsx:174
+#: src/js/admin/meta/ui.jsx:175
 msgid "Use these"
 msgstr "इन्हें इस्तेमाल करें"
 
-#: src/js/admin/meta/ui.jsx:214
+#: src/js/admin/meta/ui.jsx:242
 msgid "Sections"
 msgstr "सेक्शन"
 
-#: src/js/admin/meta/ui.jsx:216
+#: src/js/admin/meta/ui.jsx:244
 msgid "Search fields…"
 msgstr "फ़ील्ड खोजें…"
 
-#: src/js/admin/meta/ui.jsx:216
+#: src/js/admin/meta/ui.jsx:244
 msgid "Search fields"
 msgstr "खोज फ़ील्ड"
+
+#: src/js/admin/meta/ui.jsx:314
+#, js-format
+msgid "Profile %d%% Complete"
+msgstr "प्रोफ़ाइल %d%% पूरी"
 
 #: src/js/admin/utils/data.js:71
 #: src/js/admin/utils/data.js:355
@@ -7634,6 +8222,10 @@ msgstr "कृपया अपना ईमेल पता डालें।"
 msgid "To pay at the clinic"
 msgstr "क्लिनिक पर भुगतान करना है"
 
+#: src/js/public/components/Booking/BookingSummary.jsx:46
+msgid "Booking fee"
+msgstr "बुकिंग फ़ीस"
+
 #: src/js/public/components/Booking/LoadingSpinner.jsx:4
 #: src/js/public/components/Skeletons.jsx:13
 #: src/js/public/components/Skeletons.jsx:81
@@ -7793,7 +8385,7 @@ msgid "Failed to load payment configuration.  Please contact support."
 msgstr "पेमेंट कॉन्फ़िगरेशन लोड नहीं हो सका। कृपया सपोर्ट से संपर्क करें।"
 
 #: src/js/public/components/BookingForm.jsx:137
-#: src/js/public/components/DoctorDetailsBooking.jsx:253
+#: src/js/public/components/DoctorDetailsBooking.jsx:258
 msgid "Failed to create booking"
 msgstr "बुकिंग नहीं बन सकी"
 
@@ -7802,7 +8394,7 @@ msgid "Failed to create booking.  Please try again."
 msgstr "बुकिंग नहीं बन सकी। कृपया फिर कोशिश करें।"
 
 #: src/js/public/components/BookingForm.jsx:158
-#: src/js/public/components/DoctorDetailsBooking.jsx:289
+#: src/js/public/components/DoctorDetailsBooking.jsx:294
 msgid "Invalid payment intent ID"
 msgstr "अमान्य पेमेंट इंटेंट ID"
 
@@ -7840,12 +8432,12 @@ msgid "Test mode: no real money is taken."
 msgstr "टेस्ट मोड: कोई असली पैसा नहीं कटता।"
 
 #: src/js/public/components/BookingForm.jsx:271
-#: src/js/public/components/DoctorDetailsBooking.jsx:531
+#: src/js/public/components/DoctorDetailsBooking.jsx:536
 msgid "How Would You Like to Pay?"
 msgstr "आप कैसे भुगतान करना चाहेंगे?"
 
 #: src/js/public/components/BookingForm.jsx:274
-#: src/js/public/components/DoctorDetailsBooking.jsx:534
+#: src/js/public/components/DoctorDetailsBooking.jsx:539
 msgid "Pay Online Now"
 msgstr "अभी ऑनलाइन भुगतान करें"
 
@@ -7854,7 +8446,7 @@ msgid "Card payment on the next screen"
 msgstr "अगली स्क्रीन पर कार्ड से भुगतान"
 
 #: src/js/public/components/BookingForm.jsx:278
-#: src/js/public/components/DoctorDetailsBooking.jsx:535
+#: src/js/public/components/DoctorDetailsBooking.jsx:540
 msgid "Pay at the Clinic"
 msgstr "क्लिनिक पर भुगतान करें"
 
@@ -7871,7 +8463,7 @@ msgid "Continue to Payment"
 msgstr "भुगतान पर आगे बढ़ें"
 
 #: src/js/public/components/BookingForm.jsx:287
-#: src/js/public/components/DoctorDetailsBooking.jsx:563
+#: src/js/public/components/DoctorDetailsBooking.jsx:568
 msgid "Confirm Booking"
 msgstr "बुकिंग कन्फ़र्म करें"
 
@@ -7943,114 +8535,118 @@ msgstr "समय बुक हो चुका"
 msgid "Failed to fetch doctor schedule"
 msgstr "डॉक्टर की समय-सारणी नहीं मिल सकी"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:214
+#: src/js/public/components/DoctorDetailsBooking.jsx:145
+msgid "This doctor has no booking times yet. Please call the clinic to book."
+msgstr "इस डॉक्टर के लिए अभी बुकिंग के समय नहीं हैं। बुक करने के लिए कृपया क्लिनिक को कॉल करें।"
+
+#: src/js/public/components/DoctorDetailsBooking.jsx:219
 msgid "Please select a time slot"
 msgstr "कृपया समय चुनें"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:280
+#: src/js/public/components/DoctorDetailsBooking.jsx:285
 msgid "Failed to book appointment. Please try again."
 msgstr "अपॉइंटमेंट बुक नहीं हो सका। कृपया फिर कोशिश करें।"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:300
+#: src/js/public/components/DoctorDetailsBooking.jsx:305
 msgid "Payment succeeded but booking failed. Please contact support."
 msgstr "भुगतान हो गया, लेकिन बुकिंग नहीं हो सकी। कृपया सपोर्ट से संपर्क करें।"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:328
+#: src/js/public/components/DoctorDetailsBooking.jsx:333
 msgid "Doctor Appointment Booking"
 msgstr "डॉक्टर अपॉइंटमेंट बुकिंग"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:339
+#: src/js/public/components/DoctorDetailsBooking.jsx:344
 msgid "Select Date"
 msgstr "तारीख चुनें"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:362
+#: src/js/public/components/DoctorDetailsBooking.jsx:367
 msgid "Available Clinics"
 msgstr "उपलब्ध क्लिनिक"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:376
+#: src/js/public/components/DoctorDetailsBooking.jsx:381
 msgid "On holiday"
 msgstr "छुट्टी पर"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:439
+#: src/js/public/components/DoctorDetailsBooking.jsx:444
 msgid "Patient Information"
 msgstr "मरीज़ की जानकारी"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:450
+#: src/js/public/components/DoctorDetailsBooking.jsx:455
 msgid "Full Name *"
 msgstr "पूरा नाम *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:467
+#: src/js/public/components/DoctorDetailsBooking.jsx:472
 msgid "Phone Number *"
 msgstr "फ़ोन नंबर *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:484
+#: src/js/public/components/DoctorDetailsBooking.jsx:489
 msgid "Email *"
 msgstr "ईमेल *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:501
+#: src/js/public/components/DoctorDetailsBooking.jsx:506
 msgid "Notes"
 msgstr "नोट्स"
 
 #. translators: 1: date, 2: time, 3: clinic name.
-#: src/js/public/components/DoctorDetailsBooking.jsx:524
+#: src/js/public/components/DoctorDetailsBooking.jsx:529
 #, js-format
 msgid "Selected: <b>%1$s, %2$s</b> at <b>%3$s</b>"
 msgstr "चुना गया: <b>%1$s, %2$s</b>, <b>%3$s</b> बजे"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:554
+#: src/js/public/components/DoctorDetailsBooking.jsx:559
 msgid "Processing..."
 msgstr "प्रोसेस हो रहा है..."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:559
+#: src/js/public/components/DoctorDetailsBooking.jsx:564
 msgid "Proceed to Payment"
 msgstr "भुगतान पर आगे बढ़ें"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:570
-#: src/js/public/components/DoctorDetailsBooking.jsx:675
+#: src/js/public/components/DoctorDetailsBooking.jsx:575
+#: src/js/public/components/DoctorDetailsBooking.jsx:680
 msgid "Booking fee:"
 msgstr "बुकिंग फ़ीस:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:587
+#: src/js/public/components/DoctorDetailsBooking.jsx:592
 msgid "Booking Successful!"
 msgstr "बुकिंग सफल रही!"
 
 #. translators: 1: date, 2: time.
-#: src/js/public/components/DoctorDetailsBooking.jsx:595
+#: src/js/public/components/DoctorDetailsBooking.jsx:600
 #, js-format
 msgid "Your appointment has been booked for %1$s at %2$s."
 msgstr "आपका अपॉइंटमेंट %1$s को %2$s बजे के लिए बुक हो गया है।"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:601
+#: src/js/public/components/DoctorDetailsBooking.jsx:606
 msgid "A confirmation has been sent to your contact information."
 msgstr "आपकी संपर्क जानकारी पर कन्फ़र्मेशन भेज दिया गया है।"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:609
+#: src/js/public/components/DoctorDetailsBooking.jsx:614
 #, js-format
 msgid "Please pay %s at the clinic."
 msgstr "कृपया क्लिनिक पर %s का भुगतान करें।"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:621
+#: src/js/public/components/DoctorDetailsBooking.jsx:626
 #: src/js/public/components/SuccessMessage.jsx:51
 msgid "Can’t make it? You can cancel from the link in your email."
 msgstr "नहीं आ पाएँगे? आप अपने ईमेल के लिंक से रद्द कर सकते हैं।"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:654
+#: src/js/public/components/DoctorDetailsBooking.jsx:659
 msgid "Back to Details"
 msgstr "जानकारी पर वापस"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:659
+#: src/js/public/components/DoctorDetailsBooking.jsx:664
 msgid "Payment Details"
 msgstr "भुगतान की जानकारी"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:664
+#: src/js/public/components/DoctorDetailsBooking.jsx:669
 msgid "Date:"
 msgstr "तारीख:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:668
+#: src/js/public/components/DoctorDetailsBooking.jsx:673
 msgid "Time:"
 msgstr "समय:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:671
+#: src/js/public/components/DoctorDetailsBooking.jsx:676
 msgid "Clinic:"
 msgstr "क्लिनिक:"
 
@@ -8072,10 +8668,6 @@ msgstr "इस विभाग में अभी कोई डॉक्टर 
 #: src/js/public/components/GlobalDoctorBooking.jsx:50
 msgid "This list could not be loaded. Please check your connection and try again."
 msgstr "यह सूची लोड नहीं हो सकी। कृपया अपना कनेक्शन जाँचें और फिर कोशिश करें।"
-
-#: src/js/public/components/GlobalDoctorBooking.jsx:217
-msgid "Change"
-msgstr "बदलें"
 
 #: src/js/public/components/PaymentForm.jsx:130
 msgid "Card Number *"
@@ -8195,550 +8787,3 @@ msgstr "कोई क्लिनिक नहीं मिला"
 #: src/js/public/wpd-doc-booker.js:76
 msgid "No Doctors Found"
 msgstr "कोई डॉक्टर नहीं मिला"
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "This clinic is not taking bookings."
-msgstr "यह क्लिनिक बुकिंग नहीं ले रहा है।"
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "This doctor has no booking times yet. Please call the clinic to book."
-msgstr "इस डॉक्टर के लिए अभी बुकिंग के समय नहीं हैं। बुक करने के लिए कृपया क्लिनिक को कॉल करें।"
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "Off. Report login codes are emailed to the patient instead."
-msgstr "बंद। रिपोर्ट लॉगिन कोड इसके बजाय मरीज़ को ईमेल किए जाते हैं।"
-
-#: app/Controllers/Admin/Api/RestApi.php
-msgid "Bookings can only be made up to %d day in advance."
-msgid_plural "Bookings can only be made up to %d days in advance."
-msgstr[0] "बुकिंग अधिकतम %d दिन पहले की जा सकती है।"
-msgstr[1] "बुकिंग अधिकतम %d दिन पहले की जा सकती है।"
-
-#: app/Controllers/Admin/Api/RestApi.php
-msgid "This date is too far ahead. Bookings open %d day in advance."
-msgid_plural "This date is too far ahead. Bookings open %d days in advance."
-msgstr[0] "यह तारीख बहुत आगे की है। बुकिंग %d दिन पहले खुलती है।"
-msgstr[1] "यह तारीख बहुत आगे की है। बुकिंग %d दिन पहले खुलती है।"
-
-#: src/js/admin/meta/ClinicScreen.jsx
-msgid "Couldn't reach the map search. Check the internet connection, or click the map to place the pin."
-msgstr "मैप खोज तक नहीं पहुँच सके। इंटरनेट कनेक्शन जाँचें, या पिन लगाने के लिए मैप पर क्लिक करें।"
-
-#: src/js/admin/app/settings/sections.js
-msgid "The keys for this payment service are missing, so patients pay at the clinic for now. Add both keys below to take payment online."
-msgstr "इस भुगतान सेवा की कुंजियाँ नहीं हैं, इसलिए अभी मरीज़ क्लिनिक में भुगतान करेंगे। ऑनलाइन भुगतान लेने के लिए नीचे दोनों कुंजियाँ जोड़ें।"
-
-#: src/js/admin/app/settings/sections.js:95
-msgid "Doctor Pages"
-msgstr "डॉक्टर पेज"
-
-#: src/js/admin/app/settings/sections.js:140
-msgid "Which Doctors to List"
-msgstr "कौन-से डॉक्टर दिखाएँ"
-
-#: src/js/admin/app/settings/sections.js:142
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These Doctors"
-msgstr "सिर्फ़ ये डॉक्टर"
-
-#: src/js/admin/app/settings/sections.js:304
-msgid "Text Messages (SMS)"
-msgstr "टेक्स्ट मैसेज (SMS)"
-
-#: src/js/admin/app/settings/sections.js:129
-msgid "Doctor Photos"
-msgstr "डॉक्टर की फ़ोटो"
-
-#: src/js/admin/app/settings/sections.js:270
-msgid "Clinic Cards"
-msgstr "क्लिनिक कार्ड"
-
-#: src/js/admin/app/settings/sections.js:109
-#: src/js/admin/app/settings/sections.js:166
-msgid "Card Style"
-msgstr "कार्ड स्टाइल"
-
-#: src/js/admin/app/settings/sections.js:225
-msgid "Reminder Emails"
-msgstr "रिमाइंडर ईमेल"
-
-#: src/js/admin/app/settings/sections.js:143
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These Doctors"
-msgstr "ये डॉक्टर कभी नहीं"
-
-#: src/js/admin/app/settings/sections.js:145
-#: src/js/admin/app/settings/sections.js:197
-#: src/js/admin/meta/ShortcodeScreen.jsx:220
-#: src/js/admin/meta/ShortcodeScreen.jsx:222
-msgid "Sort By"
-msgstr "क्रम"
-
-#: src/js/admin/app/settings/sections.js:135
-#: src/js/admin/app/settings/sections.js:188
-#: src/js/admin/app/settings/sections.js:249
-#: src/js/admin/meta/ShortcodeScreen.jsx:246
-msgid "Border Colour"
-msgstr "बॉर्डर रंग"
-
-#: src/js/admin/app/settings/sections.js:116
-#: src/js/admin/app/settings/sections.js:173
-msgid "What Cards Show"
-msgstr "कार्ड में क्या दिखे"
-
-#: src/js/admin/app/settings/sections.js:255
-#: src/js/admin/app/settings/sections.js:272
-#: src/js/admin/meta/ShortcodeScreen.jsx:256
-msgid "Card Background"
-msgstr "कार्ड बैकग्राउंड"
-
-#: src/js/admin/app/settings/sections.js:228
-msgid "Remind the Doctor"
-msgstr "डॉक्टर को याद दिलाएँ"
-
-#: src/js/admin/app/settings/sections.js:96
-msgid "Department Pages"
-msgstr "विभाग पेज"
-
-#: src/js/admin/app/settings/sections.js:59
-msgid "Booking Form"
-msgstr "बुकिंग फ़ॉर्म"
-
-#: src/js/admin/app/settings/sections.js:116
-msgid "What Each Doctor Card Shows"
-msgstr "हर डॉक्टर कार्ड में क्या दिखे"
-
-#: src/js/admin/app/settings/sections.js:110
-msgid "Doctors per Page"
-msgstr "प्रति पेज डॉक्टर"
-
-#: src/js/admin/app/settings/sections.js:310
-msgid "Request Template"
-msgstr "रिक्वेस्ट टेम्पलेट"
-
-#: src/js/admin/app/settings/sections.js:338
-msgid "Delete Uploaded Reports After"
-msgstr "अपलोड की गई रिपोर्ट इतने समय बाद हटाएँ"
-
-#: src/js/admin/app/settings/sections.js:136
-#: src/js/admin/app/settings/sections.js:189
-#: src/js/admin/meta/ShortcodeScreen.jsx:247
-msgid "Corner Rounding"
-msgstr "कोनों की गोलाई"
-
-#: src/js/admin/app/settings/sections.js:218
-msgid "When Patients Can Book Online"
-msgstr "मरीज़ ऑनलाइन कब बुक कर सकते हैं"
-
-#: src/js/admin/app/settings/sections.js:306
-msgid "Send Text Messages"
-msgstr "टेक्स्ट मैसेज भेजें"
-
-#: src/js/admin/app/settings/sections.js:149
-msgid "Each Doctor's Own Page"
-msgstr "हर डॉक्टर का अपना पेज"
-
-#: src/js/admin/app/settings/sections.js:196
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These Clinics"
-msgstr "ये क्लिनिक कभी नहीं"
-
-#: src/js/admin/app/settings/sections.js:173
-msgid "What Each Clinic Card Shows"
-msgstr "हर क्लिनिक कार्ड में क्या दिखे"
-
-#: src/js/admin/app/settings/sections.js:140
-#: src/js/admin/meta/ShortcodeScreen.jsx:281
-msgid "Which Doctors"
-msgstr "कौन-से डॉक्टर"
-
-#: src/js/admin/app/settings/sections.js:144
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
-msgid "Only These Departments"
-msgstr "सिर्फ़ ये विभाग"
-
-#: src/js/admin/app/settings/sections.js:207
-msgid "Centre the Current Photo"
-msgstr "मौजूदा फ़ोटो बीच में रखें"
-
-#: src/js/admin/app/settings/sections.js:227
-msgid "Remind the Patient"
-msgstr "मरीज़ को याद दिलाएँ"
-
-#: src/js/admin/app/settings/sections.js:111
-#: src/js/admin/app/settings/sections.js:168
-#: src/js/admin/meta/ShortcodeScreen.jsx:169
-#: src/js/admin/meta/ShortcodeScreen.jsx:171
-msgid "Cards in a Row"
-msgstr "एक पंक्ति में कार्ड"
-
-#: src/js/admin/app/settings/sections.js:55
-msgid "Where the Symbol Goes"
-msgstr "चिह्न कहाँ लगे"
-
-#: src/js/admin/app/settings/sections.js:208
-msgid "Photos Visible at Once"
-msgstr "एक बार में दिखने वाली फ़ोटो"
-
-#: src/js/admin/app/settings/sections.js:307
-msgid "SMS Service Address"
-msgstr "SMS सेवा का पता"
-
-#: src/js/admin/app/settings/sections.js:294
-msgid "Let Patients Pay at the Clinic Instead"
-msgstr "मरीज़ों को क्लिनिक पर भुगतान करने दें"
-
-#: src/js/admin/app/settings/sections.js:82
-msgid "Lab Reports Page"
-msgstr "लैब रिपोर्ट पेज"
-
-#: src/js/admin/app/settings/sections.js:81
-msgid "Front Desk Page"
-msgstr "रिसेप्शन पेज"
-
-#: src/js/admin/app/settings/sections.js:220
-msgid "How Far Ahead"
-msgstr "कितने दिन पहले तक"
-
-#: src/js/admin/app/settings/sections.js:154
-msgid "Show a \"Call to Book\" Number"
-msgstr "\"बुक करने के लिए कॉल करें\" नंबर दिखाएँ"
-
-#: src/js/admin/app/settings/sections.js:253
-msgid "Doctor Cards"
-msgstr "डॉक्टर कार्ड"
-
-#: src/js/admin/app/settings/sections.js:61
-msgid "Put This on Any Page"
-msgstr "इसे किसी भी पेज पर लगाएँ"
-
-#: src/js/admin/app/settings/sections.js:336
-msgid "Lab Reports"
-msgstr "लैब रिपोर्ट"
-
-#: src/js/admin/app/settings/sections.js:291
-msgid "Take Payment Online"
-msgstr "ऑनलाइन भुगतान लें"
-
-#: src/js/admin/app/settings/sections.js:204
-#: src/js/admin/meta/ClinicScreen.jsx:232
-#: src/js/admin/meta/ClinicScreen.jsx:277
-msgid "Photo Gallery"
-msgstr "फ़ोटो गैलरी"
-
-#: src/js/admin/app/settings/sections.js:193
-msgid "Which Clinics to List"
-msgstr "कौन-से क्लिनिक दिखाएँ"
-
-#: src/js/admin/app/settings/sections.js:97
-msgid "Clinic Pages"
-msgstr "क्लिनिक पेज"
-
-#: src/js/admin/app/settings/sections.js:329
-msgid "Staff Accounts"
-msgstr "स्टाफ़ अकाउंट"
-
-#: src/js/admin/app/settings/sections.js:195
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These Clinics"
-msgstr "सिर्फ़ ये क्लिनिक"
-
-#: src/js/admin/app/settings/sections.js:292
-msgid "Payment Service"
-msgstr "पेमेंट सेवा"
-
-#: src/js/admin/app/settings/sections.js:177
-#: src/js/admin/app/settings/sections.js:277
-#: src/js/admin/meta/ShortcodeScreen.jsx:153
-msgid "Map Button"
-msgstr "मैप बटन"
-
-#: src/js/admin/app/settings/sections.js:121
-#: src/js/admin/app/settings/sections.js:261
-#: src/js/admin/meta/DoctorScreen.jsx:143
-#: src/js/admin/meta/DoctorScreen.jsx:250
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-msgid "Job Title"
-msgstr "पद"
-
-#: src/js/admin/app/settings/sections.js:248
-msgid "Second Colour"
-msgstr "दूसरा रंग"
-
-#: src/js/admin/app/settings/sections.js:319
-msgid "Booking Confirmation Message"
-msgstr "बुकिंग कन्फ़र्मेशन मैसेज"
-
-#: src/js/admin/app/settings/sections.js:235
-msgid "Allow Cancelling Up To"
-msgstr "कब तक रद्द करने दें"
-
-#: src/js/admin/app/settings/sections.js:234
-msgid "Patients Can Cancel from Their Email"
-msgstr "मरीज़ अपने ईमेल से रद्द कर सकते हैं"
-
-#: src/js/admin/app/settings/sections.js:247
-msgid "Main Colour"
-msgstr "मुख्य रंग"
-
-#: src/js/admin/app/settings/sections.js:311
-msgid "Treat as Sent When"
-msgstr "भेजा हुआ मानें जब"
-
-#: src/js/admin/app/settings/sections.js:206
-msgid "Start Again After the Last Photo"
-msgstr "आख़िरी फ़ोटो के बाद फिर से शुरू करें"
-
-#: src/js/admin/app/settings/sections.js:201
-msgid "Each Clinic's Own Page"
-msgstr "हर क्लिनिक का अपना पेज"
-
-#: src/js/admin/app/settings/sections.js:152
-msgid "Show the Weekly Schedule"
-msgstr "हफ़्ते की समय-सारणी दिखाएँ"
-
-#: src/js/admin/app/settings/sections.js:167
-msgid "Clinics per Page"
-msgstr "प्रति पेज क्लिनिक"
-
-#: src/js/admin/app/settings/sections.js:308
-msgid "How to Send"
-msgstr "कैसे भेजें"
-
-#: src/js/admin/app/settings/sections.js:149
-msgid "Doctor Page"
-msgstr "डॉक्टर पेज"
-
-#: src/js/admin/app/settings/sections.js:107
-msgid "Doctors List"
-msgstr "डॉक्टर सूची"
-
-#: src/js/admin/app/settings/sections.js:118
-#: src/js/admin/app/settings/sections.js:175
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-#: src/js/admin/meta/ShortcodeScreen.jsx:153
-msgid "Short Description"
-msgstr "छोटा विवरण"
-
-#: src/js/admin/app/settings/sections.js:315
-msgid "Message Wording"
-msgstr "मैसेज के शब्द"
-
-#: src/js/admin/app/settings/sections.js:318
-msgid "Login Code Message"
-msgstr "लॉगिन कोड मैसेज"
-
-#: src/js/admin/app/settings/sections.js:205
-msgid "Move On by Itself"
-msgstr "अपने आप आगे बढ़े"
-
-#: src/js/admin/app/settings/sections.js:134
-#: src/js/admin/app/settings/sections.js:187
-msgid "Border Width (px)"
-msgstr "बॉर्डर चौड़ाई (px)"
-
-#: src/js/admin/app/settings/sections.js:193
-#: src/js/admin/meta/ShortcodeScreen.jsx:281
-msgid "Which Clinics"
-msgstr "कौन-से क्लिनिक"
-
-#: src/js/admin/app/settings/sections.js:133
-#: src/js/admin/app/settings/sections.js:186
-#: src/js/admin/meta/ShortcodeScreen.jsx:240
-msgid "Crop to Exactly This Size"
-msgstr "ठीक इसी साइज़ में क्रॉप करें"
-
-#: src/js/admin/app/settings/sections.js:78
-msgid "Staff and Patient Pages"
-msgstr "स्टाफ़ और मरीज़ पेज"
-
-#: src/js/admin/app/settings/sections.js:178
-msgid "Map Button Text"
-msgstr "मैप बटन टेक्स्ट"
-
-#: src/js/admin/app/settings/sections.js:201
-msgid "Clinic Page"
-msgstr "क्लिनिक पेज"
-
-#: src/js/admin/app/settings/sections.js:289
-msgid "Online Payment"
-msgstr "ऑनलाइन भुगतान"
-
-#: src/js/admin/app/settings/sections.js:153
-msgid "Say Which Times Can Be Booked"
-msgstr "बताएँ कि कौन-से समय बुक हो सकते हैं"
-
-#: src/js/admin/app/settings/sections.js:164
-msgid "Clinics List"
-msgstr "क्लिनिक सूची"
-
-#: src/js/admin/app/settings/sections.js:125
-msgid "Social Links"
-msgstr "सोशल लिंक"
-
-#: src/js/admin/app/settings/sections.js:119
-#: src/js/admin/app/settings/sections.js:176
-#: src/js/admin/meta/ShortcodeScreen.jsx:204
-#: src/js/admin/meta/ShortcodeScreen.jsx:205
-msgid "Description Length"
-msgstr "विवरण की लंबाई"
-
-#: src/js/admin/app/settings/sections.js:332
-msgid "Front Desk (Receptionists)"
-msgstr "रिसेप्शन (रिसेप्शनिस्ट)"
-
-#: src/js/admin/meta/ClinicScreen.jsx:136
-msgid "Address & Map"
-msgstr "पता और मैप"
-
-#: src/js/admin/meta/ClinicScreen.jsx:246
-#: src/js/admin/meta/ClinicScreen.jsx:277
-#: src/js/admin/meta/DoctorScreen.jsx:204
-#: src/js/admin/meta/DoctorScreen.jsx:225
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-msgid "Profile Links"
-msgstr "प्रोफ़ाइल लिंक"
-
-#: src/js/admin/meta/ClinicScreen.jsx:186
-msgid "Open 24/7 for Emergencies"
-msgstr "इमरजेंसी के लिए 24/7 खुला"
-
-#: src/js/admin/meta/ClinicScreen.jsx:208
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "Opening Hours"
-msgstr "खुलने का समय"
-
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "Profile & Hours"
-msgstr "प्रोफ़ाइल और समय"
-
-#: src/js/admin/meta/ClinicScreen.jsx:277
-msgid "Photos & Links"
-msgstr "फ़ोटो और लिंक"
-
-#: src/js/admin/meta/ClinicScreen.jsx:170
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "About the Clinic"
-msgstr "क्लिनिक के बारे में"
-
-#: src/js/admin/meta/DoctorScreen.jsx:221
-msgid "Clinics & Time Off"
-msgstr "क्लिनिक और छुट्टी"
-
-#: src/js/admin/meta/DoctorScreen.jsx:163
-msgid "Card and Page Extras"
-msgstr "कार्ड और पेज की अतिरिक्त जानकारी"
-
-#: src/js/admin/meta/DoctorScreen.jsx:220
-#: src/js/admin/meta/DoctorScreen.jsx:259
-msgid "Weekly Schedule"
-msgstr "हफ़्ते की समय-सारणी"
-
-#: src/js/admin/meta/DoctorScreen.jsx:225
-msgid "Awards, Links & Services"
-msgstr "अवॉर्ड, लिंक और सेवाएँ"
-
-#: src/js/admin/meta/DoctorScreen.jsx:58
-msgid "Clinics This Doctor Works At"
-msgstr "जिन क्लिनिक में ये डॉक्टर काम करते हैं"
-
-#: src/js/admin/meta/DoctorScreen.jsx:170
-msgid "Studied At"
-msgstr "कहाँ पढ़ाई की"
-
-#: src/js/admin/meta/DoctorScreen.jsx:171
-msgid "Reviews & Patients"
-msgstr "रिव्यू और मरीज़"
-
-#: src/js/admin/meta/DoctorScreen.jsx:153
-#: src/js/public/components/Booking/BookingSummary.jsx:46
-msgid "Booking Fee"
-msgstr "बुकिंग फ़ीस"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:285
-msgid "What Each Card Shows"
-msgstr "हर कार्ड में क्या दिखे"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These"
-msgstr "इन्हें छोड़कर"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:174
-msgid "How Many to Show"
-msgstr "कितने दिखाएँ"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:177
-#: src/js/admin/meta/ShortcodeScreen.jsx:180
-msgid "Below the List"
-msgstr "सूची के नीचे"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:158
-#: src/js/admin/meta/ShortcodeScreen.jsx:159
-msgid "Card Design"
-msgstr "कार्ड डिज़ाइन"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These"
-msgstr "सिर्फ़ ये"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:190
-msgid "Per Page"
-msgstr "प्रति पेज"
-
-#: src/js/admin/meta/ClinicScreen.jsx:190
-msgid "Issued By"
-msgstr "किसने दिया"
-
-#: src/js/admin/app/Shell.jsx:227
-#: src/js/admin/meta/ui.jsx:270
-msgid "Pro Features"
-msgstr "Pro सुविधाएँ"
-
-#: src/js/admin/app/Shell.jsx:233
-msgid "Need Help?"
-msgstr "मदद चाहिए?"
-
-#: src/js/admin/meta/ClinicScreen.jsx:294
-#: src/js/admin/meta/DoctorScreen.jsx:245
-msgid "How Patients See It"
-msgstr "मरीज़ों को कैसा दिखता है"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:309
-msgid "Use It on a Page"
-msgstr "पेज पर इस्तेमाल करें"
-
-#: src/js/admin/meta/ui.jsx:286
-#, js-format
-msgid "Profile %d%% Complete"
-msgstr "प्रोफ़ाइल %d%% पूरी"
-
-#: src/js/admin/meta/DoctorScreen.jsx:257
-msgid "Job Title and Speciality"
-msgstr "पद और विशेषज्ञता"
-
-#: src/js/admin/meta/DoctorScreen.jsx:260
-msgid "Add an Email for Booking Emails"
-msgstr "बुकिंग ईमेल के लिए एक ईमेल जोड़ें"
-
-#: src/js/admin/meta/DoctorScreen.jsx:261
-msgid "Call-to-Book Number for Each Clinic"
-msgstr "हर क्लिनिक के लिए बुकिंग कॉल नंबर"
-
-#: src/js/admin/meta/ClinicScreen.jsx:305
-msgid "Phone and Email"
-msgstr "फ़ोन और ईमेल"
-
-#: src/js/admin/meta/ClinicScreen.jsx:307
-msgid "Place It on the Map"
-msgstr "मैप पर जगह तय करें"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:279
-#: src/js/admin/meta/ShortcodeScreen.jsx:288
-msgid "Doctor List"
-msgstr "डॉक्टर सूची"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:279
-#: src/js/admin/meta/ShortcodeScreen.jsx:288
-msgid "Clinic List"
-msgstr "क्लिनिक सूची"

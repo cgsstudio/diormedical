@@ -199,11 +199,10 @@ class ScriptsController {
 			wp_enqueue_script('wpd-doc-details-booking');
 			wp_set_script_translations( 'wpd-doc-details-booking', 'doc-booker', WPDDB_PATH . 'languages' );
 			$this->payment_scripts_enqueue();
-			wp_localize_script('wpd-doc-details-booking', 'doctorBookingData', array(
+			wp_localize_script('wpd-doc-details-booking', 'doctorBookingData', array_merge( Helper::public_rest_auth(), array(
 				'doctorId' => $doctor_id,
 				'doctorName' => get_the_title( $doctor_id ),
 				'apiUrl' => esc_url_raw(rest_url()),
-				'nonce' => wp_create_nonce('wp_rest'),
 				'has_pro' => wpddb()->has_pro(),
 				'preBookingWindow' => max( 0, intval( WpddbOptions::get_option( 'pre_booking_window', 'wpddb_doctor_settings', 0 ) ) ),
 				'minNoticeHours' => Booking::min_notice_hours(),
@@ -211,7 +210,7 @@ class ScriptsController {
 				'fee' => Booking::doctor_fee( $doctor_id ),
 				'pricing' => Booking::pricing(),
 				'patientCancel' => Booking::patient_cancel_enabled(),
-			));
+			)));
 		}
 		wp_enqueue_script( 'wpd-doc-booker' );
 		wp_set_script_translations( 'wpd-doc-booker', 'doc-booker', WPDDB_PATH . 'languages' );
@@ -222,7 +221,8 @@ class ScriptsController {
                 'ajaxUrl'         => esc_url( admin_url( 'admin-ajax.php' ) ),
                 'adminUrl'        => esc_url( admin_url() ),
                 wpddb()->nonceId  => wp_create_nonce(wpddb()->nonceText),
-
+                // Unix time that nonce stops working (renewed by wpd-doc-booker.js).
+                'nonceExpires'    => time() + Helper::nonce_ttl( wpddb()->nonceText ),
             ]
         );
 
@@ -334,16 +334,15 @@ class ScriptsController {
             wp_enqueue_script('wpd-global-doc-booking');
             wp_set_script_translations( 'wpd-global-doc-booking', 'doc-booker', WPDDB_PATH . 'languages' );
             $this->payment_scripts_enqueue();
-            wp_localize_script('wpd-global-doc-booking', 'globalDoctorBooking', [
+            wp_localize_script('wpd-global-doc-booking', 'globalDoctorBooking', array_merge( Helper::public_rest_auth(), [
                 'apiUrl' => esc_url_raw(rest_url()),
-                'nonce' => wp_create_nonce('wp_rest'),
                 'has_pro' => wpddb()->has_pro(),
                 'preBookingWindow' => max( 0, intval( WpddbOptions::get_option( 'pre_booking_window', 'wpddb_doctor_settings', 0 ) ) ),
 				'minNoticeHours' => Booking::min_notice_hours(),
 				'site' => Helper::site_clock(),
                 'pricing' => Booking::pricing(),
                 'patientCancel' => Booking::patient_cancel_enabled(),
-            ]);
+            ]));
         }
     }
 

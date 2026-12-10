@@ -39,12 +39,13 @@ if ( '' !== $align ) {
 // page and losing the choice. view.js only takes over when window.wpddbpMountBookingForm
 // exists (i.e. a booking-form block is on the page); otherwise the slot's href stands.
 $doctor_id = wpddbp_schedule_resolve_doctor_id( $attributes );
-$sch_cfg   = wp_json_encode( array(
+require_once dirname( __DIR__, 2 ) . '/utils/rest-auth.php';
+// nonce, nonceExpires, ajaxUrl: passed on to the booking form it opens.
+$sch_cfg   = wp_json_encode( array_merge( wpddbp_rest_auth(), array(
 	'apiUrl'   => esc_url_raw( rest_url() ),
-	'nonce'    => wp_create_nonce( 'wp_rest' ),
 	'hasPro'   => function_exists( 'wpddbp' ),
 	'doctorId' => (int) $doctor_id,
-) );
+) ) );
 
 $modal_el = '<div class="wpddbp-sch-modal" data-sch-modal hidden aria-hidden="true">'
 	. '<div class="wpddbp-sch-modal-backdrop" data-sch-modal-close></div>'

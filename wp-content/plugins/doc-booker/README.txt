@@ -3,7 +3,7 @@ Contributors: wpdreamers
 Tags: doctor appointment, appointment booking, clinic, booking calendar, hospital management
 Requires at least: 5.5
 Tested up to: 7.1
-Stable tag: 2.2.0
+Stable tag: 2.2.2
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -58,7 +58,7 @@ DocBooker makes your Doctors and Clinics pages when you activate it. A short set
 * **Your web addresses** — choose the words used in doctor, department and clinic links.
 * **Works with your theme** — tested with Astra, Blocksy, GeneratePress, Kadence, Neve and Storefront.
 * **Follows your site** — dates and times use your WordPress time zone and date and time formats.
-* **Translation-ready** — text domain `doc-booker`.
+* **Speaks your patients' language out of the box** — ready-made translations for Arabic, German, French, Spanish, Mexican Spanish, Italian, Dutch, Polish, Romanian, Hindi and Tamil, across the free plugin *and* DocBooker Pro; switch your site language and everything follows, with no translation work at all. Arabic sites get a right-to-left layout.
 
 = Video tutorials =
 
@@ -100,6 +100,8 @@ Everything above stays free. **[DocBooker Pro](https://docbooker.wpdreamers.com/
 * **Patient report portal** — patients sign in with a code sent by SMS to see their own reports.
 * **21 blocks and 10 ready-made site designs** — for general hospitals, dental, children's, skin, eye, heart, bone, mental health, women's health and imaging clinics, imported in one click.
 
+DocBooker Pro ships the same eleven ready-made languages as the free plugin, so adding it never leaves an English patch in a translated site.
+
 
 == Installation ==
 
@@ -136,8 +138,18 @@ DocBooker works with any well-made theme and is tested with Astra, Blocksy, Gene
 = Emails don't arrive. What should I do? =
 Many hosts don't send WordPress emails reliably. Install an SMTP plugin (for example WP Mail SMTP or FluentSMTP) and connect it to your email provider.
 
-= Is it translation-ready? =
-Yes. DocBooker ships a `.pot` file (text domain `doc-booker`).
+= Does this plugin support multi-language? =
+Yes, and for eleven languages there is nothing for you to do. DocBooker ships already translated into **Arabic, German, French, Spanish, Mexican Spanish, Italian, Dutch, Polish, Romanian, Hindi and Tamil**. Change your site language under **Settings → General → Site Language** and the whole plugin follows — admin screens, setup wizard, doctor and clinic pages, booking forms and emails. Every string is covered, including plurals, so "1 day" and "3 days" read correctly in each language. Arabic sites get a right-to-left layout, and Arabic uses all six of its plural forms. Polish and Romanian each use all three of their plural forms. Mexican Spanish is a genuine second locale rather than a fallback to Spain, with its own wording (*reservación*, *horario*).
+
+DocBooker Pro ships the same eleven languages, so payments, clinic staff dashboards, billing, lab tests, the patient report portal, blocks and site designs all switch with the site rather than leaving English islands in a translated site.
+
+For any other language, each plugin ships a complete `.pot` template in its `languages/` folder, so you can translate it with Poedit or Loco Translate. The React admin screens and booking forms are translatable too, through WordPress's script-translation system.
+
+= My site is in Arabic (or German, French, Spanish, Italian, Dutch, Polish, Romanian, Hindi, Tamil) — do I need to translate anything? =
+No. Set the site language and you are done, for the free plugin and for DocBooker Pro. If you want to reword something we shipped, copy the matching `.po` file out of that plugin's `languages/` folder and edit it with Loco Translate or Poedit — saving it to `wp-content/languages/plugins/` keeps your wording safe from plugin updates.
+
+= Can I still translate DocBooker into a language you do not ship? =
+Yes. Point Loco Translate or Poedit at `languages/doc-booker.pot`, which lists every string in the plugin; DocBooker Pro carries its own `.pot` in the same place. If a language pack for your locale later turns up on translate.wordpress.org, WordPress will load that in preference to anything bundled here, so community translations take over seamlessly.
 
 = Where do I get help? =
 Ask in the [DocBooker support forum](https://wordpress.org/support/plugin/doc-booker/). We answer every question there, and the answers help other clinics too.
@@ -164,6 +176,12 @@ Ask in the [DocBooker support forum](https://wordpress.org/support/plugin/doc-bo
 
 == Changelog ==
 
+= 2.2.2 ( November 18, 2026 ) =
+* Added: Ready-made Romanian translation, the eleventh language. Set your site language to Română and the admin screens, booking forms, doctor and clinic pages and emails all follow, with Romanian plurals ("1 zi", "3 zile", "20 de zile").
+
+= 2.2.1 ( November 17, 2026 ) =
+* Added: Translation issue fixed.
+
 = 2.2.0 ( October 17, 2026 ) =
 * Added: Setup wizard with optional sample data, and a setup checklist.
 * Added: Dashboard, Bookings and Settings on one screen. New online bookings are highlighted until opened, and the menu shows how many are new.
@@ -178,6 +196,9 @@ Ask in the [DocBooker support forum](https://wordpress.org/support/plugin/doc-bo
 * Added: New booking form design.
 * Added: Schedule editor with "fill times" and "copy to other days".
 * Added: Every style setting can be left on "None" to keep your theme's look.
+* Added: Ready-made translations for Arabic, German, French, Spanish, Mexican Spanish, Italian, Dutch, Polish, Hindi and Tamil — set your site language and the plugin follows, with no translation work.
+* Added: Right-to-left layout for Arabic, with all six Arabic plural forms; Polish with all three plural forms.
+* Added: Script translations for the React admin screens and booking forms, so the dashboard, bookings, settings and booking steps translate along with the rest.
 * Improved: Dates and times follow your WordPress time zone and date and time formats.
 * Improved: Doctor and clinic links work straight after activation.
 * Fixed: Description and speciality colours, booking emails, schedule saving, availability checks and many smaller issues.
@@ -243,7 +264,3 @@ Ask in the [DocBooker support forum](https://wordpress.org/support/plugin/doc-bo
 * Stable version release
 
 
-== Upgrade Notice ==
-
-= 2.2.0 =
-New dashboard and bookings screen, setup wizard, reminder emails, patient cancel link and add to calendar. Your bookings and settings are kept.

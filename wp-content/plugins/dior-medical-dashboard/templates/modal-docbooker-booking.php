@@ -39,10 +39,11 @@ $doctor_spec = $doctor_post ? (get_post_meta($doctor_id, 'wpddb_doctor_specialit
 $doctor_avatar = get_avatar_url($doctor_user_id, ['size' => 120]) ?: (DIOR_PORTAL_URL . 'assets/images/doctor-placeholder.jpg');
 
 $today_ymd = current_time('Y-m-d');
+$consultation_fee = class_exists('Dior_Stripe_Booking') ? Dior_Stripe_Booking::get_docbooker_doctor_price($doctor_id) : 0.0;
 ?>
 
 <!-- ── DIOR MEDICAL CLEAN REGISTRATION-STYLE APPOINTMENT MODAL ── -->
-<div id="dior-docbooker-modal" class="dior-db-modal" aria-hidden="true" hidden>
+<div id="dior-docbooker-modal" class="dior-db-modal" aria-hidden="true" style="display: none;">
     <div class="dior-db-modal-overlay" onclick="diorCloseDocBookerModal()"></div>
     
     <div class="dior-db-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dior-db-modal-title">
@@ -73,28 +74,16 @@ $today_ymd = current_time('Y-m-d');
 
         <!-- Modal Body / Form -->
         <div class="dior-db-modal-body" id="dior-db-modal-body">
-            <?php
-            $modal_initial_slots = class_exists('Dior_Medical_Dashboard')
-                ? Dior_Medical_Dashboard::get_doctor_slots_for_date($doctor_id, $today_ymd)
-                : [];
-            $modal_first_slot_time = '';
-            foreach ($modal_initial_slots as $st) {
-                if (!empty($st['is_available'])) {
-                    $modal_first_slot_time = $st['time'];
-                    break;
-                }
-            }
-            $modal_default_time = $modal_first_slot_time ?: '09:00 AM - 10:00 AM';
-            ?>
             <form id="dior-docbooker-form" class="dior-clean-db-form" onsubmit="diorSubmitDocBookerBooking(event)">
                 <input type="hidden" name="action" value="dior_patient_book_appointment">
                 <input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('dior_portal_nonce')); ?>">
+                <input type="hidden" name="require_stripe_checkout" value="1">
+                <input type="hidden" name="payment_method" value="stripe">
+                <input type="hidden" name="return_url" value="<?php echo esc_url(home_url('/patient-dashboard/')); ?>">
                 <input type="hidden" name="doctor_id" id="dior-db-doctor-id" value="<?php echo esc_attr($doctor_id); ?>">
                 <input type="hidden" name="doctorId" value="<?php echo esc_attr($doctor_id); ?>">
                 <input type="hidden" name="doctor_name" id="dior-db-doctor-name" value="<?php echo esc_attr($doctor_name); ?>">
                 <input type="hidden" name="provider" value="<?php echo esc_attr($doctor_name); ?>">
-                <input type="hidden" name="selected_time" id="dior-db-selected-time" value="<?php echo esc_attr($modal_default_time); ?>">
-                <input type="hidden" name="time" id="dior-db-final-time" value="<?php echo esc_attr($modal_default_time); ?>">
                 <input type="hidden" name="service_type" id="dior-db-service-type" value="Video Visit (HD)">
                 <input type="hidden" name="type" id="dior-db-final-type" value="Video Visit (HD)">
                 <input type="hidden" name="condition" id="dior-db-final-condition" value="<?php echo esc_attr($patient_reason); ?>">
@@ -118,23 +107,6 @@ $today_ymd = current_time('Y-m-d');
                                 <span class="dior-db-radio-dot"></span>
                             </div>
                         </div>
-
-                        <!-- Phone Option -->
-                        <div class="dior-db-service-card" data-service="Phone Consultation" onclick="diorSelectServiceType('Phone Consultation', this)">
-                            <div class="dior-db-service-left">
-                                <div class="dior-db-service-icon phone-icon">
-                                    <i class="fa-solid fa-phone"></i>
-                                </div>
-                                <div class="dior-db-service-info">
-                                    <h4 class="dior-db-service-title">Phone Consultation</h4>
-                                    <p class="dior-db-service-desc">Direct call to your registered phone number</p>
-                                </div>
-                            </div>
-                            <div class="dior-db-service-radio">
-                                <span class="dior-db-radio-dot"></span>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- 2. DATE & TIME SELECTION -->
@@ -158,29 +130,7 @@ $today_ymd = current_time('Y-m-d');
                             </span>
                         </div>
                         <div id="dior-db-slots-grid" class="dior-db-slots-grid">
-                            <?php
-                            $modal_has_available = false;
-                            $modal_first_selected = false;
-                            foreach ($modal_initial_slots as $s_item):
-                                if (!empty($s_item['is_available'])):
-                                    $modal_has_available = true;
-                                    $is_active = !$modal_first_selected;
-                                    if ($is_active) {
-                                        $modal_first_selected = true;
-                                    }
-                            ?>
-                                <button type="button" class="dior-db-slot-btn <?php echo $is_active ? 'active' : ''; ?> btn" data-time="<?php echo esc_attr($s_item['time']); ?>" onclick="diorSelectTimeSlot('<?php echo esc_js($s_item['time']); ?>', this)">
-                                    <?php echo esc_html($s_item['time']); ?>
-                                </button>
-                            <?php
-                                endif;
-                            endforeach;
-                            if (!$modal_has_available):
-                            ?>
-                                <div class="w-100 text-center py-3 px-2 text-muted small">
-                                    <i class="fa-solid fa-clock me-1 text-warning"></i> No further consultation slots are available for today. Please select a future date to book an appointment.
-                                </div>
-                            <?php endif; ?>
+                            <!-- Slots populated via JS / server defaults -->
                         </div>
                     </div>
                 </div>
@@ -212,14 +162,47 @@ $today_ymd = current_time('Y-m-d');
                     </div>
                 </div>
 
+                <!-- 4. PAYMENT METHOD (STRIPE) -->
+                <div class="dior-db-section">
+                    <div class="dior-reg-section-title">4. Payment Method</div>
+                    <div class="card border rounded-3 p-3 bg-light">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary p-2">
+                                    <i class="fa-brands fa-stripe fa-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">Stripe Secure Payment</div>
+                                    <div class="small text-secondary">Credit / Debit Card, Apple Pay &bull; Redirects to Stripe Checkout</div>
+                                    <div class="small text-dark fw-semibold mt-1">Note: Payment is non-refundable once completed.</div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-dark fs-5">
+                                    <?php echo $consultation_fee > 0 ? esc_html('$' . number_format($consultation_fee, 2)) : 'Free'; ?>
+                                </div>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 small">
+                                    <i class="fa-solid fa-lock me-1"></i> Pay Before Booking
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Status Feedback Message -->
                 <div id="dior-db-status-box" class="dior-db-alert" style="display: none;"></div>
 
                 <!-- Modal Actions (Clean Registration Action Button) -->
                 <div class="dior-reg-submit-wrap">
                     <button type="submit" id="dior-db-submit-btn" class="dior-btn-reg-submit btn">
-                        <span class="dior-db-btn-text"><i class="fa-solid fa-calendar-check me-2"></i> Confirm &amp; Book Appointment</span>
-                        <span class="dior-db-btn-spinner" style="display: none;"><i class="fa-solid fa-circle-notch fa-spin me-2"></i> Scheduling Appointment...</span>
+                        <span class="dior-db-btn-text">
+                            <?php if ($consultation_fee > 0): ?>
+                                <i class="fa-solid fa-lock me-2"></i> Proceed to Stripe Payment (<?php echo esc_html('$' . number_format($consultation_fee, 2)); ?>)
+                            <?php else: ?>
+                                <i class="fa-solid fa-calendar-check me-2"></i> Confirm &amp; Book Appointment
+                            <?php endif; ?>
+                        </span>
+                        <span class="dior-db-btn-spinner" style="display: none;"><i class="fa-solid fa-circle-notch fa-spin me-2"></i> Redirecting to Stripe...</span>
                     </button>
                     <button type="button" class="dior-db-cancel-link btn" onclick="diorCloseDocBookerModal()">
                         Cancel

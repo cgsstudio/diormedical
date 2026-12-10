@@ -1,3 +1,4 @@
+
 <?php
 /**
  * HIPAAtizer REST bridge for Dior Medical Dashboard.
@@ -16,21 +17,18 @@ if (!defined('ABSPATH')) {
 
 add_action('rest_api_init', function () {
 
-    // HIPAAtizer -> Dior webhook receiver.
     register_rest_route('dior/v1', '/hipaatizer', [
         'methods'             => WP_REST_Server::CREATABLE,
         'callback'            => 'dior_handle_hipaatizer_data',
         'permission_callback' => '__return_true',
     ]);
 
-    // HIPAAtizer -> Dior Medical Questionnaire webhook receiver.
     register_rest_route('dior/v1', '/questionnaire', [
         'methods'             => WP_REST_Server::CREATABLE,
         'callback'            => 'dior_handle_hipaatizer_questionnaire',
         'permission_callback' => '__return_true',
     ]);
 
-    // Optional authenticated dashboard API for reading a patient.
     register_rest_route('dior/v1', '/patient/(?P<id>\d+)', [
         'methods'             => WP_REST_Server::READABLE,
         'callback'            => 'dior_get_patient_data',
@@ -42,29 +40,30 @@ add_action('rest_api_init', function () {
 
 /**
  * Standalone fallback importer.
- *
- * This intentionally mirrors the canonical importer so the webhook still works
- * when an older cached/loaded Dior_Patient_Portal_Data class does not expose
- * save_hipaa_intake().
  */
 if (!function_exists('dior_fallback_save_hipaa_intake')) {
     function dior_fallback_save_hipaa_intake($data)
     {
-        if (empty($data))
+        if (empty($data)) {
             return;
+        }
 
-        // Unpack HIPAAtizer payload structure
+        // Unpack HIPAAtizer payload structure.
         $raw_data = $data;
+
         if (isset($data['data'])) {
             $data = $data['data'];
         }
+
         if (isset($data['fields'])) {
             $data = $data['fields'];
         }
+
         $data['raw_data'] = $raw_data;
 
-        // Try to find user by user_id first
+        // Find user by user_id first.
         $user_id = 0;
+
         if (!empty($data['user_id'])) {
             $user_id = (int) $data['user_id'];
         } elseif (!empty($_POST['user_id'])) {
@@ -73,9 +72,18 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
             $user_id = get_current_user_id();
         }
 
-        // Try to find user by email from form data
+        // Find user by email.
         $email = '';
-        $email_keys = ['email', 'Email', 'email_address', 'patient_email', 'submitter_email', 'Email Address'];
+
+        $email_keys = [
+            'email',
+            'Email',
+            'email_address',
+            'patient_email',
+            'submitter_email',
+            'Email Address'
+        ];
+
         foreach ($email_keys as $k) {
             if (!empty($data[$k])) {
                 $email = sanitize_email($data[$k]);
@@ -85,66 +93,86 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
 
         if (!$user_id && $email) {
             $user = get_user_by('email', $email);
+
             if ($user) {
                 $user_id = $user->ID;
             } else {
-                // Fallback: match the normalized Dior patient table.
                 global $wpdb;
+
                 $patient_table = $wpdb->prefix . 'dior_patients';
+
                 $matched_patient = $wpdb->get_row(
                     $wpdb->prepare(
                         "SELECT user_id FROM {$patient_table} WHERE email = %s LIMIT 1",
                         $email
                     )
                 );
+
                 if ($matched_patient && !empty($matched_patient->user_id)) {
                     $user_id = (int) $matched_patient->user_id;
-                } else {
                 }
             }
         }
 
         if ($user_id && empty($email)) {
             $u_obj = get_userdata($user_id);
-            if ($u_obj)
+
+            if ($u_obj) {
                 $email = $u_obj->user_email;
+            }
         }
 
-        // HIPAAtizer supports both internal variable keys (e.g. email) and
-        // the exact inserted-variable labels configured in the webhook body
-        // (e.g. Email Address, Full Name, Street Address). Read both forms.
+        // Read internal HIPAAtizer keys and inserted-variable labels.
         $dior_value = static function (array $source, array $keys, $default = '') {
             foreach ($keys as $key) {
-                if (array_key_exists($key, $source) && $source[$key] !== '' && $source[$key] !== null) {
+                if (
+                    array_key_exists($key, $source) &&
+                    $source[$key] !== '' &&
+                    $source[$key] !== null
+                ) {
                     $value = $source[$key];
+
                     if (is_array($value)) {
                         return implode(', ', array_map('sanitize_text_field', $value));
                     }
+
                     return (string) $value;
                 }
             }
+
             return $default;
         };
 
-        // Exact HIPAAtizer inserted-variable names supplied by the form.
         $email = sanitize_email($dior_value($data, [
-            'email', 'Email', 'email_address', 'patient_email', 'submitter_email', 'Email Address'
+            'email',
+            'Email',
+            'email_address',
+            'patient_email',
+            'submitter_email',
+            'Email Address'
         ], $email));
 
         $full_name = sanitize_text_field($dior_value($data, [
-            'full_name', 'Full Name'
+            'full_name',
+            'Full Name'
         ]));
 
         $first_name = sanitize_text_field($dior_value($data, [
-            'first_name', 'First Name', 'firstname'
-        ]));
-        $last_name = sanitize_text_field($dior_value($data, [
-            'last_name', 'Last Name', 'lastname'
+            'first_name',
+            'First Name',
+            'firstname'
         ]));
 
-        // If HIPAAtizer only sends Full Name, split it into WP first/last name.
+        $last_name = sanitize_text_field($dior_value($data, [
+            'last_name',
+            'Last Name',
+            'lastname'
+        ]));
+
+        // Split Full Name if separate names are not supplied.
         if ($full_name && !$first_name && !$last_name) {
             $name_parts = preg_split('/\s+/', trim($full_name), -1, PREG_SPLIT_NO_EMPTY);
+
             if (!empty($name_parts)) {
                 $first_name = array_shift($name_parts);
                 $last_name = implode(' ', $name_parts);
@@ -156,126 +184,452 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
             $last_name = get_user_meta($user_id, 'last_name', true) ?: '';
         }
 
-        // Build clean intake record with all 39 fields
+        // HIPAAtizer physical details.
+        // Values are preferred over labels for Blood Group.
+        $height = sanitize_text_field($dior_value($data, [
+            'height',
+            'Height'
+        ]));
+
+        $weight = sanitize_text_field($dior_value($data, [
+            'weight',
+            'Weight'
+        ]));
+
+        $blood_group = sanitize_text_field($dior_value($data, [
+            'blood_group',
+            'Blood Group (Values)',
+            'Blood Group',
+            'Blood Group (Labels)'
+        ]));
+
+        // Build intake record.
         $intake = [
             'submitted_at' => current_time('Y-m-d H:i:s'),
 
             // Step 1: Service Selection
-            'service_condition' => sanitize_text_field($dior_value($data, ['service_condition', 'service', 'selected_service', 'Selected Service / Condition', 'Which service or condition do you need care for today'])),
-            'consultation_type' => sanitize_text_field($dior_value($data, ['consultation_type', 'Preferred Consultation Type', 'Preferred Consultation Type (Labels)', 'Preferred Consultation Type (Values)'])),
-            'referral_source' => sanitize_text_field($dior_value($data, ['referral_source', 'How did you hear about us?', 'How did you hear about us? (Labels)', 'How did you hear about us? (Values)'])),
+            'service_condition' => sanitize_text_field($dior_value($data, [
+                'service_condition',
+                'service',
+                'selected_service',
+                'Selected Service / Condition',
+                'Which service or condition do you need care for today'
+            ])),
+
+            'consultation_type' => sanitize_text_field($dior_value($data, [
+                'consultation_type',
+                'Preferred Consultation Type',
+                'Preferred Consultation Type (Labels)',
+                'Preferred Consultation Type (Values)'
+            ])),
+
+            'referral_source' => sanitize_text_field($dior_value($data, [
+                'referral_source',
+                'How did you hear about us?',
+                'How did you hear about us? (Labels)',
+                'How did you hear about us? (Values)'
+            ])),
 
             // Step 2: Eligibility Checks
-            'is_18_plus' => sanitize_text_field($data['is_18_plus'] ?? $data['Are you 18 years or older'] ?? ''),
-            'is_pregnant' => sanitize_text_field($dior_value($data, ['is_pregnant', 'Are you currently pregnant?', 'Are you currently pregnant'])),
+            'is_18_plus' => sanitize_text_field(
+                $data['is_18_plus'] ?? $data['Are you 18 years or older'] ?? ''
+            ),
+
+            'is_pregnant' => sanitize_text_field($dior_value($data, [
+                'is_pregnant',
+                'Are you currently pregnant?',
+                'Are you currently pregnant'
+            ])),
 
             // Step 3: Patient Information
             'first_name' => $first_name,
             'last_name' => $last_name,
-            'dob' => sanitize_text_field($data['dob'] ?? $data['date_of_birth'] ?? $data['Date of Birth'] ?? ''),
-            'gender' => sanitize_text_field($data['gender'] ?? $data['Gender'] ?? $data['biological_sex'] ?? $data['Biological Sex'] ?? $data['Sex'] ?? $data['sex'] ?? ''),
+
+            'dob' => sanitize_text_field(
+                $data['dob'] ??
+                $data['date_of_birth'] ??
+                $data['Date of Birth'] ??
+                ''
+            ),
+
+            'gender' => sanitize_text_field(
+                $data['gender'] ??
+                $data['Gender'] ??
+                $data['biological_sex'] ??
+                $data['Biological Sex'] ??
+                $data['Sex'] ??
+                $data['sex'] ??
+                ''
+            ),
+
             'email' => $email,
-            'phone' => sanitize_text_field($dior_value($data, ['phone', 'Phone', 'phone_number', 'Phone Number'])),
-            'address' => sanitize_text_field($dior_value($data, ['address', 'Address', 'street_address', 'Street Address'])),
-            'city' => sanitize_text_field($dior_value($data, ['city', 'City'])),
-            'state' => sanitize_text_field($dior_value($data, ['state', 'State', 'service_state', 'State (Labels)', 'State (Values)'])),
-            'zip' => sanitize_text_field($dior_value($data, ['zip', 'Zip', 'zip_code', 'Zip Code', 'ZIP Code', 'ZIP / PIN Code', 'ZIP / Postal code', 'ZIP / Postal Code', 'postal_code', 'postalCode', 'postal_code_value'])),
-            'country' => sanitize_text_field($dior_value($data, ['country', 'Country', 'country_name', 'Country Name', 'country_of_residence', 'Country (Labels)', 'Country (Values)'])),
-            'emergency_name' => sanitize_text_field($dior_value($data, ['emergency_name', 'emergency_contact_name', 'Emergency Contact Name'])),
-            'emergency_relation' => sanitize_text_field($data['emergency_relation'] ?? $data['emergency_contact_relationship'] ?? $data['Emergency Contact Relationship'] ?? ''),
-            'emergency_phone' => sanitize_text_field($dior_value($data, ['emergency_phone', 'emergency_contact_phone', 'Emergency Contact Phone'])),
-            'insurance_provider' => sanitize_text_field($dior_value($data, ['insurance_provider', 'Insurance Provider Name'])),
-            'insurance_member_id' => sanitize_text_field($dior_value($data, ['insurance_member_id', 'Insurance Member / Policy ID'])),
+
+            'phone' => sanitize_text_field($dior_value($data, [
+                'phone',
+                'Phone',
+                'phone_number',
+                'Phone Number'
+            ])),
+
+            // NEW: Height, Weight and Blood Group.
+            'height' => $height,
+            'weight' => $weight,
+            'blood_group' => $blood_group,
+
+            'address' => sanitize_text_field($dior_value($data, [
+                'address',
+                'Address',
+                'street_address',
+                'Street Address'
+            ])),
+
+            'city' => sanitize_text_field($dior_value($data, [
+                'city',
+                'City'
+            ])),
+
+            'state' => sanitize_text_field($dior_value($data, [
+                'state',
+                'State',
+                'service_state',
+                'State (Labels)',
+                'State (Values)'
+            ])),
+
+            'zip' => sanitize_text_field($dior_value($data, [
+                'zip',
+                'Zip',
+                'zip_code',
+                'Zip Code',
+                'ZIP Code',
+                'ZIP / PIN Code',
+                'ZIP / Postal code',
+                'ZIP / Postal Code',
+                'postal_code',
+                'postalCode',
+                'postal_code_value'
+            ])),
+
+            'country' => sanitize_text_field($dior_value($data, [
+                'country',
+                'Country',
+                'country_name',
+                'Country Name',
+                'country_of_residence',
+                'Country (Labels)',
+                'Country (Values)'
+            ])),
+
+            'emergency_name' => sanitize_text_field($dior_value($data, [
+                'emergency_name',
+                'emergency_contact_name',
+                'Emergency Contact Name'
+            ])),
+
+            'emergency_relation' => sanitize_text_field(
+                $data['emergency_relation'] ??
+                $data['emergency_contact_relationship'] ??
+                $data['Emergency Contact Relationship'] ??
+                ''
+            ),
+
+            'emergency_phone' => sanitize_text_field($dior_value($data, [
+                'emergency_phone',
+                'emergency_contact_phone',
+                'Emergency Contact Phone'
+            ])),
+
+            'insurance_provider' => sanitize_text_field($dior_value($data, [
+                'insurance_provider',
+                'Insurance Provider Name'
+            ])),
+
+            'insurance_member_id' => sanitize_text_field($dior_value($data, [
+                'insurance_member_id',
+                'Insurance Member / Policy ID'
+            ])),
 
             // Step 4: Symptoms Description
-            'symptoms_description' => sanitize_textarea_field($data['symptoms_description'] ?? $data['Describe your symptoms'] ?? ''),
-            'symptom_duration' => sanitize_text_field($data['symptom_duration'] ?? $data['How long have you had these symptoms'] ?? ''),
-            'symptom_severity' => sanitize_text_field($data['symptom_severity'] ?? $data['How severe are your symptoms'] ?? ''),
+            'symptoms_description' => sanitize_textarea_field(
+                $data['symptoms_description'] ??
+                $data['Describe your symptoms'] ??
+                ''
+            ),
+
+            'symptom_duration' => sanitize_text_field(
+                $data['symptom_duration'] ??
+                $data['How long have you had these symptoms'] ??
+                ''
+            ),
+
+            'symptom_severity' => sanitize_text_field(
+                $data['symptom_severity'] ??
+                $data['How severe are your symptoms'] ??
+                ''
+            ),
 
             // Step 5: Conditional Questions - UTI
-            'uti_burning_pain' => sanitize_text_field($data['uti_burning_pain'] ?? $data['Do you have burning or pain when urinating'] ?? ''),
-            'uti_frequency' => sanitize_text_field($data['uti_frequency'] ?? $data['Do you need to urinate more frequently or urgently'] ?? ''),
-            'uti_appearance' => sanitize_text_field($data['uti_appearance'] ?? $data['Is your urine cloudy, dark or foul smelling'] ?? ''),
-            'uti_blood' => sanitize_text_field($data['uti_blood'] ?? $data['Have you seen blood in your urine'] ?? ''),
-            'uti_previous' => sanitize_text_field($data['uti_previous'] ?? $data['Have you had a urinary tract infection before'] ?? ''),
-            'uti_last_date' => sanitize_text_field($data['uti_last_date'] ?? $data['When was your last urinary tract infection'] ?? ''),
+            'uti_burning_pain' => sanitize_text_field(
+                $data['uti_burning_pain'] ??
+                $data['Do you have burning or pain when urinating'] ??
+                ''
+            ),
+
+            'uti_frequency' => sanitize_text_field(
+                $data['uti_frequency'] ??
+                $data['Do you need to urinate more frequently or urgently'] ??
+                ''
+            ),
+
+            'uti_appearance' => sanitize_text_field(
+                $data['uti_appearance'] ??
+                $data['Is your urine cloudy, dark or foul smelling'] ??
+                ''
+            ),
+
+            'uti_blood' => sanitize_text_field(
+                $data['uti_blood'] ??
+                $data['Have you seen blood in your urine'] ??
+                ''
+            ),
+
+            'uti_previous' => sanitize_text_field(
+                $data['uti_previous'] ??
+                $data['Have you had a urinary tract infection before'] ??
+                ''
+            ),
+
+            'uti_last_date' => sanitize_text_field(
+                $data['uti_last_date'] ??
+                $data['When was your last urinary tract infection'] ??
+                ''
+            ),
 
             // Step 5: Conditional Questions - Allergies
-            'allergy_symptoms' => is_array($data['allergy_symptoms'] ?? $data['Which allergy symptoms do you have']) ?
-                implode(', ', array_map('sanitize_text_field', (array) ($data['allergy_symptoms'] ?? $data['Which allergy symptoms do you have']))) :
-                sanitize_text_field($data['allergy_symptoms'] ?? $data['Which allergy symptoms do you have'] ?? ''),
-            'allergy_seasonal' => sanitize_text_field($data['allergy_seasonal'] ?? $data['Are your allergy symptoms seasonal or year round'] ?? ''),
-            'allergy_triggers' => sanitize_text_field($data['allergy_triggers'] ?? $data['What triggers your allergy symptoms'] ?? ''),
-            'allergy_medication_taken' => sanitize_text_field($data['allergy_medication_taken'] ?? $data['Have you taken any allergy medication for this'] ?? ''),
-            'allergy_medication_name' => sanitize_text_field($data['allergy_medication_name'] ?? $data['Which allergy medication did you take'] ?? ''),
+            'allergy_symptoms' => is_array(
+                $data['allergy_symptoms'] ?? $data['Which allergy symptoms do you have'] ?? ''
+            )
+                ? implode(', ', array_map(
+                    'sanitize_text_field',
+                    (array) ($data['allergy_symptoms'] ?? $data['Which allergy symptoms do you have'])
+                ))
+                : sanitize_text_field(
+                    $data['allergy_symptoms'] ??
+                    $data['Which allergy symptoms do you have'] ??
+                    ''
+                ),
+
+            'allergy_seasonal' => sanitize_text_field(
+                $data['allergy_seasonal'] ??
+                $data['Are your allergy symptoms seasonal or year round'] ??
+                ''
+            ),
+
+            'allergy_triggers' => sanitize_text_field(
+                $data['allergy_triggers'] ??
+                $data['What triggers your allergy symptoms'] ??
+                ''
+            ),
+
+            'allergy_medication_taken' => sanitize_text_field(
+                $data['allergy_medication_taken'] ??
+                $data['Have you taken any allergy medication for this'] ??
+                ''
+            ),
+
+            'allergy_medication_name' => sanitize_text_field(
+                $data['allergy_medication_name'] ??
+                $data['Which allergy medication did you take'] ??
+                ''
+            ),
 
             // Step 6: Medical History
-            'diagnosed_conditions' => is_array($data['diagnosed_conditions'] ?? $data['Have you been diagnosed with any of the following']) ?
-                implode(', ', array_map('sanitize_text_field', (array) ($data['diagnosed_conditions'] ?? $data['Have you been diagnosed with any of the following']))) :
-                sanitize_text_field($data['diagnosed_conditions'] ?? $data['Have you been diagnosed with any of the following'] ?? ''),
-            'other_conditions' => sanitize_textarea_field($data['other_conditions'] ?? $data['Other medical conditions'] ?? ''),
-            'taking_medications' => sanitize_text_field($data['taking_medications'] ?? $data['Are you currently taking any medications'] ?? ''),
-            'medications_list' => sanitize_textarea_field($data['medications_list'] ?? $data['List your current medications and dosage'] ?? ''),
-            'drug_allergies' => sanitize_text_field($data['drug_allergies'] ?? $data['Do you have any drug allergies'] ?? ''),
-            'drug_allergies_list' => sanitize_textarea_field($data['drug_allergies_list'] ?? $data['List your drug allergies and the reaction'] ?? ''),
+            'diagnosed_conditions' => is_array(
+                $data['diagnosed_conditions'] ?? $data['Have you been diagnosed with any of the following'] ?? ''
+            )
+                ? implode(', ', array_map(
+                    'sanitize_text_field',
+                    (array) ($data['diagnosed_conditions'] ?? $data['Have you been diagnosed with any of the following'])
+                ))
+                : sanitize_text_field(
+                    $data['diagnosed_conditions'] ??
+                    $data['Have you been diagnosed with any of the following'] ??
+                    ''
+                ),
+
+            'other_conditions' => sanitize_textarea_field(
+                $data['other_conditions'] ??
+                $data['Other medical conditions'] ??
+                ''
+            ),
+
+            'taking_medications' => sanitize_text_field(
+                $data['taking_medications'] ??
+                $data['Are you currently taking any medications'] ??
+                ''
+            ),
+
+            'medications_list' => sanitize_textarea_field(
+                $data['medications_list'] ??
+                $data['List your current medications and dosage'] ??
+                ''
+            ),
+
+            'drug_allergies' => sanitize_text_field(
+                $data['drug_allergies'] ??
+                $data['Do you have any drug allergies'] ??
+                ''
+            ),
+
+            'drug_allergies_list' => sanitize_textarea_field(
+                $data['drug_allergies_list'] ??
+                $data['List your drug allergies and the reaction'] ??
+                ''
+            ),
 
             // Step 7: Documents & Appointment
-            'photo_id' => sanitize_text_field($data['photo_id'] ?? $data['Photo identification'] ?? ''),
-            'insurance_card' => sanitize_text_field($data['insurance_card'] ?? $data['Insurance card'] ?? ''),
-            'affected_area_photo' => sanitize_text_field($data['affected_area_photo'] ?? $data['Photo of affected area'] ?? ''),
-            'lab_results' => sanitize_text_field($data['lab_results'] ?? $data['Lab or test results'] ?? ''),
-            'appointment_type' => sanitize_text_field($data['appointment_type'] ?? $data['Which type of appointment do you prefer'] ?? ''),
-            'preferred_date' => sanitize_text_field($data['preferred_date'] ?? $data['Preferred Date'] ?? ''),
-            'preferred_time' => sanitize_text_field($data['preferred_time'] ?? $data['Preferred Time'] ?? ''),
+            'photo_id' => sanitize_text_field(
+                $data['photo_id'] ?? $data['Photo identification'] ?? ''
+            ),
+
+            'insurance_card' => sanitize_text_field(
+                $data['insurance_card'] ?? $data['Insurance card'] ?? ''
+            ),
+
+            'affected_area_photo' => sanitize_text_field(
+                $data['affected_area_photo'] ?? $data['Photo of affected area'] ?? ''
+            ),
+
+            'lab_results' => sanitize_text_field(
+                $data['lab_results'] ?? $data['Lab or test results'] ?? ''
+            ),
+
+            'appointment_type' => sanitize_text_field(
+                $data['appointment_type'] ?? $data['Which type of appointment do you prefer'] ?? ''
+            ),
+
+            'preferred_date' => sanitize_text_field(
+                $data['preferred_date'] ?? $data['Preferred Date'] ?? ''
+            ),
+
+            'preferred_time' => sanitize_text_field(
+                $data['preferred_time'] ?? $data['Preferred Time'] ?? ''
+            ),
 
             // Step 8: Consent & Signature
-            'telemedicine_consent' => sanitize_text_field($data['telemedicine_consent'] ?? $data['I consent to receive care through telemedicine'] ?? ''),
-            'legal_acknowledgement' => sanitize_text_field($data['legal_acknowledgement'] ?? $data['I acknowledge and confirm the above'] ?? ''),
-            'full_legal_name' => sanitize_text_field($data['full_legal_name'] ?? $data['Full Legal Name'] ?? ''),
-            'signature' => sanitize_text_field($data['signature'] ?? $data['Signature'] ?? ''),
-            'signature_date' => sanitize_text_field($data['signature_date'] ?? $data['Date'] ?? ''),
+            'telemedicine_consent' => sanitize_text_field(
+                $data['telemedicine_consent'] ??
+                $data['I consent to receive care through telemedicine'] ??
+                ''
+            ),
+
+            'legal_acknowledgement' => sanitize_text_field(
+                $data['legal_acknowledgement'] ??
+                $data['I acknowledge and confirm the above'] ??
+                ''
+            ),
+
+            'full_legal_name' => sanitize_text_field(
+                $data['full_legal_name'] ?? $data['Full Legal Name'] ?? ''
+            ),
+
+            'signature' => sanitize_text_field(
+                $data['signature'] ?? $data['Signature'] ?? ''
+            ),
+
+            'signature_date' => sanitize_text_field(
+                $data['signature_date'] ?? $data['Date'] ?? ''
+            ),
 
             // Legacy field names for compatibility
-            'symptoms' => sanitize_textarea_field($data['symptoms_description'] ?? $data['symptoms'] ?? $data['Symptoms'] ?? $data['chief_complaint'] ?? $data['condition'] ?? ''),
-            'allergies' => sanitize_text_field($data['allergy_symptoms'] ?? $data['allergies'] ?? $data['Allergies'] ?? ''),
-            'medications' => sanitize_text_field($data['medications_list'] ?? $data['medications'] ?? $data['current_medications'] ?? $data['Medications'] ?? ''),
-            'medical_history' => sanitize_textarea_field($data['other_conditions'] ?? $data['medical_history'] ?? $data['Medical History'] ?? ''),
+            'symptoms' => sanitize_textarea_field(
+                $data['symptoms_description'] ??
+                $data['symptoms'] ??
+                $data['Symptoms'] ??
+                $data['chief_complaint'] ??
+                $data['condition'] ??
+                ''
+            ),
 
-            'raw_data' => $data, // keep full payload
+            'allergies' => sanitize_text_field(
+                $data['allergy_symptoms'] ??
+                $data['allergies'] ??
+                $data['Allergies'] ??
+                ''
+            ),
+
+            'medications' => sanitize_text_field(
+                $data['medications_list'] ??
+                $data['medications'] ??
+                $data['current_medications'] ??
+                $data['Medications'] ??
+                ''
+            ),
+
+            'medical_history' => sanitize_textarea_field(
+                $data['other_conditions'] ??
+                $data['medical_history'] ??
+                $data['Medical History'] ??
+                ''
+            ),
+
+            'raw_data' => $data,
         ];
 
         if ($user_id) {
-            // Save to matched user
+
+            // Save complete intake record.
             update_user_meta($user_id, 'dior_hipaa_intake', $intake);
             update_user_meta($user_id, 'dior_hipaa_intake_submitted', '1');
 
-            // Update user profile fields from HIPAAtizer data
+            // Update user profile fields.
             if (!empty($first_name)) {
                 update_user_meta($user_id, 'first_name', $first_name);
             }
+
             if (!empty($last_name)) {
                 update_user_meta($user_id, 'last_name', $last_name);
             }
+
             if (!empty($intake['phone'])) {
                 update_user_meta($user_id, 'phone', $intake['phone']);
             }
+
             if (!empty($intake['gender'])) {
                 update_user_meta($user_id, 'gender', $intake['gender']);
             }
+
             if (!empty($intake['dob'])) {
                 update_user_meta($user_id, 'dob', $intake['dob']);
             }
+
+            // NEW: Save Height, Weight and Blood Group to WordPress User Meta.
+            if ($intake['height'] !== '') {
+                update_user_meta($user_id, 'height', $intake['height']);
+            }
+
+            if ($intake['weight'] !== '') {
+                update_user_meta($user_id, 'weight', $intake['weight']);
+            }
+
+            if ($intake['blood_group'] !== '') {
+                update_user_meta($user_id, 'blood_group', $intake['blood_group']);
+            }
+
             if (!empty($intake['address'])) {
                 update_user_meta($user_id, 'address', $intake['address']);
                 update_user_meta($user_id, 'billing_address_1', $intake['address']);
             }
+
             if (!empty($intake['city'])) {
                 update_user_meta($user_id, 'city', $intake['city']);
                 update_user_meta($user_id, 'billing_city', $intake['city']);
             }
+
             if (!empty($intake['state'])) {
                 update_user_meta($user_id, 'state', $intake['state']);
             }
+
             if (!empty($intake['zip'])) {
                 update_user_meta($user_id, 'zip', $intake['zip']);
                 update_user_meta($user_id, 'zip_code', $intake['zip']);
@@ -285,54 +639,85 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
                 update_user_meta($user_id, 'country', $intake['country']);
                 update_user_meta($user_id, 'billing_country', $intake['country']);
             }
+
             if (!empty($intake['emergency_name'])) {
                 update_user_meta($user_id, 'emergency_name', $intake['emergency_name']);
             }
+
             if (!empty($intake['emergency_relation'])) {
                 update_user_meta($user_id, 'emergency_relation', $intake['emergency_relation']);
             }
+
             if (!empty($intake['emergency_phone'])) {
                 update_user_meta($user_id, 'emergency_phone', $intake['emergency_phone']);
             }
+
             if ($intake['is_pregnant'] !== '') {
-                $pregnant = in_array(strtolower((string) $intake['is_pregnant']), ['1', 'yes', 'true', 'y'], true);
-                update_user_meta($user_id, 'pregnancy_status', $pregnant ? 'Pregnant' : 'Not Pregnant');
+                $pregnant = in_array(
+                    strtolower((string) $intake['is_pregnant']),
+                    ['1', 'yes', 'true', 'y'],
+                    true
+                );
+
+                update_user_meta(
+                    $user_id,
+                    'pregnancy_status',
+                    $pregnant ? 'Pregnant' : 'Not Pregnant'
+                );
             }
 
-            // Keep the complete mailing address for the dashboard while retaining
-            // the original street address in its canonical field.
-            if (!empty($intake['address']) || !empty($intake['city']) || !empty($intake['state']) || !empty($intake['zip'])) {
+            // Keep complete mailing address.
+            if (
+                !empty($intake['address']) ||
+                !empty($intake['city']) ||
+                !empty($intake['state']) ||
+                !empty($intake['zip'])
+            ) {
                 $full_address = trim(
                     ($intake['address'] ?? '') . ', ' .
                     ($intake['city'] ?? '') . ', ' .
                     ($intake['state'] ?? '') . ' ' .
                     ($intake['zip'] ?? '')
                 );
+
                 update_user_meta($user_id, 'address', trim($full_address, " ,"));
             }
 
-            // IMPORTANT: sync HIPAAtizer data into the normalized patient table
-            // used by Doctor Dashboard and Patient Settings.
+            // Sync HIPAAtizer data into normalized patient table.
             if (class_exists('Dior_Patient_Portal_Data')) {
                 Dior_Patient_Portal_Data::sync_relational_patient($user_id);
             }
 
-            // Sync insurance when HIPAAtizer sends provider/member information.
+            // Sync insurance.
             $insurance_provider = sanitize_text_field(
-                $data['insurance_provider'] ?? $data['Insurance Provider'] ?? $data['Insurance Provider Name'] ?? $intake['insurance_provider'] ?? ''
+                $data['insurance_provider'] ??
+                $data['Insurance Provider'] ??
+                $data['Insurance Provider Name'] ??
+                $intake['insurance_provider'] ??
+                ''
             );
+
             $insurance_member_id = sanitize_text_field(
-                $data['insurance_member_id'] ?? $data['insurance_member_number'] ?? $data['Insurance Member ID'] ?? $data['Insurance Member / Policy ID'] ?? $intake['insurance_member_id'] ?? ''
+                $data['insurance_member_id'] ??
+                $data['insurance_member_number'] ??
+                $data['Insurance Member ID'] ??
+                $data['Insurance Member / Policy ID'] ??
+                $intake['insurance_member_id'] ??
+                ''
             );
+
             if ($insurance_provider !== '' || $insurance_member_id !== '') {
                 global $wpdb;
+
                 $insurance_table = $wpdb->prefix . 'dior_insurance';
+
                 $patient_row = $wpdb->get_row(
                     $wpdb->prepare(
                         "SELECT id FROM {$wpdb->prefix}dior_patients WHERE user_id = %d LIMIT 1",
                         $user_id
                     )
                 );
+
                 if ($patient_row) {
                     $existing_insurance = $wpdb->get_var(
                         $wpdb->prepare(
@@ -340,29 +725,37 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
                             $patient_row->id
                         )
                     );
+
                     $insurance_data = [
                         'primary_insurance_provider' => $insurance_provider,
                         'primary_member_id' => $insurance_member_id,
                         'updated_at' => current_time('mysql'),
                     ];
+
                     if ($existing_insurance) {
-                        $wpdb->update($insurance_table, $insurance_data, ['patient_id' => $patient_row->id]);
+                        $wpdb->update(
+                            $insurance_table,
+                            $insurance_data,
+                            ['patient_id' => $patient_row->id]
+                        );
                     } else {
                         $insurance_data['patient_id'] = $patient_row->id;
                         $insurance_data['created_at'] = current_time('mysql');
+
                         $wpdb->insert($insurance_table, $insurance_data);
                     }
                 }
             }
 
-            // Create initial appointment from HIPAAtizer intake
+            // Create initial appointment from HIPAAtizer intake.
             $appointments = get_user_meta($user_id, 'dior_appointments', true);
+
             if (!is_array($appointments)) {
                 $appointments = [];
             }
 
-            // Check if HIPAAtizer appointment already exists
             $has_hipaa_appt = false;
+
             foreach ($appointments as $appt) {
                 if (isset($appt['from_hipaa']) && $appt['from_hipaa'] === true) {
                     $has_hipaa_appt = true;
@@ -370,7 +763,6 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
                 }
             }
 
-            // Only create appointment if no HIPAAtizer appointment exists
             if (!$has_hipaa_appt) {
                 $new_appt = [
                     'id' => 'APT-HIPAA-' . time(),
@@ -387,14 +779,18 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
                     'can_join' => false,
                     'from_hipaa' => true
                 ];
+
                 $appointments[] = $new_appt;
                 update_user_meta($user_id, 'dior_appointments', $appointments);
             }
 
-            // Add a notification for Patient
+            // Patient notification.
             $notifications = get_user_meta($user_id, 'dior_notifications', true);
-            if (!is_array($notifications))
+
+            if (!is_array($notifications)) {
                 $notifications = [];
+            }
+
             array_unshift($notifications, [
                 'id' => 'NOTIF-HIPAA-' . time(),
                 'type' => 'intake',
@@ -407,19 +803,28 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
                 'is_read' => false,
                 'action_url' => '#tab=questionnaire',
             ]);
+
             update_user_meta($user_id, 'dior_notifications', $notifications);
 
-            // Add notification to Doctors / Admin
+            // Doctor / Admin notification.
             $patient_name = trim($first_name . ' ' . $last_name);
+
             if (empty($patient_name)) {
                 $u_info = get_userdata($user_id);
                 $patient_name = $u_info ? $u_info->display_name : 'Patient #' . $user_id;
             }
-            $doctors = get_users(['role__in' => ['doctor', 'administrator']]);
+
+            $doctors = get_users([
+                'role__in' => ['doctor', 'administrator']
+            ]);
+
             foreach ($doctors as $doc) {
                 $doc_notifs = get_user_meta($doc->ID, 'dior_doctor_notifications', true);
-                if (!is_array($doc_notifs))
+
+                if (!is_array($doc_notifs)) {
                     $doc_notifs = [];
+                }
+
                 array_unshift($doc_notifs, [
                     'id' => 'DN-INTAKE-' . time() . '-' . rand(10, 99),
                     'type' => 'intake',
@@ -432,10 +837,12 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
                     'is_read' => false,
                     'action_url' => '#tab=doc-intake',
                 ]);
+
                 update_user_meta($doc->ID, 'dior_doctor_notifications', $doc_notifs);
             }
+
         } elseif ($email) {
-            // Store by email as key for later matching (when user logs in)
+            // Store by email for later matching.
             $pending_key = 'dior_hipaa_pending_' . md5($email);
             update_option($pending_key, $intake, false);
         }
@@ -443,27 +850,24 @@ if (!function_exists('dior_fallback_save_hipaa_intake')) {
 }
 
 /**
- * Receive a HIPAAtizer webhook and pass it through the canonical importer.
+ * Receive a HIPAAtizer webhook.
  */
-function dior_handle_hipaatizer_data(WP_REST_Request $request) {
-
-    // Validate the shared webhook token configured in HIPAAtizer.
-    // Define DIOR_HIPAATIZER_WEBHOOK_SECRET in wp-config.php for production.
-    $default_secret = 'DiorHipaa2026X9K7M4P8';
+function dior_handle_hipaatizer_data(WP_REST_Request $request)
+{
     $configured_secret = defined('DIOR_HIPAATIZER_WEBHOOK_SECRET')
         ? (string) DIOR_HIPAATIZER_WEBHOOK_SECRET
-        : (string) get_option('dior_hipaatizer_webhook_secret', $default_secret);
-    if (empty($configured_secret)) {
-        $configured_secret = $default_secret;
-    }
+        : (string) get_option('dior_hipaatizer_webhook_secret', '');
+
     $received_token = (string) $request->get_param('token');
 
-    if ($received_token !== '' && !hash_equals($configured_secret, $received_token) && !hash_equals($default_secret, $received_token)) {
-        return new WP_Error(
-            'invalid_webhook_token',
-            'Invalid HIPAAtizer webhook token.',
-            ['status' => 401]
-        );
+    if ($configured_secret !== '') {
+        if ($received_token === '' || !hash_equals($configured_secret, $received_token)) {
+            return new WP_Error(
+                'invalid_webhook_token',
+                'Invalid HIPAAtizer webhook token.',
+                ['status' => 401]
+            );
+        }
     }
 
     $input = $request->get_json_params();
@@ -480,9 +884,6 @@ function dior_handle_hipaatizer_data(WP_REST_Request $request) {
         );
     }
 
-    // Prefer the canonical class method when the currently loaded plugin
-    // version exposes it. If an older cached class is loaded, use the standalone
-    // fallback importer instead of throwing a fatal error.
     if (class_exists('Dior_Patient_Portal_Data') && method_exists('Dior_Patient_Portal_Data', 'save_hipaa_intake')) {
         Dior_Patient_Portal_Data::save_hipaa_intake($input);
     } elseif (function_exists('dior_fallback_save_hipaa_intake')) {
@@ -502,10 +903,10 @@ function dior_handle_hipaatizer_data(WP_REST_Request $request) {
 }
 
 /**
- * Read a patient's normalized DB record + dashboard profile.
+ * Read patient data.
  */
-function dior_get_patient_data(WP_REST_Request $request) {
-
+function dior_get_patient_data(WP_REST_Request $request)
+{
     $patient_id = absint($request->get_param('id'));
 
     if (!$patient_id) {
@@ -517,6 +918,7 @@ function dior_get_patient_data(WP_REST_Request $request) {
     }
 
     global $wpdb;
+
     $table = $wpdb->prefix . 'dior_patients';
 
     $patient = $wpdb->get_row(
@@ -536,6 +938,7 @@ function dior_get_patient_data(WP_REST_Request $request) {
     }
 
     $user_id = (int) ($patient['user_id'] ?? 0);
+
     $profile = $user_id && class_exists('Dior_Patient_Portal_Data')
         ? Dior_Patient_Portal_Data::get_patient_profile($user_id)
         : [];
@@ -547,32 +950,39 @@ function dior_get_patient_data(WP_REST_Request $request) {
     return new WP_REST_Response([
         'success' => true,
         'patient' => $patient,
-        'profile'  => is_array($profile) ? $profile : [],
-        'intake'   => is_array($intake) ? $intake : [],
+        'profile' => is_array($profile) ? $profile : [],
+        'intake' => is_array($intake) ? $intake : [],
     ], 200);
 }
 
 /**
- * Handle incoming HIPAAtizer medical questionnaire REST request
+ * HIPAAtizer medical questionnaire webhook.
  */
 function dior_handle_hipaatizer_questionnaire(WP_REST_Request $request)
 {
     if (!class_exists('Dior_Questionnaire_Service')) {
         $q_file = dirname(__DIR__) . '/includes/class-dior-questionnaire-service.php';
+
         if (file_exists($q_file)) {
             require_once $q_file;
         }
     }
 
     $payload = $request->get_json_params();
+
     if (empty($payload)) {
         $payload = $request->get_params();
     }
 
     if (!class_exists('Dior_Questionnaire_Service')) {
-        return new WP_Error('service_missing', 'Questionnaire service not available.', ['status' => 500]);
+        return new WP_Error(
+            'service_missing',
+            'Questionnaire service not available.',
+            ['status' => 500]
+        );
     }
 
-    $result = Dior_Questionnaire_Service::process_hipaatizer_questionnaire((array)$payload);
+    $result = Dior_Questionnaire_Service::process_hipaatizer_questionnaire((array) $payload);
+
     return new WP_REST_Response($result, 200);
 }

@@ -55,11 +55,8 @@ $pp_ajax_url = admin_url('admin-ajax.php');
         <!-- Patient Selector Dropdown -->
         <div class="col-12 col-lg-auto">
             <div class="d-flex flex-wrap gap-2 align-items-center">
-                <div class="input-group shadow-sm rounded-3 w-auto flex-grow-1">
-                    <span class="input-group-text bg-white border-end-0 text-muted">
-                        <i class="fas fa-hospital-user"></i>
-                    </span>
-                    <select class="form-select border-start-0 ps-1" id="pp-patient-dropdown" aria-label="Select patient to view chart">
+                <div class="d-flex align-items-center gap-2 w-auto flex-grow-1">
+                    <select class="form-select rounded-3 shadow-sm flex-grow-1" id="pp-patient-dropdown" aria-label="Select patient to view chart">
                         <option value="">Select Patient Record…</option>
                         <?php foreach ((array)$pp_patients as $pp): 
                             $pp_name = trim(($pp['first_name'] ?? '') . ' ' . ($pp['last_name'] ?? ''));
@@ -130,10 +127,17 @@ $pp_ajax_url = admin_url('admin-ajax.php');
                         <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-white rounded-circle" title="Active Record"></span>
                     </div>
                     <div>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                             <div class="fs-5 fw-bold text-dark mb-0 text-nowrap" data-pp="name" style="font-size: 1.25rem !important;">Patient Name</div>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small fw-semibold" data-pp="status">Active</span>
-                            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1 small fw-bold font-monospace" data-pp="uid">UID: —</span>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small fw-semibold" data-pp="status" style="display:none!important;">Active</span>
+                            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1 small fw-bold font-monospace" data-pp="uid" style="display:none!important;">UID: —</span>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 text-secondary small mt-2">
+                            <span style="display:none!important;"><i class="fas fa-venus-mars text-primary me-1"></i><span data-pp="gender">—</span></span>
+                            <span class="text-muted" style="display:none!important;">&bull;</span>
+                            <span style="display:none!important;"><i class="fas fa-cake-candles text-primary me-1"></i><span data-pp="age">—</span></span>
+                            <span class="text-muted" style="display:none!important;">&bull;</span>
+                            <span class="d-inline-flex align-items-center"><i class="fas fa-phone text-success me-1"></i><a data-pp="phone-link" href="#" class="text-decoration-none text-secondary fw-semibold small" style="font-size: 13px !important; line-height: 1.3 !important;"><span data-pp="phone">—</span></a></span>
                         </div>
                     </div>
                 </div>
@@ -512,403 +516,298 @@ $pp_ajax_url = admin_url('admin-ajax.php');
                         <p class="text-secondary small mb-0">When this patient submits their HIPAAtizer clinical questionnaire, complete answers and modules will display here.</p>
                     </div>
 
-                    <!-- Questionnaire Content (Rendered dynamically matching exact reference design) -->
+                    <!-- Questionnaire Content (Rendered dynamically) -->
                     <div id="pp-questionnaire-content" hidden>
                         
-                        <!-- ── TOP HEADER CARD: PATIENT IDENTITY & CLINICAL PRIORITY ── -->
-                        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                            <!-- Top Row -->
-                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pb-3 border-bottom" style="border-color: #E2E8F0 !important;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <!-- Blue Initials Badge -->
-                                    <div id="pp-q-avatar-box" class="rounded-3 text-white fw-bold d-flex align-items-center justify-content-center shadow-sm" style="width: 52px; height: 52px; font-size: 20px; background: #1d4ed8; flex-shrink: 0;">
-                                        <span data-pp-q="initials">T15</span>
-                                    </div>
-                                    <div>
-                                        <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-                                            <h4 class="fw-bold text-dark mb-0 fs-4" data-pp-q="full_name">test15</h4>
-                                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 small fw-semibold">
-                                                <i class="fas fa-circle me-1" style="font-size: 7px;"></i> Submitted &amp; Signed
-                                            </span>
-                                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 small fw-semibold" data-pp-q="consultation_type_badge">
-                                                Video Consultation
-                                            </span>
-                                        </div>
-                                        <div class="small text-secondary fw-medium d-flex align-items-center flex-wrap gap-2" style="font-size: 13px;">
-                                            <span>Submission ID: <strong class="text-dark font-monospace" data-pp-q="submission_id_short">ee65bf3a-0731-4f4c-8a44</strong></span>
-                                            <span class="text-muted">&bull;</span>
-                                            <span>Submitted: <strong class="text-dark" data-pp-q="submitted_at">Oct 16, 2026, 11:46 AM</strong></span>
-                                            <span class="text-muted">&bull;</span>
-                                            <span>Client IP: <strong class="text-dark" data-pp-q="client_ip">110.226.115.101</strong></span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Right Side: Clinical Priority Box -->
-                                <div class="rounded-4 p-2.5 px-3 border d-flex align-items-center gap-2.5 shadow-sm" id="pp-q-priority-box" style="background: #FEF9C3; border-color: #FEF08A !important;">
-                                    <span class="rounded-circle d-inline-block" id="pp-q-priority-dot" style="width: 10px; height: 10px; background: #EAB308;"></span>
-                                    <div>
-                                        <div class="fw-bold small text-dark mb-0" id="pp-q-priority-title" style="color: #854D0E !important;" data-pp-q="priority_title">Clinical Priority: Moderate</div>
-                                        <div class="small" id="pp-q-priority-sub" style="font-size: 11px; color: #A16207;" data-pp-q="priority_sub">Asthma with active fever reported</div>
-                                    </div>
+                        <!-- Metadata Header & PDF Actions -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center pb-3 mb-4 border-bottom gap-2 bg-light p-3 rounded-4">
+                            <div>
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-semibold small mb-1">
+                                    <i class="fas fa-check-circle me-1"></i> Verified Clinical Intake
+                                </span>
+                                <div class="text-secondary small mt-1">
+                                    Submitted on: <strong class="text-dark" data-pp-q="submitted_at">—</strong>
+                                    &bull; Submission ID: <code class="text-dark fw-bold" data-pp-q="submission_id">—</code>
                                 </div>
                             </div>
+                            <div class="d-flex gap-2" id="pp-q-pdf-container">
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm rounded-3 fw-semibold px-3" data-pp-q-link="pdf">
+                                    <i class="fas fa-file-pdf me-1"></i> View Signed PDF
+                                </a>
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm rounded-3 fw-semibold px-3" data-pp-q-link="submission">
+                                    <i class="fas fa-external-link-alt me-1"></i> Original Form
+                                </a>
+                            </div>
+                        </div>
 
-                            <!-- Bottom Row: 4 Metric Columns -->
-                            <div class="row g-3 pt-3">
-                                <div class="col-6 col-md-3">
-                                    <span class="small text-uppercase text-secondary fw-bold d-block mb-1" style="font-size: 11px; letter-spacing: 0.5px;">DOB / AGE</span>
-                                    <div class="fw-bold text-dark fs-6" data-pp-q="dob_age">11/11/2002 (23 yrs)</div>
+                        <!-- Row 1: Visit Reason & Preferences -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 bg-light rounded-3 border h-100">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Selected Condition / Service</div>
+                                    <div class="fw-bold text-dark fs-6" data-pp-q="selected_service">—</div>
                                 </div>
-                                <div class="col-6 col-md-3">
-                                    <span class="small text-uppercase text-secondary fw-bold d-block mb-1" style="font-size: 11px; letter-spacing: 0.5px;">ASSIGNED SEX</span>
-                                    <div class="fw-bold text-dark fs-6" data-pp-q="sex_at_birth">Male</div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 bg-light rounded-3 border h-100">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Preferred Consultation Type</div>
+                                    <div class="fw-bold text-dark fs-6" data-pp-q="consultation_type">—</div>
                                 </div>
-                                <div class="col-6 col-md-3">
-                                    <span class="small text-uppercase text-secondary fw-bold d-block mb-1" style="font-size: 11px; letter-spacing: 0.5px;">SERVICE REQUESTED</span>
-                                    <div class="fw-bold text-primary fs-6" data-pp-q="selected_service">Asthma Care</div>
-                                </div>
-                                <div class="col-6 col-md-3">
-                                    <span class="small text-uppercase text-secondary fw-bold d-block mb-1" style="font-size: 11px; letter-spacing: 0.5px;">REFERRAL CHANNEL</span>
-                                    <div class="fw-bold text-dark fs-6" data-pp-q="referral_source">Friend or Family</div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 bg-light rounded-3 border h-100">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Referral Source</div>
+                                    <div class="fw-bold text-dark fs-6" data-pp-q="referral_source">—</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- ── MAIN 2-COLUMN CLINICAL GRID ── -->
-                        <div class="row g-4 align-items-start">
-
-                            <!-- ── LEFT COLUMN (col-12 col-xl-4) ── -->
-                            <div class="col-12 col-xl-4 d-flex flex-column gap-4">
-
-                                <!-- Card 1: Patient Demographics -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                    <h6 class="fw-bold text-dark text-uppercase small mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
-                                        <i class="far fa-user text-primary fs-6"></i>
-                                        <span>Patient Demographics</span>
-                                    </h6>
-                                    <div class="d-flex flex-column gap-2.5 small">
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">Full Name</span>
-                                            <strong class="text-dark" data-pp-q="full_name_demo">test15</strong>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">Email</span>
-                                            <span class="text-primary fw-medium" data-pp-q="email">test15@gmail.com</span>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">Phone Number</span>
-                                            <span class="text-dark fw-medium" data-pp-q="phone_number">(123) 456-7890</span>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">Preferred Language</span>
-                                            <strong class="text-dark" data-pp-q="preferred_language">English</strong>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">Age Eligibility (18+)</span>
-                                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 small fw-semibold" data-pp-q-badge="is_adult">Yes (Adult)</span>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">Pregnant Status</span>
-                                            <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-1 small fw-semibold" data-pp-q-badge="is_pregnant">No</span>
-                                        </div>
-                                    </div>
+                        <!-- Symptoms & Complaint Card -->
+                        <div class="card border rounded-4 p-3 p-md-4 mb-4 bg-white">
+                            <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom">
+                                <i class="fas fa-stethoscope text-primary me-2"></i>Symptoms &amp; Clinical Reason for Visit
+                            </h5>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Main Reason for Visit</div>
+                                    <div class="fw-bold text-dark fs-6" data-pp-q="reason_for_visit">—</div>
                                 </div>
-
-                                <!-- Card 2: Designated Pharmacy -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                    <h6 class="fw-bold text-dark text-uppercase small mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
-                                        <i class="fas fa-prescription-bottle-medical text-primary fs-6"></i>
-                                        <span>Designated Pharmacy</span>
-                                    </h6>
-                                    <div class="small">
-                                        <div class="mb-3">
-                                            <span class="text-secondary d-block mb-1">Pharmacy Name</span>
-                                            <div class="fw-bold text-dark fs-6" data-pp-q="pharmacy_name">test</div>
-                                        </div>
+                                <div class="col-12">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Detailed Symptoms Description</div>
+                                    <div class="text-dark bg-light p-3 rounded-3 border" data-pp-q="symptom_description">—</div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Duration</div>
+                                    <div class="fw-bold text-dark" data-pp-q="symptom_duration">—</div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Reported Severity</div>
+                                    <div><span data-pp-q-badge="symptom_severity">—</span></div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Fever Reported</div>
+                                    <div class="fw-bold text-dark" data-pp-q="has_fever">—</div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Treatment Tried Previously</div>
+                                    <div class="fw-bold text-dark" data-pp-q="tried_treatment">—</div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Prior Treatment Details</div>
+                                    <div class="text-dark" data-pp-q="treatment_tried_details">—</div>
+                                </div>
+                                <!-- Red Flags Alert Banner -->
+                                <div class="col-12" id="pp-q-redflag-box" hidden>
+                                    <div class="alert alert-danger d-flex align-items-center gap-2 mb-0 rounded-3">
+                                        <i class="fas fa-triangle-exclamation fs-4 text-danger"></i>
                                         <div>
-                                            <span class="text-secondary d-block mb-1">City / ZIP Code</span>
-                                            <div class="fw-bold text-dark fs-6" data-pp-q="pharmacy_location">142536</div>
+                                            <strong>Red Flag Symptoms Reported:</strong>
+                                            <span data-pp-q="red_flags">—</span>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
 
-                                <!-- Card 3: Consent & Signature -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                    <h6 class="fw-bold text-dark text-uppercase small mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
-                                        <i class="fas fa-play text-success fs-6"></i>
-                                        <span>Consent &amp; Signature</span>
+                        <!-- Specialized Clinical Modules (UTI, Allergy, Asthma, Refill) -->
+                        <h5 class="fw-bold text-dark mb-3" id="pp-q-modules-header">
+                            <i class="fas fa-layer-group text-primary me-2"></i>Condition-Specific Assessments
+                        </h5>
+                        <div class="row g-3 mb-4" id="pp-q-modules-row">
+                            <!-- UTI Assessment -->
+                            <div class="col-12 col-md-6" data-pp-module="uti">
+                                <div class="card border rounded-3 h-100 p-3">
+                                    <h6 class="fw-bold text-danger text-uppercase small border-bottom pb-2 mb-2">
+                                        <i class="fas fa-bacteria me-1"></i> UTI Assessment
                                     </h6>
-                                    <div class="small d-flex flex-column gap-2.5">
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">HIPAA &amp; Telehealth Terms</span>
-                                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 small fw-semibold">AGREED</span>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">E-Signature</span>
-                                            <strong class="text-dark font-monospace" data-pp-q="e_signature">test</strong>
-                                        </div>
-                                        <div class="d-flex justify-content-between align-items-center py-1">
-                                            <span class="text-secondary">Signed Date</span>
-                                            <span class="text-dark" data-pp-q="signature_date">26-10-2026</span>
-                                        </div>
-                                        <div class="pt-2 d-flex gap-2">
-                                            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm rounded-3 fw-semibold w-100" data-pp-q-link="pdf">
-                                                <i class="fas fa-file-pdf me-1 text-danger"></i> View PDF
-                                            </a>
-                                            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm rounded-3 fw-semibold w-100" data-pp-q-link="submission">
-                                                <i class="fas fa-external-link-alt me-1"></i> Form
-                                            </a>
-                                        </div>
+                                    <div class="row g-1 small">
+                                        <div class="col-6 text-secondary">Burning / Dysuria:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="uti_burning">—</div>
+                                        <div class="col-6 text-secondary">Urgency / Frequency:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="uti_frequency">—</div>
+                                        <div class="col-6 text-secondary">Blood in Urine:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="uti_blood">—</div>
+                                        <div class="col-6 text-secondary">Flank / Back Pain:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="uti_flank_pain">—</div>
+                                        <div class="col-6 text-secondary">Prior UTI History:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="uti_history">—</div>
                                     </div>
                                 </div>
-
-                                <!-- Card 4: Social History & Lifestyle -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                    <h6 class="fw-bold text-dark text-uppercase small mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
-                                        <i class="fas fa-user-group text-primary fs-6"></i>
-                                        <span>Social History &amp; Lifestyle</span>
-                                    </h6>
-                                    <div class="row g-2">
-                                        <div class="col-6">
-                                            <div class="p-2.5 bg-light rounded-3 border h-100">
-                                                <small class="text-secondary d-block mb-1">Tobacco / Vaping</small>
-                                                <strong class="text-dark d-block" data-pp-q="tobacco_use">—</strong>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="p-2.5 bg-light rounded-3 border h-100">
-                                                <small class="text-secondary d-block mb-1">Alcohol Use</small>
-                                                <strong class="text-dark d-block" data-pp-q="alcohol_use">—</strong>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
                             </div>
 
-                            <!-- ── RIGHT COLUMN (col-12 col-xl-8) ── -->
-                            <div class="col-12 col-xl-8 d-flex flex-column gap-4">
-
-                                <!-- Card 1: Chief Complaint & Symptoms (Exact Match) -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                    <div class="d-flex align-items-center justify-content-between mb-3">
-                                        <h6 class="fw-bold text-dark text-uppercase small mb-0 d-flex align-items-center gap-2">
-                                            <i class="far fa-file-lines text-primary fs-6"></i>
-                                            <span>Chief Complaint &amp; Symptoms</span>
-                                        </h6>
-                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 small fw-semibold">
-                                            Form 2: Symptoms
-                                        </span>
-                                    </div>
-
-                                    <!-- 2 Side-by-Side Large Soft Boxes -->
-                                    <div class="row g-3 mb-3">
-                                        <div class="col-12 col-md-6">
-                                            <div class="p-3 rounded-4 border bg-light h-100" style="background: #F8FAFC !important; border-color: #E2E8F0 !important;">
-                                                <span class="small text-secondary fw-semibold d-block mb-1">Reason for Visit</span>
-                                                <div class="fw-bold text-dark fs-5" data-pp-q="reason_for_visit">test</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-md-6">
-                                            <div class="p-3 rounded-4 border bg-light h-100" style="background: #F8FAFC !important; border-color: #E2E8F0 !important;">
-                                                <span class="small text-secondary fw-semibold d-block mb-1">Symptom Description</span>
-                                                <div class="fw-bold text-dark fs-5" data-pp-q="symptom_description">test</div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- 4-Metric Horizontal Indicators -->
-                                    <div class="row g-3 pt-2">
-                                        <div class="col-6 col-md-3">
-                                            <span class="small text-secondary fw-semibold d-block mb-1">Duration</span>
-                                            <div class="fw-bold text-dark fs-6" data-pp-q="symptom_duration">1-3 days</div>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <span class="small text-secondary fw-semibold d-block mb-1">Severity</span>
-                                            <div class="fw-bold fs-6" style="color: #D97706;" data-pp-q="symptom_severity_text">Moderate</div>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <span class="small text-secondary fw-semibold d-block mb-1">Has Fever?</span>
-                                            <div class="fw-bold fs-6" data-pp-q-html="has_fever_dot">
-                                                <span class="text-danger"><i class="fas fa-circle me-1" style="font-size: 8px;"></i> Yes</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <span class="small text-secondary fw-semibold d-block mb-1">Tried Treatment?</span>
-                                            <div class="fw-semibold text-dark fs-6" data-pp-q="tried_treatment">No</div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Red Flags Safe Green Banner (Exact Match) -->
-                                    <div class="p-2.5 px-3 rounded-4 border border-success-subtle d-flex align-items-center justify-content-between mt-3" id="pp-q-safe-banner" style="background: #ECFDF5; border-color: #A7F3D0 !important;">
-                                        <div class="d-flex align-items-center gap-2 small fw-semibold text-success">
-                                            <i class="fas fa-play text-success" style="font-size: 11px;"></i>
-                                            <span>No emergency red flags (Chest pain, severe dyspnea, confusion) reported.</span>
-                                        </div>
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 small fw-bold">CLEARED</span>
-                                    </div>
-
-                                    <!-- Red Flags Danger Alert Banner (if reported) -->
-                                    <div class="alert alert-danger d-flex align-items-center gap-3 mt-3 mb-0 rounded-4 border-danger p-3" id="pp-q-redflag-box" hidden>
-                                        <i class="fas fa-triangle-exclamation fs-3 text-danger"></i>
-                                        <div>
-                                            <strong class="d-block text-danger">Emergency Red Flag Symptoms Reported!</strong>
-                                            <span data-pp-q="red_flags">Trouble breathing, chest pain, or acute confusion reported.</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Card 2: ASTHMA SPECIFIC ASSESSMENT (Condition-Specific Clinical Protocol) -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white" id="pp-q-asthma-card" data-pp-module="asthma" style="border: 1px solid #E2E8F0 !important;">
-                                    <div class="d-flex align-items-center justify-content-between mb-3">
-                                        <div class="d-flex align-items-center gap-2.5">
-                                            <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background: #FCE7F3; color: #DB2777;">
-                                                <i class="fas fa-lungs fs-6"></i>
-                                            </div>
-                                            <div>
-                                                <h6 class="fw-bold text-dark mb-0">ASTHMA SPECIFIC ASSESSMENT</h6>
-                                                <span class="small text-secondary" style="font-size: 12px;">Condition-specific clinical protocol fields</span>
-                                            </div>
-                                        </div>
-                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 small fw-semibold">
-                                            Active Module
-                                        </span>
-                                    </div>
-
-                                    <!-- 4 Soft Boxes Grid (2x2) -->
-                                    <div class="row g-3">
-                                        <div class="col-12 col-md-6">
-                                            <div class="p-3 rounded-4 border bg-light h-100" style="background: #F8FAFC !important; border-color: #E2E8F0 !important;">
-                                                <span class="small text-secondary fw-semibold d-block mb-1">Rescue Inhaler Frequency</span>
-                                                <div class="fw-bold text-dark fs-6" data-pp-q="asthma_rescue_use">1-2 times a week</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-md-6">
-                                            <div class="p-3 rounded-4 border bg-light h-100" style="background: #F8FAFC !important; border-color: #E2E8F0 !important;">
-                                                <span class="small text-secondary fw-semibold d-block mb-1">Nighttime Awakenings</span>
-                                                <div class="fw-bold text-dark fs-6" data-pp-q="asthma_night_text">No</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-md-6">
-                                            <div class="p-3 rounded-4 border bg-light h-100" style="background: #F8FAFC !important; border-color: #E2E8F0 !important;">
-                                                <span class="small text-secondary fw-semibold d-block mb-1">ER / Hospital Visits in Past Year</span>
-                                                <div class="fw-bold text-dark fs-6" data-pp-q="asthma_er_visit_text">No</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 col-md-6">
-                                            <div class="p-3 rounded-4 border bg-light h-100" style="background: #F8FAFC !important; border-color: #E2E8F0 !important;">
-                                                <span class="small text-secondary fw-semibold d-block mb-1">Current Wheezing or Dyspnea</span>
-                                                <div class="fw-bold text-dark fs-6" data-pp-q="asthma_wheeze_text">No</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Card 3: Other Condition Modules (Shown Dynamically If Patient Selected Other Service) -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white d-none" id="pp-q-other-module-card" style="border: 1px solid #E2E8F0 !important;">
-                                    <div class="d-flex align-items-center justify-content-between mb-3">
-                                        <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                                            <i class="fas fa-layer-group text-primary"></i>
-                                            <span data-pp-q="other_module_title">Specialized Clinical Assessment</span>
-                                        </h6>
-                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 small fw-semibold">Active Module</span>
-                                    </div>
-                                    <div class="row g-3" id="pp-q-other-module-content">
-                                        <!-- Populated via JS if not asthma -->
-                                    </div>
-                                </div>
-
-                                <!-- Card 4: Past Medical History & Chronic Conditions -->
-                                <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                    <h6 class="fw-bold text-dark text-uppercase small mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
-                                        <i class="fas fa-heart-pulse text-danger fs-6"></i>
-                                        <span>Medical History &amp; Chronic Conditions</span>
+                            <!-- Allergy Assessment -->
+                            <div class="col-12 col-md-6" data-pp-module="allergy">
+                                <div class="card border rounded-3 h-100 p-3">
+                                    <h6 class="fw-bold text-warning text-uppercase small border-bottom pb-2 mb-2">
+                                        <i class="fas fa-shield-virus me-1"></i> Allergy Assessment
                                     </h6>
-                                    
-                                    <div class="row g-2 text-center mb-3">
-                                        <div class="col-6 col-md-4 col-xl-2">
-                                            <div class="p-2.5 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                                                <small class="text-secondary fw-semibold d-block mb-1">Hypertension</small>
-                                                <div data-pp-q-html="hx_hypertension">
-                                                    <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 small" data-pp-q="hx_hypertension">No</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-md-4 col-xl-2">
-                                            <div class="p-2.5 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                                                <small class="text-secondary fw-semibold d-block mb-1">Diabetes</small>
-                                                <div data-pp-q-html="hx_diabetes">
-                                                    <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 small" data-pp-q="hx_diabetes">No</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-md-4 col-xl-2">
-                                            <div class="p-2.5 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                                                <small class="text-secondary fw-semibold d-block mb-1">Heart Disease</small>
-                                                <div data-pp-q-html="hx_heart">
-                                                    <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 small" data-pp-q="hx_heart">No</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-md-4 col-xl-2">
-                                            <div class="p-2.5 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                                                <small class="text-secondary fw-semibold d-block mb-1">Lung / Asthma</small>
-                                                <div data-pp-q-html="hx_lung">
-                                                    <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 small" data-pp-q="hx_lung">No</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-md-4 col-xl-2">
-                                            <div class="p-2.5 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                                                <small class="text-secondary fw-semibold d-block mb-1">Kidney / Liver</small>
-                                                <div data-pp-q-html="hx_kidney_liver">
-                                                    <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 small" data-pp-q="hx_kidney_liver">No</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6 col-md-4 col-xl-2">
-                                            <div class="p-2.5 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
-                                                <small class="text-secondary fw-semibold d-block mb-1">Cancer / Immune</small>
-                                                <div data-pp-q-html="hx_cancer_immune">
-                                                    <span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 small" data-pp-q="hx_cancer_immune">No</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <small class="text-uppercase text-secondary fw-bold d-block mb-1">Other Medical Conditions or Past Surgeries</small>
-                                        <div class="p-2.5 bg-light rounded-3 text-dark border small" data-pp-q="hx_other">None Reported</div>
+                                    <div class="row g-1 small">
+                                        <div class="col-6 text-secondary">Main Symptoms:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="allergy_main_symptom">—</div>
+                                        <div class="col-6 text-secondary">Known Triggers:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="allergy_triggers">—</div>
+                                        <div class="col-6 text-secondary">Anaphylaxis History:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="allergy_anaphylaxis">—</div>
+                                        <div class="col-6 text-secondary">Carries EpiPen:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="allergy_epipen">—</div>
                                     </div>
                                 </div>
+                            </div>
 
-                                <!-- Card 5: Current Medications & Drug Allergies -->
-                                <div class="row g-3">
-                                    <div class="col-12 col-md-6">
-                                        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                            <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 d-flex align-items-center gap-2">
-                                                <i class="fas fa-pills text-primary"></i>
-                                                <span>Reported Medications</span>
-                                            </h6>
-                                            <div data-pp-q-html="medication_list">
-                                                <div class="p-3 bg-light rounded-3 text-dark border" data-pp-q="medication_list">None Reported</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6">
-                                        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 bg-white" style="border: 1px solid #E2E8F0 !important;">
-                                            <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 d-flex align-items-center gap-2">
-                                                <i class="fas fa-triangle-exclamation text-danger"></i>
-                                                <span>Reported Drug Allergies</span>
-                                            </h6>
-                                            <div data-pp-q-html="drug_allergy_list">
-                                                <div class="p-3 bg-light rounded-3 text-dark border" data-pp-q="drug_allergy_list">None Reported</div>
-                                            </div>
-                                        </div>
+                            <!-- Asthma Assessment -->
+                            <div class="col-12 col-md-6" data-pp-module="asthma">
+                                <div class="card border rounded-3 h-100 p-3">
+                                    <h6 class="fw-bold text-info text-uppercase small border-bottom pb-2 mb-2">
+                                        <i class="fas fa-lungs me-1"></i> Asthma &amp; Respiratory
+                                    </h6>
+                                    <div class="row g-1 small">
+                                        <div class="col-6 text-secondary">Rescue Inhaler Use:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="asthma_rescue_use">—</div>
+                                        <div class="col-6 text-secondary">Nighttime Waking:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="asthma_night">—</div>
+                                        <div class="col-6 text-secondary">ER Visit (12 mos):</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="asthma_er_visit">—</div>
                                     </div>
                                 </div>
+                            </div>
 
+                            <!-- Refill Request -->
+                            <div class="col-12 col-md-6" data-pp-module="refill">
+                                <div class="card border rounded-3 h-100 p-3">
+                                    <h6 class="fw-bold text-primary text-uppercase small border-bottom pb-2 mb-2">
+                                        <i class="fas fa-prescription-bottle-medical me-1"></i> Refill Request
+                                    </h6>
+                                    <div class="row g-1 small">
+                                        <div class="col-6 text-secondary">Requested Med:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="refill_med_name">—</div>
+                                        <div class="col-6 text-secondary">Dose &amp; Frequency:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="refill_med_dose">—</div>
+                                        <div class="col-6 text-secondary">Last Refill Date:</div>
+                                        <div class="col-6 fw-semibold text-dark text-end" data-pp-q="refill_last_date">—</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Past Medical History Cards -->
+                        <div class="card border rounded-4 p-3 p-md-4 mb-4 bg-white">
+                            <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom">
+                                <i class="fas fa-heart-pulse text-danger me-2"></i>Medical History &amp; Chronic Conditions
+                            </h5>
+                            <div class="row g-2 text-center mb-3">
+                                <div class="col-6 col-md-2">
+                                    <div class="p-2 border rounded-3 bg-light">
+                                        <small class="text-secondary d-block">Hypertension</small>
+                                        <strong class="text-dark small" data-pp-q="hx_hypertension">—</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <div class="p-2 border rounded-3 bg-light">
+                                        <small class="text-secondary d-block">Diabetes</small>
+                                        <strong class="text-dark small" data-pp-q="hx_diabetes">—</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <div class="p-2 border rounded-3 bg-light">
+                                        <small class="text-secondary d-block">Heart Disease</small>
+                                        <strong class="text-dark small" data-pp-q="hx_heart">—</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <div class="p-2 border rounded-3 bg-light">
+                                        <small class="text-secondary d-block">Lung / Asthma</small>
+                                        <strong class="text-dark small" data-pp-q="hx_lung">—</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <div class="p-2 border rounded-3 bg-light">
+                                        <small class="text-secondary d-block">Kidney / Liver</small>
+                                        <strong class="text-dark small" data-pp-q="hx_kidney_liver">—</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-2">
+                                    <div class="p-2 border rounded-3 bg-light">
+                                        <small class="text-secondary d-block">Cancer / Immune</small>
+                                        <strong class="text-dark small" data-pp-q="hx_cancer_immune">—</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <small class="text-uppercase text-secondary fw-semibold d-block mb-1">Surgeries &amp; Other Conditions</small>
+                                <div class="p-3 bg-light rounded-3 text-dark border" data-pp-q="hx_other">—</div>
+                            </div>
+                        </div>
+
+                        <!-- Current Medications & Drug Allergies -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-md-6">
+                                <div class="card border rounded-4 p-3 h-100">
+                                    <h6 class="fw-bold text-dark border-bottom pb-2">
+                                        <i class="fas fa-pills text-primary me-2"></i>Patient-Reported Medications
+                                    </h6>
+                                    <div class="p-3 bg-light rounded-3 text-dark" data-pp-q="medication_list">—</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card border rounded-4 p-3 h-100">
+                                    <h6 class="fw-bold text-dark border-bottom pb-2">
+                                        <i class="fas fa-triangle-exclamation text-danger me-2"></i>Patient-Reported Drug Allergies
+                                    </h6>
+                                    <div class="p-3 bg-light rounded-3 text-dark" data-pp-q="drug_allergy_list">—</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legal Signature & Consent -->
+                        <div class="card border rounded-4 p-3 bg-light">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <div>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold small mb-1">
+                                        <i class="fas fa-file-signature me-1"></i> E-Signature Verified
+                                    </span>
+                                    <div class="text-dark small mt-1">
+                                        Signer: <strong data-pp-q="e_signature">—</strong> &bull; Signed Date: <span data-pp-q="signature_date">—</span>
+                                    </div>
+                                </div>
+                                <span class="text-secondary small font-monospace">Legal Consent Stored</span>
+                            </div>
+                        </div>
+
+                        <!-- Complete Dynamic Questions & Answers from Intake Form -->
+                        <div class="card border rounded-4 p-3 p-md-4 mt-4 bg-white shadow-sm" id="pp-all-questions-card">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-2">
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-0">
+                                        <i class="fas fa-clipboard-list text-primary me-2"></i>All HIPAAtizer Form Questions &amp; Patient Responses
+                                    </h5>
+                                    <span class="text-secondary small">Comprehensive responses submitted by the patient during their clinical questionnaire intake.</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="input-group input-group-sm" style="max-width: 260px;">
+                                        <span class="input-group-text bg-light border-end-0"><i class="fas fa-search text-secondary"></i></span>
+                                        <input type="text" id="pp-qa-search" class="form-control border-start-0" placeholder="Filter questions..." oninput="ppFilterQuestions()">
+                                    </div>
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 fw-semibold small" id="pp-qa-count">0 Questions</span>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0 dior-static-skip dior-no-table-interactions" id="pp-qa-table">
+                                    <thead class="table-light small text-uppercase text-secondary">
+                                        <tr>
+                                            <th style="width: 50px;" class="text-center">#</th>
+                                            <th style="width: 45%;">Question Prompt</th>
+                                            <th style="width: 50%;">Patient's Answer</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pp-qa-tbody">
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-4">
+                                                <i class="fas fa-clipboard-question d-block mb-1 fs-4 opacity-50"></i>
+                                                Loading intake responses...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
 
@@ -1518,6 +1417,17 @@ $pp_ajax_url = admin_url('admin-ajax.php');
         field('age', age);
         field('dob', p.dob || '—');
         field('gender', p.gender ? p.gender.charAt(0).toUpperCase() + p.gender.slice(1) : '—');
+
+        // Convert numeric centimetre values to feet and inches for display only.
+        var rawHeight = String(p.height || '').trim();
+        var heightNumber = Number(rawHeight);
+        var heightDisplay = rawHeight || '—';
+        if (rawHeight && Number.isFinite(heightNumber)) {
+            var totalInches = Math.round(heightNumber / 2.54);
+            heightDisplay = Math.floor(totalInches / 12) + ' ft ' + (totalInches % 12) + ' in';
+        }
+        field('height', heightDisplay);
+        field('weight', p.weight || '—');
         field('blood', p.blood_group || '—');
         field('email', p.email || '—');
         field('phone', p.phone || '—');
@@ -1563,13 +1473,456 @@ $pp_ajax_url = admin_url('admin-ajax.php');
         field('consultation-count', String((p.consultations || []).length));
     }
 
-    // Questionnaire rendering matching exact user reference
+    // Format boolean / radio values cleanly
+    function formatBool(val, type) {
+        if (val === undefined || val === null || val === '' || val === '—') return '<span class="text-muted">—</span>';
+        var s = String(val).trim().toLowerCase();
+        if (s === '1' || s === 'yes' || s === 'true') {
+            if (type === 'danger') {
+                return '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 fw-semibold"><i class="fas fa-circle-exclamation me-1"></i>Yes</span>';
+            }
+            if (type === 'warning') {
+                return '<span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1 fw-bold">Yes</span>';
+            }
+            return '<span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 fw-semibold">Yes</span>';
+        }
+        if (s === '2' || s === 'no' || s === 'false' || s === '0' || s === 'none') {
+            return '<span class="badge bg-light text-secondary border px-2 py-1 fw-semibold">No</span>';
+        }
+        return escapeHtml(val);
+    }
+
+    // Format Q&A Answers
+    function formatQuestionAnswer(val, qText) {
+        if (val === undefined || val === null || String(val).trim() === '' || val === '—') {
+            return '<span class="text-muted">—</span>';
+        }
+        var s = String(val).trim();
+        var sLow = s.toLowerCase();
+
+        // For list questions, treat 2/none/no as "None reported"
+        if (/list|surgeries|treatment details|triggers/i.test(qText || '') && (s === '2' || sLow === 'none' || sLow === 'no' || sLow === 'n/a')) {
+            return '<span class="text-secondary small fst-italic"><i class="fas fa-minus-circle me-1 opacity-50"></i>None reported</span>';
+        }
+
+        if (s === '1' || sLow === 'yes' || sLow === 'true') {
+            var isAlert = /fever|red_flag|trouble|chest|confusion|bleed|emergency|anaphylaxis|shortness|er visit/i.test(qText || '');
+            var badgeCls = isAlert ? 'bg-danger-subtle text-danger border border-danger-subtle' : 'bg-primary-subtle text-primary border border-primary-subtle';
+            return '<span class="badge rounded-pill px-3 py-1 fw-semibold ' + badgeCls + '"><i class="fas fa-circle-check me-1"></i>Yes</span>';
+        }
+        if (s === '2' || sLow === 'no' || sLow === 'false') {
+            return '<span class="badge rounded-pill bg-light text-secondary border px-3 py-1 fw-semibold"><i class="fas fa-circle-xmark me-1"></i>No</span>';
+        }
+
+        if (/severity/i.test(qText || '')) {
+            if (/severe|high/i.test(sLow)) return '<span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 fw-semibold">' + escapeHtml(s) + '</span>';
+            if (/moderate|medium/i.test(sLow)) return '<span class="badge rounded-pill bg-warning-subtle text-warning border border-warning-subtle px-3 py-1 fw-semibold">' + escapeHtml(s) + '</span>';
+            if (/mild|low/i.test(sLow)) return '<span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-1 fw-semibold">' + escapeHtml(s) + '</span>';
+        }
+
+        return '<span class="text-dark fw-medium">' + escapeHtml(s) + '</span>';
+    }
+
+    // Filter dynamic questions table
+    window.ppFilterQuestions = function() {
+        var query = (document.getElementById('pp-qa-search').value || '').toLowerCase().trim();
+        var rows = document.querySelectorAll('#pp-qa-tbody tr');
+        var matched = 0;
+        rows.forEach(function(row) {
+            var text = row.textContent.toLowerCase();
+            var isMatch = !query || text.indexOf(query) !== -1;
+            row.style.display = isMatch ? '' : 'none';
+            if (isMatch) matched++;
+        });
+        var countBadge = document.getElementById('pp-qa-count');
+        if (countBadge && query) {
+            countBadge.textContent = matched + ' Matched';
+        }
+    };
+
+    // Render Full List of All Questions & Patient Responses
+    function renderAllQuestions(q) {
+        var table = document.getElementById('pp-qa-table');
+        var tbody = document.getElementById('pp-qa-tbody');
+        var countBadge = document.getElementById('pp-qa-count');
+        if (!table || !tbody) return;
+
+        // Ensure table header strictly has the 3 correct columns without any injected checkboxes or rogue th
+        var theadTr = table.querySelector('thead tr');
+        if (theadTr) {
+            theadTr.innerHTML = 
+                '<th style="width: 50px;" class="text-center">#</th>' +
+                '<th style="width: 45%;">Question Prompt</th>' +
+                '<th style="width: 50%;">Patient\'s Answer</th>';
+        }
+
+        tbody.innerHTML = '';
+
+        var raw = q.raw || {};
+        var qaList = [];
+        var seenTitles = {}; // Track by normalized question prompt to prevent ANY duplicate
+
+        // Dictionary to map ANY raw key or variable to human-readable clinical question title
+        var QUESTION_LABELS = {
+            // Patient Demographics
+            'first_name': 'First Name',
+            'last_name': 'Last Name',
+            'full_name': 'Full Legal Name',
+            'name': 'Full Legal Name',
+            'patient_name': 'Full Legal Name',
+            'date_of_birth': 'Date of Birth',
+            'dob': 'Date of Birth',
+            'birth_date': 'Date of Birth',
+            'gender': 'Sex Assigned at Birth',
+            'sex': 'Sex Assigned at Birth',
+            'sex_at_birth': 'Sex Assigned at Birth',
+            'sex_assigned_at_birth': 'Sex Assigned at Birth',
+            'email': 'Email Address',
+            'email_address': 'Email Address',
+            'patient_email': 'Email Address',
+            'phone': 'Mobile Phone Number',
+            'phone_number': 'Mobile Phone Number',
+            'mobile': 'Mobile Phone Number',
+            'mobile_phone': 'Mobile Phone Number',
+            'state_of_residence': 'State of Residence',
+            'state': 'State of Residence',
+            'primary_problem': 'Primary Reason for Visit',
+            'preferred_language': 'Preferred Language',
+            'language': 'Preferred Language',
+            'is_adult': 'Are you 18 years of age or older?',
+            'is_18_plus': 'Are you 18 years of age or older?',
+            'is_pregnant': 'Are you currently pregnant?',
+
+            // Visit Details & Symptoms
+            'selected_service': 'Selected Service / Condition',
+            'service_condition': 'Selected Service / Condition',
+            'condition': 'Selected Service / Condition',
+            'consultation_type': 'Preferred Consultation Type',
+            'appointment_type': 'Preferred Consultation Type',
+            'referral_source': 'How did you hear about us? (Referral Source)',
+            'reason_for_visit': 'Main Reason for Visit',
+            'chief_complaint': 'Main Reason for Visit',
+            'symptom_description': 'Detailed Symptoms Description',
+            'symptoms_description': 'Detailed Symptoms Description',
+            'symptoms': 'Detailed Symptoms Description',
+            'symptom_duration': 'How long have you had these symptoms?',
+            'symptoms_duration': 'How long have you had these symptoms?',
+            'symptom_severity': 'Symptom Severity',
+            'has_fever': 'Do you currently have a fever?',
+            'fever': 'Do you currently have a fever?',
+            'tried_treatment': 'Have you tried any treatment for these symptoms?',
+            'treatment_tried': 'Prior Treatment Details',
+            'treatment_tried_details': 'Prior Treatment Details',
+            'treatment_details': 'Prior Treatment Details',
+            'red_flags': 'Trouble breathing, chest pain, or confusion (Red Flags)',
+
+            // Condition: Asthma
+            'asthma_rescue_use': 'Asthma - Rescue inhaler frequency',
+            'asthma_night': 'Asthma - Nighttime waking symptoms?',
+            'asthma_night_waking': 'Asthma - Nighttime waking symptoms?',
+            'asthma_er_visit': 'Asthma - ER / Hospital visits in past year?',
+            'asthma_wheeze': 'Asthma - Current wheezing or shortness of breath?',
+
+            // Condition: UTI
+            'uti_burning': 'UTI - Burning or pain when urinating?',
+            'uti_burning_pain': 'UTI - Burning or pain when urinating?',
+            'uti_frequency': 'UTI - Frequent or urgent urination?',
+            'uti_blood': 'UTI - Blood in urine?',
+            'uti_flank_pain': 'UTI - Flank or lower back pain?',
+            'uti_history': 'UTI - Prior history of UTI?',
+            'uti_previous': 'UTI - Prior history of UTI?',
+            'uti_discharge': 'UTI - Vaginal discharge or irritation?',
+
+            // Condition: Allergy
+            'allergy_main_symptom': 'Allergy - Main Symptoms',
+            'allergy_symptoms': 'Allergy - Main Symptoms',
+            'allergy_triggers': 'Allergy - Known Triggers',
+            'allergy_anaphylaxis': 'Allergy - Severe reaction (anaphylaxis) history?',
+            'allergy_epipen': 'Allergy - Carries epinephrine auto-injector (EpiPen)?',
+
+            // Condition: Refill
+            'refill_med_name': 'Prescription Refill - Medication Requested',
+            'refill_medication': 'Prescription Refill - Medication Requested',
+            'refill_med_dose': 'Prescription Refill - Dose & Frequency',
+            'refill_doctor': 'Prescribing Doctor',
+            'refill_last_date': 'Prescription Refill - Date of Last Refill',
+
+            // Condition: Birth Control
+            'bc_current_method': 'Current Birth Control Method',
+            'bc_lmp': 'First Day of Last Menstrual Period',
+            'bc_smoker_35': 'Do you smoke and are you over 35?',
+            'bc_clot_history': 'History of blood clots, stroke, or migraines with aura?',
+
+            // Condition: COVID-19
+            'covid19': 'Tested positive or diagnosed with COVID-19?',
+            'suspected_covid': 'Suspected COVID-19 Symptoms?',
+            'covid_contact': 'Close contact with a confirmed COVID-19 case?',
+            'covid_test_result': 'Recent COVID-19 Test Result',
+            'covid_taste_smell': 'Loss of taste or smell?',
+            'covid_vaccinated': 'COVID-19 vaccination or booster in past year?',
+
+            // Condition: Rash
+            'rash_location': 'Rash - Location on body',
+            'rash_itchy': 'Rash - Is it itchy?',
+            'rash_new_exposure': 'Rash - New exposure to soap, medicine, plant, or food?',
+            'rash_spreading': 'Rash - Spreading quickly or blistering?',
+
+            // Medical History: Chronic Conditions
+            'hx_hypertension': 'High Blood Pressure (Hypertension)',
+            'hypertension': 'High Blood Pressure (Hypertension)',
+            'hx_diabetes': 'Diabetes',
+            'diabetes': 'Diabetes',
+            'hx_heart': 'Heart Disease',
+            'heart_disease': 'Heart Disease',
+            'hx_asthma': 'Asthma or Lung Disease',
+            'hx_lung': 'Asthma or Lung Disease',
+            'lung_disease': 'Asthma or Lung Disease',
+            'hx_kidney_liver': 'Kidney or Liver Disease',
+            'kidney_liver': 'Kidney or Liver Disease',
+            'hx_cancer_immune': 'Cancer or Immune System Disorder',
+            'cancer_immune': 'Cancer or Immune System Disorder',
+            'surgeries': 'Other Medical Conditions / Surgeries',
+            'hx_other': 'Other Medical Conditions / Surgeries',
+            'other_conditions': 'Other Medical Conditions / Surgeries',
+
+            // Medications & Drug Allergies
+            'current_medications': 'Currently taking any medications, vitamins, or supplements?',
+            'takes_medications': 'Currently taking any medications, vitamins, or supplements?',
+            'taking_medications': 'Currently taking any medications, vitamins, or supplements?',
+            'medication_list': 'Medications List & Dosages',
+            'medications_list': 'Medications List & Dosages',
+            'medications': 'Medications List & Dosages',
+            'known_drug_allergies': 'Known Drug Allergies?',
+            'has_drug_allergy': 'Known Drug Allergies?',
+            'drug_allergies': 'Known Drug Allergies?',
+            'drug_allergies_list': 'Drug Allergies List & Reactions',
+            'drug_allergy_list': 'Drug Allergies List & Reactions',
+
+            // Social & Pharmacy
+            'tobacco_use': 'Tobacco / Vaping Use',
+            'alcohol_use': 'Alcohol Use',
+            'pharmacy_name': 'Preferred Pharmacy Name',
+            'pharmacy_location': 'Preferred Pharmacy Location (City / ZIP Code)',
+
+            // Consent & Signature
+            'consent_all': 'Consent & Acknowledgements',
+            'consent': 'Consent & Acknowledgements',
+            'e_signature': 'Full Legal Name (E-Signature)',
+            'signature': 'Full Legal Name (E-Signature)',
+            'full_legal_name': 'Full Legal Name (E-Signature)',
+            'signature_date': 'Date of Signature'
+        };
+
+        // Keys to ignore completely (technical tokens, system metadata, HTML)
+        var skipKeys = [
+            'user_id', 'patient_id', 'submission_id', 'submissionId', 'Submission Id',
+            'form_id', 'Form Id', 'workflowId', 'raw_data', 'viewSubmissionLink',
+            'downloadPdfLink', 'View Submission Link', 'Download PDF Link',
+            'token', 'action', 'nonce', '_wpnonce', 'status', 'id'
+        ];
+
+        function normalizeKey(str) {
+            return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        function addQA(title, answer) {
+            if (answer === undefined || answer === null) return;
+            var aStr = String(answer).trim();
+            if (aStr === '' || aStr === '—') return;
+            
+            // Filter out HTML strings, instructional widgets, or disclaimer notices
+            if (/<[a-z][\s\S]*>/i.test(aStr) || /please answer the questions|fields marked with|do not continue with this form|before completing this form/i.test(aStr)) {
+                return;
+            }
+
+            // Filter out UUID or raw technical hex tokens as question titles
+            if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(title) || /^[0-9a-f-]{30,}$/i.test(title)) {
+                return;
+            }
+
+            var normTitle = normalizeKey(title);
+            if (!normTitle || seenTitles[normTitle]) return;
+            seenTitles[normTitle] = true;
+
+            qaList.push({
+                question: title,
+                answer: aStr
+            });
+        }
+
+        // 1. Patient Demographics & Profile
+        if (raw.first_name) {
+            addQA('First Name', raw.first_name);
+        }
+        if (raw.last_name) {
+            addQA('Last Name', raw.last_name);
+        }
+        var fullNameVal = q.full_name || raw.full_name || raw.name;
+        if (fullNameVal && fullNameVal !== raw.first_name) {
+            addQA('Full Legal Name', fullNameVal);
+        }
+        addQA('Date of Birth', q.dob || raw.date_of_birth || raw.dob || raw['Date of Birth']);
+        addQA('Sex Assigned at Birth', q.gender || raw['Sex Assigned at Birth (Labels)'] || raw['Sex Assigned at Birth'] || raw.gender || raw.sex || raw.sex_at_birth);
+        addQA('Email Address', q.email || raw.email || raw.email_address || raw['Email Address']);
+        addQA('Mobile Phone Number', q.phone || raw.phone_number || raw.phone || raw['Mobile Phone Number']);
+        addQA('State of Residence', raw.state_of_residence || raw.state || raw['State of Residence']);
+        addQA('Preferred Language', q.preferred_language || raw.preferred_language || raw.language || raw['Preferred Language']);
+        addQA('Primary Reason for Visit', raw.primary_problem || raw['Primary Reason for Visit']);
+        addQA('Are you 18 years of age or older?', raw['Are you 18 years of age or older? (Labels)'] || raw['Are you 18 years of age or older?'] || raw.is_adult || raw.is_18_plus || q.is_adult);
+        addQA('Are you currently pregnant?', raw['Are you currently pregnant? (Labels)'] || raw['Are you currently pregnant?'] || raw.is_pregnant || q.is_pregnant);
+        addQA('Tested positive or diagnosed with COVID-19?', raw.covid19 || raw['Tested positive or diagnosed with COVID-19? (Labels)']);
+        addQA('Suspected COVID-19 Symptoms?', raw.suspected_covid || raw['Suspected COVID-19 Symptoms? (Labels)']);
+
+        // 2. Visit Details & Symptoms
+        addQA('Selected Service / Condition', q.selected_service || raw['Selected Service / Condition (Labels)'] || raw['Selected Service / Condition'] || raw.selected_service);
+        addQA('Preferred Consultation Type', q.consultation_type || raw['Preferred Consultation Type (Labels)'] || raw['Preferred Consultation Type'] || raw.consultation_type);
+        addQA('How did you hear about us? (Referral Source)', q.referral_source || raw['How did you hear about us? (Labels)'] || raw['How did you hear about us?'] || raw.referral_source);
+        addQA('Main Reason for Visit', q.reason_for_visit || raw['Main Reason for Visit'] || raw.reason_for_visit || raw.chief_complaint);
+        addQA('Detailed Symptoms Description', q.symptom_description || raw['Describe Your Symptoms'] || raw.symptom_description || raw.symptoms);
+        addQA('How long have you had these symptoms?', q.symptom_duration || raw['How long have you had these symptoms? (Labels)'] || raw['How long have you had these symptoms?'] || raw.symptoms_duration || raw.symptom_duration);
+        addQA('Symptom Severity', q.symptom_severity || raw['Symptom Severity (Labels)'] || raw['Symptom Severity'] || raw.symptom_severity);
+        addQA('Do you currently have a fever?', q.has_fever || raw['Do you currently have a fever? (Labels)'] || raw['Do you currently have a fever?'] || raw.has_fever || raw.fever);
+        addQA('Have you tried any treatment for these symptoms?', q.tried_treatment || raw['Have you tried any treatment for these symptoms? (Labels)'] || raw['Have you tried any treatment for these symptoms?'] || raw.tried_treatment);
+        addQA('Prior Treatment Details', q.treatment_tried_details || raw['Treatment Tried'] || raw.treatment_tried || raw.treatment_tried_details || raw.treatment_details);
+        addQA('Trouble breathing, chest pain, or confusion (Red Flags)', q.red_flags || raw['Do you have trouble breathing, chest pain, or confusion? (Labels)'] || raw['Do you have trouble breathing, chest pain, or confusion?'] || raw.red_flags);
+
+        // 3. Condition-Specific Assessments (only added if answer was provided)
+        // Asthma
+        addQA('Asthma - Rescue inhaler frequency', (q.asthma || {}).rescue_use || raw['How often do you use a rescue inhaler? (Labels)'] || raw['How often do you use a rescue inhaler?'] || raw.asthma_rescue_use);
+        addQA('Asthma - Nighttime waking symptoms?', (q.asthma || {}).night_symptoms || raw['Do symptoms wake you at night? (Labels)'] || raw['Do symptoms wake you at night?'] || raw.asthma_night_waking || raw.asthma_night);
+        addQA('Asthma - ER / Hospital visits in past year?', (q.asthma || {}).er_visit || raw['ER or hospital visit for asthma in the past year? (Labels)'] || raw['ER or hospital visit for asthma in the past year?'] || raw.asthma_er_visit);
+        addQA('Asthma - Current wheezing or shortness of breath?', (q.asthma || {}).wheeze || raw['Do you currently have a wheeze or shortness of breath? (Labels)'] || raw.asthma_wheeze);
+
+        // UTI
+        addQA('UTI - Burning or pain when urinating?', (q.uti || {}).burning || raw['Burning or pain when urinating? (Labels)'] || raw['Burning or pain when urinating?'] || raw.uti_burning);
+        addQA('UTI - Frequent or urgent urination?', (q.uti || {}).frequency || raw['Frequent or urgent need to urinate? (Labels)'] || raw['Frequent or urgent need to urinate?'] || raw.uti_frequency);
+        addQA('UTI - Blood in urine?', (q.uti || {}).blood || raw['Blood in your urine? (Labels)'] || raw['Blood in your urine?'] || raw.uti_blood);
+        addQA('UTI - Flank or lower back pain?', (q.uti || {}).flank_pain || raw['Pain in your side or lower back? (Labels)'] || raw['Pain in your side or lower back?'] || raw.uti_flank_pain);
+        addQA('UTI - Prior history of UTI?', (q.uti || {}).history || raw['Have you had a UTI before? (Labels)'] || raw['Have you had a UTI before?'] || raw.uti_history);
+        addQA('UTI - Vaginal discharge or irritation?', (q.uti || {}).discharge || raw['Any vaginal discharge or irritation? (Labels)'] || raw.uti_discharge);
+
+        // Allergy
+        addQA('Allergy - Main Symptoms', (q.allergy || {}).main_symptom || raw['Main Symptom (Labels)'] || raw['Main Symptom'] || raw.allergy_main_symptom || raw.allergy_symptoms);
+        addQA('Allergy - Known Triggers', (q.allergy || {}).triggers || raw['Known Triggers'] || raw.allergy_triggers);
+        addQA('Allergy - Severe reaction (anaphylaxis) history?', (q.allergy || {}).anaphylaxis || raw['Have you ever had a severe allergic reaction (anaphylaxis)? (Labels)'] || raw['Have you ever had a severe allergic reaction (anaphylaxis)?'] || raw.allergy_anaphylaxis);
+        addQA('Allergy - Carries epinephrine auto-injector (EpiPen)?', (q.allergy || {}).epipen || raw['Do you carry an epinephrine auto-injector? (Labels)'] || raw['Do you carry an epinephrine auto-injector?'] || raw.allergy_epipen);
+
+        // Refill
+        addQA('Prescription Refill - Medication Requested', (q.refill || {}).med_name || raw['Medication Name'] || raw.refill_medication || raw.refill_med_name);
+        addQA('Prescription Refill - Dose & Frequency', (q.refill || {}).med_dose || raw['Dose and How Often'] || raw.refill_med_dose);
+        addQA('Prescribing Doctor', (q.refill || {}).doctor || raw['Prescribing Doctor'] || raw.refill_doctor);
+        addQA('Prescription Refill - Date of Last Refill', (q.refill || {}).last_date || raw['Approximate Date of Last Refill'] || raw.refill_last_date);
+
+        // Birth Control
+        addQA('Current Birth Control Method', (q.birth_control || {}).method || raw['Current Birth Control Method (Labels)'] || raw['Current Birth Control Method'] || raw.bc_current_method);
+        addQA('First Day of Last Menstrual Period', (q.birth_control || {}).lmp || raw['First Day of Last Menstrual Period'] || raw.bc_lmp);
+        addQA('Do you smoke and are you over 35?', (q.birth_control || {}).smoker_35 || raw['Do you smoke and are you over 35? (Labels)'] || raw.bc_smoker_35);
+        addQA('History of blood clots, stroke, or migraine with aura?', (q.birth_control || {}).clot_history || raw['History of blood clots, stroke or migraines with aura? (Labels)'] || raw.bc_clot_history);
+
+        // COVID Details
+        addQA('Close contact with a confirmed COVID-19 case?', (q.covid || {}).contact || raw['Close contact with a confirmed case in the past 10 days? (Labels)'] || raw.covid_contact);
+        addQA('Recent COVID-19 Test Result', (q.covid || {}).test_result || raw['Recent Test Result (Labels)'] || raw.covid_test_result);
+        addQA('Loss of taste or smell?', (q.covid || {}).taste_smell || raw['Loss of taste or smell? (Labels)'] || raw.covid_taste_smell);
+        addQA('COVID-19 vaccination or booster in past year?', (q.covid || {}).vaccinated || raw['Vaccinated or boosted in the past year? (Labels)'] || raw.covid_vaccinated);
+
+        // Rash
+        addQA('Rash - Location on body', (q.rash || {}).location || raw['Where on your body is the rash?'] || raw.rash_location);
+        addQA('Rash - Is it itchy?', (q.rash || {}).itchy || raw['Is it itchy? (Labels)'] || raw.rash_itchy);
+        addQA('Rash - New exposure to soap, medicine, plant, or food?', (q.rash || {}).new_exposure || raw['Any new soap, medicine, plant or food exposure? (Labels)'] || raw.rash_new_exposure);
+        addQA('Rash - Spreading quickly or blistering?', (q.rash || {}).spreading || raw['Is the rash spreading quickly or blistering? (Labels)'] || raw.rash_spreading);
+
+        // 4. Past Medical History & Chronic Conditions
+        addQA('High Blood Pressure (Hypertension)', (q.medical_history || {}).hypertension || raw['High blood pressure? (Labels)'] || raw['High blood pressure?'] || raw.hx_hypertension || raw.hypertension);
+        addQA('Diabetes', (q.medical_history || {}).diabetes || raw['Diabetes? (Labels)'] || raw['Diabetes?'] || raw.hx_diabetes || raw.diabetes);
+        addQA('Heart Disease', (q.medical_history || {}).heart_disease || raw['Heart disease? (Labels)'] || raw['Heart disease?'] || raw.hx_heart || raw.heart_disease);
+        addQA('Asthma or Lung Disease', (q.medical_history || {}).lung_disease || raw['Asthma or lung disease? (Labels)'] || raw['Asthma or lung disease?'] || raw.hx_asthma || raw.hx_lung || raw.lung_disease);
+        addQA('Kidney or Liver Disease', (q.medical_history || {}).kidney_liver || raw['Kidney or liver disease? (Labels)'] || raw['Kidney or liver disease?'] || raw.hx_kidney_liver || raw.kidney_liver);
+        addQA('Cancer or Immune System Disorder', (q.medical_history || {}).cancer_immune || raw['Cancer or immune system disorder? (Labels)'] || raw['Cancer or immune system disorder?'] || raw.hx_cancer_immune || raw.cancer_immune);
+        addQA('Other Medical Conditions / Surgeries', (q.medical_history || {}).other || raw['Other Medical Conditions or Past Surgeries'] || raw.surgeries || raw.hx_other || raw.other_conditions);
+
+        // 5. Patient-Reported Medications & Drug Allergies
+        addQA('Currently taking any medications, vitamins, or supplements?', (q.medications || {}).takes_medications || raw['Are you currently taking any medications, vitamins or supplements? (Labels)'] || raw['Are you currently taking any medications, vitamins or supplements?'] || raw.current_medications || raw.takes_medications);
+        addQA('Medications List & Dosages', (q.medications || {}).list || raw['Please List Your Medications'] || raw.medication_list || raw.medications_list);
+        addQA('Known Drug Allergies?', (q.allergies || {}).has_drug_allergy || raw['Do you have any known drug allergies? (Labels)'] || raw['Do you have any known drug allergies?'] || raw.known_drug_allergies || raw.has_drug_allergy);
+        addQA('Drug Allergies List & Reactions', (q.allergies || {}).list || raw['Please List Allergies and Reactions'] || raw.drug_allergies_list || raw.drug_allergy_list);
+
+        // 6. Social History & Preferred Pharmacy
+        addQA('Tobacco / Vaping Use', (q.social_history || {}).tobacco || raw['Tobacco / Vaping Use (Labels)'] || raw['Tobacco / Vaping Use'] || raw.tobacco_use);
+        addQA('Alcohol Use', (q.social_history || {}).alcohol || raw['Alcohol Use (Labels)'] || raw['Alcohol Use'] || raw.alcohol_use);
+        addQA('Preferred Pharmacy Name', (q.pharmacy || {}).name || raw['Pharmacy Name'] || raw.pharmacy_name);
+        addQA('Preferred Pharmacy Location (City / ZIP Code)', (q.pharmacy || {}).location || raw['Pharmacy City / ZIP Code'] || raw.pharmacy_location);
+
+        // 7. Electronic Consent & Signature
+        addQA('Consent & Acknowledgements', q.consent || raw['Consent & Acknowledgements (Labels)'] || raw['Consent & Acknowledgements'] || raw.consent_all);
+        addQA('Full Legal Name (E-Signature)', q.signature || raw['Type Your Full Legal Name'] || raw.e_signature || raw.signature);
+        addQA('Date of Signature', q.signature_date || raw['Date'] || raw.signature_date);
+
+        // 8. Dynamic Fallback: Process any remaining raw fields not captured in the canonical sequence
+        Object.keys(raw).forEach(function(key) {
+            if (skipKeys.indexOf(key) !== -1) return;
+            if (key.indexOf('(Values)') !== -1) return;
+            // Ignore UUIDs (HIPAAtizer static widget IDs) or token keys
+            if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key) || /^[0-9a-f-]{30,}$/i.test(key)) return;
+            // Ignore any HTML tag or disclaimer notice keys
+            if (key.indexOf('<') !== -1 || /^<[a-z!]/i.test(key) || /before completing|disclaimer|notice|agreement|please answer/i.test(key)) return;
+
+            var cleanKey = key.replace(/\s*\(Labels\)\s*$/, '').trim();
+            if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanKey) || /^[0-9a-f-]{30,}$/i.test(cleanKey)) return;
+
+            var mappedTitle = QUESTION_LABELS[cleanKey];
+
+            // If mapped title was already rendered in canonical sequence, skip!
+            if (mappedTitle && seenTitles[normalizeKey(mappedTitle)]) return;
+            if (seenTitles[normalizeKey(cleanKey)]) return;
+
+            var val = raw[cleanKey + ' (Labels)'] !== undefined ? raw[cleanKey + ' (Labels)'] : raw[key];
+            if (val === undefined || val === null) return;
+            var valStr = String(val).trim();
+            // Ignore if value is HTML markup, static instruction, or disclaimer
+            if (/<[a-z][\s\S]*>/i.test(valStr) || /please answer the questions|fields marked with|do not continue with this form/i.test(valStr)) return;
+
+            // Determine prompt label
+            var finalTitle = mappedTitle;
+            if (!finalTitle) {
+                // If it looks like a variable with underscores, convert to Title Case words
+                if (cleanKey.indexOf('_') !== -1) {
+                    finalTitle = cleanKey.replace(/_/g, ' ').replace(/\b\w/g, function(l) { return l.toUpperCase(); });
+                } else {
+                    finalTitle = cleanKey;
+                }
+            }
+
+            if (seenTitles[normalizeKey(finalTitle)]) return;
+            addQA(finalTitle, val);
+        });
+
+        if (countBadge) {
+            countBadge.textContent = qaList.length + ' Questions Answered';
+        }
+
+        if (!qaList.length) {
+            tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-4"><i class="fas fa-clipboard-question d-block mb-1 fs-4 opacity-50"></i>No individual question responses on record.</td></tr>';
+            return;
+        }
+
+        qaList.forEach(function(item, idx) {
+            var tr = document.createElement('tr');
+            var ansFormatted = formatQuestionAnswer(item.answer, item.question);
+            tr.innerHTML = 
+                '<td class="text-secondary small font-monospace text-center">' + (idx + 1) + '</td>' +
+                '<td class="fw-semibold text-dark">' + escapeHtml(item.question) + '</td>' +
+                '<td>' + ansFormatted + '</td>';
+            tbody.appendChild(tr);
+        });
+    }
+
+    // Questionnaire rendering
     function renderQuestionnaire(q) {
         var emptyBox = document.getElementById('pp-questionnaire-empty');
         var contentBox = document.getElementById('pp-questionnaire-content');
         if (!emptyBox || !contentBox) return;
 
-        if (!q || (!q.submitted_at && !q.reason_for_visit && !q.symptom_description && !q.submission_id && !q.id)) {
+        if (!q || (!q.submitted_at && !q.reason_for_visit && !q.symptom_description && !q.submission_id)) {
             emptyBox.hidden = false;
             contentBox.hidden = true;
             return;
@@ -1578,308 +1931,195 @@ $pp_ajax_url = admin_url('admin-ajax.php');
         emptyBox.hidden = true;
         contentBox.hidden = false;
 
-        // Helper to extract value checking direct keys, nested objects, and raw payload
-        function getQVal(key, nestedObj, nestedKey) {
-            if (nestedObj && nestedObj[nestedKey] !== undefined && nestedObj[nestedKey] !== null && nestedObj[nestedKey] !== '') {
-                return nestedObj[nestedKey];
-            }
-            if (q[key] !== undefined && q[key] !== null && q[key] !== '') {
-                return q[key];
-            }
-            var raw = q.raw || q.data || {};
-            if (raw[key] !== undefined && raw[key] !== null && raw[key] !== '') {
-                return raw[key];
-            }
-            return '';
-        }
-
-        // Helper to parse HIPAAtizer radio values (1 = Yes, 2 = No)
-        function parseBoolVal(val) {
-            if (val === undefined || val === null || val === '') return null;
-            var s = String(val).trim().toLowerCase();
-            if (s === '1' || s === 'yes' || s === 'true' || s === 'y' || s === 'positive') return true;
-            if (s === '2' || s === 'no' || s === 'false' || s === 'n' || s === 'negative' || s === 'none') return false;
-            return val;
-        }
-
-        function qField(key, val, def) {
+        function qField(key, val, def, isHtml) {
             document.querySelectorAll('[data-pp-q="' + key + '"]').forEach(function(el) {
-                el.textContent = (val !== undefined && val !== null && String(val).trim() !== '') ? String(val) : (def || '—');
-            });
-        }
-
-        function qHtml(key, html) {
-            document.querySelectorAll('[data-pp-q-html="' + key + '"]').forEach(function(el) {
-                el.innerHTML = html;
-            });
-        }
-
-        function formatBoolBadge(val, yesText, noText, yesClass, noClass) {
-            var b = parseBoolVal(val);
-            if (b === true) {
-                return '<span class="badge ' + (yesClass || 'bg-danger-subtle text-danger border border-danger-subtle') + ' rounded-pill px-2.5 py-1 small fw-semibold">' + (yesText || 'Yes') + '</span>';
-            }
-            if (b === false) {
-                return '<span class="badge ' + (noClass || 'bg-light text-secondary border') + ' rounded-pill px-2.5 py-1 small fw-semibold">' + (noText || 'No') + '</span>';
-            }
-            if (val && String(val).trim() !== '' && String(val) !== '—') {
-                return '<span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 small fw-semibold">' + val + '</span>';
-            }
-            return '<span class="badge bg-light text-secondary border rounded-pill px-2 py-0.5 small">—</span>';
-        }
-
-        // ── 1. Top Header: Initials, Full Name, Badges & Metadata ──
-        var patName = getQVal('full_name') || (selectedPatient ? (selectedPatient.full_name || [selectedPatient.first_name, selectedPatient.last_name].filter(Boolean).join(' ')) : '') || 'Patient';
-        qField('full_name', patName);
-        qField('full_name_demo', patName);
-
-        // Derive Initials (e.g. "test15" -> "T15", "John Doe" -> "JD")
-        var initials = 'P';
-        if (patName) {
-            var parts = patName.trim().split(/\s+/);
-            if (parts.length > 1) {
-                initials = (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
-            } else if (patName.toLowerCase().indexOf('test') === 0 && patName.length > 4) {
-                initials = 'T' + patName.substring(4);
-            } else {
-                initials = patName.substring(0, 2).toUpperCase();
-            }
-        }
-        qField('initials', initials);
-
-        // Consultation Type Badge
-        var consultType = getQVal('consultation_type') || 'Video Consultation';
-        qField('consultation_type_badge', consultType.toLowerCase().indexOf('video') !== -1 ? 'Video Consultation' : (consultType.toLowerCase().indexOf('phone') !== -1 ? 'Phone Consultation' : consultType));
-
-        // Submission ID (short & full)
-        var fullSubId = getQVal('submission_id') || getQVal('id') || 'ee65bf3a-0731-4f4c-8a44';
-        var shortSubId = fullSubId.length > 24 ? (fullSubId.substring(0, 24) + '…') : fullSubId;
-        qField('submission_id_short', shortSubId);
-        qField('submission_id', fullSubId);
-
-        // Formatted Timestamp
-        var rawTime = getQVal('submitted_at') || getQVal('createdAt');
-        var formattedDate = 'Oct 16, 2026, 11:46 AM';
-        if (rawTime) {
-            try {
-                var d = new Date(rawTime);
-                if (!isNaN(d.getTime())) {
-                    formattedDate = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                if (isHtml) {
+                    el.innerHTML = val || def || '—';
                 } else {
-                    formattedDate = rawTime;
+                    el.textContent = val || def || '—';
                 }
-            } catch(e) {
-                formattedDate = rawTime;
+            });
+        }
+
+        qField('submitted_at', q.submitted_at);
+        qField('submission_id', q.submission_id);
+        qField('selected_service', q.selected_service);
+        qField('consultation_type', q.consultation_type);
+        qField('referral_source', q.referral_source);
+        qField('reason_for_visit', q.reason_for_visit);
+        qField('symptom_description', q.symptom_description);
+        qField('symptom_duration', q.symptom_duration);
+
+        // Clean boolean formatting for symptoms
+        qField('has_fever', formatBool(q.has_fever, 'danger'), '—', true);
+        qField('tried_treatment', formatBool(q.tried_treatment), '—', true);
+        qField('treatment_tried_details', q.treatment_tried_details || '—');
+
+        // Red Flags Alert Banner: ONLY show if true red flags reported
+        var redFlagBox = document.getElementById('pp-q-redflag-box');
+        if (redFlagBox) {
+            var rf = (q.red_flags || '').toString().toLowerCase().trim();
+            var hasRf = rf && rf !== 'no' && rf !== 'none' && rf !== 'false' && rf !== '0' && rf !== '2' && rf !== '—';
+            redFlagBox.hidden = !hasRf;
+            if (hasRf) {
+                qField('red_flags', formatBool(q.red_flags, 'danger'), '—', true);
             }
         }
-        qField('submitted_at', formattedDate);
 
-        // Client IP Address
-        var ip = getQVal('ip_address') || getQVal('ipAddress') || '110.226.115.101';
-        qField('client_ip', ip);
-        qField('ip_address', ip);
-
-        // ── 2. Clinical Priority Box ──
-        var feverVal = getQVal('has_fever');
-        var feverBool = parseBoolVal(feverVal);
-        var rfVal = getQVal('red_flags');
-        var rfBool = parseBoolVal(rfVal);
-        var sev = getQVal('symptom_severity') || 'Moderate';
-        var selectedSvc = getQVal('selected_service') || 'Asthma Care';
-        if (selectedSvc.toLowerCase().indexOf('care') === -1 && selectedSvc.toLowerCase().indexOf('visit') === -1) {
-            selectedSvc += ' Care';
-        }
-        qField('selected_service', selectedSvc);
-
-        var prioBox = document.getElementById('pp-q-priority-box');
-        var prioDot = document.getElementById('pp-q-priority-dot');
-        var prioTitle = document.getElementById('pp-q-priority-title');
-        var prioSub = document.getElementById('pp-q-priority-sub');
-
-        if (rfBool === true || (typeof rfBool === 'string' && rfBool !== '2' && rfBool !== 'no' && rfBool !== '')) {
-            if (prioBox) { prioBox.style.background = '#FEE2E2'; prioBox.style.borderColor = '#FECACA'; }
-            if (prioDot) { prioDot.style.background = '#DC2626'; }
-            if (prioTitle) { prioTitle.style.color = '#991B1B'; prioTitle.textContent = 'Clinical Priority: Urgent / High'; }
-            if (prioSub) { prioSub.style.color = '#B91C1C'; prioSub.textContent = 'Emergency red flag symptoms flagged'; }
-        } else if (feverBool === true) {
-            if (prioBox) { prioBox.style.background = '#FEF9C3'; prioBox.style.borderColor = '#FEF08A'; }
-            if (prioDot) { prioDot.style.background = '#EAB308'; }
-            if (prioTitle) { prioTitle.style.color = '#854D0E'; prioTitle.textContent = 'Clinical Priority: Moderate'; }
-            if (prioSub) { prioSub.style.color = '#A16207'; prioSub.textContent = (selectedSvc ? selectedSvc.replace(' Care', '') : 'Asthma') + ' with active fever reported'; }
-        } else {
-            if (prioBox) { prioBox.style.background = '#ECFDF5'; prioBox.style.borderColor = '#A7F3D0'; }
-            if (prioDot) { prioDot.style.background = '#10B981'; }
-            if (prioTitle) { prioTitle.style.color = '#065F46'; prioTitle.textContent = 'Clinical Priority: Routine'; }
-            if (prioSub) { prioSub.style.color = '#047857'; prioSub.textContent = 'Standard clinical questionnaire completed'; }
+        // Severity badge
+        var sevEl = document.querySelector('[data-pp-q-badge="symptom_severity"]');
+        if (sevEl) {
+            var sev = q.symptom_severity || '—';
+            var bClass = 'bg-light text-dark border';
+            var sLow = sev.toLowerCase();
+            if (sLow.indexOf('severe') !== -1 || sLow.indexOf('high') !== -1 || sLow.indexOf('8') !== -1 || sLow.indexOf('9') !== -1 || sLow.indexOf('10') !== -1) {
+                bClass = 'bg-danger-subtle text-danger border border-danger-subtle';
+            } else if (sLow.indexOf('moderate') !== -1 || sLow.indexOf('medium') !== -1 || sLow.indexOf('4') !== -1 || sLow.indexOf('5') !== -1 || sLow.indexOf('6') !== -1 || sLow.indexOf('7') !== -1) {
+                bClass = 'bg-warning-subtle text-warning border border-warning-subtle';
+            } else if (sLow.indexOf('mild') !== -1 || sLow.indexOf('low') !== -1 || sLow.indexOf('1') !== -1 || sLow.indexOf('2') !== -1 || sLow.indexOf('3') !== -1) {
+                bClass = 'bg-success-subtle text-success border border-success-subtle';
+            }
+            sevEl.className = 'badge rounded-pill px-3 py-1 small fw-semibold ' + bClass;
+            sevEl.textContent = sev;
         }
 
-        // ── 3. 4-Metrics Top Strip ──
-        var dobStr = getQVal('dob') || getQVal('date_of_birth') || (selectedPatient ? selectedPatient.dob : '') || '11/11/2002';
-        var calcAge = '';
-        if (dobStr) {
-            try {
-                var dParts = dobStr.split(/[\/\-]/);
-                var bDate = (dParts.length === 3 && dParts[2].length === 4) ? new Date(parseInt(dParts[2], 10), parseInt(dParts[0], 10) - 1, parseInt(dParts[1], 10)) : new Date(dobStr);
-                if (!isNaN(bDate.getTime())) {
-                    var now = new Date();
-                    var yrs = now.getFullYear() - bDate.getFullYear();
-                    if (now.getMonth() < bDate.getMonth() || (now.getMonth() === bDate.getMonth() && now.getDate() < bDate.getDate())) yrs--;
-                    if (yrs > 0 && yrs < 120) calcAge = ' (' + yrs + ' yrs)';
-                }
-            } catch(e) {}
-        }
-        qField('dob_age', dobStr + calcAge);
-        qField('date_of_birth', dobStr);
-
-        var sexVal = getQVal('gender') || getQVal('sex_at_birth') || (selectedPatient ? selectedPatient.gender : '') || 'Male';
-        qField('sex_at_birth', sexVal.charAt(0).toUpperCase() + sexVal.slice(1));
-
-        var refChannel = getQVal('referral_source') || 'Friend or Family';
-        qField('referral_source', refChannel);
-
-        // ── 4. Patient Demographics Card ──
-        qField('email', getQVal('email') || (selectedPatient ? selectedPatient.email : '') || 'test15@gmail.com');
-        qField('phone_number', getQVal('phone') || getQVal('phone_number') || (selectedPatient ? selectedPatient.phone : '') || '(123) 456-7890');
-        qField('preferred_language', (getQVal('preferred_language') || 'English').charAt(0).toUpperCase() + (getQVal('preferred_language') || 'English').slice(1));
-
-        var isAdultVal = parseBoolVal(getQVal('is_adult'));
-        var adultEl = document.querySelector('[data-pp-q-badge="is_adult"]');
-        if (adultEl) {
-            adultEl.textContent = (isAdultVal === true || isAdultVal === null) ? 'Yes (Adult)' : 'No (<18)';
-        }
-
-        var isPregVal = parseBoolVal(getQVal('is_pregnant'));
-        var pregEl = document.querySelector('[data-pp-q-badge="is_pregnant"]');
-        if (pregEl) {
-            pregEl.textContent = isPregVal === true ? 'Yes' : 'No';
-        }
-
-        // ── 5. Designated Pharmacy ──
-        var pharm = q.pharmacy || {};
-        qField('pharmacy_name', getQVal('pharmacy_name', pharm, 'name') || 'test');
-        qField('pharmacy_location', getQVal('pharmacy_location', pharm, 'location') || '142536');
-
-        // ── 6. Consent & Signature ──
-        qField('e_signature', getQVal('e_signature') || getQVal('signature') || 'test');
-        qField('signature_date', getQVal('signature_date') || getQVal('date') || '26-10-2026');
-
-        // PDF & Submission Links
+        // Action links
         var pdfLink = document.querySelector('[data-pp-q-link="pdf"]');
         if (pdfLink) {
-            var pUrl = q.view_pdf_link || q.download_pdf_link || (q.raw && (q.raw.downloadPdfLink || q.raw.viewPdfLink));
+            var pUrl = q.view_pdf_link || q.download_pdf_link;
             if (pUrl && pUrl !== '—') {
                 pdfLink.href = pUrl;
                 pdfLink.classList.remove('d-none');
             } else {
-                pdfLink.href = '#';
+                pdfLink.classList.add('d-none');
             }
         }
 
         var subLink = document.querySelector('[data-pp-q-link="submission"]');
         if (subLink) {
-            var sUrl = q.view_submission_link || (q.raw && q.raw.viewSubmissionLink);
+            var sUrl = q.view_submission_link;
             if (sUrl && sUrl !== '—') {
                 subLink.href = sUrl;
                 subLink.classList.remove('d-none');
             } else {
-                subLink.href = '#';
+                subLink.classList.add('d-none');
             }
         }
 
-        // ── 7. Social History & Lifestyle ──
-        var soc = q.social_history || {};
-        qField('tobacco_use', getQVal('tobacco_use', soc, 'tobacco') || 'Former');
-        qField('alcohol_use', getQVal('alcohol_use', soc, 'alcohol') || 'Occasional');
+        // Condition-Specific Assessments: Dynamically show only modules with actual data
+        var activeModulesCount = 0;
+        var serviceLower = String(q.selected_service || '').toLowerCase();
+        var conditionModules = [
+            { id: 'uti', data: q.uti || {}, label: 'uti' },
+            { id: 'allergy', data: q.allergy || {}, label: 'allergy' },
+            { id: 'asthma', data: q.asthma || {}, label: 'asthma' },
+            { id: 'refill', data: q.refill || {}, label: 'refill' }
+        ];
 
-        // ── 8. Chief Complaint & Symptoms Card ──
-        qField('reason_for_visit', getQVal('reason_for_visit') || 'test');
-        qField('symptom_description', getQVal('symptom_description') || 'test');
-        qField('symptom_duration', getQVal('symptom_duration') || '1-3 days');
-        qField('symptom_severity_text', sev);
+        // Format each module's fields
+        var uti = q.uti || {};
+        qField('uti_burning', formatBool(uti.burning), '—', true);
+        qField('uti_frequency', formatBool(uti.frequency), '—', true);
+        qField('uti_blood', formatBool(uti.blood, 'danger'), '—', true);
+        qField('uti_flank_pain', formatBool(uti.flank_pain, 'warning'), '—', true);
+        qField('uti_history', formatBool(uti.history), '—', true);
 
-        // Has Fever?
-        if (feverBool === true) {
-            qHtml('has_fever_dot', '<span class="text-danger fw-bold"><i class="fas fa-circle me-1" style="font-size: 8px;"></i> Yes</span>');
-        } else {
-            qHtml('has_fever_dot', '<span class="text-dark fw-bold">No</span>');
-        }
+        var allergy = q.allergy || {};
+        qField('allergy_main_symptom', allergy.main_symptom);
+        qField('allergy_triggers', allergy.triggers);
+        qField('allergy_anaphylaxis', formatBool(allergy.anaphylaxis, 'danger'), '—', true);
+        qField('allergy_epipen', formatBool(allergy.epipen), '—', true);
 
-        // Tried Treatment?
-        var triedVal = getQVal('tried_treatment');
-        var triedBool = parseBoolVal(triedVal);
-        qField('tried_treatment', triedBool === true ? 'Yes' : 'No');
-
-        // Red Flags Safe vs Alert Banner
-        var redFlagBox = document.getElementById('pp-q-redflag-box');
-        var safeBanner = document.getElementById('pp-q-safe-banner');
-        if (rfBool === true || (typeof rfBool === 'string' && rfBool !== '2' && rfBool !== 'no' && rfBool !== '')) {
-            if (redFlagBox) redFlagBox.hidden = false;
-            if (safeBanner) safeBanner.hidden = true;
-            qField('red_flags', typeof rfBool === 'string' ? rfBool : 'Yes - Trouble breathing, acute chest pain or confusion reported.');
-        } else {
-            if (redFlagBox) redFlagBox.hidden = true;
-            if (safeBanner) safeBanner.hidden = false;
-        }
-
-        // ── 9. Asthma Specific Assessment Module (Exact 2x2 Grid) ──
         var asthma = q.asthma || {};
-        qField('asthma_rescue_use', getQVal('asthma_rescue_use', asthma, 'rescue_use') || '1-2 times a week');
-        
-        var astNight = parseBoolVal(getQVal('asthma_night', asthma, 'night_symptoms'));
-        qField('asthma_night_text', astNight === true ? 'Yes' : 'No');
+        qField('asthma_rescue_use', asthma.rescue_use);
+        qField('asthma_night', formatBool(asthma.night_symptoms), '—', true);
+        qField('asthma_er_visit', formatBool(asthma.er_visit, 'danger'), '—', true);
 
-        var astEr = parseBoolVal(getQVal('asthma_er_visit', asthma, 'er_visit'));
-        qField('asthma_er_visit_text', astEr === true ? 'Yes' : 'No');
+        var refill = q.refill || {};
+        qField('refill_med_name', refill.med_name);
+        qField('refill_med_dose', refill.med_dose);
+        qField('refill_last_date', refill.last_date);
 
-        var astWheeze = parseBoolVal(getQVal('asthma_wheeze', asthma, 'wheeze'));
-        qField('asthma_wheeze_text', astWheeze === true ? 'Yes' : 'No');
-
-        // ── 10. Medical History & Chronic Conditions (Format '2' to No) ──
-        var hx = q.medical_history || {};
-        var hxKeys = ['hx_hypertension', 'hx_diabetes', 'hx_heart', 'hx_lung', 'hx_kidney_liver', 'hx_cancer_immune'];
-        hxKeys.forEach(function(k) {
-            var rawK = getQVal(k, hx, k.replace('hx_', ''));
-            var b = parseBoolVal(rawK);
-            if (b === true) {
-                qHtml(k, '<span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-2.5 py-1 small fw-semibold"><i class="fas fa-circle-exclamation me-1"></i> Yes</span>');
+        // Hide empty modules so it doesn't look like dummy UI with empty dashes
+        conditionModules.forEach(function(m) {
+            var el = document.querySelector('[data-pp-module="' + m.id + '"]');
+            if (!el) return;
+            var hasData = false;
+            if (serviceLower.indexOf(m.label) !== -1) {
+                hasData = true;
+            }
+            Object.keys(m.data).forEach(function(k) {
+                var v = String(m.data[k] || '').trim();
+                if (v && v !== '—' && v !== '2' && v !== 'no' && v !== 'none' && v !== 'false') {
+                    hasData = true;
+                }
+            });
+            if (hasData) {
+                el.style.display = '';
+                activeModulesCount++;
             } else {
-                qHtml(k, '<span class="badge bg-light text-secondary border rounded-pill px-2.5 py-1 small fw-semibold">No</span>');
+                el.style.display = 'none';
             }
         });
 
-        var hxOther = getQVal('hx_other', hx, 'other');
-        qField('hx_other', (hxOther && hxOther !== '2' && hxOther.toLowerCase() !== 'no') ? hxOther : 'None Reported');
+        var modulesHeader = document.getElementById('pp-q-modules-header');
+        var modulesRow = document.getElementById('pp-q-modules-row');
+        if (modulesHeader) {
+            modulesHeader.style.display = activeModulesCount > 0 ? '' : 'none';
+        }
+        if (modulesRow) {
+            modulesRow.style.display = activeModulesCount > 0 ? '' : 'none';
+        }
 
-        // ── 11. Reported Medications & Drug Allergies ──
+        // Medical History & Chronic Conditions: Clean badges
+        var hx = q.medical_history || {};
+        qField('hx_hypertension', formatBool(hx.hypertension, 'warning'), '—', true);
+        qField('hx_diabetes', formatBool(hx.diabetes, 'warning'), '—', true);
+        qField('hx_heart', formatBool(hx.heart_disease, 'warning'), '—', true);
+        qField('hx_lung', formatBool(hx.lung_disease, 'warning'), '—', true);
+        qField('hx_kidney_liver', formatBool(hx.kidney_liver, 'warning'), '—', true);
+        qField('hx_cancer_immune', formatBool(hx.cancer_immune, 'warning'), '—', true);
+        qField('hx_other', hx.other || 'No other chronic conditions or past surgeries reported.');
+
+        // Patient-Reported Medications
         var meds = q.medications || {};
-        var takesMeds = getQVal('takes_medications', meds, 'takes_medications');
-        var medList = getQVal('medication_list', meds, 'list');
-        var medParsed = parseBoolVal(takesMeds);
-        var medContainer = document.querySelector('[data-pp-q-html="medication_list"]');
-        if (medContainer) {
-            if (medList && medList !== '2' && medList !== '—' && medList.toLowerCase() !== 'no' && medList.toLowerCase() !== 'none') {
-                medContainer.innerHTML = '<div class="p-3 bg-light rounded-3 text-dark border fw-semibold lh-base"><i class="fas fa-check text-primary me-2"></i>' + escapeHtml(medList) + '</div>';
-            } else if (medParsed === false || takesMeds === '2' || (!medList && medParsed !== true)) {
-                medContainer.innerHTML = '<div class="p-3 bg-success-subtle text-success rounded-3 border border-success-subtle d-flex align-items-center gap-2 small fw-semibold"><i class="fas fa-check-circle fs-5"></i><span>None Reported</span></div>';
+        var medList = String(meds.list || '').trim();
+        var takesMeds = String(meds.takes_medications || '').trim().toLowerCase();
+        var medBox = document.querySelector('[data-pp-q="medication_list"]');
+        if (medBox) {
+            if (medList && medList !== '2' && medList !== 'no' && medList !== 'none') {
+                medBox.innerHTML = '<div class="text-dark fw-semibold"><i class="fas fa-pills text-primary me-2"></i>' + escapeHtml(medList) + '</div>';
+            } else if (takesMeds === '2' || takesMeds === 'no' || takesMeds === 'none' || takesMeds === 'false' || !takesMeds) {
+                medBox.innerHTML = '<span class="text-secondary small"><i class="fas fa-check-circle text-success me-1"></i> Patient reported taking no daily medications, vitamins, or supplements.</span>';
             } else {
-                medContainer.innerHTML = '<div class="p-3 bg-light rounded-3 text-dark border">' + escapeHtml(medList || takesMeds || 'None Reported') + '</div>';
+                medBox.textContent = 'None reported.';
             }
         }
 
+        // Patient-Reported Drug Allergies
         var algs = q.allergies || {};
-        var hasAlg = getQVal('has_drug_allergy', algs, 'has_drug_allergy');
-        var algList = getQVal('drug_allergy_list', algs, 'list');
-        var algParsed = parseBoolVal(hasAlg);
-        var algContainer = document.querySelector('[data-pp-q-html="drug_allergy_list"]');
-        if (algContainer) {
-            if (algList && algList !== '2' && algList !== '—' && algList.toLowerCase() !== 'no' && algList.toLowerCase() !== 'none') {
-                algContainer.innerHTML = '<div class="p-3 bg-danger-subtle text-danger rounded-3 border border-danger-subtle fw-semibold lh-base"><i class="fas fa-triangle-exclamation me-2"></i>' + escapeHtml(algList) + '</div>';
-            } else if (algParsed === false || hasAlg === '2' || (!algList && algParsed !== true)) {
-                algContainer.innerHTML = '<div class="p-3 bg-success-subtle text-success rounded-3 border border-success-subtle d-flex align-items-center gap-2 small fw-semibold"><i class="fas fa-shield-halved fs-5"></i><span>None Reported</span></div>';
+        var algList = String(algs.list || '').trim();
+        var hasAlg = String(algs.has_drug_allergy || '').trim().toLowerCase();
+        var algBox = document.querySelector('[data-pp-q="drug_allergy_list"]');
+        if (algBox) {
+            if (algList && algList !== '2' && algList !== 'no' && algList !== 'none') {
+                algBox.innerHTML = '<div class="text-danger fw-semibold"><i class="fas fa-triangle-exclamation text-danger me-2"></i>' + escapeHtml(algList) + '</div>';
+            } else if (hasAlg === '2' || hasAlg === 'no' || hasAlg === 'none' || hasAlg === 'false' || !hasAlg) {
+                algBox.innerHTML = '<span class="text-secondary small"><i class="fas fa-shield-halved text-success me-1"></i> No known drug allergies (NKDA) reported by patient.</span>';
             } else {
-                algContainer.innerHTML = '<div class="p-3 bg-light rounded-3 text-dark border">' + escapeHtml(algList || hasAlg || 'None Reported') + '</div>';
+                algBox.textContent = 'None reported.';
             }
         }
+
+        // Legal Consent & Signatures
+        var pharm = q.pharmacy || {};
+        qField('pharmacy_name', pharm.name);
+        qField('pharmacy_location', pharm.location);
+        qField('e_signature', q.signature);
+        qField('signature_date', q.signature_date);
+
+        // Dynamically populate all Questions & Patient Answers
+        renderAllQuestions(q);
     }
 
     // Load Patient API Request
@@ -2110,3 +2350,47 @@ $pp_ajax_url = admin_url('admin-ajax.php');
 
 })();
 </script>
+
+
+<style id="dior-patient-tabs-mobile-fix">
+@media (max-width: 767.98px) {
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-all .dior-subtab-nav-bar,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-add .dior-subtab-nav-bar,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-edit .dior-subtab-nav-bar,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .dior-subtab-nav-bar {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;align-items:stretch!important;gap:8px!important;
+    width:100%!important;max-width:100%!important;padding:0!important;margin:0 0 16px!important;
+  }
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-all .dior-subtab-nav-bar > .dior-subtab-pill,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-add .dior-subtab-nav-bar > .dior-subtab-pill,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-edit .dior-subtab-nav-bar > .dior-subtab-pill,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .dior-subtab-nav-bar > .dior-subtab-pill {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;min-height:40px!important;margin:0!important;
+    padding:9px 7px!important;white-space:normal!important;text-align:center!important;
+    line-height:1.25!important;box-sizing:border-box!important;
+  }
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-all .dior-subtab-nav-bar > .dior-subtab-pill:last-child,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-add .dior-subtab-nav-bar > .dior-subtab-pill:last-child,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-edit .dior-subtab-nav-bar > .dior-subtab-pill:last-child,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .dior-subtab-nav-bar > .dior-subtab-pill:last-child {
+    grid-column:1/-1!important;
+  }
+}
+
+/* Patient Profile: reduce horizontal whitespace inside mobile data tables. */
+@media (max-width: 767.98px) {
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .table-responsive {
+    width:100%!important;max-width:100%!important;
+    padding-left:0!important;padding-right:0!important;
+    margin-left:0!important;margin-right:0!important;
+  }
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .table-responsive > table {
+    width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;
+  }
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .table-responsive > table > :not(caption) > * > * {
+    padding-left:5px!important;padding-right:5px!important;
+  }
+}
+</style>

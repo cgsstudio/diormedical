@@ -1,846 +1,195 @@
 <?php
+
 /**
- * Dior Medical — Doctor Appointment Calendar (Doctor Dashboard Design Matching)
- * 100% Native Bootstrap 5 + Dynamic Realtime Appointment Engine
+ * Dior Medical — Doctor Appointment Calendar
+ * Patient portal calendar layout and interactions, powered by doctor-scoped appointment records.
  */
-if (!defined('ABSPATH')) { exit; }
-
-global $wpdb;
-
-// Determine current user and whether they are an admin
-$_cal_user_id  = get_current_user_id();
-$_cal_is_admin = current_user_can('administrator') || current_user_can('manage_options');
-
-// Resolve doctor post ID if current user is a doctor
-$_cal_doctor_post_id = 0;
-if (!$_cal_is_admin) {
-    // Check if user has an associated wpddb_doctor post
-    $doc_post = get_posts([
-        'post_type'   => 'wpddb_doctor',
-        'meta_key'    => 'wpddb_doctor_user_id',
-        'meta_value'  => $_cal_user_id,
-        'numberposts' => 1,
-        'fields'      => 'ids'
-    ]);
-    if (!empty($doc_post)) {
-        $_cal_doctor_post_id = (int)$doc_post[0];
-    }
+if (!defined('ABSPATH')) {
+    exit;
 }
 
-// Fetch appointments from DB
-if ($_cal_is_admin || !$_cal_doctor_post_id) {
-    $raw_appts = $wpdb->get_results(
-        "SELECT a.*, 
-            COALESCE(p.display_name, 'Patient') AS patient_name,
-            COALESCE(p.user_email, '') AS patient_email,
-            COALESCE(d.post_title, u.display_name, 'Dr. Attending Physician') AS doc_name
-        FROM {$wpdb->prefix}dior_appointments a
-        LEFT JOIN {$wpdb->users} p ON p.ID = a.patient_id
-        LEFT JOIN {$wpdb->posts} d ON d.ID = a.doctor_id AND d.post_type = 'wpddb_doctor'
-        LEFT JOIN {$wpdb->users} u ON u.ID = a.doctor_id
-        WHERE a.is_deleted = 0
-        ORDER BY a.appt_date ASC, a.appt_time ASC",
-        ARRAY_A
-    );
-} else {
-    $raw_appts = $wpdb->get_results($wpdb->prepare(
-        "SELECT a.*, 
-            COALESCE(p.display_name, 'Patient') AS patient_name,
-            COALESCE(p.user_email, '') AS patient_email,
-            COALESCE(d.post_title, u.display_name, 'Dr. Attending Physician') AS doc_name
-        FROM {$wpdb->prefix}dior_appointments a
-        LEFT JOIN {$wpdb->users} p ON p.ID = a.patient_id
-        LEFT JOIN {$wpdb->posts} d ON d.ID = a.doctor_id AND d.post_type = 'wpddb_doctor'
-        LEFT JOIN {$wpdb->users} u ON u.ID = a.doctor_id
-        WHERE a.is_deleted = 0 AND (a.doctor_id = %d OR a.doctor_id = %d)
-        ORDER BY a.appt_date ASC, a.appt_time ASC",
-        $_cal_doctor_post_id,
-        $_cal_user_id
-    ), ARRAY_A);
-}
+$doctor_calendar_appointments = isset($appointments) && is_array($appointments) ? $appointments : [];
+$doctor_calendar_events = [];
+$doctor_calendar_total = 0;
+$doctor_calendar_upcoming = 0;
+$doctor_calendar_completed = 0;
+$doctor_calendar_video = 0;
+$doctor_calendar_today = current_time('Y-m-d');
 
-if (empty($raw_appts)) {
-    $raw_appts = [];
-}
+foreach ($doctor_calendar_appointments as $index => $appointment) {
+    $appointment_date = sanitize_text_field($appointment['date'] ?? ($appointment['appt_date'] ?? ''));
+    if (!$appointment_date)
+        continue;
+    $date_timestamp = strtotime($appointment_date);
+    if (!$date_timestamp)
+        continue;
+    $appointment_date = date('Y-m-d', $date_timestamp);
 
-// Fetch active doctors for filter from wpddb_doctor posts
-$all_doc_posts = get_posts([
-    'post_type'   => 'wpddb_doctor',
-    'numberposts' => 50,
-    'post_status' => 'publish',
-    'orderby'     => 'title',
-    'order'       => 'ASC'
-]);
-
-// If no wpddb_doctor posts, fallback to users with doctor role
-$all_doc_users = [];
-if (empty($all_doc_posts)) {
-    $all_doc_users = get_users(['role' => 'doctor', 'number' => 50, 'orderby' => 'display_name', 'order' => 'ASC']);
-}
-
-// Compute Dynamic KPIs
-$today_ymd = current_time('Y-m-d');
-$kpi_total = count($raw_appts);
-$kpi_upcoming = 0;
-$kpi_video = 0;
-$kpi_completed = 0;
-
-$calendar_cards = [];
-foreach ($raw_appts as $idx => $app) {
-    $status_raw = !empty($app['status']) ? $app['status'] : 'Confirmed';
-    $status_lc = strtolower($status_raw);
-    $pname = !empty($app['patient_name']) ? $app['patient_name'] : 'Patient';
-    $pemail = !empty($app['patient_email']) ? $app['patient_email'] : '';
-    $cond = !empty($app['condition_name']) ? $app['condition_name'] : 'Telehealth Consultation';
-    $dname = !empty($app['doc_name']) ? $app['doc_name'] : 'Dr. Attending Physician';
-    if (stripos($dname, 'Dr.') === false && stripos($dname, 'Dr ') === false) {
-        $dname = 'Dr. ' . $dname;
+    $patient_id = absint($appointment['patient_id'] ?? 0);
+    $patient_user = $patient_id ? get_userdata($patient_id) : false;
+    $patient_name = sanitize_text_field($appointment['patient_name'] ?? '');
+    if (!$patient_name && $patient_user) {
+        $patient_name = trim($patient_user->first_name . ' ' . $patient_user->last_name);
+        if (!$patient_name)
+            $patient_name = $patient_user->display_name;
     }
-    $vtype = !empty($app['visit_type']) ? $app['visit_type'] : 'Video Visit (HD)';
-    $time_raw = !empty($app['appt_time']) ? $app['appt_time'] : '09:00 AM';
-    $date_raw = !empty($app['appt_date']) ? $app['appt_date'] : $today_ymd;
-    $join_url = !empty($app['join_url']) ? $app['join_url'] : '';
-    $notes = !empty($app['notes']) ? $app['notes'] : '';
-    $doc_id = (int)($app['doctor_id'] ?? 0);
-    $uid = !empty($app['appt_uid']) ? $app['appt_uid'] : ('APT-' . ($app['id'] ?? (1000 + $idx)));
+    if (!$patient_name)
+        $patient_name = 'Patient';
 
-    $is_video = (stripos($vtype, 'video') !== false || stripos($vtype, 'telehealth') !== false || !empty($join_url));
-    if ($is_video) {
-        $kpi_video++;
-    }
+    $doctor_name = sanitize_text_field($appointment['provider'] ?? ($appointment['doctor_name'] ?? ''));
+    if (!$doctor_name)
+        $doctor_name = wp_get_current_user()->display_name;
+    if (stripos($doctor_name, 'Dr.') === false && stripos($doctor_name, 'Dr ') === false)
+        $doctor_name = 'Dr. ' . $doctor_name;
 
-    if (in_array($status_lc, ['confirmed', 'scheduled', 'in-queue', 'pending', 'in progress'])) {
-        $kpi_upcoming++;
-    } elseif (in_array($status_lc, ['completed', 'done', 'past'])) {
-        $kpi_completed++;
-    }
+    $status = sanitize_text_field($appointment['status'] ?? 'Scheduled');
+    $type = sanitize_text_field($appointment['type'] ?? ($appointment['visit_type'] ?? 'Video Visit (HD)'));
+    $time = sanitize_text_field($appointment['time'] ?? ($appointment['appt_time'] ?? ''));
+    $condition = sanitize_text_field($appointment['condition'] ?? ($appointment['condition_name'] ?? 'Consultation'));
+    $appt_uid = sanitize_text_field($appointment['appt_uid'] ?? ($appointment['id'] ?? ('APT-' . ($index + 1))));
+    $join_url = esc_url_raw($appointment['join_url'] ?? '');
 
-    $calendar_cards[] = [
-        'id'           => $uid,
-        'patient_name' => $pname,
-        'patient_email'=> $pemail,
-        'doctor_id'    => $doc_id,
-        'doctor_name'  => $dname,
-        'condition'    => $cond,
-        'visit_type'   => $vtype,
-        'time'         => $time_raw,
-        'date'         => $date_raw,
-        'status'       => ucfirst($status_raw),
-        'join_url'     => $join_url,
-        'notes'        => $notes,
-        'is_video'     => $is_video
+    $status_lc = strtolower($status);
+    $type_lc = strtolower($type);
+    $doctor_calendar_total++;
+    if (in_array($status_lc, ['confirmed', 'scheduled', 'pending', 'active', 'in-queue'], true))
+        $doctor_calendar_upcoming++;
+    if (in_array($status_lc, ['completed', 'done', 'past'], true))
+        $doctor_calendar_completed++;
+    if (strpos($type_lc, 'video') !== false || strpos($type_lc, 'telehealth') !== false)
+        $doctor_calendar_video++;
+
+    $doctor_calendar_events[] = [
+        'id' => $appt_uid,
+        'patient_name' => $patient_name,
+        'doctor_name' => $doctor_name,
+        'date' => $appointment_date,
+        'time' => $time ?: 'Time not set',
+        'status' => $status,
+        'type' => $type,
+        'condition' => $condition,
+        'join_url' => $join_url,
+        'video_call_enabled' => Dior_Appointment_Service::is_video_call_enabled($appt_uid),
+        'patient_id' => $patient_id,
+        'doctor_id' => absint($appointment['doctor_id'] ?? get_current_user_id()),
     ];
 }
-
-$calendar_json = json_encode($calendar_cards);
+$doctor_calendar_json = wp_json_encode($doctor_calendar_events, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
 ?>
 
-<section class="dior-tab-panel" id="tab-doc-appointments" style="display: none;">
-
-    <!-- Breadcrumb & Page Header (100% Bootstrap 5) -->
+<section class="dior-tab-panel dior-appt-screen" id="tab-doc-appointments">
     <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
             <h4 class="mb-1 text-dark fw-bold fs-4 d-flex align-items-center gap-2">
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-circle p-2 d-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-circle p-2 d-inline-flex align-items-center justify-content-center dior-cal-heading-icon">
                     <i class="fas fa-calendar-days fs-6"></i>
                 </span>
                 Appointment Calendar
             </h4>
-            <p class="text-secondary small mb-0">Clinical consultations, telemedicine visits, and daily schedule management.</p>
+            <p class="text-secondary small mb-0">View and manage your patient consultations and daily schedule.</p>
         </div>
-        <div class="d-flex align-items-center gap-2">
-            <button type="button" 
-                onclick="if (typeof diorOpenDocBookerModal === 'function') { diorOpenDocBookerModal(); } else if (typeof diorAdminSwitchTab === 'function') { diorAdminSwitchTab('doc-appointments-book'); } else if (typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-appointments-book'); }"
-                class="btn btn-primary rounded-3 px-3 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2">
-                <i class="fas fa-plus"></i>
-                <span>Book Appointment</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-1 mb-4">
-        <button type="button" class="dior-subtab-pill btn active" data-tab="doc-appointments" data-doc-tab="doc-appointments" onclick="if(typeof diorAdminSwitchTab==='function'){diorAdminSwitchTab('doc-appointments');}else if(typeof diorDocSwitchTab==='function'){diorDocSwitchTab('doc-appointments');}">
-            <i class="fas fa-calendar-days"></i> Appointment Calendar
-        </button>
-        <button type="button" class="dior-subtab-pill btn" data-tab="doc-appointments-view" data-doc-tab="doc-appointments-view" onclick="if(typeof diorAdminSwitchTab==='function'){diorAdminSwitchTab('doc-appointments-view');}else if(typeof diorDocSwitchTab==='function'){diorDocSwitchTab('doc-appointments-view');}">
-            <i class="fas fa-calendar-check"></i> View Appointment
-        </button>
-        <button type="button" class="dior-subtab-pill btn" data-tab="doc-appointments-book" data-doc-tab="doc-appointments-book" onclick="if(typeof diorAdminSwitchTab==='function'){diorAdminSwitchTab('doc-appointments-book');}else if(typeof diorDocSwitchTab==='function'){diorDocSwitchTab('doc-appointments-book');}">
+        <button type="button" class="btn btn-primary rounded-3 fw-semibold py-2 px-3 shadow-sm d-inline-flex align-items-center gap-2 dior-cal-primary-action"
+            onclick="if(typeof diorGoToDocBookerPage==='function'){diorGoToDocBookerPage();}else if(typeof diorDocSwitchTab==='function'){diorDocSwitchTab('doc-appointments-book');}">
             <i class="fas fa-calendar-plus"></i> Book Appointment
         </button>
-        <button type="button" class="dior-subtab-pill btn" data-tab="doc-appointments-edit" data-doc-tab="doc-appointments-edit" onclick="if(typeof diorAdminSwitchTab==='function'){diorAdminSwitchTab('doc-appointments-edit');}else if(typeof diorDocSwitchTab==='function'){diorDocSwitchTab('doc-appointments-edit');}">
-            <i class="fas fa-pen-to-square"></i> Edit Appointment
-        </button>
     </div>
 
-    <!-- Quick Stat KPI Bar (100% Bootstrap 5 Standard Cards) -->
-    <div class="row g-3 mb-4">
-        <div class="col-xl-3 col-sm-6 col-12">
-            <div class="card stat-card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 bg-white d-flex flex-column justify-content-between">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px; font-size: 11px;">Total Bookings</span>
-                        <div class="stat-num fs-1 fw-bold text-dark mt-1" id="dior-doc-kpi-total"><?php echo esc_html($kpi_total); ?></div>
-                    </div>
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-3 p-2.5">
-                        <i class="fas fa-calendar-days fs-5"></i>
-                    </span>
-                </div>
-                <div class="mt-2 text-secondary small">
-                    <span class="text-primary fw-semibold"><i class="fas fa-chart-line me-1"></i>All records</span> across clinic
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 col-12">
-            <div class="card stat-card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 bg-white d-flex flex-column justify-content-between">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px; font-size: 11px;">Upcoming Visits</span>
-                        <div class="stat-num fs-1 fw-bold text-primary mt-1" id="dior-doc-kpi-upcoming"><?php echo esc_html($kpi_upcoming); ?></div>
-                    </div>
-                    <span class="badge bg-info-subtle text-info border border-info-subtle rounded-3 p-2.5">
-                        <i class="fas fa-clock fs-5"></i>
-                    </span>
-                </div>
-                <div class="mt-2 text-secondary small">
-                    <span class="text-info fw-semibold"><i class="fas fa-calendar-check me-1"></i>Active</span> scheduled visits
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 col-12">
-            <div class="card stat-card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 bg-white d-flex flex-column justify-content-between">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px; font-size: 11px;">Telehealth Video</span>
-                        <div class="stat-num fs-1 fw-bold text-success mt-1" id="dior-doc-kpi-video"><?php echo esc_html($kpi_video); ?></div>
-                    </div>
-                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-3 p-2.5">
-                        <i class="fas fa-video fs-5"></i>
-                    </span>
-                </div>
-                <div class="mt-2 text-secondary small">
-                    <span class="text-success fw-semibold"><i class="fas fa-satellite-dish me-1"></i>HD Room</span> consultations
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 col-12">
-            <div class="card stat-card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 bg-white d-flex flex-column justify-content-between">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px; font-size: 11px;">Completed Visits</span>
-                        <div class="stat-num fs-1 fw-bold text-secondary mt-1" id="dior-doc-kpi-completed"><?php echo esc_html($kpi_completed); ?></div>
-                    </div>
-                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-3 p-2.5">
-                        <i class="fas fa-circle-check fs-5"></i>
-                    </span>
-                </div>
-                <div class="mt-2 text-secondary small">
-                    <span class="text-secondary fw-semibold"><i class="fas fa-clipboard-check me-1"></i>Finalized</span> medical notes
-                </div>
-            </div>
-        </div>
+    <div class="dior-subtab-nav-bar px-1 mb-4">
+        <button type="button" class="dior-subtab-pill btn active" data-tab="doc-appointments" onclick="if(typeof diorDocSwitchTab==='function')diorDocSwitchTab('doc-appointments');"><i class="fas fa-calendar-days"></i> Appointment Calendar</button>
+        <button type="button" class="dior-subtab-pill btn" data-tab="doc-appointments-view" onclick="if(typeof diorDocSwitchTab==='function')diorDocSwitchTab('doc-appointments-view');"><i class="fas fa-calendar-check"></i> View Appointment</button>
+        <button type="button" class="dior-subtab-pill btn" data-tab="doc-appointments-book" onclick="if(typeof diorDocSwitchTab==='function')diorDocSwitchTab('doc-appointments-book');"><i class="fas fa-calendar-plus"></i> Book Appointment</button>
+        <button type="button" class="dior-subtab-pill btn" data-tab="doc-appointments-edit" onclick="if(typeof diorDocSwitchTab==='function')diorDocSwitchTab('doc-appointments-edit');"><i class="fas fa-pen-to-square"></i> Edit Appointment</button>
     </div>
 
-    <!-- Calendar Container Card (100% Bootstrap 5) -->
-    <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white overflow-hidden">
-        
-        <!-- Toolbar Header -->
-        <div class="card-header bg-white border-bottom py-3 px-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="row g-3 mb-4" id="dior-doc-cal-stats">
+        <div class="col-xl-3 col-sm-6 col-12"><div class="card border-0 shadow-sm rounded-4 h-100 bg-white p-3"><div class="d-flex align-items-center justify-content-between"><div><span class="text-muted small fw-semibold text-uppercase">Total Consultations</span><h3 class="fw-bold mb-0 text-primary mt-1"><?php echo esc_html($doctor_calendar_total); ?></h3><span class="badge bg-primary-subtle text-primary rounded-pill mt-2 px-2 py-1 small"><i class="fas fa-calendar-check me-1"></i> Patient Records</span></div><div class="rounded-4 d-flex align-items-center justify-content-center dior-cal-stat-icon dior-cal-stat-icon-primary"><i class="fas fa-calendar-check"></i></div></div></div></div>
+        <div class="col-xl-3 col-sm-6 col-12"><div class="card border-0 shadow-sm rounded-4 h-100 bg-white p-3"><div class="d-flex align-items-center justify-content-between"><div><span class="text-muted small fw-semibold text-uppercase">Upcoming Visits</span><h3 class="fw-bold mb-0 text-primary mt-1"><?php echo esc_html($doctor_calendar_upcoming); ?></h3><span class="badge bg-primary-subtle text-primary rounded-pill mt-2 px-2 py-1 small"><i class="fas fa-clock me-1"></i> Scheduled</span></div><div class="rounded-4 d-flex align-items-center justify-content-center dior-cal-stat-icon dior-cal-stat-icon-info"><i class="fas fa-clock"></i></div></div></div></div>
+        <div class="col-xl-3 col-sm-6 col-12"><div class="card border-0 shadow-sm rounded-4 h-100 bg-white p-3"><div class="d-flex align-items-center justify-content-between"><div><span class="text-muted small fw-semibold text-uppercase">Telehealth Video</span><h3 class="fw-bold mb-0 text-primary mt-1"><?php echo esc_html($doctor_calendar_video); ?></h3><span class="badge bg-primary-subtle text-primary rounded-pill mt-2 px-2 py-1 small"><i class="fas fa-video me-1"></i> HD Live Room</span></div><div class="rounded-4 d-flex align-items-center justify-content-center dior-cal-stat-icon dior-cal-stat-icon-success"><i class="fas fa-video"></i></div></div></div></div>
+        <div class="col-xl-3 col-sm-6 col-12"><div class="card border-0 shadow-sm rounded-4 h-100 bg-white p-3"><div class="d-flex align-items-center justify-content-between"><div><span class="text-muted small fw-semibold text-uppercase">Completed Visits</span><h3 class="fw-bold mb-0 text-primary mt-1"><?php echo esc_html($doctor_calendar_completed); ?></h3><span class="badge bg-secondary-subtle text-secondary rounded-pill mt-2 px-2 py-1 small"><i class="fas fa-circle-check me-1"></i> Finalized</span></div><div class="rounded-4 d-flex align-items-center justify-content-center dior-cal-stat-icon dior-cal-stat-icon-neutral"><i class="fas fa-circle-check"></i></div></div></div></div>
+    </div>
 
-                <!-- Navigation Controls (Prev, Month Title, Next, Today) -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white overflow-hidden" id="dior-doc-calendar-card">
+        <div class="card-header bg-white border-bottom py-3 px-3 px-lg-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 w-100">
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button"
-                        class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center"
-                        id="dior-doc-cal-prev" style="width: 36px; height: 36px;" title="Previous Month">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <h3 class="mb-0 fw-bold text-dark fs-5 px-2 text-center" id="dior-doc-cal-title"
-                        style="min-width: 170px;">
-                        October 2026
-                    </h3>
-                    <button type="button"
-                        class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center"
-                        id="dior-doc-cal-next" style="width: 36px; height: 36px;" title="Next Month">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                    <button type="button"
-                        class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold ms-1"
-                        id="dior-doc-cal-today">
-                        Today
-                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center dior-cal-icon-nav-btn" id="dior-doc-bs-cal-prev" title="Previous Month"><i class="fas fa-chevron-left"></i></button>
+                    <h3 class="mb-0 fw-bold text-dark fs-5 px-2 text-center dior-cal-month-title" id="dior-doc-bs-cal-title"></h3>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center dior-cal-icon-nav-btn" id="dior-doc-bs-cal-next" title="Next Month"><i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold ms-1" id="dior-doc-bs-cal-today">Today</button>
                 </div>
-
-                <!-- Filters & View Toggles -->
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <!-- Filter by Doctor -->
-                    <div class="d-none d-sm-block">
-                        <select class="form-select form-select-sm rounded-pill border-secondary-subtle"
-                            id="dior-doc-cal-doctor-filter" style="min-width: 160px;">
-                            <option value="all">All Healthcare Providers</option>
-                            <?php if (!empty($all_doc_posts)): ?>
-                                <?php foreach ($all_doc_posts as $dp): ?>
-                                    <option value="<?php echo esc_attr($dp->ID); ?>"><?php echo esc_html($dp->post_title); ?></option>
-                                <?php endforeach; ?>
-                            <?php elseif (!empty($all_doc_users)): ?>
-                                <?php foreach ($all_doc_users as $du): ?>
-                                    <option value="<?php echo esc_attr($du->ID); ?>"><?php echo esc_html($du->display_name); ?></option>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </select>
-                    </div>
-
-                    <!-- Filter by Visit Type -->
-                    <div class="d-none d-md-block">
-                        <select class="form-select form-select-sm rounded-pill border-secondary-subtle"
-                            id="dior-doc-cal-type-filter" style="min-width: 140px;">
-                            <option value="all">All Visit Types</option>
-                            <option value="video">Telehealth Video (HD)</option>
-                            <option value="clinic">In-Clinic Visit</option>
-                            <option value="phone">Phone Consultation</option>
-                        </select>
-                    </div>
-
-                    <!-- Filter by Status -->
-                    <div class="d-none d-md-block">
-                        <select class="form-select form-select-sm rounded-pill border-secondary-subtle"
-                            id="dior-doc-cal-status-filter" style="min-width: 130px;">
-                            <option value="all">All Statuses</option>
-                            <option value="confirmed">Confirmed</option>
-                            <option value="pending">In Queue / Pending</option>
-                            <option value="completed">Completed</option>
-                            <option value="cancelled">Cancelled</option>
-                        </select>
-                    </div>
-
-                    <!-- View Mode Toggle (Month vs Agenda) -->
-                    <div class="btn-group btn-group-sm" role="group">
-                        <button type="button" class="btn btn-primary active fw-semibold"
-                            id="dior-doc-cal-view-month">
-                            <i class="fas fa-calendar-days me-1"></i> Month
-                        </button>
-                        <button type="button" class="btn btn-outline-secondary fw-semibold"
-                            id="dior-doc-cal-view-agenda">
-                            <i class="fas fa-list-ul me-1"></i> Agenda
-                        </button>
-                    </div>
-
-                    <!-- Add Event / Book Visit Button -->
-                    <button type="button" onclick="if (typeof diorOpenDocBookerModal === 'function') { diorOpenDocBookerModal(); } else if (typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-appointments-book'); }"
-                        class="btn btn-primary btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm ms-2">
-                        <i class="fas fa-plus"></i> New Event
-                    </button>
+                    <div class="input-group input-group-sm dior-cal-filter-group"><span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-filter"></i></span><select id="dior-doc-bs-cal-type-filter" class="form-select form-select-sm border-start-0 ps-1 dior-cal-filter-select"><option value="all">All Visits</option><option value="video">Video (HD)</option><option value="phone">Phone Visit</option><option value="clinic">In-Clinic</option></select></div>
+                    <div class="input-group input-group-sm dior-cal-filter-group"><span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-tag"></i></span><select id="dior-doc-bs-cal-status-filter" class="form-select form-select-sm border-start-0 ps-1 dior-cal-filter-select"><option value="all">All Status</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+                    <div class="btn-group btn-group-sm gap-2" role="group"><button type="button" class="btn btn-primary active fw-semibold" id="dior-doc-bs-cal-view-month"><i class="fas fa-calendar-days me-1"></i> Month</button><button type="button" class="btn btn-outline-secondary fw-semibold" id="dior-doc-bs-cal-view-agenda"><i class="fas fa-list-ul me-1"></i> Agenda</button></div>
+                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1 shadow-sm" onclick="if(typeof diorGoToDocBookerPage==='function'){diorGoToDocBookerPage();}else if(typeof diorDocSwitchTab==='function'){diorDocSwitchTab('doc-appointments-book');}"><i class="fas fa-calendar-plus"></i> Book Visit</button>
                 </div>
-
             </div>
         </div>
-
-        <!-- Main Content Area: 2 Columns Grid -->
         <div class="card-body p-3 p-lg-4">
-            <div class="row g-4 align-items-stretch">
-
-                <!-- Left Column: Calendar Grid / Agenda List (8 Cols) -->
+            <div class="row g-4">
                 <div class="col-lg-8 col-12">
-
-                    <!-- 1. Month View (100% Bootstrap 5 Table Grid) -->
-                    <div id="dior-doc-cal-month-wrap" class="dior-bs-calendar-container">
-                        <div class="table-responsive rounded-3 border">
-                            <table class="table table-bordered mb-0 align-top">
-                                <thead>
-                                    <tr class="text-center text-uppercase text-secondary bg-light"
-                                        style="font-size: 11px; letter-spacing: 0.8px;">
-                                        <th style="width: 14.28%; padding: 10px 4px;">Sun</th>
-                                        <th style="width: 14.28%; padding: 10px 4px;">Mon</th>
-                                        <th style="width: 14.28%; padding: 10px 4px;">Tue</th>
-                                        <th style="width: 14.28%; padding: 10px 4px;">Wed</th>
-                                        <th style="width: 14.28%; padding: 10px 4px;">Thu</th>
-                                        <th style="width: 14.28%; padding: 10px 4px;">Fri</th>
-                                        <th style="width: 14.28%; padding: 10px 4px;">Sat</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="dior-doc-cal-grid-body">
-                                    <!-- Populated dynamically via JS -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- 2. Agenda View (Initially Hidden) -->
-                    <div id="dior-doc-cal-agenda-wrap" style="display: none;">
-                        <div id="dior-doc-cal-agenda-list" class="d-flex flex-column gap-3">
-                            <!-- Populated dynamically via JS -->
-                        </div>
-                    </div>
-
+                    <div id="dior-doc-bs-cal-month-wrap" class="dior-bs-calendar-container"><div class="table-responsive rounded-3 border"><table class="table table-bordered mb-0 dior-bs-cal-table"><thead><tr class="text-center text-uppercase text-secondary bg-light dior-cal-weekday-row"><th class="dior-cal-weekday">Sun</th><th class="dior-cal-weekday">Mon</th><th class="dior-cal-weekday">Tue</th><th class="dior-cal-weekday">Wed</th><th class="dior-cal-weekday">Thu</th><th class="dior-cal-weekday">Fri</th><th class="dior-cal-weekday">Sat</th></tr></thead><tbody id="dior-doc-bs-cal-grid-body"></tbody></table></div></div>
+                    <div id="dior-doc-bs-cal-agenda-wrap" class="dior-cal-view-hidden"><div id="dior-doc-bs-cal-agenda-list" class="d-flex flex-column gap-3"></div></div>
                 </div>
-
-                <!-- Right Column: Selected Day Schedule Card (4 Cols) -->
                 <div class="col-lg-4 col-12">
                     <div class="card border border-light-subtle rounded-4 shadow-none bg-light h-100 d-flex flex-column">
-                        
-                        <!-- Day Schedule Header -->
-                        <div class="card-header bg-white border-bottom py-3 px-3 rounded-top-4 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="text-muted small fw-bold text-uppercase" style="font-size: 11px;">Selected Date</span>
-                                <h5 class="mb-0 fw-bold text-dark fs-6 mt-1" id="dior-doc-cal-selected-header">
-                                    Today's Schedule
-                                </h5>
-                            </div>
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1 fw-bold"
-                                id="dior-doc-cal-selected-count">
-                                0 Visits
-                            </span>
-                        </div>
-
-                        <!-- Day Schedule Body -->
-                        <div class="card-body p-3 flex-grow-1 overflow-auto" id="dior-doc-cal-selected-body"
-                            style="max-height: 480px; min-height: 250px;">
-                            <!-- Populated dynamically via JS -->
-                        </div>
-
-                        <!-- Day Schedule Footer: Legend & Actions -->
-                        <div class="card-footer bg-white border-top py-3 px-3 rounded-bottom-4">
-                            <!-- Legend -->
-                            <div class="d-flex flex-wrap gap-2 text-muted mb-3" style="font-size: 11px;">
-                                <span class="d-inline-flex align-items-center gap-1">
-                                    <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background: #2563eb;"></span>
-                                    Confirmed
-                                </span>
-                                <span class="d-inline-flex align-items-center gap-1">
-                                    <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background: #0284c7;"></span>
-                                    Video HD
-                                </span>
-                                <span class="d-inline-flex align-items-center gap-1">
-                                    <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background: #10b981;"></span>
-                                    Completed
-                                </span>
-                                <span class="d-inline-flex align-items-center gap-1">
-                                    <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background: #f59e0b;"></span>
-                                    In Queue
-                                </span>
-                            </div>
-
-                            <button type="button" onclick="if (typeof diorOpenDocBookerModal === 'function') { diorOpenDocBookerModal(); } else if (typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-appointments-book'); }"
-                                class="btn btn-outline-primary btn-sm w-100 rounded-3 fw-semibold py-2">
-                                <i class="fas fa-calendar-plus me-1"></i> Add Appointment on this Date
-                            </button>
-                        </div>
-
+                        <div class="card-header bg-white border-bottom py-3 px-3 rounded-top-4 d-flex align-items-center justify-content-between"><div><span class="text-muted small fw-bold text-uppercase dior-cal-selected-label">Selected Date</span><h5 class="mb-0 fw-bold text-dark fs-6 mt-1" id="dior-doc-bs-cal-selected-header"></h5></div><span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 fw-bold" id="dior-doc-bs-cal-selected-count">0 Visits</span></div>
+                        <div class="card-body p-3 flex-grow-1 overflow-auto dior-cal-selected-body" id="dior-doc-bs-cal-selected-body"></div>
+                        <div class="card-footer bg-white border-top py-3 px-3 rounded-bottom-4"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small text-muted dior-cal-legend"><div class="d-flex align-items-center gap-1"><span class="dior-doc-cal-dot is-video"></span><span>Video</span></div><div class="d-flex align-items-center gap-1"><span class="dior-doc-cal-dot is-phone"></span><span>Phone</span></div><div class="d-flex align-items-center gap-1"><span class="dior-doc-cal-dot is-confirmed"></span><span>Confirmed</span></div><div class="d-flex align-items-center gap-1"><span class="dior-doc-cal-dot is-cancelled"></span><span>Cancelled</span></div></div></div>
                     </div>
                 </div>
-
             </div>
         </div>
-
     </div>
-
 </section>
 
-<!-- Self-Contained Native Bootstrap 5 Doctor Calendar Script -->
+
 <script>
-window.dior_doc_calendar_data = <?php echo $calendar_json; ?>;
-
-(function() {
+(function(){
     'use strict';
-
-    var calDate = new Date();
-    var selectedYmd = calDate.getFullYear() + '-' + String(calDate.getMonth() + 1).padStart(2, '0') + '-' + String(calDate.getDate()).padStart(2, '0');
-    var viewMode = 'month';
-    var doctorFilter = 'all';
-    var typeFilter = 'all';
-    var statusFilter = 'all';
-
-    var monthNames = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-
-    function getFilteredEvents() {
-        var data = window.dior_doc_calendar_data || [];
-        return data.filter(function(item) {
-            if (doctorFilter !== 'all' && String(item.doctor_id) !== String(doctorFilter)) {
-                return false;
-            }
-            if (typeFilter !== 'all') {
-                var t = (item.visit_type || '').toLowerCase();
-                if (typeFilter === 'video' && t.indexOf('video') === -1 && t.indexOf('telehealth') === -1) return false;
-                if (typeFilter === 'clinic' && t.indexOf('clinic') === -1 && t.indexOf('in-person') === -1) return false;
-                if (typeFilter === 'phone' && t.indexOf('phone') === -1) return false;
-            }
-            if (statusFilter !== 'all') {
-                var s = (item.status || '').toLowerCase();
-                if (statusFilter === 'confirmed' && s !== 'confirmed') return false;
-                if (statusFilter === 'pending' && s !== 'pending' && s !== 'in queue') return false;
-                if (statusFilter === 'completed' && s !== 'completed') return false;
-                if (statusFilter === 'cancelled' && s !== 'cancelled' && s !== 'canceled') return false;
-            }
-            return true;
-        });
+    var root=document.getElementById('tab-doc-appointments');
+    if(!root||root.dataset.bootstrapCalendarReady==='1')return;
+    root.dataset.bootstrapCalendarReady='1';
+    var events=<?php echo $doctor_calendar_json ?: '[]'; ?>;
+    var currentDate=new Date(), selectedDate='', viewMode='month', typeFilter='all', statusFilter='all';
+    var monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var $=function(id){return root.querySelector('#'+id);};
+    function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+    function dateLabel(value){if(!value)return '';var p=value.split('-').map(Number);var d=new Date(p[0],p[1]-1,p[2]);return dayNames[d.getDay()]+', '+monthNames[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear();}
+    function filtered(){return events.filter(function(a){var t=(a.type||'').toLowerCase(),s=(a.status||'').toLowerCase();if(typeFilter==='video'&&t.indexOf('video')<0&&t.indexOf('telehealth')<0)return false;if(typeFilter==='phone'&&t.indexOf('phone')<0&&t.indexOf('audio')<0)return false;if(typeFilter==='clinic'&&t.indexOf('clinic')<0&&t.indexOf('person')<0)return false;if(statusFilter==='confirmed'&&['confirmed','scheduled','pending','active','in-queue'].indexOf(s)<0)return false;if(statusFilter==='completed'&&['completed','done','past'].indexOf(s)<0)return false;if(statusFilter==='cancelled'&&s!=='cancelled'&&s!=='canceled')return false;return true;});}
+    function safe(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function statusClass(s){s=(s||'').toLowerCase();return s==='completed'||s==='done'?'completed':(s==='cancelled'||s==='canceled'?'cancelled':'');}
+    function showDetails(a){var html='<div class="text-start"><p><strong>Patient:</strong> '+safe(a.patient_name)+'</p><p><strong>Doctor:</strong> '+safe(a.doctor_name)+'</p><p><strong>Condition:</strong> '+safe(a.condition)+'</p><p><strong>Date &amp; Time:</strong> '+safe(dateLabel(a.date))+' at '+safe(a.time)+'</p><p><strong>Visit Type:</strong> '+safe(a.type)+'</p><p><strong>Status:</strong> '+safe(a.status)+'</p>';if(a.join_url&&/^https:\/\//i.test(a.join_url))html+='<a class="btn dior-btn-primary mt-2 w-100" href="'+safe(a.join_url)+'" target="_blank" rel="noopener noreferrer" data-dior-meeting-join data-appt-uid="'+safe(a.id)+'"><i class="fas fa-video me-1"></i> Join Video Consultation</a>';html+='</div>';if(window.Swal&&typeof Swal.fire==='function'){Swal.fire({title:'Appointment Details',html:html,showConfirmButton:true,confirmButtonText:'Close',buttonsStyling:false,customClass:{popup:'dior-doctor-wrap rounded-4',confirmButton:'btn dior-btn-primary'}});}else{window.alert(a.patient_name+'\n'+dateLabel(a.date)+' '+a.time+'\n'+a.status);}}
+    function appointmentCard(a){
+        var s=statusClass(a.status);
+        var video=(a.type||'').toLowerCase().indexOf('video')>=0||(a.type||'').toLowerCase().indexOf('telehealth')>=0;
+        var canJoin=video&&a.join_url&&/^https:\/\//i.test(a.join_url);
+        var statusBadge=s==='completed'?'bg-success-subtle text-success':(s==='cancelled'?'bg-danger-subtle text-danger':'bg-primary-subtle text-primary');
+        var html='<div class="dior-doc-cal-appointment">'+
+            '<div class="d-flex justify-content-between align-items-center gap-2 mb-2"><strong class="text-dark">'+safe(a.patient_name)+'</strong><span class="badge rounded-pill '+statusBadge+'">'+safe(a.status)+'</span></div>'+
+            '<div class="small text-muted mb-1"><i class="far fa-clock me-1 text-primary"></i>'+safe(a.time)+'</div>'+
+            '<div class="small text-secondary mb-2">'+safe(a.condition)+' · '+safe(a.type)+'</div>'+
+            '<div class="dior-cal-action-buttons">'+
+            '<button type="button" class="btn btn-outline-primary btn-sm" data-cal-details="'+safe(a.id)+'"><i class="fas fa-eye" aria-hidden="true"></i><span>View Details</span></button>';
+        if(canJoin){html+='<a class="btn btn-success btn-sm" href="'+safe(a.join_url)+'" target="_blank" rel="noopener noreferrer" data-dior-meeting-join data-appt-uid="'+safe(a.id)+'"><i class="fas fa-video" aria-hidden="true"></i><span>Join Consultation</span></a>';}
+        if(video){html+='<button type="button" class="btn btn-sm '+(a.video_call_enabled?'btn-outline-danger':'btn-outline-success')+'" data-video-toggle="'+safe(a.id)+'" data-enabled="'+(a.video_call_enabled?'1':'0')+'"><i class="fas fa-video me-1"></i><span>'+(a.video_call_enabled?'Disable Patient Call':'Enable Patient Call')+'</span></button>';}
+        return html+'</div></div>';
     }
-
-    function renderMonthGrid() {
-        var tbody = document.getElementById('dior-doc-cal-grid-body');
-        var titleEl = document.getElementById('dior-doc-cal-title');
-        if (!tbody || !titleEl) return;
-
-        var year = calDate.getFullYear();
-        var month = calDate.getMonth();
-        titleEl.textContent = monthNames[month] + ' ' + year;
-
-        var firstDayIdx = new Date(year, month, 1).getDay();
-        var totalDays = new Date(year, month + 1, 0).getDate();
-        var prevMonthTotalDays = new Date(year, month, 0).getDate();
-
-        var today = new Date();
-        var todayYmd = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-
-        var events = getFilteredEvents();
-        var eventsByDate = {};
-        events.forEach(function(ev) {
-            var d = ev.date;
-            if (!eventsByDate[d]) eventsByDate[d] = [];
-            eventsByDate[d].push(ev);
-        });
-
-        tbody.innerHTML = '';
-        var dayCounter = 1;
-        var nextMonthDay = 1;
-
-        for (var row = 0; row < 6; row++) {
-            var tr = document.createElement('tr');
-            var rowHasDays = false;
-
-            for (var col = 0; col < 7; col++) {
-                var td = document.createElement('td');
-                td.style.height = '85px';
-                td.style.verticalAlign = 'top';
-                td.style.padding = '6px';
-                td.style.position = 'relative';
-                td.style.cursor = 'pointer';
-
-                var currentYmd = '';
-
-                if (row === 0 && col < firstDayIdx) {
-                    var prevDayNum = prevMonthTotalDays - (firstDayIdx - col - 1);
-                    td.className = 'text-muted bg-light opacity-50';
-                    td.innerHTML = '<span class="small fw-semibold">' + prevDayNum + '</span>';
-                    td.style.cursor = 'default';
-                } else if (dayCounter > totalDays) {
-                    td.className = 'text-muted bg-light opacity-50';
-                    td.innerHTML = '<span class="small fw-semibold">' + nextMonthDay + '</span>';
-                    td.style.cursor = 'default';
-                    nextMonthDay++;
-                } else {
-                    rowHasDays = true;
-                    currentYmd = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(dayCounter).padStart(2, '0');
-                    var isToday = (currentYmd === todayYmd);
-                    var isSelected = (currentYmd === selectedYmd);
-
-                    if (isSelected) {
-                        td.className = 'bg-primary-subtle border-primary';
-                    } else if (isToday) {
-                        td.className = 'bg-light-subtle';
-                    }
-
-                    var dayEvents = eventsByDate[currentYmd] || [];
-                    var badgeHtml = '';
-                    if (dayEvents.length > 0) {
-                        var pillClass = 'bg-primary';
-                        if (dayEvents[0].is_video) pillClass = 'bg-info text-white';
-                        badgeHtml = '<div class="mt-1 d-flex flex-column gap-1">' +
-                            '<span class="badge ' + pillClass + ' rounded-pill px-1.5 py-0.5 text-truncate" style="font-size: 10px; max-width: 100%;">' +
-                            dayEvents.length + ' Visit' + (dayEvents.length > 1 ? 's' : '') +
-                            '</span></div>';
-                    }
-
-                    var dayHeaderBadge = isToday
-                        ? '<span class="badge bg-primary text-white rounded-circle p-1" style="width: 22px; height: 22px; line-height: 14px;">' + dayCounter + '</span>'
-                        : '<span class="fw-bold ' + (isSelected ? 'text-primary' : 'text-dark') + '" style="font-size: 13px;">' + dayCounter + '</span>';
-
-                    td.innerHTML = '<div class="d-flex justify-content-between align-items-center">' +
-                        dayHeaderBadge +
-                        (dayEvents.length > 0 ? '<span class="rounded-circle d-inline-block bg-primary" style="width: 6px; height: 6px;"></span>' : '') +
-                        '</div>' + badgeHtml;
-
-                    (function(ymd) {
-                        td.addEventListener('click', function() {
-                            selectedYmd = ymd;
-                            renderMonthGrid();
-                            renderSelectedDaySchedule();
-                        });
-                    })(currentYmd);
-
-                    dayCounter++;
-                }
-
-                tr.appendChild(td);
-            }
-
-            if (rowHasDays || row === 0) {
-                tbody.appendChild(tr);
-            }
-        }
-
-        renderSelectedDaySchedule();
-    }
-
-    function renderSelectedDaySchedule() {
-        var headerEl = document.getElementById('dior-doc-cal-selected-header');
-        var countEl = document.getElementById('dior-doc-cal-selected-count');
-        var bodyEl = document.getElementById('dior-doc-cal-selected-body');
-        if (!headerEl || !countEl || !bodyEl) return;
-
-        var parts = selectedYmd.split('-');
-        if (parts.length === 3) {
-            var dt = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-            var dayName = dayNames[dt.getDay()];
-            var monthName = monthNames[dt.getMonth()];
-            headerEl.textContent = dayName + ', ' + monthName + ' ' + parseInt(parts[2]) + ', ' + parts[0];
-        }
-
-        var events = getFilteredEvents().filter(function(item) {
-            return item.date === selectedYmd;
-        });
-
-        countEl.textContent = events.length + ' Visit' + (events.length !== 1 ? 's' : '');
-
-        if (events.length === 0) {
-            bodyEl.innerHTML = '<div class="text-center py-5 text-secondary">' +
-                '<i class="far fa-calendar-check fs-2 d-block mb-2 opacity-25"></i>' +
-                '<div class="fw-semibold small">No appointments scheduled</div>' +
-                '<div class="text-muted" style="font-size: 11px;">Select another date or click "Add Appointment" above.</div>' +
-                '</div>';
-            return;
-        }
-
-        var html = '<div class="d-flex flex-column gap-3">';
-        events.forEach(function(ev) {
-            var statusBadge = 'bg-primary-subtle text-primary border-primary-subtle';
-            var s = ev.status.toLowerCase();
-            if (s === 'completed') statusBadge = 'bg-success-subtle text-success border-success-subtle';
-            else if (s === 'pending') statusBadge = 'bg-warning-subtle text-warning border-warning-subtle';
-            else if (s === 'cancelled') statusBadge = 'bg-danger-subtle text-danger border-danger-subtle';
-
-            var formatBadge = ev.is_video ? 'bg-info-subtle text-info border-info-subtle' : 'bg-light text-secondary border-light-subtle';
-
-            var joinBtn = '';
-            if (ev.is_video && ev.join_url) {
-                joinBtn = '<a href="' + ev.join_url + '" target="_blank" class="btn btn-sm btn-primary rounded-3 fw-semibold py-1 px-2.5 shadow-sm d-inline-flex align-items-center gap-1.5 mt-2">' +
-                    '<i class="fas fa-video"></i> Join HD Consultation' +
-                    '</a>';
-            }
-
-            html += '<div class="card border border-light-subtle rounded-3 p-3 bg-white shadow-none">' +
-                '<div class="d-flex align-items-start justify-content-between gap-2 mb-2">' +
-                '<div>' +
-                '<div class="fw-bold text-dark fs-6">' + ev.patient_name + '</div>' +
-                '<div class="text-secondary small">' + ev.condition + '</div>' +
-                '</div>' +
-                '<span class="badge border rounded-pill px-2 py-0.5 small ' + statusBadge + '">' + ev.status + '</span>' +
-                '</div>' +
-                '<div class="d-flex align-items-center gap-2 small text-secondary mb-1">' +
-                '<i class="far fa-clock text-primary"></i> <span>' + ev.time + '</span>' +
-                '</div>' +
-                '<div class="d-flex align-items-center gap-2 small text-secondary mb-2">' +
-                '<i class="fas fa-user-doctor text-secondary"></i> <span>' + ev.doctor_name + '</span>' +
-                '</div>' +
-                '<div class="d-flex align-items-center justify-content-between flex-wrap gap-2">' +
-                '<span class="badge border rounded-pill px-2 py-0.5 ' + formatBadge + '">' + ev.visit_type + '</span>' +
-                '<button type="button" class="btn btn-sm btn-outline-secondary rounded-3 py-0.5 px-2 small" onclick="if(typeof diorDocSwitchTab===\'function\'){diorDocSwitchTab(\'doc-appointments-view\');}">' +
-                'View' +
-                '</button>' +
-                '</div>' +
-                joinBtn +
-                '</div>';
-        });
-        html += '</div>';
-
-        bodyEl.innerHTML = html;
-    }
-
-    function renderAgendaList() {
-        var agendaListEl = document.getElementById('dior-doc-cal-agenda-list');
-        if (!agendaListEl) return;
-
-        var events = getFilteredEvents();
-        if (events.length === 0) {
-            agendaListEl.innerHTML = '<div class="text-center py-5 text-secondary card border-0 bg-light rounded-4">' +
-                '<i class="fas fa-calendar-xmark fs-2 d-block mb-2 opacity-50"></i>' +
-                '<div class="fw-semibold">No appointments match the selected filters.</div>' +
-                '</div>';
-            return;
-        }
-
-        // Group by date
-        var grouped = {};
-        events.forEach(function(ev) {
-            if (!grouped[ev.date]) grouped[ev.date] = [];
-            grouped[ev.date].push(ev);
-        });
-
-        var dates = Object.keys(grouped).sort();
-        var html = '';
-
-        dates.forEach(function(d) {
-            var parts = d.split('-');
-            var dtStr = d;
-            if (parts.length === 3) {
-                var dt = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-                dtStr = dayNames[dt.getDay()] + ', ' + monthNames[dt.getMonth()] + ' ' + parseInt(parts[2]) + ', ' + parts[0];
-            }
-
-            html += '<div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-2">' +
-                '<div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">' +
-                '<h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">' +
-                '<i class="far fa-calendar text-primary"></i> ' + dtStr +
-                '</h6>' +
-                '<span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1 small">' + grouped[d].length + ' Visits</span>' +
-                '</div>' +
-                '<div class="d-flex flex-column gap-2">';
-
-            grouped[d].forEach(function(ev) {
-                var statusBadge = 'bg-primary-subtle text-primary border-primary-subtle';
-                var s = ev.status.toLowerCase();
-                if (s === 'completed') statusBadge = 'bg-success-subtle text-success border-success-subtle';
-                else if (s === 'pending') statusBadge = 'bg-warning-subtle text-warning border-warning-subtle';
-                else if (s === 'cancelled') statusBadge = 'bg-danger-subtle text-danger border-danger-subtle';
-
-                html += '<div class="d-flex align-items-center justify-content-between p-2.5 rounded-3 border bg-light-subtle flex-wrap gap-2">' +
-                    '<div class="d-flex align-items-center gap-3">' +
-                    '<div class="rounded-3 bg-white border p-2 text-center" style="min-width: 90px;">' +
-                    '<div class="fw-bold text-dark small">' + ev.time + '</div>' +
-                    '<div class="text-secondary opacity-75" style="font-size: 10px;">' + ev.visit_type + '</div>' +
-                    '</div>' +
-                    '<div>' +
-                    '<div class="fw-bold text-dark">' + ev.patient_name + '</div>' +
-                    '<div class="text-secondary small">' + ev.condition + ' • ' + ev.doctor_name + '</div>' +
-                    '</div>' +
-                    '</div>' +
-                    '<div class="d-flex align-items-center gap-2">' +
-                    '<span class="badge border rounded-pill px-2 py-1 small ' + statusBadge + '">' + ev.status + '</span>' +
-                    (ev.is_video && ev.join_url ? '<a href="' + ev.join_url + '" target="_blank" class="btn btn-sm btn-primary rounded-3 py-1 px-2.5"><i class="fas fa-video"></i></a>' : '') +
-                    '</div>' +
-                    '</div>';
-            });
-
-            html += '</div></div>';
-        });
-
-        agendaListEl.innerHTML = html;
-    }
-
-    function initDoctorCalendar() {
-        var prevBtn = document.getElementById('dior-doc-cal-prev');
-        if (prevBtn && !prevBtn.__diorBound) {
-            prevBtn.__diorBound = true;
-            prevBtn.addEventListener('click', function() {
-                calDate.setMonth(calDate.getMonth() - 1);
-                renderMonthGrid();
-            });
-        }
-
-        var nextBtn = document.getElementById('dior-doc-cal-next');
-        if (nextBtn && !nextBtn.__diorBound) {
-            nextBtn.__diorBound = true;
-            nextBtn.addEventListener('click', function() {
-                calDate.setMonth(calDate.getMonth() + 1);
-                renderMonthGrid();
-            });
-        }
-
-        var todayBtn = document.getElementById('dior-doc-cal-today');
-        if (todayBtn && !todayBtn.__diorBound) {
-            todayBtn.__diorBound = true;
-            todayBtn.addEventListener('click', function() {
-                calDate = new Date();
-                var today = new Date();
-                selectedYmd = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-                renderMonthGrid();
-            });
-        }
-
-        var docSelect = document.getElementById('dior-doc-cal-doctor-filter');
-        if (docSelect && !docSelect.__diorBound) {
-            docSelect.__diorBound = true;
-            docSelect.addEventListener('change', function() {
-                doctorFilter = this.value;
-                if (viewMode === 'month') renderMonthGrid();
-                else renderAgendaList();
-            });
-        }
-
-        var typeSelect = document.getElementById('dior-doc-cal-type-filter');
-        if (typeSelect && !typeSelect.__diorBound) {
-            typeSelect.__diorBound = true;
-            typeSelect.addEventListener('change', function() {
-                typeFilter = this.value;
-                if (viewMode === 'month') renderMonthGrid();
-                else renderAgendaList();
-            });
-        }
-
-        var statusSelect = document.getElementById('dior-doc-cal-status-filter');
-        if (statusSelect && !statusSelect.__diorBound) {
-            statusSelect.__diorBound = true;
-            statusSelect.addEventListener('change', function() {
-                statusFilter = this.value;
-                if (viewMode === 'month') renderMonthGrid();
-                else renderAgendaList();
-            });
-        }
-
-        var viewMonthBtn = document.getElementById('dior-doc-cal-view-month');
-        var viewAgendaBtn = document.getElementById('dior-doc-cal-view-agenda');
-        var monthWrap = document.getElementById('dior-doc-cal-month-wrap');
-        var agendaWrap = document.getElementById('dior-doc-cal-agenda-wrap');
-
-        if (viewMonthBtn && !viewMonthBtn.__diorBound) {
-            viewMonthBtn.__diorBound = true;
-            viewMonthBtn.addEventListener('click', function() {
-                viewMode = 'month';
-                viewMonthBtn.classList.add('btn-primary', 'active');
-                viewMonthBtn.classList.remove('btn-outline-secondary');
-                if (viewAgendaBtn) {
-                    viewAgendaBtn.classList.remove('btn-primary', 'active');
-                    viewAgendaBtn.classList.add('btn-outline-secondary');
-                }
-                if (monthWrap) monthWrap.style.display = 'block';
-                if (agendaWrap) agendaWrap.style.display = 'none';
-                renderMonthGrid();
-            });
-        }
-
-        if (viewAgendaBtn && !viewAgendaBtn.__diorBound) {
-            viewAgendaBtn.__diorBound = true;
-            viewAgendaBtn.addEventListener('click', function() {
-                viewMode = 'agenda';
-                viewAgendaBtn.classList.add('btn-primary', 'active');
-                viewAgendaBtn.classList.remove('btn-outline-secondary');
-                if (viewMonthBtn) {
-                    viewMonthBtn.classList.remove('btn-primary', 'active');
-                    viewMonthBtn.classList.add('btn-outline-secondary');
-                }
-                if (monthWrap) monthWrap.style.display = 'none';
-                if (agendaWrap) agendaWrap.style.display = 'block';
-                renderAgendaList();
-            });
-        }
-
-        renderMonthGrid();
-    }
-
-    window.diorRenderDoctorCalendar = function() {
-        initDoctorCalendar();
-        if (viewMode === 'month') renderMonthGrid();
-        else renderAgendaList();
-    };
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initDoctorCalendar);
-    } else {
-        setTimeout(initDoctorCalendar, 80);
-    }
+        function renderSelected(){var body=$('dior-doc-bs-cal-selected-body'),head=$('dior-doc-bs-cal-selected-header'),count=$('dior-doc-bs-cal-selected-count');if(!body)return;head.textContent=dateLabel(selectedDate);var list=filtered().filter(function(a){return a.date===selectedDate;});count.textContent=list.length+' Visit'+(list.length===1?'':'s');body.innerHTML=list.length?'<div class="d-flex flex-column gap-3">'+list.map(appointmentCard).join('')+'</div>':'<div class="text-center py-4 text-muted"><div class="mb-3 dior-cal-empty-icon"><i class="far fa-calendar-xmark"></i></div><h6 class="text-dark fw-bold mb-1">No Consultations</h6><p class="small text-muted mb-3">There are no appointments scheduled for this date.</p><button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-cal-book><i class="fas fa-calendar-plus me-1"></i> Schedule Consultation</button></div>';}
+    function renderMonth(){var body=$('dior-doc-bs-cal-grid-body'),title=$('dior-doc-bs-cal-title');if(!body)return;var y=currentDate.getFullYear(),m=currentDate.getMonth();title.textContent=monthNames[m]+' '+y;var map={};filtered().forEach(function(a){if(!map[a.date])map[a.date]=[];map[a.date].push(a);});var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate(),total=first+days>35?42:35,today=ymd(new Date()),html='';for(var i=0;i<total;i++){if(i%7===0)html+='<tr>';var day,cellDate,other=false;if(i<first){day=prevDays-first+i+1;var pm=m===0?11:m-1,py=m===0?y-1:y;cellDate=ymd(new Date(py,pm,day));other=true;}else if(i<first+days){day=i-first+1;cellDate=ymd(new Date(y,m,day));}else{day=i-first-days+1;var nm=m===11?0:m+1,ny=m===11?y+1:y;cellDate=ymd(new Date(ny,nm,day));other=true;}var items=map[cellDate]||[];html+='<td class="dior-doc-bs-cal-cell'+(other?' is-other':'')+(cellDate===today?' is-today':'')+(cellDate===selectedDate?' is-selected':'')+'" data-cal-date="'+cellDate+'"><div class="dior-doc-bs-cal-day-head"><span class="dior-doc-bs-cal-day-num">'+day+'</span>'+(items.length?'<span class="badge bg-primary rounded-pill">'+items.length+'</span>':'')+'</div>';items.slice(0,2).forEach(function(a){var c=statusClass(a.status),type=(a.type||'').toLowerCase();var cls=c||((type.indexOf('phone')>=0||type.indexOf('audio')>=0)?'phone':'');html+='<div class="dior-doc-bs-cal-event '+cls+'" data-cal-details="'+safe(a.id)+'" title="'+safe(a.patient_name+' · '+a.time)+'">'+safe((a.time||'').split('-')[0].trim())+' '+safe(a.patient_name)+'</div>';});if(items.length>2)html+='<div class="small text-muted fw-bold">+'+(items.length-2)+' more</div>';html+='</td>';if(i%7===6)html+='</tr>';}body.innerHTML=html;renderSelected();}
+    function renderAgenda(){var wrap=$('dior-doc-bs-cal-agenda-list');if(!wrap)return;var list=filtered().slice().sort(function(a,b){return (a.date+' '+a.time).localeCompare(b.date+' '+b.time);});if(!list.length){wrap.innerHTML='<div class="card border-0 bg-light p-4 text-center text-muted rounded-4"><i class="far fa-calendar-xmark fs-2 mb-2"></i><p class="mb-2 fw-medium">No appointments match the selected filters.</p><button type="button" class="btn btn-primary btn-sm rounded-pill" data-cal-book><i class="fas fa-calendar-plus me-1"></i> Book New Consultation</button></div>';return;}var group='';wrap.innerHTML=list.map(function(a){var label='';if(group!==a.date){group=a.date;label='<div class="d-flex align-items-center gap-2 mt-2 pt-2 border-top"><span class="badge bg-primary rounded-pill px-3 py-2">'+safe(dateLabel(a.date))+'</span></div>';}return label+appointmentCard(a);}).join('');}
+    function render(){var monthWrap=$('dior-doc-bs-cal-month-wrap'),agendaWrap=$('dior-doc-bs-cal-agenda-wrap');if(viewMode==='month'){monthWrap.classList.remove('dior-cal-view-hidden');agendaWrap.classList.add('dior-cal-view-hidden');renderMonth();}else{monthWrap.classList.add('dior-cal-view-hidden');agendaWrap.classList.remove('dior-cal-view-hidden');renderAgenda();}}
+    root.addEventListener('click',function(e){var toggle=e.target.closest('[data-video-toggle]');if(toggle){var uid=toggle.getAttribute('data-video-toggle'),next=toggle.getAttribute('data-enabled')==='1'?'0':'1';toggle.disabled=true;var body=new URLSearchParams({action:'dior_toggle_video_call',nonce:'02ca90fa1c',appointment_uid:uid,enabled:next});fetch('https://diormedical.com/wp-admin/admin-ajax.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'},body:body.toString()}).then(function(r){return r.json();}).then(function(res){if(!res||!res.success)throw new Error(res&&res.data&&res.data.message?res.data.message:'Unable to update video call.');var item=events.find(function(a){return String(a.id)===String(uid);});if(item)item.video_call_enabled=!!res.data.enabled;render();}).catch(function(err){window.alert(err.message);toggle.disabled=false;});return;}var dateCell=e.target.closest('[data-cal-date]');if(dateCell){selectedDate=dateCell.getAttribute('data-cal-date');renderMonth();return;}var detail=e.target.closest('[data-cal-details]');if(detail){var item=events.find(function(a){return String(a.id)===String(detail.getAttribute('data-cal-details'));});if(item)showDetails(item);return;}if(e.target.closest('[data-cal-book]')){if(typeof window.diorGoToDocBookerPage==='function')window.diorGoToDocBookerPage();else if(typeof window.diorDocSwitchTab==='function')window.diorDocSwitchTab('doc-appointments-book');}});
+    $('dior-doc-bs-cal-prev').addEventListener('click',function(){currentDate.setMonth(currentDate.getMonth()-1);render();});
+    $('dior-doc-bs-cal-next').addEventListener('click',function(){currentDate.setMonth(currentDate.getMonth()+1);render();});
+    $('dior-doc-bs-cal-today').addEventListener('click',function(){currentDate=new Date();selectedDate=ymd(currentDate);render();});
+    $('dior-doc-bs-cal-type-filter').addEventListener('change',function(){typeFilter=this.value;render();});
+    $('dior-doc-bs-cal-status-filter').addEventListener('change',function(){statusFilter=this.value;render();});
+    $('dior-doc-bs-cal-view-month').addEventListener('click',function(){viewMode='month';this.classList.add('btn-primary','active');this.classList.remove('btn-outline-secondary');$('dior-doc-bs-cal-view-agenda').classList.remove('btn-primary','active');$('dior-doc-bs-cal-view-agenda').classList.add('btn-outline-secondary');render();});
+    $('dior-doc-bs-cal-view-agenda').addEventListener('click',function(){viewMode='agenda';this.classList.add('btn-primary','active');this.classList.remove('btn-outline-secondary');$('dior-doc-bs-cal-view-month').classList.remove('btn-primary','active');$('dior-doc-bs-cal-view-month').classList.add('btn-outline-secondary');render();});
+    root.addEventListener('dior:calendar-refresh',render);
+    selectedDate=ymd(new Date());render();
+    if(window.MutationObserver){new MutationObserver(function(){if(root.style.display!=='none'&&root.classList.contains('active'))render();}).observe(root,{attributes:true,attributeFilter:['style','class']});}
 })();
 </script>

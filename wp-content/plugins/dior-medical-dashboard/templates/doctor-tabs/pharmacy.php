@@ -1,25 +1,81 @@
+<?php
+/**
+ * Pharmacy — Medicine List + Add Medicine.
+ *
+ * The list is rendered from wp_dior_medicines (scoped to the doctors the
+ * current user can act for) and every row action is handled by
+ * assets/js/dior-pharmacy.js against the dior_doc_medicine_* AJAX endpoints.
+ *
+ * @package Dior
+ */
+
+$dior_pharm_medicines = class_exists('Dior_Doctor_Dynamic') ? Dior_Doctor_Dynamic::render_medicines() : [];
+$dior_pharm_nonce     = wp_create_nonce('dior_doctor_nonce');
+
+/**
+ * Display formatting helpers local to this template.
+ */
+if (!function_exists('dior_pharm_money')) {
+    function dior_pharm_money($value)
+    {
+        $number = (float) $value;
+        $decimals = (floor($number) == $number) ? 0 : 2;
+        return '$' . number_format($number, $decimals);
+    }
+}
+if (!function_exists('dior_pharm_date')) {
+    function dior_pharm_date($value)
+    {
+        if (empty($value) || $value === '0000-00-00') return '';
+        $stamp = strtotime($value);
+        return $stamp ? date_i18n('M j, Y', $stamp) : (string) $value;
+    }
+}
+if (!function_exists('dior_pharm_category_icon')) {
+    function dior_pharm_category_icon($category)
+    {
+        $map = [
+            'Tablet' => 'fa-tablets',
+            'Capsule' => 'fa-capsules',
+            'Syrup' => 'fa-bottle-droplet',
+            'Injectable' => 'fa-syringe',
+            'Ointment' => 'fa-jar',
+            'Drops' => 'fa-eye-dropper',
+            'Inhaler' => 'fa-lungs',
+        ];
+        $key = (string) $category;
+        return isset($map[$key]) ? $map[$key] : 'fa-pills';
+    }
+}
+$dior_pharm_categories = ['Tablet', 'Capsule', 'Syrup', 'Injectable', 'Ointment', 'Drops', 'Inhaler', 'Other'];
+?>
 <!-- Medicine List Tab -->
-<section class="dior-tab-panel" id="tab-doc-pharmacy-list" style="display: none;">
+<section class="dior-tab-panel dior-pharm-screen" id="tab-doc-pharmacy-list" style="display: none;">
+    <input type="hidden" id="dior-pharmacy-nonce" value="<?php echo esc_attr($dior_pharm_nonce); ?>">
+
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div class="mb-4 dior-pharm-page-heading">
         <div>
-            <h4 class="mb-0 text-dark" style="font-size: 20px; font-weight: 700;">Pharmacy</h4>
+            <h4 class="mb-0 text-dark dior-pharm-page-title">Pharmacy</h4>
         </div>
         <div>
             <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size: 14px; color: #4F46E5;"></i></a></li>
-                <li><span style="color: #94A3B8;">/</span></li>
+                <li><a href="#"><i class="fas fa-house dior-pharm-crumb-icon"></i></a></li>
+                <li><span class="dior-pharm-crumb-sep">/</span></li>
                 <li class="active"><span>Medicine List</span></li>
             </ul>
         </div>
     </div>
 
     <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-1 mb-4">
-        <button type="button" class="dior-subtab-pill btn active" data-doc-tab="doc-pharmacy-list" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-list');">
+    <div class="dior-subtab-nav-bar dior-pharm-subtabs px-1 mb-4">
+        <button type="button" class="dior-subtab-pill btn active" data-doc-tab="doc-pharmacy-list"
+            aria-current="page"
+            onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-list');">
             <i class="fas fa-pills"></i> Medicine List
         </button>
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-pharmacy-add" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-add');">
+        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-pharmacy-add"
+            onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-add');">
             <i class="fas fa-circle-plus"></i> Add Medicine
         </button>
     </div>
@@ -36,28 +92,31 @@
                 </div>
 
                 <div class="va-actions-wrapper">
-                    <div class="input-group input-group-sm dior-bs-search-group" style="width: 240px;">
-
-                        <input type="text" class="form-control border-start-0 ps-0" placeholder="Search records...">
+                    <div class="input-group input-group-sm dior-bs-search-group">
+                        <input type="text" class="form-control border-start-0 ps-0" placeholder="Search records..."
+                            aria-label="Search medicines">
                     </div>
                     <div class="va-actions-group">
-                        <button class="va-icon-btn va-btn-primary btn" aria-label="Add new record"><i
-                                class="fas fa-plus"></i></button>
-                        <button class="va-icon-btn va-btn-success btn" aria-label="Export to Excel"><i
-                                class="fas fa-file-arrow-down"></i></button>
-                        <button class="va-icon-btn va-btn-info btn" aria-label="Refresh data"><i
-                                class="fas fa-rotate-right"></i></button>
+                        <button type="button" class="va-icon-btn va-btn-success btn" title="Export to Excel"
+                            aria-label="Export medicine list to CSV">
+                            <i class="fas fa-file-arrow-down"></i>
+                        </button>
+                        <button type="button" class="va-icon-btn va-btn-info btn" title="Refresh data"
+                            aria-label="Refresh medicine list">
+                            <i class="fas fa-rotate-right"></i>
+                        </button>
                     </div>
                 </div>
             </div>
 
             <!-- Table Responsive Wrapper -->
             <div class="va-table-wrapper">
-                <table class="va-table table table-hover">
+                <table class="va-table table table-hover dior-pharm-table">
                     <thead>
                         <tr>
-                            <th style="width: 50px;" class="text-center">
-                                <input type="checkbox" class="va-checkbox form-check-input">
+                            <th class="text-center dior-pharm-col-select">
+                                <input type="checkbox" class="va-checkbox form-check-input"
+                                    aria-label="Select all medicines">
                             </th>
                             <th>MEDICINE NO <i class="fas fa-sort"></i></th>
                             <th>MEDICINE NAME <i class="fas fa-sort"></i></th>
@@ -71,185 +130,117 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>1</td>
-                            <td>Paracetamol</td>
-                            <td>Tablet</td>
-                            <td>Sky Pharma</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$50</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>234</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>2</td>
-                            <td>Amoxicillin</td>
-                            <td>Injectable</td>
-                            <td>Mandud Pharma</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$23</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>29</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>3</td>
-                            <td>Azithromycin</td>
-                            <td>Tablet</td>
-                            <td>Ajay Medicine</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$43</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>26</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>4</td>
-                            <td>Amlodipine</td>
-                            <td>Syrup</td>
-                            <td>MedCare Pharma</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$152</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>387</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>5</td>
-                            <td>Cyclobenzaprine</td>
-                            <td>Injectable</td>
-                            <td>PHL Pharma</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$87</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>183</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>6</td>
-                            <td>Cephalexin</td>
-                            <td>Tablet</td>
-                            <td>Ajay Medicine</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$38</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>72</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>7</td>
-                            <td>Hydrochlorothiazide</td>
-                            <td>Tablet</td>
-                            <td>Ajay Medicine</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$10</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>82</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-center"><input type="checkbox" class="va-checkbox form-check-input"></td>
-                            <td>8</td>
-                            <td>Vitamin D</td>
-                            <td>Syrup</td>
-                            <td>MedCare Pharma</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2021</td>
-                            <td>$57</td>
-                            <td><i class="far fa-calendar va-icon-blue"></i> Feb 25, 2024</td>
-                            <td>293</td>
-                            <td>
-                                <div class="va-row-actions">
-                                    <button class="va-action-btn-sm va-btn-edit btn"><i class="fas fa-pen"></i></button>
-                                    <button class="va-action-btn-sm va-btn-delete btn"><i
-                                            class="fas fa-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
+                        <?php if (!empty($dior_pharm_medicines)): ?>
+                            <?php foreach ($dior_pharm_medicines as $medicine): ?>
+                                <?php
+                                $purchase_date = dior_pharm_date($medicine['purchase_date'] ?? '');
+                                $expiry_date   = dior_pharm_date($medicine['expiry_date'] ?? '');
+                                $stock         = (int) ($medicine['stock'] ?? 0);
+                                $name          = $medicine['medicine_name'] ?? '';
+                                ?>
+                                <tr data-medicine-id="<?php echo esc_attr($medicine['id']); ?>"
+                                    data-purchase-date="<?php echo esc_attr($medicine['purchase_date'] ?? ''); ?>"
+                                    data-expiry-date="<?php echo esc_attr($medicine['expiry_date'] ?? ''); ?>">
+                                    <td class="text-center"><input type="checkbox"
+                                            class="va-checkbox form-check-input"
+                                            aria-label="<?php echo esc_attr('Select ' . $name); ?>"></td>
+                                    <td data-label="Medicine No"><?php echo esc_html($medicine['medicine_no'] ?: '—'); ?></td>
+                                    <td data-label="Medicine Name"><strong><?php echo esc_html($name); ?></strong></td>
+                                    <td data-label="Category">
+                                        <span class="dior-pharm-cat">
+                                            <i class="fas <?php echo esc_attr(dior_pharm_category_icon($medicine['category'] ?? '')); ?>"></i>
+                                            <?php echo esc_html($medicine['category'] ?: '—'); ?>
+                                        </span>
+                                    </td>
+                                    <td data-label="Company"><?php echo esc_html($medicine['company_name'] ?: '—'); ?></td>
+                                    <td data-label="Purchase Date">
+                                        <?php if ($purchase_date): ?>
+                                            <span class="dior-pharm-date-value"><i class="far fa-calendar va-icon-blue"></i><span><?php echo esc_html($purchase_date); ?></span></span>
+                                        <?php else: ?>
+                                            <span class="dior-pharm-muted">—</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td data-label="Price"><?php echo esc_html(dior_pharm_money($medicine['price'] ?? 0)); ?></td>
+                                    <td data-label="Expiry Date">
+                                        <?php if ($expiry_date): ?>
+                                            <span class="dior-pharm-date-value"><i class="far fa-calendar va-icon-blue"></i><span><?php echo esc_html($expiry_date); ?></span></span>
+                                        <?php else: ?>
+                                            <span class="dior-pharm-muted">—</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td data-label="Stock">
+                                        <span class="dior-pharm-stock<?php echo $stock <= 20 ? ' is-low' : ''; ?>"><?php echo esc_html($stock); ?></span>
+                                    </td>
+                                    <td data-label="Actions">
+                                        <div class="va-row-actions">
+                                            <button type="button" class="va-action-btn-sm va-btn-edit btn"
+                                                title="Edit medicine"
+                                                aria-label="<?php echo esc_attr('Edit ' . $name); ?>"><i class="fas fa-pen"></i></button>
+                                            <button type="button" class="va-action-btn-sm va-btn-delete btn"
+                                                title="Delete medicine"
+                                                aria-label="<?php echo esc_attr('Delete ' . $name); ?>"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr class="dior-pharm-empty-row">
+                                <td colspan="10" class="dior-pharm-empty">
+                                    <i class="fas fa-pills"></i>
+                                    <strong>No medicines in your inventory yet</strong>
+                                    <span>Use <em>Add Medicine</em> to record the first item.</span>
+                                    <button type="button" class="btn dior-pharm-empty-cta"
+                                        data-dior-pharmacy-go="doc-pharmacy-add">
+                                        <i class="fas fa-circle-plus"></i> Add Medicine
+                                    </button>
+                                </td>
+                            </tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="va-footer">
+                <div class="va-pagination-text">
+                    <strong><?php echo esc_html(count($dior_pharm_medicines)); ?></strong>
+                    <?php echo esc_html(count($dior_pharm_medicines) === 1 ? 'medicine' : 'medicines'); ?> in inventory
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Add Medicine Tab -->
-<section class="dior-tab-panel" id="tab-doc-pharmacy-add" style="display: none;">
+<section class="dior-tab-panel dior-pharm-screen" id="tab-doc-pharmacy-add" style="display: none;">
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display: flex; justify-content: space-between; align-items: center;">
+    <div class="mb-4 dior-pharm-page-heading">
         <div>
-            <h4 class="mb-0 text-dark" style="font-size: 20px; font-weight: 700;">Pharmacy</h4>
+            <h4 class="mb-0 text-dark dior-pharm-page-title">Pharmacy</h4>
         </div>
         <div>
             <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size: 14px; color: #4F46E5;"></i></a></li>
-                <li><span style="color: #94A3B8;">/</span></li>
+                <li><a href="#"><i class="fas fa-house dior-pharm-crumb-icon"></i></a></li>
+                <li><span class="dior-pharm-crumb-sep">/</span></li>
                 <li class="active"><span>Add Medicine</span></li>
             </ul>
         </div>
     </div>
 
     <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-1 mb-4">
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-pharmacy-list" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-list');">
+    <div class="dior-subtab-nav-bar dior-pharm-subtabs px-1 mb-4">
+        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-pharmacy-list"
+            onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-list');">
             <i class="fas fa-pills"></i> Medicine List
         </button>
-        <button type="button" class="dior-subtab-pill btn active" data-doc-tab="doc-pharmacy-add" onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-add');">
+        <button type="button" class="dior-subtab-pill btn active" data-doc-tab="doc-pharmacy-add"
+            aria-current="page"
+            onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-pharmacy-add');">
             <i class="fas fa-circle-plus"></i> Add Medicine
         </button>
     </div>
 
     <div class="section-body">
-        <div class="view-appointment-card">
+        <div class="view-appointment-card dior-pharm-form-card">
             <div class="va-header-container">
                 <div class="va-title-box">
                     <h2>Add Medicine</h2>
@@ -257,71 +248,81 @@
                 </div>
             </div>
 
-            <div class="va-table-wrapper" style="padding: 20px;">
-                <form>
-                    <div style="display: flex; flex-wrap: wrap; margin-left: -15px; margin-right: -15px;">
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">No <span
-                                    style="color: #ef4444;">*</span></label>
-                            <input type="number" placeholder="No"
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px;">
-                        </div>
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">Medicine
-                                Name <span style="color: #ef4444;">*</span></label>
-                            <input type="text" placeholder="Medicine Name"
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px;">
-                        </div>
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">Category
-                                <span style="color: #ef4444;">*</span></label>
-                            <select
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px; background: #fff; appearance: auto;">
-                                <option value="" disabled selected>Select Category</option>
-                                <option value="Tablet">Tablet</option>
-                                <option value="Syrup">Syrup</option>
-                                <option value="Injectable">Injectable</option>
-                            </select>
-                        </div>
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">Company
-                                Name <span style="color: #ef4444;">*</span></label>
-                            <input type="text" placeholder="Company Name"
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px;">
-                        </div>
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">Purchase
-                                Date <span style="color: #ef4444;">*</span></label>
-                            <input type="date"
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px;">
-                        </div>
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">Price
-                                <span style="color: #ef4444;">*</span></label>
-                            <input type="number" placeholder="Price"
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px;">
-                        </div>
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">Expired
-                                Date <span style="color: #ef4444;">*</span></label>
-                            <input type="date"
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px;">
-                        </div>
-                        <div style="width: 50%; padding: 0 15px; margin-bottom: 20px; box-sizing: border-box;">
-                            <label style="display: block; margin-bottom: 8px; font-size: 14px; color: #1E293B;">Stock
-                                <span style="color: #ef4444;">*</span></label>
-                            <input type="number" placeholder="Stock"
-                                style="width: 100%; padding: 10px 15px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; box-sizing: border-box; font-size: 14px;">
-                        </div>
+            <form id="dior-pharmacy-add-form" class="dior-pharm-form-body" novalidate
+                aria-label="Add medicine to inventory">
+                <div class="dior-pharm-grid">
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-no">No</label>
+                        <input class="dior-pharm-input" type="text" id="dior-med-no" name="medicine_no"
+                            inputmode="numeric" autocomplete="off" placeholder="Auto-generated if left blank">
                     </div>
-                    <div style="margin-top: 10px;">
-                        <button type="button" class="btn btn-primary"
-                            style="background: #94a3b8; color: white; border: none; padding: 10px 25px; border-radius: 8px; cursor: not-allowed; margin-right: 10px; font-size: 14px;">Save</button>
-                        <button type="button" class="btn btn-light"
-                            style="background: #fff; color: #475569; border: 1px solid #e2e8f0; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-size: 14px;">Cancel</button>
+
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-name">Medicine Name
+                            <span class="dior-pharm-req">*</span></label>
+                        <input class="dior-pharm-input" type="text" id="dior-med-name" name="medicine_name"
+                            autocomplete="off" placeholder="Medicine Name" required>
                     </div>
-                </form>
-            </div>
+
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-category">Category
+                            <span class="dior-pharm-req">*</span></label>
+                        <select class="dior-pharm-input" id="dior-med-category" name="category" required>
+                            <option value="">Select Category</option>
+                            <?php foreach ($dior_pharm_categories as $category): ?>
+                                <option value="<?php echo esc_attr($category); ?>"><?php echo esc_html($category); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-company">Company Name
+                            <span class="dior-pharm-req">*</span></label>
+                        <input class="dior-pharm-input" type="text" id="dior-med-company" name="company_name"
+                            autocomplete="off" placeholder="Company Name" required>
+                    </div>
+
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-purchase">Purchase Date
+                            <span class="dior-pharm-req">*</span></label>
+                        <input class="dior-pharm-input" type="date" id="dior-med-purchase" name="purchase_date"
+                            required>
+                    </div>
+
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-price">Price
+                            <span class="dior-pharm-req">*</span></label>
+                        <input class="dior-pharm-input" type="number" id="dior-med-price" name="price" min="0"
+                            step="0.01" inputmode="decimal" placeholder="Price" required>
+                    </div>
+
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-expiry">Expired Date
+                            <span class="dior-pharm-req">*</span></label>
+                        <input class="dior-pharm-input" type="date" id="dior-med-expiry" name="expiry_date" required>
+                    </div>
+
+                    <div class="dior-pharm-field">
+                        <label class="dior-pharm-label" for="dior-med-stock">Stock
+                            <span class="dior-pharm-req">*</span></label>
+                        <input class="dior-pharm-input" type="number" id="dior-med-stock" name="stock" min="0"
+                            step="1" inputmode="numeric" placeholder="Stock" required>
+                    </div>
+                </div>
+
+                <p class="dior-pharm-hint">
+                    <i class="fas fa-circle-info"></i>
+                    <span>Fields marked <span class="dior-pharm-req">*</span> are required. The record appears in
+                        <strong>Medicine List</strong> as soon as you save.</span>
+                </p>
+
+                <div class="dior-pharm-actions">
+                    <button type="submit" class="btn dior-pharm-btn dior-pharm-btn-primary">
+                        <i class="fas fa-floppy-disk"></i> Save Medicine
+                    </button>
+                    <button type="reset" class="btn dior-pharm-btn dior-pharm-btn-ghost">Cancel</button>
+                </div>
+            </form>
         </div>
     </div>
 </section>

@@ -27,7 +27,9 @@ class AjaxPagination
         // Verify nonce for security
         $nonce = isset($_POST['_ajax_nonce']) ? sanitize_text_field(wp_unslash($_POST['_ajax_nonce'])) : '';
         if (!wp_verify_nonce($nonce, wpddb()->nonceText)) {
-            wp_send_json_error('Security check failed');
+            // 403 + wpddb_bad_nonce: the script gets a fresh nonce and asks again
+            // (a page cache keeps serving the page's nonce after it runs out).
+            wp_send_json_error([ 'code' => 'wpddb_bad_nonce', 'message' => 'Security check failed' ], 403);
             return;
         }
 

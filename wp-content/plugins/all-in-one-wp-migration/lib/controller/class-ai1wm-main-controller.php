@@ -89,29 +89,12 @@ class Ai1wm_Main_Controller {
 		add_action( 'admin_init', array( $this, 'check_user_role_capability' ) );
 		add_action( 'admin_init', array( $this, 'schedule_crons' ) );
 		add_action( 'admin_init', array( $this, 'load_textdomain' ) );
+		add_action( 'admin_init', array( $this, 'load_scripts_and_styles' ) );
 
 		// Load commands and buttons
 		add_action( 'plugins_loaded', array( $this, 'ai1wm_loaded' ), 10 );
 		add_action( 'plugins_loaded', array( $this, 'ai1wm_commands' ), 10 );
 		add_action( 'plugins_loaded', array( $this, 'ai1wm_buttons' ), 10 );
-
-		// Register scripts and styles
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_servmask_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_settings_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_export_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_import_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_backups_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_schedules_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_reset_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'register_updater_scripts_and_styles' ), 5 );
-
-		// Enqueue scripts and styles
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_export_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_import_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_backups_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_schedules_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_reset_scripts_and_styles' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_updater_scripts_and_styles' ), 5 );
 
 		// Render the bulk delete button below the backups list
 		add_action( 'ai1wm_backups_left_end', 'Ai1wm_Backups_Controller::bulk_delete_button' );
@@ -765,6 +748,33 @@ class Ai1wm_Main_Controller {
 	}
 
 	/**
+	 * Register and enqueue admin scripts and styles for users who can export or import
+	 *
+	 * @return void
+	 */
+	public function load_scripts_and_styles() {
+		if ( current_user_can( 'ai1wm_export_site' ) || current_user_can( 'ai1wm_import_site' ) ) {
+			// Register scripts and styles
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_servmask_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_settings_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_export_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_import_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_backups_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_schedules_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_reset_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'register_updater_scripts_and_styles' ), 5 );
+
+			// Enqueue scripts and styles
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_export_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_import_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_backups_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_schedules_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_reset_scripts_and_styles' ), 5 );
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_updater_scripts_and_styles' ), 5 );
+		}
+	}
+
+	/**
 	 * Register ServMask scripts and styles
 	 *
 	 * @return void
@@ -1166,7 +1176,7 @@ class Ai1wm_Main_Controller {
 	 * @return void
 	 */
 	public function enqueue_export_scripts_and_styles( $hook ) {
-		if ( stripos( 'toplevel_page_ai1wm_export', $hook ) === false ) {
+		if ( get_plugin_page_hookname( 'ai1wm_export', 'ai1wm_export' ) !== $hook ) {
 			return;
 		}
 
@@ -1188,7 +1198,7 @@ class Ai1wm_Main_Controller {
 	 * @return void
 	 */
 	public function enqueue_import_scripts_and_styles( $hook ) {
-		if ( stripos( 'all-in-one-wp-migration_page_ai1wm_import', $hook ) === false ) {
+		if ( get_plugin_page_hookname( 'ai1wm_import', 'ai1wm_export' ) !== $hook ) {
 			return;
 		}
 
@@ -1210,7 +1220,7 @@ class Ai1wm_Main_Controller {
 	 * @return void
 	 */
 	public function enqueue_backups_scripts_and_styles( $hook ) {
-		if ( stripos( 'all-in-one-wp-migration_page_ai1wm_backups', $hook ) === false ) {
+		if ( get_plugin_page_hookname( 'ai1wm_backups', 'ai1wm_export' ) !== $hook ) {
 			return;
 		}
 
@@ -1232,7 +1242,7 @@ class Ai1wm_Main_Controller {
 	 * @return void
 	 */
 	public function enqueue_schedules_scripts_and_styles( $hook ) {
-		if ( stripos( 'all-in-one-wp-migration_page_ai1wm_schedules', $hook ) === false ) {
+		if ( get_plugin_page_hookname( 'ai1wm_schedules', 'ai1wm_export' ) !== $hook ) {
 			return;
 		}
 
@@ -1254,7 +1264,7 @@ class Ai1wm_Main_Controller {
 	 * @return void
 	 */
 	public function enqueue_reset_scripts_and_styles( $hook ) {
-		if ( stripos( 'all-in-one-wp-migration_page_ai1wm_reset', $hook ) === false ) {
+		if ( get_plugin_page_hookname( 'ai1wm_reset', 'ai1wm_export' ) !== $hook ) {
 			return;
 		}
 

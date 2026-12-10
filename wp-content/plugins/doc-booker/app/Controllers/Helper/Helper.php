@@ -1112,6 +1112,46 @@ class Helper{
             'weekStarts' => (int) get_option( 'start_of_week', 1 ),
         ];
     }
+
+    /**
+     * Seconds a nonce made now for $action is sure to keep working.
+     *
+     * WordPress accepts a nonce in the half-life "tick" it was made in and in
+     * the next one, so it lasts until the end of the next tick: between half
+     * and all of its life (12–24 hours by default).
+     *
+     * @param string $action Nonce action.
+     *
+     * @return int
+     */
+    public static function nonce_ttl( $action = 'wp_rest' ) {
+        $half = (int) apply_filters( 'nonce_life', DAY_IN_SECONDS, $action ) / 2;
+        if ( $half <= 0 ) {
+            return 0;
+        }
+
+        return max( 0, (int) floor( ( wp_nonce_tick( $action ) + 1 ) * $half - time() ) );
+    }
+
+    /**
+     * The REST nonce and how to renew it, for the public booking scripts.
+     *
+     * Page caches (WP Rocket, LiteSpeed Cache, …) keep serving a page with
+     * the nonce it was built with. Once that nonce runs out, every booking
+     * call fails with 403 "Cookie check failed", so the scripts renew it
+     * through admin-ajax.php `wpddb_fresh_nonce` (never page cached) when
+     * nonceExpires has passed or a call is refused.
+     *
+     * @return array
+     */
+    public static function public_rest_auth() {
+        return [
+            'nonce'        => wp_create_nonce( 'wp_rest' ),
+            // Unix time the nonce stops working.
+            'nonceExpires' => time() + self::nonce_ttl( 'wp_rest' ),
+            'ajaxUrl'      => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+        ];
+    }
 	public static function convert_time_format($time, $to_format = '24') {
 
 		$formats_to_try = [

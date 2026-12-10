@@ -49,9 +49,10 @@ if ( ! $def_doctor ) {
 	}
 }
 
-$config = array(
+require_once dirname( __DIR__, 2 ) . '/utils/rest-auth.php';
+// nonce, nonceExpires, ajaxUrl: the nonce is renewed when a page cache serves it stale.
+$config = array_merge( wpddbp_rest_auth(), array(
 	'apiUrl'   => esc_url_raw( rest_url() ),
-	'nonce'    => wp_create_nonce( 'wp_rest' ),
 	'hasPro'   => function_exists( 'wpddbp' ),
 	'layout'   => $layout,
 	'defaults' => array(
@@ -82,7 +83,7 @@ $config = array(
 		'requestButtonLabel'   => (string) ( $attributes['requestButtonLabel'] ?? '' ),
 		'payAtAppointmentLabel' => (string) ( $attributes['payAtAppointmentLabel'] ?? '' ),
 	),
-);
+) );
 
 $classes = 'wpddbp-bf-wrap wpddbp-bf-wrap--' . esc_attr( $layout );
 if ( '' !== $align ) {

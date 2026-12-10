@@ -74,12 +74,12 @@
         }
 
         #tab-telemedicine #dior-tele-table .action-icon-btn.delete-btn {
-            color: #ef4444 !important;
+            color: #DC2626 !important;
         }
 
         #tab-telemedicine #dior-tele-table .action-icon-btn.delete-btn:hover {
             color: #dc2626 !important;
-            border-color: #ef4444 !important;
+            border-color: #DC2626 !important;
             background: #fef2f2 !important;
         }
 
@@ -91,50 +91,13 @@
             background: #F8FAFC !important;
             color: #94A3B8 !important;
         }
-    
-        /* Step 4: responsive Bootstrap-inspired telemedicine styling. */
-        #tab-telemedicine { color:#334155; }
-        #tab-telemedicine h4 { color:#142b4a!important; font-size:22px!important; font-weight:700!important; letter-spacing:-.025em; }
-        #tab-telemedicine .docs-card { border:1px solid #e7edf5!important; border-radius:18px!important; background:#fff!important; box-shadow:0 8px 28px rgba(22,52,91,.06)!important; overflow:hidden; }
-        #tab-telemedicine .docs-header-container { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:20px 22px!important; border-bottom:1px solid #edf1f7; }
-        #tab-telemedicine .docs-title-box { min-width:0; }
-        #tab-telemedicine .table-title { color:#183657!important; font-size:16px!important; font-weight:700!important; margin:0 0 7px!important; }
-        #tab-telemedicine .docs-actions-wrapper, #tab-telemedicine .docs-actions-group { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
-        #tab-telemedicine .dior-bs-search-group { max-width:100%; }
-        #tab-telemedicine #dior-tele-search-input { min-height:38px; border:1px solid #e2e8f0!important; border-radius:10px!important; background:#f8fafc!important; box-shadow:none!important; font-size:13px; }
-        #tab-telemedicine .docs-table-wrapper { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-        #tab-telemedicine #dior-tele-table { min-width:760px; border-collapse:separate!important; border-spacing:0; margin-bottom:0; }
-        #tab-telemedicine #dior-tele-table thead th { background:#f6f9fd!important; color:#63748b!important; border-top:1px solid #e7edf5!important; border-bottom:1px solid #e7edf5!important; padding:14px 13px!important; font-size:10px!important; font-weight:700!important; letter-spacing:.05em; text-transform:uppercase; }
-        #tab-telemedicine #dior-tele-table tbody td { padding:14px 13px!important; border-bottom:1px solid #edf1f6!important; color:#4a5c73!important; vertical-align:middle!important; font-size:12px!important; background:#fff!important; }
-        #tab-telemedicine #dior-tele-table tbody tr:hover td { background:#f8fbff!important; }
-        #tab-telemedicine .btn { border-radius:9px!important; font-weight:600; }
-        #tab-telemedicine .dior-empty-state { border:1px dashed #d7e1ed!important; border-radius:14px!important; padding:28px 16px!important; background:#f8fbff!important; }
-        #tab-telemedicine .modal-content { border:1px solid #e7edf5!important; border-radius:16px!important; box-shadow:0 18px 50px rgba(15,35,60,.16); overflow:hidden; }
-        #tab-telemedicine .modal-header { border-bottom:1px solid #edf1f7!important; }
-        @media(max-width:767.98px) {
-            #tab-telemedicine h4 { font-size:19px!important; }
-            #tab-telemedicine .docs-card { border-radius:14px!important; }
-            #tab-telemedicine .docs-header-container { padding:15px!important; align-items:stretch; }
-            #tab-telemedicine .docs-title-box, #tab-telemedicine .docs-actions-wrapper { width:100%; }
-            #tab-telemedicine .docs-actions-wrapper { flex-direction:column; align-items:stretch; }
-            #tab-telemedicine .dior-bs-search-group { width:100%!important; }
-            #tab-telemedicine .docs-actions-group { gap:7px; }
-            #tab-telemedicine .docs-table-wrapper { border-radius:0 0 14px 14px; }
-            #tab-telemedicine .va-breadcrumb-list { flex-wrap:wrap; }
-        }
-</style>
+    </style>
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0 24px;">
+    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">Telemedicine</h4>
         </div>
-        <div>
-            <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size:14px;color:#4F46E5;"></i></a></li>
-                <li><span style="color:#94A3B8;">/</span></li>
-                <li class="active"><span>Telemedicine</span></li>
-            </ul>
-        </div>
+
     </div>
 
     <div class="docs-card">
@@ -154,8 +117,9 @@
                         title="Delete Selected" onclick="diorBulkDeleteStaticRows(this)">
                         <i class="fas fa-trash"></i>
                     </button>
-                    <button type="button" aria-label="Add new record"
-                        class="docs-icon-btn docs-btn-primary btn" title="Add New Consultation">
+                    <button type="button" aria-label="Add new record" id="dior-tele-book-btn"
+                        class="docs-icon-btn docs-btn-primary btn" title="Add New Consultation"
+                        onclick="if(typeof window.diorGoToDocBookerPage==='function'){window.diorGoToDocBookerPage();}else if(typeof window.diorSwitchTab==='function'){window.diorSwitchTab('appointments');if(typeof window.diorSwitchApptSubTab==='function'){window.diorSwitchApptSubTab('book');}}">
                         <i class="fas fa-plus"></i>
                     </button>
                     <button type="button" aria-label="Export to CSV" class="docs-icon-btn docs-btn-success btn"
@@ -200,7 +164,7 @@
                             $tele_spec = $apt['provider_spec'] ?? 'Telehealth Physician';
                             $tele_dur = $apt['duration'] ?? '30 minutes';
                             $tele_type = $apt['type'] ?? ($apt['visit_type'] ?? 'Video Visit');
-                            $tele_join = $apt['join_url'] ?? '';
+                            $tele_join = Dior_Appointment_Service::is_video_call_enabled($tele_id) ? ($apt['join_url'] ?? '') : '';
                             ?>
                             <tr data-tele-id="<?php echo esc_attr($tele_id ?: '—'); ?>"
                                 data-doctor="<?php echo esc_attr($tele_doc); ?>"
@@ -269,15 +233,19 @@
         </div>
     </div>
 
-    <!-- Telemedicine Session Details Modal (Strict Bootstrap 5 Rule 3.F Standard) -->
-    <div class="modal fade" id="diorTelemedicineModal" tabindex="-1" aria-labelledby="diorTelemedicineModalLabel" aria-hidden="true">
+
+</section>
+
+<!-- Rendered outside #tab-telemedicine: Bootstrap modals cannot be opened while
+     an ancestor .dior-tab-panel is display:none, which left only the backdrop visible. -->
+<div class="modal fade" id="diorTelemedicineModal" tabindex="-1" aria-labelledby="diorTelemedicineModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div class="modal-header border-bottom py-3 px-4 bg-white d-flex align-items-center justify-content-between">
                     <h5 class="modal-title fw-bold text-dark fs-5 mb-0" id="diorTelemedicineModalLabel">
                         <i class="fas fa-video text-primary me-2"></i>Telemedicine Consultation
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="diorCloseTelemedicineModal()"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4 bg-white">
                     <div class="row g-3">
@@ -323,7 +291,7 @@
                     </div>
                 </div>
                 <div class="modal-footer border-top py-3 px-4 bg-white d-flex justify-content-between">
-                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4 fw-semibold" data-bs-dismiss="modal" onclick="diorCloseTelemedicineModal()">Close</button>
+                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4 fw-semibold" data-bs-dismiss="modal">Close</button>
                     <a href="#" id="dior-tele-modal-join-btn" class="btn btn-primary rounded-3 px-4 fw-semibold shadow-sm" target="_blank" rel="noopener">
                         <i class="fas fa-video me-1"></i> Join Call
                     </a>
@@ -331,8 +299,6 @@
             </div>
         </div>
     </div>
-
-</section>
 <!-- ============================================================== -->
 <!-- 5. MEDICAL RECORD TAB -->
 <!-- ============================================================== -->

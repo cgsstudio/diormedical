@@ -36,26 +36,11 @@ if (!is_array($all_patients)) {
 ?>
 
 <section class="dior-tab-panel documents-tab-panel" id="tab-doc-telemed-records" style="display: none;">
-    <!-- Breadcrumb Header -->
+    <!-- Page Header -->
     <div class="mb-4"
         style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size: 20px; font-weight: 700;">Virtual Visit Records</h4>
-        </div>
-        <div>
-            <ul class="va-breadcrumb-list"
-                style="display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; align-items: center;">
-                <li><a href="javascript:void(0)"
-                        onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-overview')"><i
-                            class="fas fa-house" style="font-size: 14px; color: #4F46E5;"></i></a></li>
-                <li><span style="color: #94A3B8;">/</span></li>
-                <li><a href="javascript:void(0)"
-                        onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-telemed-video')"
-                        style="color: #64748B; text-decoration: none; font-size: 14px;">Telemedicine</a></li>
-                <li><span style="color: #94A3B8;">/</span></li>
-                <li class="active"><span style="color: #1E293B; font-weight: 700; font-size: 14px;">Virtual Visit
-                        Records</span></li>
-            </ul>
         </div>
     </div>
 
@@ -115,7 +100,8 @@ if (!is_array($all_patients)) {
                         <th>VISIT DATE</th>
                         <th>DURATION (MIN)</th>
                         <th>DIAGNOSIS</th>
-                        <th>ACTIONS</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
                     </tr>
                 </thead>
                 <tbody id="dior-tele-records-tbody">
@@ -131,44 +117,46 @@ if (!is_array($all_patients)) {
                                 <td class="text-center">
                                     <input type="checkbox" class="docs-checkbox form-check-input row-tele-chk">
                                 </td>
-                                <td>
+                                <td data-label="Visit ID">
                                     <span class="badge bg-light text-secondary border rounded-pill px-2 py-1 small fw-semibold">
                                         <?php echo esc_html($vr['tele_uid']); ?>
                                     </span>
                                 </td>
-                                <td>
+                                <td data-label="Patient">
                                     <span class="docs-user-name fw-bold text-dark">
                                         <?php echo esc_html(trim(($vr['first_name'] ?? '') . ' ' . ($vr['last_name'] ?? '')) ?: (get_userdata((int) $vr['patient_id'])->display_name ?? 'Patient #' . $vr['patient_id'])); ?>
                                     </span>
                                 </td>
-                                <td>
+                                <td data-label="Doctor">
                                     <span class="text-secondary small fw-semibold">
                                         <?php echo esc_html($vr['doctor_name'] ?: 'Doctor'); ?>
                                     </span>
                                 </td>
-                                <td>
+                                <td data-label="Visit Date">
                                     <span class="text-dark small">
                                         <i class="far fa-calendar me-1 text-primary"></i>
                                         <?php echo esc_html(!empty($vr['appt_date']) ? date_i18n('M j, Y', strtotime($vr['appt_date'])) : date_i18n('M j, Y', strtotime($vr['created_at']))); ?>
                                     </span>
                                 </td>
-                                <td>
+                                <td data-label="Duration">
                                     <span class="badge bg-light text-dark border px-2 py-1 small">
                                         <?php echo !empty($vr['duration']) ? esc_html($vr['duration']) . ' min' : '30 min'; ?>
                                     </span>
                                 </td>
-                                <td style="max-width: 250px;">
+                                <td data-label="Diagnosis" style="max-width: 250px;">
                                     <span class="text-secondary small text-truncate d-inline-block" style="max-width: 240px;"
                                         title="<?php echo esc_attr($vr['notes'] ?: $vr['status']); ?>">
                                         <?php echo esc_html($vr['notes'] ?: $vr['status']); ?>
                                     </span>
                                 </td>
-                                <td>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="badge <?php echo esc_attr($status_class); ?> rounded-pill px-2 py-1 small">
-                                            <?php echo esc_html($vr['status']); ?>
-                                        </span>
-                                        <button type="button" class="btn btn-sm btn-outline-danger border-0 p-1"
+                                <td data-label="Status">
+                                    <span class="badge <?php echo esc_attr($status_class); ?> rounded-pill px-2 py-1 small">
+                                        <?php echo esc_html($vr['status']); ?>
+                                    </span>
+                                </td>
+                                <td data-label="Action">
+                                    <div class="docs-row-actions">
+                                        <button type="button" class="docs-action-btn-sm btn"
                                             title="Delete Record"
                                             onclick="diorDeleteTelemedRecord('<?php echo esc_js($vr['tele_uid']); ?>', this)">
                                             <i class="fas fa-trash"></i>
@@ -178,7 +166,7 @@ if (!is_array($all_patients)) {
                             </tr>
                         <?php endforeach; else: ?>
                         <tr id="dior-empty-tele-row">
-                            <td colspan="8" class="text-center py-5 text-muted">
+                            <td colspan="9" class="text-center py-5 text-muted">
                                 <i class="fas fa-video-slash d-block fs-2 mb-2 opacity-50"></i>
                                 <div class="fw-bold text-dark fs-6 mb-1">No virtual visit records available yet</div>
                                 <p class="small text-muted mb-0">Click the plus (+) button above to manually record a
@@ -188,6 +176,10 @@ if (!is_array($all_patients)) {
                     <?php endif; ?>
                 </tbody>
             </table>
+        </div>
+        <div id="dior-tele-records-pagination" class="dior-pagination-bar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid #eef1f5;flex-wrap:wrap;width:100%;box-sizing:border-box;">
+            <div id="dior-tele-records-pagination-info" class="dior-pagination-info" style="font-size:13px;color:#64748b;">Showing 0 to 0 of 0 entries</div>
+            <div id="dior-tele-records-pagination-nav" class="dior-pagination-nav" aria-label="Virtual visit records pagination" style="display:flex;align-items:center;gap:6px;margin-left:auto;justify-content:flex-end;"></div>
         </div>
     </div>
 </section>
@@ -371,43 +363,45 @@ if (!is_array($all_patients)) {
                     <td class="text-center">
                         <input type="checkbox" class="docs-checkbox form-check-input row-tele-chk">
                     </td>
-                    <td>
+                    <td data-label="Visit ID">
                         <span class="badge bg-light text-secondary border rounded-pill px-2 py-1 small fw-semibold">
                             ${rec.tele_uid}
                         </span>
                     </td>
-                    <td>
+                    <td data-label="Patient">
                         <span class="docs-user-name fw-bold text-dark">
                             ${rec.patient_name}
                         </span>
                     </td>
-                    <td>
+                    <td data-label="Doctor">
                         <span class="text-secondary small fw-semibold">
                             ${rec.doctor_name}
                         </span>
                     </td>
-                    <td>
+                    <td data-label="Visit Date">
                         <span class="text-dark small">
                             <i class="far fa-calendar me-1 text-primary"></i>
                             ${rec.visit_date}
                         </span>
                     </td>
-                    <td>
+                    <td data-label="Duration">
                         <span class="badge bg-light text-dark border px-2 py-1 small">
                             ${rec.duration}
                         </span>
                     </td>
-                    <td style="max-width: 250px;">
+                    <td data-label="Diagnosis" style="max-width: 250px;">
                         <span class="text-secondary small text-truncate d-inline-block" style="max-width: 240px;" title="${rec.diagnosis}">
                             ${rec.diagnosis}
                         </span>
                     </td>
-                    <td>
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge ${statusClass} rounded-pill px-2 py-1 small">
-                                ${rec.status}
-                            </span>
-                            <button type="button" class="btn btn-sm btn-outline-danger border-0 p-1" title="Delete Record" onclick="diorDeleteTelemedRecord('${rec.tele_uid}', this)">
+                    <td data-label="Status">
+                        <span class="badge ${statusClass} rounded-pill px-2 py-1 small">
+                            ${rec.status}
+                        </span>
+                    </td>
+                    <td data-label="Action">
+                        <div class="docs-row-actions">
+                            <button type="button" class="docs-action-btn-sm btn" title="Delete Record" onclick="diorDeleteTelemedRecord('${rec.tele_uid}', this)">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -420,6 +414,7 @@ if (!is_array($all_patients)) {
                         tbody.appendChild(newRow);
                     }
 
+                    diorSearchTelemedRecords(document.getElementById('dior-tele-records-search') ? document.getElementById('dior-tele-records-search').value : '');
                     setTimeout(function () {
                         newRow.style.backgroundColor = '';
                     }, 2000);
@@ -510,15 +505,57 @@ if (!is_array($all_patients)) {
         }
     }
 
+    var diorTeleRecordsPage = 1;
+    var diorTeleRecordsPageSize = 10;
+    var diorTeleRecordsFilteredRows = [];
+
+    function diorRenderTeleRecordsPagination(resetPage) {
+        var tbody = document.getElementById('dior-tele-records-tbody');
+        var info = document.getElementById('dior-tele-records-pagination-info');
+        var nav = document.getElementById('dior-tele-records-pagination-nav');
+        if (!tbody || !info || !nav) return;
+        if (resetPage) diorTeleRecordsPage = 1;
+        var allRows = Array.prototype.slice.call(tbody.querySelectorAll('tr')).filter(function (row) {
+            return row.id !== 'dior-empty-tele-row' && !row.classList.contains('dior-tele-empty-row');
+        });
+        var total = diorTeleRecordsFilteredRows.length;
+        var pages = Math.max(1, Math.ceil(total / diorTeleRecordsPageSize));
+        diorTeleRecordsPage = Math.min(Math.max(1, diorTeleRecordsPage), pages);
+        allRows.forEach(function (row) { row.style.display = 'none'; });
+        var offset = (diorTeleRecordsPage - 1) * diorTeleRecordsPageSize;
+        diorTeleRecordsFilteredRows.slice(offset, offset + diorTeleRecordsPageSize).forEach(function (row) { row.style.display = ''; });
+        info.textContent = 'Showing ' + (total ? offset + 1 : 0) + ' to ' + Math.min(offset + diorTeleRecordsPageSize, total) + ' of ' + total + ' entries';
+        nav.innerHTML = '';
+        function button(label, page, disabled, active) {
+            var el = document.createElement('button'); el.type = 'button'; el.textContent = label;
+            el.className = 'btn btn-sm ' + (active ? 'btn-primary' : 'btn-outline-secondary');
+            el.style.cssText = 'min-width:34px;height:34px;border-radius:8px;padding:4px 10px;' + (active ? 'background:#0b477f;border-color:#0b477f;color:#fff;' : '');
+            el.disabled = !!disabled; if (el.disabled) el.style.opacity = '.45';
+            el.addEventListener('click', function () { diorTeleRecordsPage = page; diorRenderTeleRecordsPagination(false); }); nav.appendChild(el);
+        }
+        button('‹', Math.max(1, diorTeleRecordsPage - 1), diorTeleRecordsPage === 1, false);
+        button(String(diorTeleRecordsPage), diorTeleRecordsPage, true, true);
+        button('›', Math.min(pages, diorTeleRecordsPage + 1), diorTeleRecordsPage >= pages, false);
+    }
+
     function diorSearchTelemedRecords(query) {
         var q = (query || '').toLowerCase().trim();
-        var rows = document.querySelectorAll('#dior-tele-records-tbody tr');
-        rows.forEach(function (row) {
-            if (row.id === 'dior-empty-tele-row') return;
-            var text = row.textContent.toLowerCase();
-            row.style.display = (!q || text.includes(q)) ? '' : 'none';
+        var tbody = document.getElementById('dior-tele-records-tbody');
+        if (!tbody) return;
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr')).filter(function (row) {
+            return row.id !== 'dior-empty-tele-row' && !row.classList.contains('dior-tele-empty-row');
         });
+        diorTeleRecordsFilteredRows = rows.filter(function (row) { return row.textContent.toLowerCase().indexOf(q) !== -1; });
+        var empty = document.getElementById('dior-empty-tele-row') || tbody.querySelector('.dior-tele-empty-row');
+        if (empty) {
+            empty.style.display = rows.length === 0 || diorTeleRecordsFilteredRows.length === 0 ? '' : 'none';
+            if (rows.length > 0 && diorTeleRecordsFilteredRows.length === 0) { var cell = empty.querySelector('td'); if (cell) cell.textContent = 'No matching virtual visit records found.'; }
+        }
+        diorRenderTeleRecordsPagination(true);
     }
+
+    document.addEventListener('DOMContentLoaded', function () { diorSearchTelemedRecords(''); });
+    diorSearchTelemedRecords('');
 
     function diorToggleAllTeleCheckboxes(masterChk) {
         var chks = document.querySelectorAll('.row-tele-chk');

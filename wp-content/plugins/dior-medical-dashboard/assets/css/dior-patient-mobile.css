@@ -44,3 +44,321 @@
 #dior-patient-portal-app .dior-msg-btn,#dior-patient-portal-app .dior-notif-btn{width:31px;min-width:31px;height:34px}
 }
 @media(min-width:768px){#dior-patient-portal-app .dior-mobile-menu-toggle{display:none}}
+
+
+/* Patient mobile drawer + accordion navigation stabilization. */
+@media (max-width:1024px) {
+  #dior-patient-portal-app .dior-side-close { display:none !important; }
+  #dior-patient-portal-app .dior-side {
+    z-index:10050 !important;
+    pointer-events:none;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  #dior-patient-portal-app .dior-side.mobile-open,
+  #dior-patient-portal-app .dior-side.open,
+  #dior-patient-portal-app.dior-mobile-drawer-open .dior-side {
+    pointer-events:auto;
+  }
+  #dior-patient-portal-app .dior-drawer-backdrop {
+    z-index:10040 !important;
+    pointer-events:none;
+    touch-action:manipulation;
+  }
+  #dior-patient-portal-app .dior-drawer-backdrop.active {
+    pointer-events:auto;
+  }
+  #dior-patient-portal-app .dior-mobile-menu-toggle {
+    position:relative;
+    z-index:100;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  #dior-patient-portal-app .dior-side-nav,
+  #dior-patient-portal-app .dior-side-nav .grp {
+    width:100%;
+    min-width:0;
+  }
+  #dior-patient-portal-app #dior-appt-dropdown-wrap {
+    width:100%;
+    min-width:0;
+  }
+  #dior-patient-portal-app #dior-appt-dropdown-wrap > .dior-nav-btn {
+    display:flex;
+    align-items:center;
+    width:100%;
+    min-height:44px;
+    text-align:left;
+    touch-action:manipulation;
+  }
+  #dior-patient-portal-app #dior-appt-dropdown-wrap > .dior-nav-dropdown {
+    display:none !important;
+    position:static !important;
+    inset:auto !important;
+    width:100% !important;
+    max-width:none !important;
+    max-height:0;
+    margin:0 !important;
+    padding:0 0 0 14px !important;
+    overflow:hidden !important;
+    opacity:0;
+    visibility:hidden;
+    transform:none !important;
+    border:0 !important;
+    box-shadow:none !important;
+    background:transparent !important;
+    transition:max-height .22s ease,opacity .18s ease;
+  }
+  #dior-patient-portal-app #dior-appt-dropdown-wrap.open > .dior-nav-dropdown {
+    display:flex !important;
+    flex-direction:column;
+    gap:4px;
+    max-height:280px;
+    padding-top:7px !important;
+    padding-bottom:8px !important;
+    opacity:1;
+    visibility:visible;
+    overflow:visible !important;
+  }
+  #dior-patient-portal-app #dior-appt-dropdown-wrap .dior-nav-dropdown-item {
+    display:flex !important;
+    align-items:center;
+    width:100%;
+    min-height:40px;
+    padding:9px 12px !important;
+    border-radius:9px;
+    line-height:1.35;
+    touch-action:manipulation;
+  }
+  #dior-patient-portal-app #dior-appt-dropdown-wrap > .dior-nav-btn .fa-chevron-down {
+    margin-left:auto;
+    transition:transform .2s ease;
+  }
+  #dior-patient-portal-app #dior-appt-dropdown-wrap.open > .dior-nav-btn .fa-chevron-down {
+    transform:rotate(180deg);
+  }
+}
+@media (min-width:1025px) {
+  #dior-patient-portal-app .dior-side-close { display:flex; }
+}
+
+
+/* Unified compact mobile pagination across Patient Dashboard pages. */
+@media (max-width:767.98px) {
+  #dior-patient-portal-app .master-pagination,
+  #dior-patient-portal-app .dior-mobile-card-pagination .dior-mobile-page-controls,
+  #dior-patient-portal-app #dior-rx-pagination {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex-wrap:nowrap !important;
+    gap:7px !important;
+    width:auto !important;
+    max-width:100% !important;
+    min-width:0 !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-page-btn,
+  #dior-patient-portal-app #dior-rx-pagination .dior-page-btn,
+  #dior-patient-portal-app #dior-rx-pagination button {
+    display:inline-flex !important;
+    flex:0 0 36px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:36px !important;
+    min-width:36px !important;
+    max-width:36px !important;
+    height:36px !important;
+    min-height:36px !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:1px solid #dce6f1 !important;
+    border-radius:10px !important;
+    background:#fff !important;
+    color:#2865a5 !important;
+    box-shadow:none !important;
+    font-size:12px !important;
+    font-weight:700 !important;
+    line-height:1 !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-page-btn.active,
+  #dior-patient-portal-app #dior-rx-pagination .dior-page-btn.active {
+    border-color:#064b87 !important;
+    background:#064b87 !important;
+    color:#fff !important;
+    box-shadow:0 3px 8px rgba(6,75,135,.18) !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-page-btn:disabled,
+  #dior-patient-portal-app #dior-rx-pagination button:disabled {
+    opacity:.4 !important;
+    cursor:not-allowed !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-pager-gap { display:none !important; }
+  #dior-patient-portal-app .master-pagination .dior-pager-mobile-status,
+  #dior-patient-portal-app #dior-rx-pagination .dior-pager-mobile-status {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-width:66px !important;
+    color:#52657b !important;
+    font-size:11px !important;
+    font-weight:700 !important;
+    white-space:nowrap !important;
+  }
+  /* Replace long numeric sequences with Previous / Page X of Y / Next. */
+  #dior-patient-portal-app .master-pagination .dior-page-btn:not([aria-label]):not(.active) {
+    display:none !important;
+  }
+  #dior-patient-portal-app .dior-subtab-panel > .card > .d-flex.border-top,
+  #dior-patient-portal-app .dior-subtab-panel > .card > .border-top.mt-2,
+  #dior-patient-portal-app .dior-subtab-panel > .card > .border-top.mt-3 {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    gap:8px !important;
+    min-width:0 !important;
+  }
+  #dior-patient-portal-app .dior-subtab-panel > .card > .d-flex.border-top > span,
+  #dior-patient-portal-app .dior-subtab-panel > .card > .border-top.mt-2 > div:first-child,
+  #dior-patient-portal-app .dior-subtab-panel > .card > .border-top.mt-3 > span {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    font-size:11px !important;
+    white-space:nowrap !important;
+  }
+}
+
+/* Mobile-only page indicator; desktop keeps the full numbered pagination. */
+#dior-patient-portal-app .dior-pager-mobile-status { display:none; }
+
+@media (max-width:767.98px) {
+  #dior-patient-portal-app #dior-today-mobile-pagination {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    gap:8px !important;
+  }
+  #dior-patient-portal-app #dior-today-mobile-pagination .dior-mobile-page-count {
+    flex:1 1 auto;
+    min-width:0;
+    font-size:11px;
+    white-space:nowrap;
+  }
+  #dior-patient-portal-app #dior-today-mobile-pagination .dior-mobile-page-controls button {
+    flex:0 0 36px;
+    width:36px;
+    min-width:36px;
+    height:36px;
+    min-height:36px;
+    border-radius:10px;
+  }
+  #dior-patient-portal-app #dior-today-mobile-pagination .dior-mobile-page-controls span {
+    min-width:66px;
+    text-align:center;
+    white-space:nowrap;
+  }
+}
+
+
+/* True responsive pagination layout: compact controls, no clipped numbered pages. */
+@media (max-width:767.98px) {
+  #dior-patient-portal-app .master-pagination,
+  #dior-patient-portal-app .dior-responsive-pagination {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex-wrap:nowrap !important;
+    gap:8px !important;
+    width:auto !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    overflow:visible !important;
+    white-space:nowrap !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-page-btn,
+  #dior-patient-portal-app .dior-responsive-pagination .dior-page-btn {
+    display:inline-flex !important;
+    flex:0 0 38px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:38px !important;
+    min-width:38px !important;
+    max-width:38px !important;
+    height:38px !important;
+    min-height:38px !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:1px solid #dce6f1 !important;
+    border-radius:10px !important;
+    background:#fff !important;
+    color:#2865a5 !important;
+    box-shadow:none !important;
+    line-height:1 !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-page-btn:disabled,
+  #dior-patient-portal-app .dior-responsive-pagination .dior-page-btn:disabled {
+    opacity:.38 !important;
+    cursor:not-allowed !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-pager-mobile-status,
+  #dior-patient-portal-app .dior-responsive-pagination .dior-pager-mobile-status {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-width:82px !important;
+    padding:0 3px !important;
+    color:#24466b !important;
+    font-size:12px !important;
+    font-weight:700 !important;
+    line-height:1.2 !important;
+    white-space:nowrap !important;
+  }
+  #dior-patient-portal-app .master-pagination .dior-pager-gap,
+  #dior-patient-portal-app .master-pagination .dior-page-btn.active:not(.dior-page-prev):not(.dior-page-next) {
+    display:none !important;
+  }
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    gap:10px !important;
+    width:100% !important;
+    min-width:0 !important;
+    overflow:visible !important;
+  }
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) > span,
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) > div:first-child {
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    font-size:11px !important;
+    line-height:1.3 !important;
+    white-space:normal !important;
+  }
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) > .master-pagination {
+    flex:0 0 auto !important;
+    margin-left:auto !important;
+  }
+}
+@media (max-width:380px) {
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) {
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:center !important;
+    gap:10px !important;
+  }
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) > span,
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) > div:first-child {
+    width:100% !important;
+    text-align:center !important;
+  }
+  #dior-patient-portal-app .dior-subtab-panel .card > .d-flex:has(> .master-pagination) > .master-pagination {
+    align-self:center !important;
+    margin:0 auto !important;
+  }
+}

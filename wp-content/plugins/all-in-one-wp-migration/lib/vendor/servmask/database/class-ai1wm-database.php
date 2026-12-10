@@ -1117,7 +1117,7 @@ abstract class Ai1wm_Database {
 					if ( strlen( $query ) <= $max_allowed_packet ) {
 
 						// Replace table prefixes
-						$query = $this->replace_table_prefixes( $query );
+						$query = $this->replace_table_prefixes_in_query( $query );
 
 						// Skip table query
 						if ( $this->should_ignore_query( $query ) === false ) {
@@ -1576,6 +1576,42 @@ abstract class Ai1wm_Database {
 	}
 
 	/**
+	 * Replace table prefixes in SQL statement
+	 *
+	 * INSERT statements carry row data, so the prefix is replaced only in the table
+	 * name and at the start of values, where export places prefixed option names and
+	 * meta keys. Prefixes inside values are kept, so serialized data keeps its lengths.
+	 *
+	 * @param  string $input SQL statement
+	 * @return string
+	 */
+	protected function replace_table_prefixes_in_query( $input ) {
+		// Statements other than INSERT carry no row data, replace everywhere
+		if ( $this->is_insert_into_query( $input ) === false ) {
+			return $this->replace_table_prefixes( $input );
+		}
+
+		// Replace table name, it is always right after INSERT INTO `
+		$input = $this->replace_table_prefixes( $input, strlen( 'INSERT INTO `' ) );
+
+		// Replace column values only at their start, quotes inside values are always escaped as \'
+		$old_table_prefixes = $this->get_old_table_prefixes();
+		$new_table_prefixes = $this->get_new_table_prefixes();
+
+		$search  = array();
+		$replace = array();
+		for ( $i = 0; $i < count( $old_table_prefixes ); $i++ ) {
+			$search[]  = "('" . $old_table_prefixes[ $i ];
+			$replace[] = "('" . $new_table_prefixes[ $i ];
+
+			$search[]  = ",'" . $old_table_prefixes[ $i ];
+			$replace[] = ",'" . $new_table_prefixes[ $i ];
+		}
+
+		return str_ireplace( $search, $replace, $input );
+	}
+
+	/**
 	 * Replace column prefixes
 	 *
 	 * @param  string $input    Column value
@@ -1841,10 +1877,14 @@ abstract class Ai1wm_Database {
 	 * Check whether input is INSERT INTO query
 	 *
 	 * @param  string  $input      SQL statement
-	 * @param  string  $table_name Table name (case insensitive)
+	 * @param  string  $table_name Table name (case insensitive), any table when not set
 	 * @return boolean
 	 */
-	protected function is_insert_into_query( $input, $table_name ) {
+	protected function is_insert_into_query( $input, $table_name = null ) {
+		if ( $table_name === null ) {
+			return stripos( $input, 'INSERT INTO' ) === 0;
+		}
+
 		return stripos( $input, sprintf( 'INSERT INTO `%s`', $table_name ) ) === 0;
 	}
 

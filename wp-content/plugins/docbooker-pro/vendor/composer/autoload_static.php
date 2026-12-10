@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit054b7de87517d721c2559d5b859585ef
+class ComposerStaticInitf95ac243d81bb2614218d7527b09e894
 {
     public static $files = array (
         '941748b3c8cae4466c827dfb5ca9602a' => __DIR__ . '/..' . '/rmccue/requests/library/Deprecated.php',
@@ -704,9 +704,9 @@ class ComposerStaticInit054b7de87517d721c2559d5b859585ef
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit054b7de87517d721c2559d5b859585ef::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit054b7de87517d721c2559d5b859585ef::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit054b7de87517d721c2559d5b859585ef::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf95ac243d81bb2614218d7527b09e894::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf95ac243d81bb2614218d7527b09e894::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf95ac243d81bb2614218d7527b09e894::$classMap;
 
         }, null, ClassLoader::class);
     }

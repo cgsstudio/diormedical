@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.1.1\n"
+"Project-Id-Version: DocBooker - Doctor Appointment & Hospital Management 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doc-booker\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-08T12:10:01+00:00\n"
+"POT-Creation-Date: 2026-11-08T05:43:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: doc-booker\n"
@@ -41,23 +41,23 @@ msgstr "Wp Dreamers"
 msgid "https://wpdreamers.com/"
 msgstr "https://wpdreamers.com/"
 
-#: app/Controllers/Abstracts/Discount/Discount.php:186
+#: app/Controllers/Abstracts/Discount/Discount.php:187
 msgid "See Pro features"
 msgstr "Zobacz funkcje Pro"
 
-#: app/Controllers/Abstracts/Discount/Discount.php:187
-#: src/js/admin/app/ui.jsx:221
+#: app/Controllers/Abstracts/Discount/Discount.php:188
+#: src/js/admin/app/ui.jsx:220
 #: src/js/public/components/Booking/ErrorAlert.jsx:10
 msgid "Dismiss"
 msgstr "Zamknij"
 
-#: app/Controllers/Admin/Api/AppApi.php:174
+#: app/Controllers/Admin/Api/AppApi.php:175
 #: app/Controllers/AjaxControllers.php:205
 msgid "Booking not found."
 msgstr "Nie znaleziono rezerwacji."
 
-#: app/Controllers/Admin/Api/AppApi.php:212
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: app/Controllers/Admin/Api/AppApi.php:213
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/app/dashboard/DashboardPage.jsx:239
 #: src/js/admin/app/dashboard/DashboardPage.jsx:250
 #: src/js/admin/components/AddBooking.jsx:15
@@ -65,46 +65,46 @@ msgstr "Nie znaleziono rezerwacji."
 msgid "Booked"
 msgstr "Zarezerwowane"
 
-#: app/Controllers/Admin/Api/AppApi.php:213
+#: app/Controllers/Admin/Api/AppApi.php:214
 msgid "added by staff"
 msgstr "dodana przez personel"
 
-#: app/Controllers/Admin/Api/AppApi.php:213
+#: app/Controllers/Admin/Api/AppApi.php:214
 msgid "by the patient online"
 msgstr "przez pacjenta online"
 
-#: app/Controllers/Admin/Api/AppApi.php:218
+#: app/Controllers/Admin/Api/AppApi.php:219
 msgid "Confirmation email sent"
 msgstr "Wysłano e-mail z potwierdzeniem"
 
 #. translators: %s: email address
-#: app/Controllers/Admin/Api/AppApi.php:220
+#: app/Controllers/Admin/Api/AppApi.php:221
 #, php-format
 msgid "to %s"
 msgstr "do %s"
 
 #. translators: %s: amount
-#: app/Controllers/Admin/Api/AppApi.php:229
+#: app/Controllers/Admin/Api/AppApi.php:230
 #, php-format
 msgid "Paid online · %s"
 msgstr "Opłacono online · %s"
 
-#: app/Controllers/Admin/Api/AppApi.php:233
+#: app/Controllers/Admin/Api/AppApi.php:234
 msgid "Online payment failed"
 msgstr "Płatność online nie powiodła się"
 
-#: app/Controllers/Admin/Api/AppApi.php:237
+#: app/Controllers/Admin/Api/AppApi.php:238
 msgid "Reminder email sent"
 msgstr "Wysłano przypomnienie e-mail"
 
-#: app/Controllers/Admin/Api/AppApi.php:237
+#: app/Controllers/Admin/Api/AppApi.php:238
 msgid "About a day before"
 msgstr "Około dzień wcześniej"
 
-#: app/Controllers/Admin/Api/AppApi.php:240
+#: app/Controllers/Admin/Api/AppApi.php:241
 #: src/js/admin/app/bookings/badges.jsx:7
-#: src/js/admin/app/bookings/BookingsPage.jsx:156
-#: src/js/admin/app/bookings/BookingsPage.jsx:212
+#: src/js/admin/app/bookings/BookingsPage.jsx:157
+#: src/js/admin/app/bookings/BookingsPage.jsx:211
 #: src/js/admin/app/dashboard/DashboardPage.jsx:241
 #: src/js/admin/app/dashboard/DashboardPage.jsx:250
 #: src/js/admin/utils/data.js:72
@@ -112,62 +112,84 @@ msgstr "Około dzień wcześniej"
 msgid "Cancelled"
 msgstr "Odwołane"
 
-#: app/Controllers/Admin/Api/AppApi.php:242
+#: app/Controllers/Admin/Api/AppApi.php:243
 #: src/js/admin/app/bookings/badges.jsx:15
 #: src/js/admin/utils/data.js:84
 msgid "Refunded"
 msgstr "Zwrócone"
 
-#: app/Controllers/Admin/Api/AppApi.php:245
+#: app/Controllers/Admin/Api/AppApi.php:246
 msgid "Appointment time passed"
 msgstr "Termin wizyty minął"
 
 #. translators: %s: time since booking, e.g. "12 mins"
-#: app/Controllers/Admin/Api/AppApi.php:283
+#: app/Controllers/Admin/Api/AppApi.php:284
 #, php-format
 msgid "%s ago"
 msgstr "%s temu"
 
-#: app/Controllers/Admin/Api/RestApi.php:352
-#: app/Controllers/Admin/Api/RestApi.php:382
+#: app/Controllers/Admin/Api/RestApi.php:372
+#: app/Controllers/Admin/Api/RestApi.php:402
 msgid "You are not allowed to access this endpoint."
 msgstr "Nie masz dostępu do tego punktu końcowego."
 
-#: app/Controllers/Admin/Api/RestApi.php:483
+#: app/Controllers/Admin/Api/RestApi.php:516
 msgid "Please choose a date for the appointment."
 msgstr "Wybierz datę wizyty."
 
-#: app/Controllers/Admin/Api/RestApi.php:496
+#: app/Controllers/Admin/Api/RestApi.php:523
+msgid "This clinic is not taking bookings."
+msgstr "Ta klinika nie przyjmuje rezerwacji."
+
+#: app/Controllers/Admin/Api/RestApi.php:535
 #: src/js/public/components/booking-ui.js:70
 #: src/js/public/components/Booking/patientError.js:11
 msgid "Please enter your full name."
 msgstr "Podaj imię i nazwisko."
 
-#: app/Controllers/Admin/Api/RestApi.php:499
+#: app/Controllers/Admin/Api/RestApi.php:538
 #: src/js/public/components/booking-ui.js:73
 #: src/js/public/components/Booking/patientError.js:14
 msgid "Please enter your phone number."
 msgstr "Podaj numer telefonu."
 
-#: app/Controllers/Admin/Api/RestApi.php:504
+#: app/Controllers/Admin/Api/RestApi.php:543
 #: src/js/public/components/booking-ui.js:79
 #: src/js/public/components/Booking/patientError.js:20
 msgid "Please enter a valid email address."
 msgstr "Podaj prawidłowy adres e-mail."
 
-#: app/Controllers/Admin/Api/RestApi.php:532
+#: app/Controllers/Admin/Api/RestApi.php:571
 msgid "This time is too soon to book online. Please choose a later time."
 msgstr "Ten termin jest zbyt bliski na rezerwację online. Wybierz późniejszą godzinę."
 
-#: app/Controllers/Admin/Api/RestApi.php:625
+#. translators: %d: how many days ahead patients may book
+#: app/Controllers/Admin/Api/RestApi.php:581
+#, php-format
+msgid "Bookings can only be made up to %d day in advance."
+msgid_plural "Bookings can only be made up to %d days in advance."
+msgstr[0] "Rezerwacji można dokonać najwyżej %d dzień wcześniej."
+msgstr[1] "Rezerwacji można dokonać najwyżej %d dni wcześniej."
+msgstr[2] "Rezerwacji można dokonać najwyżej %d dni wcześniej."
+
+#: app/Controllers/Admin/Api/RestApi.php:668
 msgid "This time slot is being booked right now. Please try again."
 msgstr "Ta godzina jest właśnie rezerwowana. Spróbuj ponownie."
+
+#. translators: %d: how many days ahead patients may book
+#: app/Controllers/Admin/Api/RestApi.php:864
+#, php-format
+msgid "This date is too far ahead. Bookings open %d day in advance."
+msgid_plural "This date is too far ahead. Bookings open %d days in advance."
+msgstr[0] "Ta data jest zbyt odległa. Rezerwacje otwierają się %d dzień wcześniej."
+msgstr[1] "Ta data jest zbyt odległa. Rezerwacje otwierają się %d dni wcześniej."
+msgstr[2] "Ta data jest zbyt odległa. Rezerwacje otwierają się %d dni wcześniej."
 
 #: app/Controllers/Admin/AppPage.php:54
 #: src/js/admin/app/App.jsx:51
 #: src/js/admin/app/dashboard/DashboardPage.jsx:175
-#: src/js/admin/app/Shell.jsx:116
-#: src/js/admin/app/Shell.jsx:153
+#: src/js/admin/app/Shell.jsx:118
+#: src/js/admin/app/Shell.jsx:155
 msgid "Dashboard"
 msgstr "Kokpit"
 
@@ -176,9 +198,9 @@ msgstr "Kokpit"
 #: app/Controllers/Admin/SubMenu.php:20
 #: app/Controllers/Admin/SubMenu.php:21
 #: src/js/admin/app/App.jsx:51
-#: src/js/admin/app/Shell.jsx:115
-#: src/js/admin/app/Shell.jsx:143
-#: src/js/admin/app/Shell.jsx:165
+#: src/js/admin/app/Shell.jsx:117
+#: src/js/admin/app/Shell.jsx:145
+#: src/js/admin/app/Shell.jsx:167
 msgid "Settings"
 msgstr "Ustawienia"
 
@@ -188,19 +210,20 @@ msgstr "Ustawienia"
 msgid "Booking Management"
 msgstr "Zarządzanie rezerwacjami"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:59
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:60
 msgid "Activate DocBooker Pro"
 msgstr "Aktywuj DocBooker Pro"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:62
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:63
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:43
 msgid "Open Plugins"
 msgstr "Otwórz wtyczki"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:67
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:68
 msgid "DocBooker Pro is inactive"
 msgstr "DocBooker Pro jest nieaktywny"
 
-#: app/Controllers/Admin/Notice/ProBlockNotice.php:68
+#: app/Controllers/Admin/Notice/ProBlockNotice.php:69
 msgid "One or more published pages use DocBooker Pro blocks (e.g. the Booking Form). While Pro is inactive those blocks render as nothing, so booking and payment will not appear on the front end."
 msgstr "Co najmniej jedna opublikowana strona używa bloków DocBooker Pro (np. formularza rezerwacji). Gdy Pro jest nieaktywny, te bloki nic nie wyświetlają, więc rezerwacja i płatność nie pojawią się na stronie."
 
@@ -211,6 +234,16 @@ msgstr "Zrób więcej z DocBooker Pro"
 #: app/Controllers/Admin/Notice/ProNotice.php:18
 msgid "Take payments online with Stripe or Razorpay, give your front desk and clinic managers their own dashboards, print bills, share lab reports with patients and start from ready-made clinic website designs."
 msgstr "Przyjmuj płatności online przez Stripe lub Razorpay, daj recepcji i kierownikom klinik własne panele, drukuj rachunki, udostępniaj pacjentom wyniki badań i zacznij od gotowych projektów stron klinik."
+
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:33
+msgid "DocBooker Pro needs an update"
+msgstr "DocBooker Pro wymaga aktualizacji"
+
+#. translators: 1: lowest DocBooker Pro version that works, 2: the installed DocBooker Pro version
+#: app/Controllers/Admin/Notice/ProVersionNotice.php:37
+#, php-format
+msgid "This version of DocBooker works with DocBooker Pro %1$s or later, and you have %2$s. Pro features are switched off until you update it: go to Plugins and click \"Update now\" under DocBooker Pro."
+msgstr "Ta wersja DocBooker działa z DocBooker Pro %1$s lub nowszym, a masz %2$s. Funkcje Pro są wyłączone, dopóki go nie zaktualizujesz: przejdź do Wtyczki i kliknij „Zaktualizuj teraz” pod DocBooker Pro."
 
 #: app/Controllers/Admin/Notice/ReviewNotice.php:117
 msgid "Is DocBooker helping your clinic?"
@@ -244,14 +277,14 @@ msgstr "Demo"
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-#: app/Controllers/Admin/PluginRow.php:42
+#: app/Controllers/Admin/PluginRow.php:43
 #: src/js/admin/app/settings/GetProPage.jsx:21
-#: src/js/admin/app/Shell.jsx:115
+#: src/js/admin/app/Shell.jsx:117
 #: src/js/admin/components/settings-page/MainHeader.jsx:78
 msgid "Get Pro"
 msgstr "Kup Pro"
 
-#: app/Controllers/Admin/PluginRow.php:65
+#: app/Controllers/Admin/PluginRow.php:66
 msgid "Support"
 msgstr "Pomoc"
 
@@ -326,7 +359,7 @@ msgstr "Ładowanie…"
 
 #: app/Controllers/Admin/PostMeta.php:150
 #: app/Controllers/Admin/Setup/SetupWizard.php:274
-#: src/js/admin/app/settings/sections.js:285
+#: src/js/admin/app/settings/sections.js:297
 msgid "Online Payments"
 msgstr "Płatności online"
 
@@ -392,7 +425,7 @@ msgstr "Zaawansowane filtrowanie, wydruki z logo i priorytetowe wsparcie"
 
 #: app/Controllers/Admin/PostMeta.php:182
 #: src/js/admin/app/settings/GetProPage.jsx:23
-#: src/js/admin/app/Shell.jsx:222
+#: src/js/admin/app/Shell.jsx:224
 #: src/js/admin/components/settings-page/ProFeatures.jsx:81
 msgid "DOCBOOKER PRO"
 msgstr "DOCBOOKER PRO"
@@ -404,7 +437,7 @@ msgstr "Zmień DocBooker w pełny system zarządzania szpitalem"
 
 #: app/Controllers/Admin/PostMeta.php:195
 #: app/Controllers/Admin/TemplatesPage.php:115
-#: src/js/admin/app/Shell.jsx:175
+#: src/js/admin/app/Shell.jsx:177
 msgid "Upgrade to Pro"
 msgstr "Przejdź na Pro"
 
@@ -413,20 +446,16 @@ msgid "30-day money-back guarantee · terms & conditions apply"
 msgstr "30-dniowa gwarancja zwrotu pieniędzy · obowiązuje regulamin"
 
 #: app/Controllers/Admin/RegisterPostType.php:69
-msgctxt "Taxonomy General Name"
-msgid "Doctor Department"
-msgstr "Specjalizacje lekarzy"
+#: app/Controllers/Admin/RegisterPostType.php:71
+#: src/js/admin/app/Shell.jsx:159
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
+msgid "Departments"
+msgstr "Specjalizacje"
 
 #: app/Controllers/Admin/RegisterPostType.php:70
 msgctxt "Taxonomy Singular Name"
 msgid "Department"
 msgstr "Specjalizacja"
-
-#: app/Controllers/Admin/RegisterPostType.php:71
-#: src/js/admin/app/Shell.jsx:157
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
-msgid "Departments"
-msgstr "Specjalizacje"
 
 #: app/Controllers/Admin/RegisterPostType.php:72
 msgid "All Departments"
@@ -529,18 +558,18 @@ msgstr "Nie znaleziono lekarzy w koszu"
 
 #: app/Controllers/Admin/RegisterPostType.php:152
 #: templates/booking/manage.php:118
-#: src/js/admin/app/bookings/AddBooking.jsx:102
+#: src/js/admin/app/bookings/AddBooking.jsx:103
 #: src/js/admin/app/bookings/BookingDrawer.jsx:92
-#: src/js/admin/app/bookings/BookingsPage.jsx:235
-#: src/js/admin/app/bookings/BookingsPage.jsx:268
-#: src/js/admin/app/bookings/BookingsPage.jsx:294
+#: src/js/admin/app/bookings/BookingsPage.jsx:232
+#: src/js/admin/app/bookings/BookingsPage.jsx:260
+#: src/js/admin/app/bookings/BookingsPage.jsx:286
 #: src/js/admin/app/dashboard/DashboardPage.jsx:188
 #: src/js/admin/components/AddBooking.jsx:145
 #: src/js/admin/components/AddBooking.jsx:153
 #: src/js/admin/components/BookingFilters.jsx:188
 #: src/js/admin/components/BookingFilters.jsx:328
-#: src/js/admin/meta/DoctorScreen.jsx:218
-#: src/js/admin/meta/DoctorScreen.jsx:229
+#: src/js/admin/meta/DoctorScreen.jsx:215
+#: src/js/admin/meta/DoctorScreen.jsx:226
 #: src/js/public/components/ProgressBar.jsx:8
 msgid "Doctor"
 msgstr "Lekarz"
@@ -553,162 +582,162 @@ msgstr "Aktualizuj lekarza"
 msgid "DocBooker"
 msgstr "DocBooker"
 
-#: app/Controllers/Admin/RegisterPostType.php:187
-#: app/Controllers/Admin/RegisterPostType.php:203
-#: app/Controllers/Admin/RegisterPostType.php:206
+#: app/Controllers/Admin/RegisterPostType.php:189
+#: app/Controllers/Admin/RegisterPostType.php:205
 #: app/Controllers/Admin/RegisterPostType.php:208
+#: app/Controllers/Admin/RegisterPostType.php:210
 #: app/Controllers/Installation.php:77
 #: templates/booking/manage.php:124
 #: src/js/admin/app/bookings/BookingDrawer.jsx:93
-#: src/js/admin/app/bookings/BookingsPage.jsx:230
+#: src/js/admin/app/bookings/BookingsPage.jsx:229
 #: src/js/admin/app/dashboard/DashboardPage.jsx:187
 #: src/js/admin/components/BookingFilters.jsx:159
 #: src/js/admin/components/BookingFilters.jsx:296
 #: src/js/admin/components/DoctorSchedule.jsx:260
-#: src/js/admin/meta/ClinicScreen.jsx:176
-#: src/js/admin/meta/ClinicScreen.jsx:271
-#: src/js/admin/meta/ClinicScreen.jsx:281
-#: src/js/admin/meta/DoctorScreen.jsx:96
+#: src/js/admin/meta/ClinicScreen.jsx:184
+#: src/js/admin/meta/ClinicScreen.jsx:277
+#: src/js/admin/meta/ClinicScreen.jsx:287
+#: src/js/admin/meta/DoctorScreen.jsx:95
 #: src/js/public/components/Booking/BookingSummary.jsx:26
 msgid "Clinic"
 msgstr "Klinika"
 
 #. Translators: %s is the post type name (e.g., "Clinic").
-#: app/Controllers/Admin/RegisterPostType.php:192
+#: app/Controllers/Admin/RegisterPostType.php:194
 #, php-format
 msgctxt "post type general name"
 msgid "%s"
 msgstr "%s"
 
 #. Translators: %s is the post type name (e.g., "Clinic").
-#: app/Controllers/Admin/RegisterPostType.php:194
+#: app/Controllers/Admin/RegisterPostType.php:196
 #, php-format
 msgctxt "post type singular name"
 msgid "%s"
 msgstr "%s"
 
-#: app/Controllers/Admin/RegisterPostType.php:197
+#: app/Controllers/Admin/RegisterPostType.php:199
 msgid "Add New"
 msgstr "Dodaj nowy"
 
-#: app/Controllers/Admin/RegisterPostType.php:205
 #: app/Controllers/Admin/RegisterPostType.php:207
 #: app/Controllers/Admin/RegisterPostType.php:209
+#: app/Controllers/Admin/RegisterPostType.php:211
 #: app/Controllers/Helper/Helper.php:600
-#: src/js/admin/app/settings/sections.js:160
-#: src/js/admin/app/Shell.jsx:158
+#: src/js/admin/app/settings/sections.js:172
+#: src/js/admin/app/Shell.jsx:160
 msgid "Clinics"
 msgstr "Kliniki"
 
-#: app/Controllers/Admin/RegisterPostType.php:210
+#: app/Controllers/Admin/RegisterPostType.php:212
 msgid "Add New Clinic"
 msgstr "Dodaj nową klinikę"
 
-#: app/Controllers/Admin/RegisterPostType.php:211
+#: app/Controllers/Admin/RegisterPostType.php:213
 msgid "New Clinic"
 msgstr "Nowa klinika"
 
-#: app/Controllers/Admin/RegisterPostType.php:212
+#: app/Controllers/Admin/RegisterPostType.php:214
 msgid "Edit Clinic"
 msgstr "Edytuj klinikę"
 
-#: app/Controllers/Admin/RegisterPostType.php:213
+#: app/Controllers/Admin/RegisterPostType.php:215
 msgid "Update Clinic"
 msgstr "Aktualizuj klinikę"
 
-#: app/Controllers/Admin/RegisterPostType.php:214
+#: app/Controllers/Admin/RegisterPostType.php:216
 msgid "View Clinic"
 msgstr "Zobacz klinikę"
 
-#: app/Controllers/Admin/RegisterPostType.php:215
+#: app/Controllers/Admin/RegisterPostType.php:217
 msgid "Search Clinics"
 msgstr "Szukaj klinik"
 
-#: app/Controllers/Admin/RegisterPostType.php:216
+#: app/Controllers/Admin/RegisterPostType.php:218
 msgid "No clinics found"
 msgstr "Nie znaleziono klinik"
 
-#: app/Controllers/Admin/RegisterPostType.php:217
+#: app/Controllers/Admin/RegisterPostType.php:219
 msgid "No clinics found in Trash"
 msgstr "Nie znaleziono klinik w koszu"
 
-#: app/Controllers/Admin/RegisterPostType.php:228
+#: app/Controllers/Admin/RegisterPostType.php:230
 #: src/js/admin/app/dashboard/DashboardPage.jsx:48
 msgid "Nothing found."
 msgstr "Nic nie znaleziono."
 
-#: app/Controllers/Admin/RegisterPostType.php:229
+#: app/Controllers/Admin/RegisterPostType.php:231
 msgid "Nothing found in Trash."
 msgstr "Nic nie znaleziono w koszu."
 
-#: app/Controllers/Admin/RegisterPostType.php:235
-#: src/js/admin/app/settings/sections.js:259
-#: src/js/admin/app/settings/sections.js:276
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
+#: app/Controllers/Admin/RegisterPostType.php:237
+#: src/js/admin/app/settings/sections.js:271
+#: src/js/admin/app/settings/sections.js:288
 #: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
 msgid "Description"
 msgstr "Opis"
 
-#: app/Controllers/Admin/RegisterPostType.php:258
-#: app/Controllers/Admin/RegisterPostType.php:259
-#: app/Controllers/Admin/RegisterPostType.php:270
+#: app/Controllers/Admin/RegisterPostType.php:260
+#: app/Controllers/Admin/RegisterPostType.php:261
+#: app/Controllers/Admin/RegisterPostType.php:272
 msgid "Doctor Shortcode"
 msgstr "Krótki kod lekarzy"
 
-#: app/Controllers/Admin/RegisterPostType.php:260
-#: app/Controllers/Admin/RegisterPostType.php:292
+#: app/Controllers/Admin/RegisterPostType.php:262
+#: app/Controllers/Admin/RegisterPostType.php:294
 #: app/Controllers/Admin/Shortcode/ShortcodeInit.php:29
 #: app/Controllers/Admin/Shortcode/ShortcodeInit.php:34
-#: src/js/admin/meta/ShortcodeScreen.jsx:311
+#: src/js/admin/meta/ShortcodeScreen.jsx:312
 msgid "Shortcode"
 msgstr "Krótki kod"
 
-#: app/Controllers/Admin/RegisterPostType.php:261
-#: app/Controllers/Admin/RegisterPostType.php:293
+#: app/Controllers/Admin/RegisterPostType.php:263
+#: app/Controllers/Admin/RegisterPostType.php:295
 msgid "Edit Shortcode"
 msgstr "Edytuj krótki kod"
 
-#: app/Controllers/Admin/RegisterPostType.php:262
-#: app/Controllers/Admin/RegisterPostType.php:294
+#: app/Controllers/Admin/RegisterPostType.php:264
+#: app/Controllers/Admin/RegisterPostType.php:296
 msgid "New Shortcode"
 msgstr "Nowy krótki kod"
 
-#: app/Controllers/Admin/RegisterPostType.php:263
-#: app/Controllers/Admin/RegisterPostType.php:295
+#: app/Controllers/Admin/RegisterPostType.php:265
+#: app/Controllers/Admin/RegisterPostType.php:297
 msgid "Add New Shortcode"
 msgstr "Dodaj nowy krótki kod"
 
-#: app/Controllers/Admin/RegisterPostType.php:264
-#: app/Controllers/Admin/RegisterPostType.php:296
+#: app/Controllers/Admin/RegisterPostType.php:266
+#: app/Controllers/Admin/RegisterPostType.php:298
 msgid "View Shortcode"
 msgstr "Zobacz krótki kod"
 
-#: app/Controllers/Admin/RegisterPostType.php:265
-#: app/Controllers/Admin/RegisterPostType.php:297
+#: app/Controllers/Admin/RegisterPostType.php:267
+#: app/Controllers/Admin/RegisterPostType.php:299
 msgid "Shortcode Locations"
 msgstr "Gdzie użyto krótkiego kodu"
 
-#: app/Controllers/Admin/RegisterPostType.php:266
-#: app/Controllers/Admin/RegisterPostType.php:298
+#: app/Controllers/Admin/RegisterPostType.php:268
+#: app/Controllers/Admin/RegisterPostType.php:300
 msgid "No Shortcode found."
 msgstr "Nie znaleziono krótkiego kodu."
 
-#: app/Controllers/Admin/RegisterPostType.php:267
-#: app/Controllers/Admin/RegisterPostType.php:299
+#: app/Controllers/Admin/RegisterPostType.php:269
+#: app/Controllers/Admin/RegisterPostType.php:301
 msgid "No Shortcode found in trash."
 msgstr "Nie znaleziono krótkich kodów w koszu."
 
-#: app/Controllers/Admin/RegisterPostType.php:271
+#: app/Controllers/Admin/RegisterPostType.php:273
 msgid "Doctor Shortcode Generator"
 msgstr "Generator krótkiego kodu lekarzy"
 
-#: app/Controllers/Admin/RegisterPostType.php:290
-#: app/Controllers/Admin/RegisterPostType.php:291
-#: app/Controllers/Admin/RegisterPostType.php:302
+#: app/Controllers/Admin/RegisterPostType.php:292
+#: app/Controllers/Admin/RegisterPostType.php:293
+#: app/Controllers/Admin/RegisterPostType.php:304
 msgid "Clinic Shortcode"
 msgstr "Krótki kod klinik"
 
-#: app/Controllers/Admin/RegisterPostType.php:303
+#: app/Controllers/Admin/RegisterPostType.php:305
 msgid "Clinic Shortcode Generator"
 msgstr "Generator krótkiego kodu klinik"
 
@@ -1398,8 +1427,8 @@ msgstr "Konfiguracja"
 
 #: app/Controllers/Admin/Setup/SetupWizard.php:187
 #: src/js/admin/app/bookings/badges.jsx:6
-#: src/js/admin/app/bookings/BookingsPage.jsx:155
-#: src/js/admin/app/bookings/BookingsPage.jsx:211
+#: src/js/admin/app/bookings/BookingsPage.jsx:156
+#: src/js/admin/app/bookings/BookingsPage.jsx:210
 msgid "Done"
 msgstr "Zakończone"
 
@@ -1522,12 +1551,12 @@ msgstr "Twój lekarz"
 #: app/Controllers/Admin/Setup/SetupWizard.php:224
 #: app/Controllers/Admin/Setup/wizard-page.php:95
 #: src/js/admin/app/bookings/BookingDrawer.jsx:108
-#: src/js/admin/app/settings/sections.js:120
-#: src/js/admin/app/settings/sections.js:260
+#: src/js/admin/app/settings/sections.js:132
+#: src/js/admin/app/settings/sections.js:272
 #: src/js/admin/components/BookingFilters.jsx:174
 #: src/js/admin/components/BookingFilters.jsx:312
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 #: src/js/public/components/ProgressBar.jsx:7
 msgid "Department"
 msgstr "Specjalizacja"
@@ -1563,7 +1592,7 @@ msgid "Book Appointment"
 msgstr "Umów wizytę"
 
 #: app/Controllers/Admin/Setup/SetupWizard.php:236
-#: app/Controllers/Hooks/ActionHooks.php:107
+#: app/Controllers/Hooks/ActionHooks.php:124
 #: src/js/public/components/CalendarPicker.jsx:112
 #: src/js/public/components/CalendarPicker.jsx:218
 msgid "Available"
@@ -1851,20 +1880,20 @@ msgid "(optional)"
 msgstr "(opcjonalnie)"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:67
-#: src/js/admin/meta/ClinicScreen.jsx:131
-#: src/js/admin/meta/DoctorScreen.jsx:75
+#: src/js/admin/meta/ClinicScreen.jsx:137
+#: src/js/admin/meta/DoctorScreen.jsx:74
 #: src/js/public/components/Booking/PatientDetailsForm.jsx:38
 msgid "e.g. +1 555 0100"
 msgstr "np. +48 500 100 200"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:68
-#: src/js/admin/meta/ClinicScreen.jsx:139
-#: src/js/admin/meta/ClinicScreen.jsx:306
+#: src/js/admin/meta/ClinicScreen.jsx:145
+#: src/js/admin/meta/ClinicScreen.jsx:312
 msgid "Address"
 msgstr "Adres"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:68
-#: src/js/admin/meta/ClinicScreen.jsx:141
+#: src/js/admin/meta/ClinicScreen.jsx:147
 msgid "e.g. 12 High Street, Springfield"
 msgstr "np. ul. Główna 12, Warszawa"
 
@@ -1912,11 +1941,11 @@ msgid "e.g. Dr. Sarah Khan"
 msgstr "np. dr Anna Kowalska"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:96
-#: src/js/admin/app/settings/sections.js:122
-#: src/js/admin/app/settings/sections.js:262
-#: src/js/admin/meta/DoctorScreen.jsx:144
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:134
+#: src/js/admin/app/settings/sections.js:274
+#: src/js/admin/meta/DoctorScreen.jsx:141
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Speciality"
 msgstr "Specjalność"
 
@@ -1925,11 +1954,11 @@ msgid "e.g. Family physician"
 msgstr "np. Lekarz rodzinny"
 
 #: app/Controllers/Admin/Setup/wizard-page.php:102
-#: src/js/admin/app/bookings/BookingsPage.jsx:336
+#: src/js/admin/app/bookings/BookingsPage.jsx:328
 #: src/js/admin/app/dashboard/DashboardPage.jsx:199
 #: src/js/admin/components/DoctorSchedule.jsx:51
 #: src/js/admin/components/DoctorSchedule.jsx:52
-#: src/js/admin/meta/ScheduleEditor.jsx:75
+#: src/js/admin/meta/ScheduleEditor.jsx:76
 msgid "From"
 msgstr "Od"
 
@@ -2089,24 +2118,25 @@ msgid "Hover to preview"
 msgstr "Najedź, aby podejrzeć"
 
 #: app/Controllers/Admin/TemplatesPage.php:94
-#: src/js/admin/app/Shell.jsx:118
-#: src/js/admin/app/Shell.jsx:167
+#: src/js/admin/app/Shell.jsx:120
+#: src/js/admin/app/Shell.jsx:169
 #: src/js/admin/components/BookingFilters.jsx:23
 #: src/js/admin/components/BookingManagement.jsx:368
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:258
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:55
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:115
-#: src/js/admin/meta/ClinicScreen.jsx:275
-#: src/js/admin/meta/DoctorScreen.jsx:223
-#: src/js/admin/meta/ShortcodeScreen.jsx:285
-#: src/js/admin/meta/ui.jsx:228
+#: src/js/admin/meta/ClinicScreen.jsx:281
+#: src/js/admin/meta/DoctorScreen.jsx:220
+#: src/js/admin/meta/ShortcodeScreen.jsx:284
+#: src/js/admin/meta/ui.jsx:256
 msgid "Pro"
 msgstr "Pro"
 
 #: app/Controllers/Admin/TemplatesPage.php:95
-#: src/js/admin/app/bookings/AddBooking.jsx:95
-#: src/js/admin/app/bookings/BookingsPage.jsx:341
+#: src/js/admin/app/bookings/AddBooking.jsx:96
+#: src/js/admin/app/bookings/BookingsPage.jsx:333
 #: src/js/admin/app/dashboard/DashboardPage.jsx:202
+#: src/js/admin/app/settings/fields.jsx:91
 #: src/js/admin/components/AddBooking.jsx:136
 #: src/js/admin/components/DoctorSchedule.jsx:69
 #: src/js/admin/components/DoctorSchedule.jsx:97
@@ -2114,13 +2144,13 @@ msgid "Cancel"
 msgstr "Anuluj"
 
 #: app/Controllers/Admin/TemplatesPage.php:96
-#: src/js/admin/app/ui.jsx:162
-#: src/js/admin/meta/ClinicScreen.jsx:148
+#: src/js/admin/app/ui.jsx:161
+#: src/js/admin/meta/ClinicScreen.jsx:154
 msgid "Close"
 msgstr "Zamknij"
 
 #: app/Controllers/Admin/TemplatesPage.php:97
-#: src/js/admin/app/bookings/BookingsPage.jsx:258
+#: src/js/admin/app/bookings/BookingsPage.jsx:250
 #: src/js/admin/app/dashboard/DashboardPage.jsx:227
 msgid "Try again"
 msgstr "Spróbuj ponownie"
@@ -2158,7 +2188,7 @@ msgid "Edit the page"
 msgstr "Edytuj stronę"
 
 #: app/Controllers/Admin/TemplatesPage.php:106
-#: src/js/admin/meta/ShortcodeScreen.jsx:61
+#: src/js/admin/meta/ShortcodeScreen.jsx:63
 msgid "Preview"
 msgstr "Podgląd"
 
@@ -2200,7 +2230,7 @@ msgid "Maybe later"
 msgstr "Może później"
 
 #: app/Controllers/AjaxControllers.php:53
-#: src/js/admin/app/settings/SettingsPage.jsx:126
+#: src/js/admin/app/settings/SettingsPage.jsx:136
 msgid "Settings saved."
 msgstr "Zapisano ustawienia."
 
@@ -2253,12 +2283,12 @@ msgid "Invalid template name."
 msgstr "Nieprawidłowa nazwa szablonu."
 
 #: app/Controllers/Helper/Helper.php:342
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More Doctors"
 msgstr "Więcej lekarzy"
 
 #: app/Controllers/Helper/Helper.php:364
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More Clinics"
 msgstr "Więcej klinik"
 
@@ -2277,8 +2307,8 @@ msgid "&nbsp;&ndash; Page %s"
 msgstr "&nbsp;&ndash; Strona %s"
 
 #: app/Controllers/Helper/Helper.php:596
-#: src/js/admin/app/settings/sections.js:103
-#: src/js/admin/app/Shell.jsx:156
+#: src/js/admin/app/settings/sections.js:115
+#: src/js/admin/app/Shell.jsx:158
 msgid "Doctors"
 msgstr "Lekarze"
 
@@ -2596,44 +2626,45 @@ msgid "%1$s, %2$s"
 msgstr "%1$s, %2$s"
 
 #: app/Controllers/Hooks/ActionHooks.php:49
+#: app/Controllers/Hooks/ActionHooks.php:101
 msgid "No schedule available"
 msgstr "Brak dostępnego grafiku"
 
-#: app/Controllers/Hooks/ActionHooks.php:91
+#: app/Controllers/Hooks/ActionHooks.php:107
 msgid "Doctor Schedule"
 msgstr "Grafik lekarza"
 
-#: app/Controllers/Hooks/ActionHooks.php:107
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: app/Controllers/Hooks/ActionHooks.php:124
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:14
 #: src/js/public/components/DoctorDetailsBooking.jsx:14
 #: src/js/public/components/ScheduleSelection.jsx:14
 msgid "Not available"
 msgstr "Niedostępne"
 
-#: app/Controllers/Hooks/ActionHooks.php:130
+#: app/Controllers/Hooks/ActionHooks.php:147
 msgid "Call For Booking:"
 msgstr "Rezerwacje telefoniczne:"
 
-#: app/Controllers/Hooks/ActionHooks.php:148
+#: app/Controllers/Hooks/ActionHooks.php:169
 msgid "Clinic Holiday Schedule"
 msgstr "Grafik nieobecności kliniki"
 
 #. translators: 1: clinic name, 2: first holiday date, 3: last holiday date
-#: app/Controllers/Hooks/ActionHooks.php:159
+#: app/Controllers/Hooks/ActionHooks.php:180
 #, php-format
 msgid "%1$s is on holiday from %2$s to %3$s"
 msgstr "%1$s: nieobecność od %2$s do %3$s"
 
-#: app/Controllers/Hooks/ActionHooks.php:210
+#: app/Controllers/Hooks/ActionHooks.php:231
 msgid "Our Hotline:"
 msgstr "Nasza infolinia:"
 
-#: app/Controllers/Hooks/ActionHooks.php:217
+#: app/Controllers/Hooks/ActionHooks.php:238
 msgid "Our Email:"
 msgstr "Nasz e-mail:"
 
-#: app/Controllers/Hooks/ActionHooks.php:252
+#: app/Controllers/Hooks/ActionHooks.php:273
 msgid "Our Address:"
 msgstr "Nasz adres:"
 
@@ -2648,22 +2679,22 @@ msgid "View profile of %s"
 msgstr "Zobacz profil: %s"
 
 #: app/Controllers/Hooks/TemplateHooks.php:160
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "View Profile"
 msgstr "Zobacz profil"
 
-#: app/Controllers/Hooks/TemplateHooks.php:161
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: app/Controllers/Hooks/TemplateHooks.php:163
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "Book Now"
 msgstr "Zarezerwuj"
 
-#: app/Controllers/Hooks/TemplateHooks.php:177
+#: app/Controllers/Hooks/TemplateHooks.php:180
 #: src/js/public/components/DoctorSelection.jsx:52
 msgid "Working days"
 msgstr "Dni pracy"
 
-#: app/Controllers/Hooks/TemplateHooks.php:246
-#: app/Controllers/Model/Clinic.php:56
+#: app/Controllers/Hooks/TemplateHooks.php:249
+#: app/Controllers/Model/Clinic.php:65
 msgid "Hotline:"
 msgstr "Infolinia:"
 
@@ -2679,37 +2710,37 @@ msgstr "Wizyta: %s"
 msgid "Booking ID: %s"
 msgstr "ID rezerwacji: %s"
 
-#: app/Controllers/Model/Doctor.php:106
+#: app/Controllers/Model/Doctor.php:107
 #: src/js/public/components/booking-ui.js:29
 msgid "Mon"
 msgstr "Pon"
 
-#: app/Controllers/Model/Doctor.php:107
+#: app/Controllers/Model/Doctor.php:108
 #: src/js/public/components/booking-ui.js:30
 msgid "Tue"
 msgstr "Wt"
 
-#: app/Controllers/Model/Doctor.php:108
+#: app/Controllers/Model/Doctor.php:109
 #: src/js/public/components/booking-ui.js:31
 msgid "Wed"
 msgstr "Śr"
 
-#: app/Controllers/Model/Doctor.php:109
+#: app/Controllers/Model/Doctor.php:110
 #: src/js/public/components/booking-ui.js:32
 msgid "Thu"
 msgstr "Czw"
 
-#: app/Controllers/Model/Doctor.php:110
+#: app/Controllers/Model/Doctor.php:111
 #: src/js/public/components/booking-ui.js:33
 msgid "Fri"
 msgstr "Pt"
 
-#: app/Controllers/Model/Doctor.php:111
+#: app/Controllers/Model/Doctor.php:112
 #: src/js/public/components/booking-ui.js:34
 msgid "Sat"
 msgstr "Sob"
 
-#: app/Controllers/Model/Doctor.php:112
+#: app/Controllers/Model/Doctor.php:113
 #: src/js/public/components/booking-ui.js:35
 msgid "Sun"
 msgstr "Nd"
@@ -2869,7 +2900,7 @@ msgid "Here are the details of your booking."
 msgstr "Oto szczegóły twojej rezerwacji."
 
 #: templates/booking/manage.php:120
-#: src/js/admin/app/bookings/AddBooking.jsx:109
+#: src/js/admin/app/bookings/AddBooking.jsx:108
 #: src/js/admin/components/AddBooking.jsx:156
 #: src/js/admin/components/AddBooking.jsx:165
 #: src/js/public/components/Booking/BookingSummary.jsx:22
@@ -2877,7 +2908,7 @@ msgid "Date"
 msgstr "Data"
 
 #: templates/booking/manage.php:122
-#: src/js/admin/app/bookings/AddBooking.jsx:116
+#: src/js/admin/app/bookings/AddBooking.jsx:115
 #: src/js/admin/components/AddBooking.jsx:168
 #: src/js/admin/components/DoctorSchedule.jsx:283
 #: src/js/admin/utils/data.js:345
@@ -2887,8 +2918,8 @@ msgstr "Godzina"
 
 #: templates/booking/manage.php:130
 #: src/js/admin/app/bookings/BookingDrawer.jsx:94
-#: src/js/admin/app/bookings/BookingsPage.jsx:270
-#: src/js/admin/app/bookings/BookingsPage.jsx:296
+#: src/js/admin/app/bookings/BookingsPage.jsx:262
+#: src/js/admin/app/bookings/BookingsPage.jsx:288
 #: src/js/public/components/Booking/BookingSummary.jsx:35
 msgid "Fee"
 msgstr "Opłata"
@@ -2899,19 +2930,19 @@ msgid "Booking ID"
 msgstr "ID rezerwacji"
 
 #: templates/booking/manage.php:138
-#: src/js/public/components/DoctorDetailsBooking.jsx:614
+#: src/js/public/components/DoctorDetailsBooking.jsx:619
 #: src/js/public/components/SuccessMessage.jsx:44
 msgid "Add to your calendar:"
 msgstr "Dodaj do kalendarza:"
 
 #: templates/booking/manage.php:139
-#: src/js/public/components/DoctorDetailsBooking.jsx:615
+#: src/js/public/components/DoctorDetailsBooking.jsx:620
 #: src/js/public/components/SuccessMessage.jsx:45
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
 #: templates/booking/manage.php:140
-#: src/js/public/components/DoctorDetailsBooking.jsx:616
+#: src/js/public/components/DoctorDetailsBooking.jsx:621
 #: src/js/public/components/SuccessMessage.jsx:46
 msgid "Apple / Outlook"
 msgstr "Apple / Outlook"
@@ -2938,7 +2969,7 @@ msgid "Nothing changes until you press the button."
 msgstr "Nic się nie zmieni, dopóki nie naciśniesz przycisku."
 
 #: templates/booking/manage.php:159
-#: src/js/public/components/DoctorDetailsBooking.jsx:635
+#: src/js/public/components/DoctorDetailsBooking.jsx:640
 #: src/js/public/components/SuccessMessage.jsx:55
 msgid "Book Another Appointment"
 msgstr "Umów kolejną wizytę"
@@ -2954,162 +2985,163 @@ msgid "Page navigation"
 msgstr "Nawigacja stron"
 
 #: templates/global/pagination.php:20
-#: src/js/admin/app/ui.jsx:111
+#: src/js/admin/app/ui.jsx:112
 msgid "Previous page"
 msgstr "Poprzednia strona"
 
 #: templates/global/pagination.php:34
-#: src/js/admin/app/ui.jsx:119
+#: src/js/admin/app/ui.jsx:120
 msgid "Next page"
 msgstr "Następna strona"
 
 #: src/js/admin/app/App.jsx:51
-#: src/js/admin/app/bookings/BookingsPage.jsx:174
-#: src/js/admin/app/bookings/BookingsPage.jsx:262
+#: src/js/admin/app/bookings/BookingsPage.jsx:175
+#: src/js/admin/app/bookings/BookingsPage.jsx:254
 #: src/js/admin/app/dashboard/DashboardPage.jsx:117
-#: src/js/admin/app/Shell.jsx:116
-#: src/js/admin/app/Shell.jsx:154
+#: src/js/admin/app/Shell.jsx:118
+#: src/js/admin/app/Shell.jsx:156
 msgid "Bookings"
 msgstr "Rezerwacje"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:12
 #: src/js/public/components/ScheduleSelection.jsx:11
 msgid "Passed"
 msgstr "Minęło"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:8
+#: src/js/admin/app/bookings/AddBooking.jsx:9
 #: src/js/admin/components/AddBooking.jsx:13
 #: src/js/public/components/DoctorDetailsBooking.jsx:12
 #: src/js/public/components/ScheduleSelection.jsx:12
 msgid "Clinic closed"
 msgstr "Klinika zamknięta"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:38
+#: src/js/admin/app/bookings/AddBooking.jsx:39
 #: src/js/admin/components/AddBooking.jsx:66
 msgid "The doctor does not work on this day."
 msgstr "Lekarz nie pracuje w tym dniu."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:38
+#: src/js/admin/app/bookings/AddBooking.jsx:39
 #: src/js/admin/components/AddBooking.jsx:66
 msgid "No times found for this day."
 msgstr "Brak godzin w tym dniu."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:59
+#: src/js/admin/app/bookings/AddBooking.jsx:60
 #: src/js/admin/components/AddBooking.jsx:90
 msgid "Pick a time."
 msgstr "Wybierz godzinę."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:60
+#: src/js/admin/app/bookings/AddBooking.jsx:61
 #: src/js/admin/components/AddBooking.jsx:91
 msgid "Enter the patient’s name."
 msgstr "Podaj imię i nazwisko pacjenta."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:61
+#: src/js/admin/app/bookings/AddBooking.jsx:62
 #: src/js/admin/components/AddBooking.jsx:92
 msgid "Enter the patient’s phone number."
 msgstr "Podaj numer telefonu pacjenta."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:62
+#: src/js/admin/app/bookings/AddBooking.jsx:63
 #: src/js/admin/components/AddBooking.jsx:93
 msgid "This email address is not valid."
 msgstr "Ten adres e-mail jest nieprawidłowy."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:83
+#: src/js/admin/app/bookings/AddBooking.jsx:84
 #: src/js/admin/components/AddBooking.jsx:113
 msgid "The booking could not be saved."
 msgstr "Nie udało się zapisać rezerwacji."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:92
-#: src/js/admin/app/bookings/BookingsPage.jsx:189
+#: src/js/admin/app/bookings/AddBooking.jsx:93
+#: src/js/admin/app/bookings/BookingsPage.jsx:188
 #: src/js/admin/app/dashboard/DashboardPage.jsx:176
 msgid "Add booking"
 msgstr "Dodaj rezerwację"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:93
+#: src/js/admin/app/bookings/AddBooking.jsx:94
 #: src/js/admin/components/AddBooking.jsx:142
 msgid "For bookings made by phone or at the front desk. The doctor gets the usual booking email."
 msgstr "Dla rezerwacji telefonicznych lub w recepcji. Lekarz dostaje zwykły e-mail o rezerwacji."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:96
-#: src/js/admin/app/settings/SettingsPage.jsx:154
-#: src/js/admin/app/settings/SettingsPage.jsx:157
+#: src/js/admin/app/bookings/AddBooking.jsx:97
+#: src/js/admin/app/settings/SettingsPage.jsx:164
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Saving…"
 msgstr "Zapisywanie…"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:96
+#: src/js/admin/app/bookings/AddBooking.jsx:97
 msgid "Save booking"
 msgstr "Zapisz rezerwację"
 
 #: src/js/admin/app/bookings/AddBooking.jsx:104
+#: src/js/admin/app/bookings/AddBooking.jsx:105
 #: src/js/admin/components/AddBooking.jsx:149
 msgid "Choose a doctor"
 msgstr "Wybierz lekarza"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:118
+#: src/js/admin/app/bookings/AddBooking.jsx:117
 #: src/js/admin/components/AddBooking.jsx:170
 msgid "Choose a doctor and a date to see the free times."
 msgstr "Wybierz lekarza i datę, aby zobaczyć wolne godziny."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:128
+#: src/js/admin/app/bookings/AddBooking.jsx:127
 #: src/js/admin/components/AddBooking.jsx:181
 msgid "Closed on this day."
 msgstr "Zamknięte w tym dniu."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:144
+#: src/js/admin/app/bookings/AddBooking.jsx:143
 #: src/js/admin/components/AddBooking.jsx:204
 msgid "No free times on this day."
 msgstr "Brak wolnych godzin w tym dniu."
 
 #. translators: 1: date, 2: time, 3: clinic
-#: src/js/admin/app/bookings/AddBooking.jsx:152
+#: src/js/admin/app/bookings/AddBooking.jsx:151
 #: src/js/admin/components/AddBooking.jsx:212
 #, js-format
 msgid "%1$s at %2$s · %3$s"
 msgstr "%1$s, godz. %2$s · %3$s"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:158
+#: src/js/admin/app/bookings/AddBooking.jsx:157
 msgid "Patient name"
 msgstr "Imię i nazwisko pacjenta"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:163
+#: src/js/admin/app/bookings/AddBooking.jsx:162
 #: src/js/admin/app/bookings/BookingDrawer.jsx:106
 #: src/js/admin/components/AddBooking.jsx:219
-#: src/js/admin/meta/ClinicScreen.jsx:131
-#: src/js/admin/meta/ShortcodeScreen.jsx:124
+#: src/js/admin/meta/ClinicScreen.jsx:137
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
 msgid "Phone"
 msgstr "Telefon"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:169
+#: src/js/admin/app/bookings/AddBooking.jsx:168
 #: src/js/admin/app/bookings/BookingDrawer.jsx:107
 #: src/js/admin/components/AddBooking.jsx:223
-#: src/js/admin/meta/ClinicScreen.jsx:132
-#: src/js/admin/meta/DoctorScreen.jsx:149
+#: src/js/admin/meta/ClinicScreen.jsx:138
+#: src/js/admin/meta/DoctorScreen.jsx:146
 msgid "Email"
 msgstr "E-mail"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:171
+#: src/js/admin/app/bookings/AddBooking.jsx:170
 #: src/js/admin/components/AddBooking.jsx:223
 msgid "Optional. Needed for the confirmation and reminder emails."
 msgstr "Opcjonalne. Potrzebne do e-maili z potwierdzeniem i przypomnieniem."
 
-#: src/js/admin/app/bookings/AddBooking.jsx:174
+#: src/js/admin/app/bookings/AddBooking.jsx:173
 #: src/js/admin/components/AddBooking.jsx:226
 msgid "Note"
 msgstr "Notatka"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:179
+#: src/js/admin/app/bookings/AddBooking.jsx:178
 #: src/js/admin/components/AddBooking.jsx:230
 msgid "Email the booking confirmation to the patient"
 msgstr "Wyślij pacjentowi e-mail z potwierdzeniem rezerwacji"
 
-#: src/js/admin/app/bookings/AddBooking.jsx:179
+#: src/js/admin/app/bookings/AddBooking.jsx:178
 msgid "Add an email address first."
 msgstr "Najpierw dodaj adres e-mail."
 
 #: src/js/admin/app/bookings/badges.jsx:5
-#: src/js/admin/app/bookings/BookingsPage.jsx:154
-#: src/js/admin/app/bookings/BookingsPage.jsx:205
+#: src/js/admin/app/bookings/BookingsPage.jsx:155
+#: src/js/admin/app/bookings/BookingsPage.jsx:204
 #: src/js/admin/utils/data.js:76
 #: src/js/admin/utils/data.js:362
 msgid "Upcoming"
@@ -3124,7 +3156,7 @@ msgid "No charge"
 msgstr "Bezpłatnie"
 
 #: src/js/admin/app/bookings/badges.jsx:14
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 msgid "Paid online"
 msgstr "Opłacone online"
 
@@ -3137,7 +3169,7 @@ msgid "Awaiting payment"
 msgstr "Oczekuje na płatność"
 
 #: src/js/admin/app/bookings/badges.jsx:21
-#: src/js/admin/app/bookings/BookingsPage.jsx:243
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "At the clinic"
 msgstr "W klinice"
 
@@ -3184,25 +3216,25 @@ msgstr "%s do pobrania w klinice w dniu wizyty."
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:75
 #: src/js/admin/app/bookings/BookingDrawer.jsx:104
-#: src/js/admin/app/bookings/BookingsPage.jsx:266
-#: src/js/admin/app/bookings/BookingsPage.jsx:283
+#: src/js/admin/app/bookings/BookingsPage.jsx:258
+#: src/js/admin/app/bookings/BookingsPage.jsx:275
 msgid "Patient"
 msgstr "Pacjent"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:75
-#: src/js/admin/meta/DoctorScreen.jsx:148
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "Booking"
 msgstr "Rezerwacja"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:80
-#: src/js/admin/app/bookings/BookingsPage.jsx:287
+#: src/js/admin/app/bookings/BookingsPage.jsx:279
 #: src/js/admin/app/dashboard/DashboardPage.jsx:260
 msgid "NEW"
 msgstr "NOWA"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:80
-#: src/js/admin/app/bookings/BookingsPage.jsx:288
+#: src/js/admin/app/bookings/BookingsPage.jsx:280
 #, js-format
 msgid "Booked %s"
 msgstr "Zarezerwowano %s"
@@ -3232,9 +3264,9 @@ msgid "Delete"
 msgstr "Usuń"
 
 #: src/js/admin/app/bookings/BookingDrawer.jsx:109
-#: src/js/admin/app/bookings/BookingsPage.jsx:240
-#: src/js/admin/app/bookings/BookingsPage.jsx:269
-#: src/js/admin/app/bookings/BookingsPage.jsx:295
+#: src/js/admin/app/bookings/BookingsPage.jsx:235
+#: src/js/admin/app/bookings/BookingsPage.jsx:261
+#: src/js/admin/app/bookings/BookingsPage.jsx:287
 #: src/js/admin/components/BookingFilters.jsx:232
 #: src/js/public/components/BookingForm.jsx:208
 msgid "Payment"
@@ -3273,88 +3305,88 @@ msgstr "Pacjent"
 msgid "It is removed for good, with its history. The patient is not told. To keep a record, cancel it instead."
 msgstr "Zostanie usunięta na zawsze wraz z historią. Pacjent nie zostanie powiadomiony. Aby zachować zapis, odwołaj ją."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:98
+#: src/js/admin/app/bookings/BookingsPage.jsx:99
 msgid "The bookings could not be loaded."
 msgstr "Nie udało się wczytać rezerwacji."
 
 #. translators: 1: cancelled count, 2: skipped count
 #. translators: 1: success count, 2: failed count
-#: src/js/admin/app/bookings/BookingsPage.jsx:138
+#: src/js/admin/app/bookings/BookingsPage.jsx:139
 #: src/js/admin/components/BookingManagement.jsx:220
 #, js-format
 msgid "%1$d cancelled, %2$d skipped."
 msgstr "Odwołano: %1$d, pominięto: %2$d."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:143
+#: src/js/admin/app/bookings/BookingsPage.jsx:144
 #: src/js/admin/components/BookingManagement.jsx:231
 msgid "Bulk cancel failed."
 msgstr "Zbiorcze odwołanie nie powiodło się."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:153
+#: src/js/admin/app/bookings/BookingsPage.jsx:154
 msgid "New"
 msgstr "Nowe"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:157
+#: src/js/admin/app/bookings/BookingsPage.jsx:158
 #: src/js/admin/components/DoctorSchedule.jsx:93
-#: src/js/admin/meta/ScheduleEditor.jsx:100
+#: src/js/admin/meta/ScheduleEditor.jsx:101
 msgid "All"
 msgstr "Wszystkie"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 msgid "Any date"
 msgstr "Dowolna data"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 #: src/js/admin/app/dashboard/DashboardPage.jsx:10
 #: src/js/admin/app/dashboard/DashboardPage.jsx:235
 msgid "Today"
 msgstr "Dziś"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:163
+#: src/js/admin/app/bookings/BookingsPage.jsx:164
 msgid "Tomorrow"
 msgstr "Jutro"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 #: src/js/admin/app/dashboard/DashboardPage.jsx:237
 msgid "Next 7 days"
 msgstr "Najbliższe 7 dni"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 #: src/js/admin/app/dashboard/DashboardPage.jsx:12
 msgid "This month"
 msgstr "Ten miesiąc"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 msgid "Earlier"
 msgstr "Wcześniej"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:164
+#: src/js/admin/app/bookings/BookingsPage.jsx:165
 msgid "Custom…"
 msgstr "Własny…"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:174
+#: src/js/admin/app/bookings/BookingsPage.jsx:175
 msgid "Every appointment: who is coming, when, with which doctor, and whether it is paid."
 msgstr "Każda wizyta: kto przychodzi, kiedy, do którego lekarza i czy jest opłacona."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:178
+#: src/js/admin/app/bookings/BookingsPage.jsx:179
 #: src/js/admin/components/BookingFilters.jsx:147
 msgid "Date range"
 msgstr "Zakres dat"
 
+#: src/js/admin/app/bookings/BookingsPage.jsx:186
 #: src/js/admin/app/bookings/BookingsPage.jsx:187
-#: src/js/admin/app/bookings/BookingsPage.jsx:188
 #: src/js/admin/components/BookingManagement.jsx:367
 msgid "Export CSV"
 msgstr "Eksportuj CSV"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:188
-#: src/js/admin/app/bookings/BookingsPage.jsx:231
+#: src/js/admin/app/bookings/BookingsPage.jsx:187
+#: src/js/admin/app/bookings/BookingsPage.jsx:230
+#: src/js/admin/app/bookings/BookingsPage.jsx:233
 #: src/js/admin/app/bookings/BookingsPage.jsx:236
-#: src/js/admin/app/bookings/BookingsPage.jsx:241
 msgid "Comes with DocBooker Pro"
 msgstr "W pakiecie DocBooker Pro"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:196
+#: src/js/admin/app/bookings/BookingsPage.jsx:195
 #: src/js/admin/app/dashboard/DashboardPage.jsx:220
 #, js-format
 msgid "%d new booking"
@@ -3363,32 +3395,32 @@ msgstr[0] "%d nowa rezerwacja"
 msgstr[1] "%d nowe rezerwacje"
 msgstr[2] "%d nowych rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:196
+#: src/js/admin/app/bookings/BookingsPage.jsx:195
 #: src/js/admin/app/dashboard/DashboardPage.jsx:220
 msgid "since you last looked. They stay green until someone opens them."
 msgstr "od ostatniego sprawdzenia. Pozostają zielone, dopóki ktoś ich nie otworzy."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:198
+#: src/js/admin/app/bookings/BookingsPage.jsx:197
 #: src/js/admin/app/dashboard/DashboardPage.jsx:222
 msgid "Show new bookings"
 msgstr "Pokaż nowe rezerwacje"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:199
+#: src/js/admin/app/bookings/BookingsPage.jsx:198
 #: src/js/admin/app/dashboard/DashboardPage.jsx:223
 msgid "Mark all as seen"
 msgstr "Oznacz wszystkie jako przejrzane"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:206
+#: src/js/admin/app/bookings/BookingsPage.jsx:205
 #, js-format
 msgid "%1$d today · %2$d tomorrow"
 msgstr "Dziś: %1$d · jutro: %2$d"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:207
+#: src/js/admin/app/bookings/BookingsPage.jsx:206
 #: src/js/admin/app/dashboard/DashboardPage.jsx:287
 msgid "To collect at the clinic"
 msgstr "Do pobrania w klinice"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:208
+#: src/js/admin/app/bookings/BookingsPage.jsx:207
 #, js-format
 msgid "%d upcoming booking"
 msgid_plural "%d upcoming bookings"
@@ -3396,7 +3428,7 @@ msgstr[0] "%d nadchodząca rezerwacja"
 msgstr[1] "%d nadchodzące rezerwacje"
 msgstr[2] "%d nadchodzących rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 #, js-format
 msgid "%d payment failed"
 msgid_plural "%d payments failed"
@@ -3404,59 +3436,59 @@ msgstr[0] "%d płatność nieudana"
 msgstr[1] "%d płatności nieudane"
 msgstr[2] "%d płatności nieudanych"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:210
+#: src/js/admin/app/bookings/BookingsPage.jsx:209
 msgid "No failed payments"
 msgstr "Brak nieudanych płatności"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:211
+#: src/js/admin/app/bookings/BookingsPage.jsx:210
 msgid "Appointments that have passed"
 msgstr "Wizyty, które już minęły"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:213
+#: src/js/admin/app/bookings/BookingsPage.jsx:212
 #, js-format
 msgid "%s%% of bookings"
 msgstr "%s%% rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:218
+#: src/js/admin/app/bookings/BookingsPage.jsx:217
 msgid "Show"
 msgstr "Pokaż"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:227
+#: src/js/admin/app/bookings/BookingsPage.jsx:226
 msgid "Search bookings"
 msgstr "Szukaj rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:228
+#: src/js/admin/app/bookings/BookingsPage.jsx:227
 msgid "Search name, booking ID, email or phone"
 msgstr "Szukaj po nazwisku, ID rezerwacji, e-mailu lub telefonie"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:232
+#: src/js/admin/app/bookings/BookingsPage.jsx:231
 #: src/js/admin/components/BookingFilters.jsx:162
 #: src/js/admin/components/BookingFilters.jsx:299
-#: src/js/admin/meta/ShortcodeScreen.jsx:67
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
+#: src/js/admin/meta/ShortcodeScreen.jsx:69
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
 msgid "All clinics"
 msgstr "Wszystkie kliniki"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:237
+#: src/js/admin/app/bookings/BookingsPage.jsx:234
 #: src/js/admin/components/BookingFilters.jsx:191
 #: src/js/admin/components/BookingFilters.jsx:331
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
 msgid "All doctors"
 msgstr "Wszyscy lekarze"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:242
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "Any payment"
 msgstr "Dowolna płatność"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:244
+#: src/js/admin/app/bookings/BookingsPage.jsx:237
 msgid "Online"
 msgstr "Online"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:246
+#: src/js/admin/app/bookings/BookingsPage.jsx:238
 msgid "Filter by clinic, doctor and payment"
 msgstr "Filtruj według kliniki, lekarza i płatności"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:251
+#: src/js/admin/app/bookings/BookingsPage.jsx:243
 #, js-format
 msgid "%d selected"
 msgid_plural "%d selected"
@@ -3464,130 +3496,130 @@ msgstr[0] "%d zaznaczona"
 msgstr[1] "%d zaznaczone"
 msgstr[2] "%d zaznaczonych"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:252
+#: src/js/admin/app/bookings/BookingsPage.jsx:244
 #: src/js/admin/components/BookingManagement.jsx:384
 msgid "Export selected"
 msgstr "Eksportuj zaznaczone"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:253
+#: src/js/admin/app/bookings/BookingsPage.jsx:245
 #: src/js/admin/components/BookingManagement.jsx:394
 msgid "Cancel selected"
 msgstr "Odwołaj zaznaczone"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:254
+#: src/js/admin/app/bookings/BookingsPage.jsx:246
 msgid "Clear selection"
 msgstr "Wyczyść zaznaczenie"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:265
+#: src/js/admin/app/bookings/BookingsPage.jsx:257
 #: src/js/admin/components/BookingManagement.jsx:254
 msgid "Select all bookings on this page"
 msgstr "Zaznacz wszystkie rezerwacje na tej stronie"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:267
-#: src/js/admin/app/bookings/BookingsPage.jsx:293
+#: src/js/admin/app/bookings/BookingsPage.jsx:259
+#: src/js/admin/app/bookings/BookingsPage.jsx:285
 msgid "Appointment"
 msgstr "Wizyta"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:271
-#: src/js/admin/app/bookings/BookingsPage.jsx:297
+#: src/js/admin/app/bookings/BookingsPage.jsx:263
+#: src/js/admin/app/bookings/BookingsPage.jsx:289
 #: src/js/admin/components/BookingFilters.jsx:205
 #: src/js/admin/utils/data.js:352
 msgid "Status"
 msgstr "Status"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:272
+#: src/js/admin/app/bookings/BookingsPage.jsx:264
 msgid "Open"
 msgstr "Otwórz"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:282
+#: src/js/admin/app/bookings/BookingsPage.jsx:274
 #: src/js/public/components/DoctorSelection.jsx:59
 msgid "Select"
 msgstr "Wybierz"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:282
+#: src/js/admin/app/bookings/BookingsPage.jsx:274
 #, js-format
 msgid "Select %s"
 msgstr "Wybierz: %s"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:298
+#: src/js/admin/app/bookings/BookingsPage.jsx:290
 #, js-format
 msgid "Open %s's booking"
 msgstr "Otwórz rezerwację: %s"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "No bookings match"
 msgstr "Brak pasujących rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "Clear search and filters"
 msgstr "Wyczyść wyszukiwanie i filtry"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:304
+#: src/js/admin/app/bookings/BookingsPage.jsx:296
 msgid "Try another name or date, or clear the search."
 msgstr "Spróbuj innego nazwiska lub daty albo wyczyść wyszukiwanie."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No new bookings"
 msgstr "Brak nowych rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No upcoming bookings"
 msgstr "Brak nadchodzących rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No past appointments yet"
 msgstr "Brak wcześniejszych wizyt"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No cancelled bookings"
 msgstr "Brak odwołanych rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "No bookings yet"
 msgstr "Brak rezerwacji"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:305
+#: src/js/admin/app/bookings/BookingsPage.jsx:297
 msgid "Bookings appear here when patients book online, or when you add one."
 msgstr "Rezerwacje pojawiają się tu, gdy pacjenci rezerwują online lub gdy dodasz je sam."
 
 #. translators: %s: booking ID such as #WPDB-12345678
-#: src/js/admin/app/bookings/BookingsPage.jsx:311
+#: src/js/admin/app/bookings/BookingsPage.jsx:303
 #: src/js/admin/app/dashboard/DashboardPage.jsx:297
 #: src/js/admin/components/BookingManagement.jsx:425
 #, js-format
 msgid "Booking %s is saved."
 msgstr "Rezerwacja %s została zapisana."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 #: src/js/admin/components/BookingManagement.jsx:387
 msgid "Cancel the selected bookings?"
 msgstr "Odwołać zaznaczone rezerwacje?"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 msgid "Each patient gets an email saying the appointment is cancelled, and the times become free again."
 msgstr "Każdy pacjent dostanie e-mail, że wizyta jest odwołana, a terminy znowu będą wolne."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:312
+#: src/js/admin/app/bookings/BookingsPage.jsx:304
 msgid "Cancel bookings"
 msgstr "Odwołaj rezerwacje"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:331
+#: src/js/admin/app/bookings/BookingsPage.jsx:323
 msgid "Choose both dates."
 msgstr "Wybierz obie daty."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:332
+#: src/js/admin/app/bookings/BookingsPage.jsx:324
 msgid "The start date must be on or before the end date."
 msgstr "Data początkowa musi być nie późniejsza niż końcowa."
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:337
+#: src/js/admin/app/bookings/BookingsPage.jsx:329
 #: src/js/admin/app/dashboard/DashboardPage.jsx:200
 #: src/js/admin/components/DoctorSchedule.jsx:54
 #: src/js/admin/components/DoctorSchedule.jsx:55
-#: src/js/admin/meta/ScheduleEditor.jsx:76
+#: src/js/admin/meta/ScheduleEditor.jsx:77
 msgid "To"
 msgstr "Do"
 
-#: src/js/admin/app/bookings/BookingsPage.jsx:342
+#: src/js/admin/app/bookings/BookingsPage.jsx:334
 #: src/js/admin/app/dashboard/DashboardPage.jsx:201
 #: src/js/admin/components/BookingManagement.jsx:342
 msgid "Apply"
@@ -3657,11 +3689,11 @@ msgid "compared with %s"
 msgstr "w porównaniu z: %s"
 
 #: src/js/admin/app/dashboard/DashboardPage.jsx:210
-#: src/js/admin/app/settings/fields.jsx:202
-#: src/js/admin/meta/DoctorScreen.jsx:196
-#: src/js/admin/meta/ScheduleEditor.jsx:194
-#: src/js/admin/meta/ui.jsx:126
-#: src/js/admin/meta/ui.jsx:146
+#: src/js/admin/app/settings/fields.jsx:253
+#: src/js/admin/meta/DoctorScreen.jsx:193
+#: src/js/admin/meta/ScheduleEditor.jsx:193
+#: src/js/admin/meta/ui.jsx:129
+#: src/js/admin/meta/ui.jsx:149
 #, js-format
 msgid "Remove %s"
 msgstr "Usuń: %s"
@@ -3769,16 +3801,55 @@ msgstr[2] "Opłacono online: %1$s · %2$d rezerwacji"
 msgid "This page could not load. Reload the page; if it stays like this, update DocBooker and DocBooker Pro."
 msgstr "Nie udało się wczytać tej strony. Odśwież ją; jeśli to nie pomoże, zaktualizuj DocBooker i DocBooker Pro."
 
-#: src/js/admin/app/settings/fields.jsx:58
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Hide key"
+msgstr "Ukryj klucz"
+
+#: src/js/admin/app/settings/fields.jsx:55
+msgid "Show key"
+msgstr "Pokaż klucz"
+
+#: src/js/admin/app/settings/fields.jsx:75
+msgid "This key will be removed when you save."
+msgstr "Ten klucz zostanie usunięty po zapisaniu."
+
+#: src/js/admin/app/settings/fields.jsx:76
+msgid "Undo"
+msgstr "Cofnij"
+
+#: src/js/admin/app/settings/fields.jsx:84
+msgid "Leave it empty to keep the saved key."
+msgstr "Zostaw puste, aby zachować zapisany klucz."
+
+#: src/js/admin/app/settings/fields.jsx:87
+msgid "Paste the new key"
+msgstr "Wklej nowy klucz"
+
+#: src/js/admin/app/settings/fields.jsx:100
+#: src/js/public/components/GlobalDoctorBooking.jsx:217
+msgid "Change"
+msgstr "Zmień"
+
+#: src/js/admin/app/settings/fields.jsx:101
+#: src/js/admin/components/ClinicGalleryImages.jsx:46
+#: src/js/admin/meta/ClinicScreen.jsx:202
+#: src/js/admin/meta/ClinicScreen.jsx:266
+#: src/js/admin/meta/DoctorScreen.jsx:33
+#: src/js/admin/meta/DoctorScreen.jsx:193
+msgid "Remove"
+msgstr "Usuń"
+
+#: src/js/admin/app/settings/fields.jsx:113
 msgid "Less"
 msgstr "Mniej"
 
-#: src/js/admin/app/settings/fields.jsx:60
+#: src/js/admin/app/settings/fields.jsx:115
 #: src/js/admin/app/settings/GetProPage.jsx:15
 msgid "More"
 msgstr "Więcej"
 
-#: src/js/admin/app/settings/fields.jsx:110
+#: src/js/admin/app/settings/fields.jsx:162
+#: src/js/admin/app/settings/fields.jsx:163
 #: src/js/admin/components/settings-page/PageSettings.jsx:110
 #: src/js/admin/components/settings-page/PageSettings.jsx:129
 #: src/js/admin/components/settings-page/PageSettings.jsx:149
@@ -3787,13 +3858,13 @@ msgstr "Więcej"
 msgid "Choose a page"
 msgstr "Wybierz stronę"
 
-#: src/js/admin/app/settings/fields.jsx:134
-#: src/js/admin/app/settings/fields.jsx:145
-#: src/js/admin/app/settings/fields.jsx:363
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
+#: src/js/admin/app/settings/fields.jsx:185
+#: src/js/admin/app/settings/fields.jsx:196
+#: src/js/admin/app/settings/fields.jsx:411
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
 #: src/js/admin/meta/ShortcodeScreen.jsx:245
 #: src/js/admin/meta/ShortcodeScreen.jsx:265
 #: src/js/admin/meta/ShortcodeScreen.jsx:266
@@ -3801,315 +3872,312 @@ msgstr "Wybierz stronę"
 msgid "None"
 msgstr "Brak"
 
-#: src/js/admin/app/settings/fields.jsx:143
+#: src/js/admin/app/settings/fields.jsx:194
 msgid "Pick a colour"
 msgstr "Wybierz kolor"
 
-#: src/js/admin/app/settings/fields.jsx:145
+#: src/js/admin/app/settings/fields.jsx:196
 msgid "Colour code"
 msgstr "Kod koloru"
 
-#: src/js/admin/app/settings/fields.jsx:146
+#: src/js/admin/app/settings/fields.jsx:197
 msgid "Clear colour"
 msgstr "Wyczyść kolor"
 
-#: src/js/admin/app/settings/fields.jsx:148
+#: src/js/admin/app/settings/fields.jsx:199
 #, js-format
 msgid "Use %s"
 msgstr "Użyj %s"
 
-#: src/js/admin/app/settings/fields.jsx:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:142
+#: src/js/admin/app/settings/fields.jsx:229
+#: src/js/admin/meta/ShortcodeScreen.jsx:144
 msgid "Portrait card"
 msgstr "Karta portretowa"
 
-#: src/js/admin/app/settings/fields.jsx:178
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "Photo on top, name and details below. Several cards in a row."
 msgstr "Zdjęcie na górze, nazwisko i szczegóły pod nim. Kilka kart w wierszu."
 
-#: src/js/admin/app/settings/fields.jsx:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/app/settings/fields.jsx:229
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Directory row"
 msgstr "Wiersz katalogu"
 
-#: src/js/admin/app/settings/fields.jsx:178
+#: src/js/admin/app/settings/fields.jsx:229
 msgid "One doctor per line with a round photo and a side column."
 msgstr "Jeden lekarz w wierszu, z okrągłym zdjęciem i kolumną boczną."
 
-#: src/js/admin/app/settings/fields.jsx:179
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/app/settings/fields.jsx:230
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Card"
 msgstr "Karta"
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Photo on top with the address and map button."
 msgstr "Zdjęcie na górze z adresem i przyciskiem mapy."
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "Row"
 msgstr "Wiersz"
 
-#: src/js/admin/app/settings/fields.jsx:179
+#: src/js/admin/app/settings/fields.jsx:230
 msgid "A wide row with the photo on the left."
 msgstr "Szeroki wiersz ze zdjęciem po lewej."
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:18
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "As added"
 msgstr "Jak dodano"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:19
 msgid "Name, A to Z"
 msgstr "Nazwa, A–Z"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:22
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Date added"
 msgstr "Data dodania"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:20
 msgid "Post ID"
 msgstr "ID wpisu"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:21
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Address name"
 msgstr "Nazwa adresu"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:23
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Page order"
 msgstr "Kolejność stron"
 
-#: src/js/admin/app/settings/fields.jsx:217
+#: src/js/admin/app/settings/fields.jsx:266
 #: src/js/admin/app/settings/sections.js:24
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Random"
 msgstr "Losowo"
 
-#: src/js/admin/app/settings/fields.jsx:219
+#: src/js/admin/app/settings/fields.jsx:267
 msgid "Direction"
 msgstr "Kierunek"
 
-#: src/js/admin/app/settings/fields.jsx:220
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:205
 msgid "Ascending"
 msgstr "Rosnąco"
 
-#: src/js/admin/app/settings/fields.jsx:221
+#: src/js/admin/app/settings/fields.jsx:268
 #: src/js/admin/app/settings/sections.js:26
 #: src/js/admin/utils/data.js:209
 msgid "Descending"
 msgstr "Malejąco"
 
-#: src/js/admin/app/settings/fields.jsx:243
-#: src/js/admin/meta/ShortcodeScreen.jsx:315
+#: src/js/admin/app/settings/fields.jsx:293
+#: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copied"
 msgstr "Skopiowano"
 
-#: src/js/admin/app/settings/fields.jsx:244
+#: src/js/admin/app/settings/fields.jsx:294
+#: src/js/admin/app/settings/fields.jsx:297
 #: src/js/admin/components/DoctorSchedule.jsx:96
-#: src/js/admin/meta/ScheduleEditor.jsx:101
-#: src/js/admin/meta/ShortcodeScreen.jsx:315
+#: src/js/admin/meta/ScheduleEditor.jsx:102
+#: src/js/admin/meta/ShortcodeScreen.jsx:316
 msgid "Copy"
 msgstr "Kopiuj"
 
-#: src/js/admin/app/settings/fields.jsx:255
+#: src/js/admin/app/settings/fields.jsx:308
 msgid "Add to the message"
 msgstr "Dodaj do wiadomości"
 
-#: src/js/admin/app/settings/fields.jsx:266
+#: src/js/admin/app/settings/fields.jsx:320
+msgid "Saved secret values show as dots and stay as they are. To change one, type the new value in its place."
+msgstr "Zapisane tajne wartości są widoczne jako kropki i pozostają bez zmian. Aby zmienić jedną z nich, wpisz w jej miejsce nową wartość."
+
+#: src/js/admin/app/settings/fields.jsx:321
 msgid "This is not valid. It must look like {\"Name\":\"value\"}. The last valid headers are kept until you fix it."
 msgstr "To jest nieprawidłowe. Musi wyglądać tak: {\"Name\":\"value\"}. Do czasu poprawki obowiązują ostatnie prawidłowe nagłówki."
 
-#: src/js/admin/app/settings/fields.jsx:274
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, Apple Pay and Google Pay."
 msgstr "Karty, Apple Pay i Google Pay."
 
-#: src/js/admin/app/settings/fields.jsx:274
+#: src/js/admin/app/settings/fields.jsx:329
 msgid "Cards, UPI and netbanking in India."
 msgstr "Karty, UPI i bankowość internetowa w Indiach."
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live publishable key"
 msgstr "Klucz publiczny (na żywo)"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test publishable key"
 msgstr "Klucz publiczny (test)"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Live key ID"
 msgstr "ID klucza (na żywo)"
 
-#: src/js/admin/app/settings/fields.jsx:290
+#: src/js/admin/app/settings/fields.jsx:345
 msgid "Test key ID"
 msgstr "ID klucza (test)"
 
-#: src/js/admin/app/settings/fields.jsx:291
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Live secret key"
 msgstr "Tajny klucz (na żywo)"
 
-#: src/js/admin/app/settings/fields.jsx:291
+#: src/js/admin/app/settings/fields.jsx:346
 msgid "Test secret key"
 msgstr "Tajny klucz (test)"
 
-#: src/js/admin/app/settings/fields.jsx:292
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Stripe dashboard → Developers → API keys."
 msgstr "Znajdziesz je w panelu Stripe → Developers → API keys."
 
-#: src/js/admin/app/settings/fields.jsx:292
+#: src/js/admin/app/settings/fields.jsx:347
 msgid "Find them in your Razorpay dashboard → Account & Settings → API keys."
 msgstr "Znajdziesz je w panelu Razorpay → Account & Settings → API keys."
 
-#: src/js/admin/app/settings/fields.jsx:295
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Real payments. Use your live keys."
 msgstr "Prawdziwe płatności. Użyj kluczy produkcyjnych."
 
-#: src/js/admin/app/settings/fields.jsx:295
+#: src/js/admin/app/settings/fields.jsx:350
 msgid "Use test cards to try a booking. No money moves."
 msgstr "Użyj kart testowych, aby wypróbować rezerwację. Pieniądze nie są pobierane."
 
-#: src/js/admin/app/settings/fields.jsx:297
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Test (no real money)"
 msgstr "Test (bez prawdziwych pieniędzy)"
 
-#: src/js/admin/app/settings/fields.jsx:297
+#: src/js/admin/app/settings/fields.jsx:352
 msgid "Live"
 msgstr "Na żywo"
 
-#: src/js/admin/app/settings/fields.jsx:308
-msgid "Hide key"
-msgstr "Ukryj klucz"
-
-#: src/js/admin/app/settings/fields.jsx:308
-msgid "Show key"
-msgstr "Pokaż klucz"
-
-#: src/js/admin/app/settings/fields.jsx:324
+#: src/js/admin/app/settings/fields.jsx:372
 msgid "Staff go to the page you picked after they log in."
 msgstr "Po zalogowaniu personel trafia na wybraną stronę."
 
-#: src/js/admin/app/settings/fields.jsx:325
+#: src/js/admin/app/settings/fields.jsx:373
 #, js-format
 msgid "Pick the %s first. Until then staff see a placeholder after they log in."
 msgstr "Najpierw wybierz: %s. Do tego czasu personel po zalogowaniu zobaczy stronę zastępczą."
 
-#: src/js/admin/app/settings/fields.jsx:325
-#: src/js/admin/app/settings/fields.jsx:331
+#: src/js/admin/app/settings/fields.jsx:373
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a page"
 msgstr "Wybierz stronę"
 
-#: src/js/admin/app/settings/fields.jsx:331
+#: src/js/admin/app/settings/fields.jsx:379
 msgid "Pick a lab reports page so patients can log in and see their reports."
 msgstr "Wybierz stronę wyników badań, aby pacjenci mogli się logować i je oglądać."
 
-#: src/js/admin/app/settings/fields.jsx:349
-#: src/js/admin/app/settings/sections.js:257
-#: src/js/admin/app/settings/sections.js:274
+#: src/js/admin/app/settings/fields.jsx:397
+#: src/js/admin/app/settings/sections.js:269
+#: src/js/admin/app/settings/sections.js:286
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Text"
 msgstr "Tekst"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Colour"
 msgstr "Kolor"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 msgid "Size (px)"
 msgstr "Rozmiar (px)"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Weight"
 msgstr "Grubość"
 
-#: src/js/admin/app/settings/fields.jsx:349
+#: src/js/admin/app/settings/fields.jsx:397
 #: src/js/admin/components/fields/StyleControlRow.jsx:140
 #: src/js/admin/components/settings-page/SettingsStyleControlRowtest.jsx:98
 #: src/js/admin/meta/ShortcodeScreen.jsx:259
 msgid "Alignment"
 msgstr "Wyrównanie"
 
-#: src/js/admin/app/settings/fields.jsx:356
-#: src/js/admin/meta/ui.jsx:166
+#: src/js/admin/app/settings/fields.jsx:404
+#: src/js/admin/meta/ui.jsx:167
 #, js-format
 msgid "%s – no colour"
 msgstr "%s – bez koloru"
 
-#: src/js/admin/app/settings/fields.jsx:362
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "colour"
 msgstr "kolor"
 
-#: src/js/admin/app/settings/fields.jsx:362
+#: src/js/admin/app/settings/fields.jsx:410
 msgid "hover colour"
 msgstr "kolor po najechaniu"
 
-#: src/js/admin/app/settings/fields.jsx:363
+#: src/js/admin/app/settings/fields.jsx:411
 msgid "size"
 msgstr "rozmiar"
 
-#: src/js/admin/app/settings/fields.jsx:365
+#: src/js/admin/app/settings/fields.jsx:413
 msgid "weight"
 msgstr "grubość"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Light"
 msgstr "Lekka"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Regular"
 msgstr "Normalna"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Medium"
 msgstr "Średnia"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Semi-bold"
 msgstr "Półpogrubiona"
 
-#: src/js/admin/app/settings/fields.jsx:366
-#: src/js/admin/meta/ShortcodeScreen.jsx:20
+#: src/js/admin/app/settings/fields.jsx:414
+#: src/js/admin/meta/ShortcodeScreen.jsx:22
 msgid "Bold"
 msgstr "Pogrubiona"
 
-#: src/js/admin/app/settings/fields.jsx:371
+#: src/js/admin/app/settings/fields.jsx:418
 msgid "alignment"
 msgstr "wyrównanie"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:297
 msgid "Left"
 msgstr "Do lewej"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 msgid "Centre"
 msgstr "Do środka"
 
-#: src/js/admin/app/settings/fields.jsx:372
-#: src/js/admin/meta/ShortcodeScreen.jsx:21
+#: src/js/admin/app/settings/fields.jsx:419
+#: src/js/admin/meta/ShortcodeScreen.jsx:23
 #: src/js/admin/utils/data.js:305
 msgid "Right"
 msgstr "Do prawej"
 
 #: src/js/admin/app/settings/GetProPage.jsx:8
-#: src/js/admin/app/Shell.jsx:208
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:210
+#: src/js/admin/meta/ui.jsx:300
 msgid "Online payments"
 msgstr "Płatności online"
 
@@ -4126,8 +4194,8 @@ msgid "Test and live modes, any currency"
 msgstr "Tryb testowy i na żywo, dowolna waluta"
 
 #: src/js/admin/app/settings/GetProPage.jsx:9
-#: src/js/admin/app/Shell.jsx:209
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:211
+#: src/js/admin/meta/ui.jsx:300
 msgid "Clinic staff logins"
 msgstr "Konta personelu kliniki"
 
@@ -4144,8 +4212,8 @@ msgid "Front-end clinic dashboard"
 msgstr "Panel kliniki na stronie"
 
 #: src/js/admin/app/settings/GetProPage.jsx:10
-#: src/js/admin/app/Shell.jsx:210
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:212
+#: src/js/admin/meta/ui.jsx:300
 msgid "Patients and visits"
 msgstr "Pacjenci i wizyty"
 
@@ -4162,8 +4230,8 @@ msgid "Beds, admission and discharge"
 msgstr "Łóżka, przyjęcia i wypisy"
 
 #: src/js/admin/app/settings/GetProPage.jsx:11
-#: src/js/admin/app/Shell.jsx:211
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:213
+#: src/js/admin/meta/ui.jsx:300
 msgid "Bills and invoices"
 msgstr "Rachunki i faktury"
 
@@ -4252,8 +4320,8 @@ msgid "Online payments, staff logins, OPD/IPD visits, bills and invoices, lab te
 msgstr "Płatności online, loginy personelu, wizyty ambulatoryjne i szpitalne, rachunki i faktury, badania, portal pacjenta i kreator stron."
 
 #: src/js/admin/app/settings/GetProPage.jsx:26
-#: src/js/admin/app/Shell.jsx:229
-#: src/js/admin/meta/ui.jsx:274
+#: src/js/admin/app/Shell.jsx:231
+#: src/js/admin/meta/ui.jsx:302
 msgid "Get DocBooker Pro"
 msgstr "Kup DocBooker Pro"
 
@@ -4284,7 +4352,7 @@ msgstr[2] "%d kolumn"
 
 #. translators: %d: number of text lines shown.
 #: src/js/admin/app/settings/sections.js:16
-#: src/js/admin/meta/ShortcodeScreen.jsx:205
+#: src/js/admin/meta/ShortcodeScreen.jsx:207
 #, js-format
 msgid "%d line"
 msgid_plural "%d lines"
@@ -4292,519 +4360,918 @@ msgstr[0] "%d wiersz"
 msgstr[1] "%d wiersze"
 msgstr[2] "%d wierszy"
 
-#: src/js/admin/app/settings/sections.js:48
-#: src/js/admin/app/Shell.jsx:115
+#: src/js/admin/app/settings/sections.js:60
+#: src/js/admin/app/Shell.jsx:117
 msgid "General"
 msgstr "Ogólne"
 
-#: src/js/admin/app/settings/sections.js:49
+#: src/js/admin/app/settings/sections.js:61
 msgid "Currency and the booking form."
 msgstr "Waluta i formularz rezerwacji."
 
-#: src/js/admin/app/settings/sections.js:52
+#: src/js/admin/app/settings/sections.js:64
 msgid "Money"
 msgstr "Waluta"
 
-#: src/js/admin/app/settings/sections.js:52
+#: src/js/admin/app/settings/sections.js:64
 msgid "How fees are written on the site."
 msgstr "Jak opłaty są zapisywane na stronie."
 
-#: src/js/admin/app/settings/sections.js:54
+#: src/js/admin/app/settings/sections.js:66
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:200
 msgid "Currency"
 msgstr "Waluta"
 
-#: src/js/admin/app/settings/sections.js:54
+#: src/js/admin/app/settings/sections.js:66
 msgid "Used for each doctor's fee."
 msgstr "Używana dla opłaty każdego lekarza."
 
-#: src/js/admin/app/settings/sections.js:55
+#: src/js/admin/app/settings/sections.js:67
+msgid "Where the Symbol Goes"
+msgstr "Gdzie stoi symbol"
+
+#: src/js/admin/app/settings/sections.js:67
 msgid "Without online payment, patients see the fee and pay at the clinic."
 msgstr "Bez płatności online pacjenci widzą opłatę i płacą w klinice."
 
-#: src/js/admin/app/settings/sections.js:59
+#: src/js/admin/app/settings/sections.js:71
+msgid "Booking Form"
+msgstr "Formularz rezerwacji"
+
+#: src/js/admin/app/settings/sections.js:71
 msgid "The full booking form: department, doctor, time, then the patient's details."
 msgstr "Pełny formularz rezerwacji: specjalizacja, lekarz, godzina, a potem dane pacjenta."
 
-#: src/js/admin/app/settings/sections.js:61
+#: src/js/admin/app/settings/sections.js:73
+msgid "Put This on Any Page"
+msgstr "Wstaw na dowolnej stronie"
+
+#: src/js/admin/app/settings/sections.js:73
 msgid "Open the page in the editor, add a Shortcode block and paste it in."
 msgstr "Otwórz stronę w edytorze, dodaj blok Krótki kod i wklej go."
 
-#: src/js/admin/app/settings/sections.js:67
+#: src/js/admin/app/settings/sections.js:79
 msgid "Pages"
 msgstr "Strony"
 
-#: src/js/admin/app/settings/sections.js:68
+#: src/js/admin/app/settings/sections.js:80
 msgid "Which pages show your lists and dashboards."
 msgstr "Które strony pokazują twoje listy i panele."
 
-#: src/js/admin/app/settings/sections.js:71
+#: src/js/admin/app/settings/sections.js:83
 msgid "Lists"
 msgstr "Listy"
 
-#: src/js/admin/app/settings/sections.js:71
+#: src/js/admin/app/settings/sections.js:83
 msgid "Which page shows each list. Pick from pages you already have."
 msgstr "Która strona pokazuje każdą listę. Wybierz spośród istniejących stron."
 
-#: src/js/admin/app/settings/sections.js:73
+#: src/js/admin/app/settings/sections.js:85
+#: src/js/admin/components/settings-page/PageSettings.jsx:104
+msgid "Doctors Page"
+msgstr "Strona lekarzy"
+
+#: src/js/admin/app/settings/sections.js:85
 #: src/js/admin/components/settings-page/PageSettings.jsx:118
 msgid "The page that lists all doctors."
 msgstr "Strona z listą wszystkich lekarzy."
 
-#: src/js/admin/app/settings/sections.js:74
+#: src/js/admin/app/settings/sections.js:86
+#: src/js/admin/components/settings-page/PageSettings.jsx:123
+msgid "Clinics Page"
+msgstr "Strona klinik"
+
+#: src/js/admin/app/settings/sections.js:86
 #: src/js/admin/components/settings-page/PageSettings.jsx:137
 msgid "The page that lists all clinics."
 msgstr "Strona z listą wszystkich klinik."
 
-#: src/js/admin/app/settings/sections.js:78
+#: src/js/admin/app/settings/sections.js:90
+msgid "Staff and Patient Pages"
+msgstr "Strony dla personelu i pacjentów"
+
+#: src/js/admin/app/settings/sections.js:90
 msgid "Front-end pages for clinic staff, and for patients to see their lab reports."
 msgstr "Strony dla personelu kliniki i dla pacjentów, by mogli zobaczyć wyniki badań."
 
-#: src/js/admin/app/settings/sections.js:80
+#: src/js/admin/app/settings/sections.js:92
+#: src/js/admin/components/settings-page/PageSettings.jsx:143
+msgid "Clinic Dashboard Page"
+msgstr "Strona panelu kliniki"
+
+#: src/js/admin/app/settings/sections.js:92
 msgid "Clinic managers go here after they log in."
 msgstr "Tu trafiają kierownicy klinik po zalogowaniu."
 
-#: src/js/admin/app/settings/sections.js:80
+#: src/js/admin/app/settings/sections.js:92
 msgid "Used once clinic manager accounts are on (Settings → Clinic Staff)."
 msgstr "Używane po włączeniu kont kierowników klinik (Ustawienia → Personel kliniki)."
 
-#: src/js/admin/app/settings/sections.js:81
+#: src/js/admin/app/settings/sections.js:93
+msgid "Front Desk Page"
+msgstr "Strona recepcji"
+
+#: src/js/admin/app/settings/sections.js:93
 msgid "Receptionists go here after they log in."
 msgstr "Tu trafiają recepcjoniści po zalogowaniu."
 
-#: src/js/admin/app/settings/sections.js:81
+#: src/js/admin/app/settings/sections.js:93
 msgid "Used once receptionist accounts are on (Settings → Clinic Staff)."
 msgstr "Używane po włączeniu kont recepcjonistów (Ustawienia → Personel kliniki)."
 
-#: src/js/admin/app/settings/sections.js:82
+#: src/js/admin/app/settings/sections.js:94
+msgid "Lab Reports Page"
+msgstr "Strona wyników badań"
+
+#: src/js/admin/app/settings/sections.js:94
 msgid "Patients enter their mobile number and invoice code here to see their reports."
 msgstr "Tu pacjenci podają numer telefonu i kod faktury, aby zobaczyć swoje wyniki."
 
-#: src/js/admin/app/settings/sections.js:88
+#: src/js/admin/app/settings/sections.js:100
+#: src/js/admin/app/settings/sections.js:104
 msgid "Web Addresses"
 msgstr "Adresy stron"
 
-#: src/js/admin/app/settings/sections.js:89
+#: src/js/admin/app/settings/sections.js:101
 msgid "The links to doctor, department and clinic pages."
 msgstr "Linki do stron lekarzy, specjalizacji i klinik."
 
-#: src/js/admin/app/settings/sections.js:92
+#: src/js/admin/app/settings/sections.js:104
 msgid "The word in the link before each doctor, department or clinic name."
 msgstr "Słowo w linku przed nazwą każdego lekarza, specjalizacji lub kliniki."
 
-#: src/js/admin/app/settings/sections.js:93
+#: src/js/admin/app/settings/sections.js:105
 msgid "Changing a word breaks links people have saved or shared. Change it before the site goes live."
 msgstr "Zmiana słowa psuje linki zapisane lub udostępnione przez innych. Zmień je przed uruchomieniem strony."
 
-#: src/js/admin/app/settings/sections.js:104
+#: src/js/admin/app/settings/sections.js:107
+msgid "Doctor Pages"
+msgstr "Strony lekarzy"
+
+#: src/js/admin/app/settings/sections.js:108
+msgid "Department Pages"
+msgstr "Strony specjalizacji"
+
+#: src/js/admin/app/settings/sections.js:109
+msgid "Clinic Pages"
+msgstr "Strony klinik"
+
+#: src/js/admin/app/settings/sections.js:116
 msgid "How doctors are listed and what their pages show."
 msgstr "Jak lekarze są wyświetlani i co pokazują ich strony."
 
-#: src/js/admin/app/settings/sections.js:107
+#: src/js/admin/app/settings/sections.js:119
+msgid "Doctors List"
+msgstr "Lista lekarzy"
+
+#: src/js/admin/app/settings/sections.js:119
 msgid "How the page with all doctors looks."
 msgstr "Jak wygląda strona ze wszystkimi lekarzami."
 
-#: src/js/admin/app/settings/sections.js:116
-#: src/js/admin/meta/ShortcodeScreen.jsx:197
-#: src/js/admin/meta/ShortcodeScreen.jsx:293
+#: src/js/admin/app/settings/sections.js:121
+#: src/js/admin/app/settings/sections.js:178
+msgid "Card Style"
+msgstr "Styl karty"
+
+#: src/js/admin/app/settings/sections.js:122
+msgid "Doctors per Page"
+msgstr "Lekarzy na stronę"
+
+#: src/js/admin/app/settings/sections.js:123
+#: src/js/admin/app/settings/sections.js:180
+#: src/js/admin/meta/ShortcodeScreen.jsx:171
+#: src/js/admin/meta/ShortcodeScreen.jsx:173
+msgid "Cards in a Row"
+msgstr "Kart w wierszu"
+
+#: src/js/admin/app/settings/sections.js:124
+#: src/js/admin/app/settings/sections.js:163
+#: src/js/admin/app/settings/sections.js:181
+#: src/js/admin/app/settings/sections.js:215
+#: src/js/admin/components/settings-page/ClinicSettings.jsx:149
+#: src/js/admin/components/settings-page/DoctorSettings.jsx:168
+msgid "Page Layout"
+msgstr "Układ strony"
+
+#: src/js/admin/app/settings/sections.js:128
+msgid "What Each Doctor Card Shows"
+msgstr "Co pokazuje karta lekarza"
+
+#: src/js/admin/app/settings/sections.js:128
+#: src/js/admin/app/settings/sections.js:185
+msgid "What Cards Show"
+msgstr "Co pokazują karty"
+
+#: src/js/admin/app/settings/sections.js:128
+#: src/js/admin/meta/ShortcodeScreen.jsx:199
+#: src/js/admin/meta/ShortcodeScreen.jsx:292
 msgid "Turn parts of the card on or off."
 msgstr "Włącz lub wyłącz elementy karty."
 
-#: src/js/admin/app/settings/sections.js:118
+#: src/js/admin/app/settings/sections.js:130
+#: src/js/admin/app/settings/sections.js:187
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+#: src/js/admin/meta/ShortcodeScreen.jsx:155
+msgid "Short Description"
+msgstr "Krótki opis"
+
+#: src/js/admin/app/settings/sections.js:130
 msgid "The first lines of the doctor's bio."
 msgstr "Pierwsze zdania biografii lekarza."
 
-#: src/js/admin/app/settings/sections.js:120
+#: src/js/admin/app/settings/sections.js:131
+#: src/js/admin/app/settings/sections.js:188
+#: src/js/admin/meta/ShortcodeScreen.jsx:206
+#: src/js/admin/meta/ShortcodeScreen.jsx:207
+msgid "Description Length"
+msgstr "Długość opisu"
+
+#: src/js/admin/app/settings/sections.js:132
 msgid "For example Cardiology."
 msgstr "Na przykład Kardiologia."
 
-#: src/js/admin/app/settings/sections.js:121
+#: src/js/admin/app/settings/sections.js:133
+#: src/js/admin/app/settings/sections.js:273
+#: src/js/admin/meta/DoctorScreen.jsx:140
+#: src/js/admin/meta/DoctorScreen.jsx:247
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+msgid "Job Title"
+msgstr "Stanowisko"
+
+#: src/js/admin/app/settings/sections.js:133
 msgid "For example Senior Consultant."
 msgstr "Na przykład Starszy konsultant."
 
-#: src/js/admin/app/settings/sections.js:122
+#: src/js/admin/app/settings/sections.js:134
 msgid "What the doctor treats most."
 msgstr "W czym lekarz specjalizuje się najbardziej."
 
-#: src/js/admin/app/settings/sections.js:123
-#: src/js/admin/app/settings/sections.js:263
-#: src/js/admin/meta/DoctorScreen.jsx:146
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:135
+#: src/js/admin/app/settings/sections.js:275
+#: src/js/admin/meta/DoctorScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Workplace"
 msgstr "Miejsce pracy"
 
-#: src/js/admin/app/settings/sections.js:123
+#: src/js/admin/app/settings/sections.js:135
 msgid "Hospital or practice name."
 msgstr "Nazwa szpitala lub gabinetu."
 
-#: src/js/admin/app/settings/sections.js:124
-#: src/js/admin/app/settings/sections.js:264
-#: src/js/admin/meta/DoctorScreen.jsx:145
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/app/settings/sections.js:136
+#: src/js/admin/app/settings/sections.js:276
+#: src/js/admin/meta/DoctorScreen.jsx:142
+#: src/js/admin/meta/ShortcodeScreen.jsx:125
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Degrees"
 msgstr "Tytuły naukowe"
 
-#: src/js/admin/app/settings/sections.js:124
+#: src/js/admin/app/settings/sections.js:136
 msgid "For example MBBS, FCPS."
 msgstr "Na przykład MBBS, FCPS."
 
-#: src/js/admin/app/settings/sections.js:125
+#: src/js/admin/app/settings/sections.js:137
+msgid "Social Links"
+msgstr "Linki społecznościowe"
+
+#: src/js/admin/app/settings/sections.js:137
 msgid "Icons for the doctor's profiles."
 msgstr "Ikony profili lekarza."
 
-#: src/js/admin/app/settings/sections.js:129
-#: src/js/admin/app/settings/sections.js:182
-#: src/js/admin/meta/ShortcodeScreen.jsx:282
+#: src/js/admin/app/settings/sections.js:141
+msgid "Doctor Photos"
+msgstr "Zdjęcia lekarzy"
+
+#: src/js/admin/app/settings/sections.js:141
+#: src/js/admin/app/settings/sections.js:194
+#: src/js/admin/meta/ShortcodeScreen.jsx:281
 msgid "Photos"
 msgstr "Zdjęcia"
 
-#: src/js/admin/app/settings/sections.js:129
-#: src/js/admin/app/settings/sections.js:182
+#: src/js/admin/app/settings/sections.js:141
+#: src/js/admin/app/settings/sections.js:194
 #: src/js/admin/meta/ShortcodeScreen.jsx:233
-#: src/js/admin/meta/ShortcodeScreen.jsx:291
+#: src/js/admin/meta/ShortcodeScreen.jsx:290
 msgid "Size of the photo on each card."
 msgstr "Rozmiar zdjęcia na każdej karcie."
 
-#: src/js/admin/app/settings/sections.js:131
-#: src/js/admin/app/settings/sections.js:184
+#: src/js/admin/app/settings/sections.js:143
+#: src/js/admin/app/settings/sections.js:196
 #: src/js/admin/meta/ShortcodeScreen.jsx:238
 msgid "Width (px)"
 msgstr "Szerokość (px)"
 
-#: src/js/admin/app/settings/sections.js:132
-#: src/js/admin/app/settings/sections.js:185
+#: src/js/admin/app/settings/sections.js:144
+#: src/js/admin/app/settings/sections.js:197
 #: src/js/admin/meta/ShortcodeScreen.jsx:239
 msgid "Height (px)"
 msgstr "Wysokość (px)"
 
-#: src/js/admin/app/settings/sections.js:133
-#: src/js/admin/app/settings/sections.js:186
+#: src/js/admin/app/settings/sections.js:145
+#: src/js/admin/app/settings/sections.js:198
+#: src/js/admin/meta/ShortcodeScreen.jsx:240
+msgid "Crop to Exactly This Size"
+msgstr "Przytnij dokładnie do tego rozmiaru"
+
+#: src/js/admin/app/settings/sections.js:145
+#: src/js/admin/app/settings/sections.js:198
 msgid "Off keeps the whole photo and may leave the cards different heights."
 msgstr "Wyłączone zachowuje całe zdjęcie, ale karty mogą mieć różną wysokość."
 
-#: src/js/admin/app/settings/sections.js:136
-#: src/js/admin/app/settings/sections.js:189
+#: src/js/admin/app/settings/sections.js:146
+#: src/js/admin/app/settings/sections.js:199
+msgid "Border Width (px)"
+msgstr "Grubość obramowania (px)"
+
+#: src/js/admin/app/settings/sections.js:147
+#: src/js/admin/app/settings/sections.js:200
+#: src/js/admin/app/settings/sections.js:261
+#: src/js/admin/meta/ShortcodeScreen.jsx:246
+msgid "Border Colour"
+msgstr "Kolor obramowania"
+
+#: src/js/admin/app/settings/sections.js:148
+#: src/js/admin/app/settings/sections.js:201
 msgid "None – e.g. 12px or 0 15px 15px 15px"
 msgstr "Brak – np. 12px lub 0 15px 15px 15px"
 
-#: src/js/admin/app/settings/sections.js:136
+#: src/js/admin/app/settings/sections.js:148
+#: src/js/admin/app/settings/sections.js:201
+#: src/js/admin/meta/ShortcodeScreen.jsx:247
+msgid "Corner Rounding"
+msgstr "Zaokrąglenie rogów"
+
+#: src/js/admin/app/settings/sections.js:148
 msgid "One value for all corners, or four: top-left, top-right, bottom-right, bottom-left."
 msgstr "Jedna wartość dla wszystkich rogów lub cztery: lewy górny, prawy górny, prawy dolny, lewy dolny."
 
-#: src/js/admin/app/settings/sections.js:140
+#: src/js/admin/app/settings/sections.js:152
+msgid "Which Doctors to List"
+msgstr "Których lekarzy pokazać"
+
+#: src/js/admin/app/settings/sections.js:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:280
+msgid "Which Doctors"
+msgstr "Którzy lekarze"
+
+#: src/js/admin/app/settings/sections.js:152
 msgid "Leave these empty to list every doctor."
 msgstr "Zostaw puste, aby pokazać wszystkich lekarzy."
 
-#: src/js/admin/app/settings/sections.js:142
-#: src/js/admin/app/settings/sections.js:143
+#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These Doctors"
+msgstr "Tylko ci lekarze"
+
+#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/app/settings/sections.js:155
 msgid "Add a doctor…"
 msgstr "Dodaj lekarza…"
 
-#: src/js/admin/app/settings/sections.js:144
+#: src/js/admin/app/settings/sections.js:155
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These Doctors"
+msgstr "Nigdy ci lekarze"
+
+#: src/js/admin/app/settings/sections.js:156
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
+msgid "Only These Departments"
+msgstr "Tylko te specjalizacje"
+
+#: src/js/admin/app/settings/sections.js:156
 msgid "Add a department…"
 msgstr "Dodaj specjalizację…"
 
-#: src/js/admin/app/settings/sections.js:152
+#: src/js/admin/app/settings/sections.js:157
+#: src/js/admin/app/settings/sections.js:209
+#: src/js/admin/meta/ShortcodeScreen.jsx:222
+#: src/js/admin/meta/ShortcodeScreen.jsx:224
+msgid "Sort By"
+msgstr "Sortuj według"
+
+#: src/js/admin/app/settings/sections.js:161
+msgid "Each Doctor's Own Page"
+msgstr "Strona każdego lekarza"
+
+#: src/js/admin/app/settings/sections.js:161
+msgid "Doctor Page"
+msgstr "Strona lekarza"
+
+#: src/js/admin/app/settings/sections.js:164
+msgid "Show the Weekly Schedule"
+msgstr "Pokaż grafik tygodniowy"
+
+#: src/js/admin/app/settings/sections.js:164
 msgid "Days, times and clinics on the doctor's page."
 msgstr "Dni, godziny i kliniki na stronie lekarza."
 
-#: src/js/admin/app/settings/sections.js:153
+#: src/js/admin/app/settings/sections.js:165
+msgid "Say Which Times Can Be Booked"
+msgstr "Oznacz godziny dostępne do rezerwacji"
+
+#: src/js/admin/app/settings/sections.js:165
 msgid "Adds \"Bookable\" next to times patients can book online."
 msgstr "Dodaje „Do rezerwacji” obok godzin dostępnych online."
 
-#: src/js/admin/app/settings/sections.js:154
+#: src/js/admin/app/settings/sections.js:166
+msgid "Show a \"Call to Book\" Number"
+msgstr "Pokaż numer „Zadzwoń, aby zarezerwować”"
+
+#: src/js/admin/app/settings/sections.js:166
 msgid "The clinic's phone number beside the schedule."
 msgstr "Numer telefonu kliniki obok grafiku."
 
-#: src/js/admin/app/settings/sections.js:161
+#: src/js/admin/app/settings/sections.js:173
 msgid "How clinics are listed and what their pages show."
 msgstr "Jak kliniki są wyświetlane i co pokazują ich strony."
 
-#: src/js/admin/app/settings/sections.js:164
+#: src/js/admin/app/settings/sections.js:176
+msgid "Clinics List"
+msgstr "Lista klinik"
+
+#: src/js/admin/app/settings/sections.js:176
 msgid "How the page with all clinics looks."
 msgstr "Jak wygląda strona ze wszystkimi klinikami."
 
-#: src/js/admin/app/settings/sections.js:175
+#: src/js/admin/app/settings/sections.js:179
+msgid "Clinics per Page"
+msgstr "Klinik na stronę"
+
+#: src/js/admin/app/settings/sections.js:185
+msgid "What Each Clinic Card Shows"
+msgstr "Co pokazuje karta kliniki"
+
+#: src/js/admin/app/settings/sections.js:187
 msgid "The first lines about the clinic."
 msgstr "Pierwsze zdania o klinice."
 
-#: src/js/admin/app/settings/sections.js:177
+#: src/js/admin/app/settings/sections.js:189
+#: src/js/admin/app/settings/sections.js:289
+#: src/js/admin/meta/ShortcodeScreen.jsx:155
+msgid "Map Button"
+msgstr "Przycisk mapy"
+
+#: src/js/admin/app/settings/sections.js:189
 msgid "Opens the clinic's location on a map."
 msgstr "Otwiera lokalizację kliniki na mapie."
 
-#: src/js/admin/app/settings/sections.js:178
-#: src/js/admin/meta/ShortcodeScreen.jsx:85
+#: src/js/admin/app/settings/sections.js:190
+#: src/js/admin/meta/ShortcodeScreen.jsx:87
 msgid "View Location Map"
 msgstr "Zobacz mapę"
 
-#: src/js/admin/app/settings/sections.js:182
-#: src/js/admin/meta/ClinicScreen.jsx:243
+#: src/js/admin/app/settings/sections.js:190
+msgid "Map Button Text"
+msgstr "Tekst przycisku mapy"
+
+#: src/js/admin/app/settings/sections.js:194
+#: src/js/admin/meta/ClinicScreen.jsx:251
 msgid "Clinic photos"
 msgstr "Zdjęcia klinik"
 
-#: src/js/admin/app/settings/sections.js:193
+#: src/js/admin/app/settings/sections.js:205
+msgid "Which Clinics to List"
+msgstr "Które kliniki pokazać"
+
+#: src/js/admin/app/settings/sections.js:205
+#: src/js/admin/meta/ShortcodeScreen.jsx:280
+msgid "Which Clinics"
+msgstr "Które kliniki"
+
+#: src/js/admin/app/settings/sections.js:205
 msgid "Leave these empty to list every clinic."
 msgstr "Zostaw puste, aby pokazać wszystkie kliniki."
 
-#: src/js/admin/app/settings/sections.js:195
-#: src/js/admin/app/settings/sections.js:196
+#: src/js/admin/app/settings/sections.js:207
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These Clinics"
+msgstr "Tylko te kliniki"
+
+#: src/js/admin/app/settings/sections.js:207
+#: src/js/admin/app/settings/sections.js:208
 msgid "Add a clinic…"
 msgstr "Dodaj klinikę…"
 
-#: src/js/admin/app/settings/sections.js:204
+#: src/js/admin/app/settings/sections.js:208
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These Clinics"
+msgstr "Nigdy te kliniki"
+
+#: src/js/admin/app/settings/sections.js:213
+msgid "Each Clinic's Own Page"
+msgstr "Strona każdej kliniki"
+
+#: src/js/admin/app/settings/sections.js:213
+msgid "Clinic Page"
+msgstr "Strona kliniki"
+
+#: src/js/admin/app/settings/sections.js:216
 msgid "Slider"
 msgstr "Karuzela"
 
-#: src/js/admin/app/settings/sections.js:204
+#: src/js/admin/app/settings/sections.js:216
 msgid "Grid"
 msgstr "Siatka"
 
-#: src/js/admin/app/settings/sections.js:214
+#: src/js/admin/app/settings/sections.js:216
+#: src/js/admin/meta/ClinicScreen.jsx:240
+#: src/js/admin/meta/ClinicScreen.jsx:283
+msgid "Photo Gallery"
+msgstr "Galeria zdjęć"
+
+#: src/js/admin/app/settings/sections.js:217
+msgid "Move On by Itself"
+msgstr "Przewijaj automatycznie"
+
+#: src/js/admin/app/settings/sections.js:218
+msgid "Start Again After the Last Photo"
+msgstr "Zacznij od nowa po ostatnim zdjęciu"
+
+#: src/js/admin/app/settings/sections.js:219
+msgid "Centre the Current Photo"
+msgstr "Wyśrodkuj bieżące zdjęcie"
+
+#: src/js/admin/app/settings/sections.js:220
+msgid "Photos Visible at Once"
+msgstr "Zdjęć widocznych naraz"
+
+#: src/js/admin/app/settings/sections.js:226
 msgid "Booking Rules"
 msgstr "Zasady rezerwacji"
 
-#: src/js/admin/app/settings/sections.js:215
+#: src/js/admin/app/settings/sections.js:227
 msgid "Booking limits, reminder emails and cancelling."
 msgstr "Limity rezerwacji, przypomnienia e-mail i odwołania."
 
-#: src/js/admin/app/settings/sections.js:220
+#: src/js/admin/app/settings/sections.js:230
+msgid "When Patients Can Book Online"
+msgstr "Kiedy pacjenci mogą rezerwować online"
+
+#: src/js/admin/app/settings/sections.js:232
 msgid "days ahead"
 msgstr "dni naprzód"
 
-#: src/js/admin/app/settings/sections.js:220
+#: src/js/admin/app/settings/sections.js:232
+msgid "How Far Ahead"
+msgstr "Jak daleko naprzód"
+
+#: src/js/admin/app/settings/sections.js:232
 msgid "0 means no limit. The calendar only shows days up to this."
 msgstr "0 oznacza brak limitu. Kalendarz pokazuje dni tylko do tej granicy."
 
-#: src/js/admin/app/settings/sections.js:221
+#: src/js/admin/app/settings/sections.js:233
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:419
 msgid "hours"
 msgstr "godz."
 
-#: src/js/admin/app/settings/sections.js:221
+#: src/js/admin/app/settings/sections.js:233
+#: src/js/admin/components/settings-page/DoctorSettings.jsx:412
+msgid "Minimum Notice"
+msgstr "Minimalne wyprzedzenie"
+
+#: src/js/admin/app/settings/sections.js:233
 msgid "With 2, at 10:15 the earliest time a patient can pick is 12:15. 0 allows any time that has not passed."
 msgstr "Przy 2, o 10:15 najwcześniejsza godzina do wyboru to 12:15. 0 pozwala na każdą godzinę, która jeszcze nie minęła."
 
-#: src/js/admin/app/settings/sections.js:225
+#: src/js/admin/app/settings/sections.js:237
+msgid "Reminder Emails"
+msgstr "Przypomnienia e-mail"
+
+#: src/js/admin/app/settings/sections.js:237
 msgid "Sent about a day before the appointment."
 msgstr "Wysyłane około dzień przed wizytą."
 
-#: src/js/admin/app/settings/sections.js:227
+#: src/js/admin/app/settings/sections.js:239
+msgid "Remind the Patient"
+msgstr "Przypomnij pacjentowi"
+
+#: src/js/admin/app/settings/sections.js:239
 msgid "With the clinic address and a link to cancel. Not sent for bookings made less than a day ahead."
 msgstr "Z adresem kliniki i linkiem do odwołania. Niewysyłane dla rezerwacji zrobionych mniej niż dzień wcześniej."
 
-#: src/js/admin/app/settings/sections.js:228
+#: src/js/admin/app/settings/sections.js:240
+msgid "Remind the Doctor"
+msgstr "Przypomnij lekarzowi"
+
+#: src/js/admin/app/settings/sections.js:240
 msgid "With the patient's name and phone, to the email on the doctor's profile."
 msgstr "Z imieniem i telefonem pacjenta, na e-mail z profilu lekarza."
 
-#: src/js/admin/app/settings/sections.js:232
+#: src/js/admin/app/settings/sections.js:244
 msgid "Cancelling"
 msgstr "Odwoływanie"
 
-#: src/js/admin/app/settings/sections.js:234
+#: src/js/admin/app/settings/sections.js:246
+msgid "Patients Can Cancel from Their Email"
+msgstr "Pacjenci mogą odwołać wizytę z e-maila"
+
+#: src/js/admin/app/settings/sections.js:246
 msgid "The time then opens up for other patients. Bookings paid online can only be cancelled by the clinic."
 msgstr "Termin zwalnia się wtedy dla innych pacjentów. Rezerwacje opłacone online może odwołać tylko klinika."
 
-#: src/js/admin/app/settings/sections.js:235
+#: src/js/admin/app/settings/sections.js:247
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:481
 msgid "hours before"
 msgstr "godz. wcześniej"
 
-#: src/js/admin/app/settings/sections.js:235
+#: src/js/admin/app/settings/sections.js:247
+msgid "Allow Cancelling Up To"
+msgstr "Odwołanie możliwe do"
+
+#: src/js/admin/app/settings/sections.js:247
 msgid "After this, the link tells the patient to call the clinic. 0 allows cancelling until the appointment starts."
 msgstr "Potem link poinformuje pacjenta, by zadzwonił do kliniki. 0 pozwala odwołać do rozpoczęcia wizyty."
 
-#: src/js/admin/app/settings/sections.js:241
-#: src/js/admin/meta/ShortcodeScreen.jsx:283
+#: src/js/admin/app/settings/sections.js:253
+#: src/js/admin/meta/ShortcodeScreen.jsx:282
 msgid "Style"
 msgstr "Styl"
 
-#: src/js/admin/app/settings/sections.js:242
+#: src/js/admin/app/settings/sections.js:254
 msgid "Colours and text on doctor and clinic cards."
 msgstr "Kolory i tekst na kartach lekarzy i klinik."
 
-#: src/js/admin/app/settings/sections.js:245
+#: src/js/admin/app/settings/sections.js:257
 msgid "Colours"
 msgstr "Kolory"
 
-#: src/js/admin/app/settings/sections.js:245
+#: src/js/admin/app/settings/sections.js:257
 msgid "Used across doctor and clinic pages, buttons and the booking form."
 msgstr "Używany na stronach lekarzy i klinik, w przyciskach i formularzu rezerwacji."
 
-#: src/js/admin/app/settings/sections.js:247
+#: src/js/admin/app/settings/sections.js:259
+msgid "Main Colour"
+msgstr "Kolor główny"
+
+#: src/js/admin/app/settings/sections.js:259
 msgid "Buttons, links and highlights."
 msgstr "Przyciski, linki i wyróżnienia."
 
-#: src/js/admin/app/settings/sections.js:248
+#: src/js/admin/app/settings/sections.js:260
+msgid "Second Colour"
+msgstr "Drugi kolor"
+
+#: src/js/admin/app/settings/sections.js:260
 msgid "Soft backgrounds and tags."
 msgstr "Delikatne tła i etykiety."
 
-#: src/js/admin/app/settings/sections.js:249
+#: src/js/admin/app/settings/sections.js:261
 msgid "Lines around cards and boxes."
 msgstr "Linie wokół kart i ramek."
 
-#: src/js/admin/app/settings/sections.js:258
-#: src/js/admin/app/settings/sections.js:275
-#: src/js/admin/meta/ClinicScreen.jsx:190
-#: src/js/admin/meta/ShortcodeScreen.jsx:122
+#: src/js/admin/app/settings/sections.js:265
+msgid "Doctor Cards"
+msgstr "Karty lekarzy"
+
+#: src/js/admin/app/settings/sections.js:267
+#: src/js/admin/app/settings/sections.js:284
+#: src/js/admin/meta/ShortcodeScreen.jsx:256
+msgid "Card Background"
+msgstr "Tło karty"
+
+#: src/js/admin/app/settings/sections.js:270
+#: src/js/admin/app/settings/sections.js:287
+#: src/js/admin/meta/ClinicScreen.jsx:198
 #: src/js/admin/meta/ShortcodeScreen.jsx:124
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:126
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "Name"
 msgstr "Nazwa"
 
-#: src/js/admin/app/settings/sections.js:285
+#: src/js/admin/app/settings/sections.js:282
+msgid "Clinic Cards"
+msgstr "Karty klinik"
+
+#: src/js/admin/app/settings/sections.js:297
 msgid "Payments"
 msgstr "Płatności"
 
-#: src/js/admin/app/settings/sections.js:286
+#: src/js/admin/app/settings/sections.js:298
 msgid "Take payment by card when patients book."
 msgstr "Pobieraj płatność kartą przy rezerwacji."
 
-#: src/js/admin/app/settings/sections.js:289
+#: src/js/admin/app/settings/sections.js:301
+msgid "Online Payment"
+msgstr "Płatność online"
+
+#: src/js/admin/app/settings/sections.js:301
 msgid "Patients pay when they book."
 msgstr "Pacjenci płacą przy rezerwacji."
 
-#: src/js/admin/app/settings/sections.js:291
+#: src/js/admin/app/settings/sections.js:302
+msgid "The keys for this payment service are missing, so patients pay at the clinic for now. Add both keys below to take payment online."
+msgstr "Brakuje kluczy tej usługi płatniczej, więc na razie pacjenci płacą w klinice. Dodaj oba klucze poniżej, aby przyjmować płatności online."
+
+#: src/js/admin/app/settings/sections.js:304
+msgid "Take Payment Online"
+msgstr "Pobieraj płatność online"
+
+#: src/js/admin/app/settings/sections.js:304
 msgid "Patients pay by card when they book."
 msgstr "Pacjenci płacą kartą przy rezerwacji."
 
-#: src/js/admin/app/settings/sections.js:293
+#: src/js/admin/app/settings/sections.js:305
+msgid "Payment Service"
+msgstr "Usługa płatności"
+
+#: src/js/admin/app/settings/sections.js:306
 msgid "Mode"
 msgstr "Tryb"
 
-#: src/js/admin/app/settings/sections.js:294
+#: src/js/admin/app/settings/sections.js:307
+msgid "Let Patients Pay at the Clinic Instead"
+msgstr "Pozwól pacjentom zapłacić w klinice"
+
+#: src/js/admin/app/settings/sections.js:307
 #: src/js/admin/components/settings-page/GlobalSettings.jsx:192
 msgid "Patients choose: pay online now, or pay at the clinic on the day. When off, they must pay online."
 msgstr "Pacjenci wybierają: zapłać teraz online lub w klinice w dniu wizyty. Gdy wyłączone, muszą zapłacić online."
 
-#: src/js/admin/app/settings/sections.js:300
+#: src/js/admin/app/settings/sections.js:313
 msgid "SMS & OTP"
 msgstr "SMS i OTP"
 
-#: src/js/admin/app/settings/sections.js:301
+#: src/js/admin/app/settings/sections.js:314
 msgid "Text message login codes and booking confirmations."
 msgstr "Kody logowania i potwierdzenia rezerwacji przez SMS."
 
-#: src/js/admin/app/settings/sections.js:304
+#: src/js/admin/app/settings/sections.js:317
+msgid "Text Messages (SMS)"
+msgstr "Wiadomości tekstowe (SMS)"
+
+#: src/js/admin/app/settings/sections.js:317
 msgid "Sends login codes for the lab reports page and booking confirmations by text."
 msgstr "Wysyła SMS-em kody logowania do strony wyników i potwierdzenia rezerwacji."
 
-#: src/js/admin/app/settings/sections.js:306
+#: src/js/admin/app/settings/sections.js:319
+msgid "Send Text Messages"
+msgstr "Wysyłaj SMS-y"
+
+#: src/js/admin/app/settings/sections.js:319
 msgid "On. Codes and confirmations go out through the service below."
 msgstr "Włączone. Kody i potwierdzenia są wysyłane przez poniższą usługę."
 
-#: src/js/admin/app/settings/sections.js:306
-msgid "Off. Patients can't get report login codes by text."
-msgstr "Wyłączone. Pacjenci nie mogą dostać kodów logowania SMS-em."
+#: src/js/admin/app/settings/sections.js:319
+msgid "Off. Report login codes are emailed to the patient instead."
+msgstr "Wyłączone. Kody logowania do wyników są wysyłane do pacjenta e-mailem."
 
-#: src/js/admin/app/settings/sections.js:307
+#: src/js/admin/app/settings/sections.js:320
+msgid "SMS Service Address"
+msgstr "Adres usługi SMS"
+
+#: src/js/admin/app/settings/sections.js:320
 msgid "Your SMS service gives you this address."
 msgstr "Ten adres podaje twoja usługa SMS."
 
-#: src/js/admin/app/settings/sections.js:308
+#: src/js/admin/app/settings/sections.js:321
+msgid "How to Send"
+msgstr "Sposób wysyłki"
+
+#: src/js/admin/app/settings/sections.js:321
 msgid "The message is added to the address."
 msgstr "Wiadomość jest dodawana do adresu."
 
-#: src/js/admin/app/settings/sections.js:308
+#: src/js/admin/app/settings/sections.js:321
 msgid "The message is sent in the request body."
 msgstr "Wiadomość jest wysyłana w treści żądania."
 
-#: src/js/admin/app/settings/sections.js:309
+#: src/js/admin/app/settings/sections.js:322
 msgid "Headers"
 msgstr "Nagłówki"
 
-#: src/js/admin/app/settings/sections.js:309
+#: src/js/admin/app/settings/sections.js:322
 msgid "Sent with every message, for example your API key."
 msgstr "Wysyłane z każdą wiadomością, np. twój klucz API."
 
-#: src/js/admin/app/settings/sections.js:311
+#: src/js/admin/app/settings/sections.js:323
+msgid "Request Template"
+msgstr "Szablon żądania"
+
+#: src/js/admin/app/settings/sections.js:324
+msgid "Treat as Sent When"
+msgstr "Uznaj za wysłane, gdy"
+
+#: src/js/admin/app/settings/sections.js:324
 msgid "Leave empty to treat any OK reply as sent."
 msgstr "Zostaw puste, aby każdą odpowiedź OK uznać za wysłaną."
 
-#: src/js/admin/app/settings/sections.js:318
+#: src/js/admin/app/settings/sections.js:328
+msgid "Message Wording"
+msgstr "Treść wiadomości"
+
+#: src/js/admin/app/settings/sections.js:331
+msgid "Login Code Message"
+msgstr "Wiadomość z kodem logowania"
+
+#: src/js/admin/app/settings/sections.js:331
 msgid "The code has 6 digits."
 msgstr "Kod ma 6 cyfr."
 
-#: src/js/admin/app/settings/sections.js:319
+#: src/js/admin/app/settings/sections.js:332
+msgid "Booking Confirmation Message"
+msgstr "Wiadomość potwierdzająca rezerwację"
+
+#: src/js/admin/app/settings/sections.js:332
 msgid "Sent right after a booking is made."
 msgstr "Wysyłane zaraz po dokonaniu rezerwacji."
 
-#: src/js/admin/app/settings/sections.js:325
+#: src/js/admin/app/settings/sections.js:338
 #: src/js/admin/components/settings-page/MainHeader.jsx:72
 msgid "Clinic Staff"
 msgstr "Personel kliniki"
 
-#: src/js/admin/app/settings/sections.js:326
+#: src/js/admin/app/settings/sections.js:339
 msgid "Logins for clinic managers and the front desk."
 msgstr "Loginy dla kierowników klinik i recepcji."
 
-#: src/js/admin/app/settings/sections.js:329
+#: src/js/admin/app/settings/sections.js:342
+msgid "Staff Accounts"
+msgstr "Konta personelu"
+
+#: src/js/admin/app/settings/sections.js:342
 msgid "You can already run as many clinics as you need. These add logins for clinic staff."
 msgstr "Już teraz możesz prowadzić dowolnie wiele klinik. Te funkcje dodają loginy dla personelu."
 
-#: src/js/admin/app/settings/sections.js:331
+#: src/js/admin/app/settings/sections.js:344
+#: src/js/admin/components/settings-page/MultiClinicSettings.jsx:52
+msgid "Clinic Managers"
+msgstr "Kierownicy klinik"
+
+#: src/js/admin/app/settings/sections.js:344
 msgid "Each manager gets a dashboard for their own clinic: its doctors, bookings and details."
 msgstr "Każdy kierownik dostaje panel swojej kliniki: jej lekarzy, rezerwacje i dane."
 
-#: src/js/admin/app/settings/sections.js:331
+#: src/js/admin/app/settings/sections.js:344
 msgid "clinic dashboard page"
 msgstr "strona panelu kliniki"
 
-#: src/js/admin/app/settings/sections.js:332
+#: src/js/admin/app/settings/sections.js:345
+msgid "Front Desk (Receptionists)"
+msgstr "Recepcja (recepcjoniści)"
+
+#: src/js/admin/app/settings/sections.js:345
 msgid "A front-desk dashboard for patients, visits, test orders and lab reports."
 msgstr "Panel recepcji do obsługi pacjentów, wizyt, zleceń i wyników badań."
 
-#: src/js/admin/app/settings/sections.js:332
+#: src/js/admin/app/settings/sections.js:345
 msgid "front desk page"
 msgstr "strona recepcji"
 
-#: src/js/admin/app/settings/sections.js:338
+#: src/js/admin/app/settings/sections.js:349
+msgid "Lab Reports"
+msgstr "Wyniki badań"
+
+#: src/js/admin/app/settings/sections.js:351
 msgid "days"
 msgstr "dni"
 
-#: src/js/admin/app/settings/sections.js:338
+#: src/js/admin/app/settings/sections.js:351
+msgid "Delete Uploaded Reports After"
+msgstr "Usuwaj przesłane wyniki po"
+
+#: src/js/admin/app/settings/sections.js:351
 msgid "Counted from the day the report is uploaded."
 msgstr "Liczone od dnia przesłania wyniku."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:57
+#: src/js/admin/app/settings/SettingsPage.jsx:63
 msgid "The settings could not be loaded. Reload the page to try again."
 msgstr "Nie udało się wczytać ustawień. Odśwież stronę, aby spróbować ponownie."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:120
+#: src/js/admin/app/settings/SettingsPage.jsx:130
 msgid "Settings saved. Updating the menu…"
 msgstr "Ustawienia zapisane. Aktualizowanie menu…"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:129
+#: src/js/admin/app/settings/SettingsPage.jsx:139
 msgid "The settings could not be saved. Please try again."
 msgstr "Nie udało się zapisać ustawień. Spróbuj ponownie."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:154
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "You have unsaved changes."
 msgstr "Masz niezapisane zmiany."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:154
+#: src/js/admin/app/settings/SettingsPage.jsx:164
 msgid "All changes saved."
 msgstr "Zapisano wszystkie zmiany."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:156
+#: src/js/admin/app/settings/SettingsPage.jsx:166
 msgid "Undo changes"
 msgstr "Cofnij zmiany"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:157
+#: src/js/admin/app/settings/SettingsPage.jsx:167
 msgid "Save settings"
 msgstr "Zapisz ustawienia"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:169
+#: src/js/admin/app/settings/SettingsPage.jsx:179
 msgid "This comes with DocBooker Pro"
 msgstr "To jest dostępne w DocBooker Pro"
 
-#: src/js/admin/app/settings/SettingsPage.jsx:170
+#: src/js/admin/app/settings/SettingsPage.jsx:180
 msgid "You can look around. The settings unlock when Pro is active."
 msgstr "Możesz się rozejrzeć. Ustawienia odblokują się po włączeniu Pro."
 
-#: src/js/admin/app/settings/SettingsPage.jsx:172
-#: src/js/admin/meta/ui.jsx:70
+#: src/js/admin/app/settings/SettingsPage.jsx:182
+#: src/js/admin/meta/ui.jsx:73
 msgid "See what Pro adds"
 msgstr "Zobacz, co daje Pro"
 
@@ -4821,129 +5288,138 @@ msgstr "Szukaj ustawień…"
 msgid "No setting matches “%s”."
 msgstr "Brak ustawień pasujących do „%s”."
 
-#: src/js/admin/app/Shell.jsx:140
+#: src/js/admin/app/Shell.jsx:142
 msgid "DocBooker menu"
 msgstr "Menu DocBooker"
 
-#: src/js/admin/app/Shell.jsx:143
+#: src/js/admin/app/Shell.jsx:145
 msgid "Clinic bookings"
 msgstr "Rezerwacje kliniki"
 
-#: src/js/admin/app/Shell.jsx:144
+#: src/js/admin/app/Shell.jsx:146
 msgid "Expand menu"
 msgstr "Rozwiń menu"
 
-#: src/js/admin/app/Shell.jsx:144
+#: src/js/admin/app/Shell.jsx:146
 msgid "Collapse menu"
 msgstr "Zwiń menu"
 
-#: src/js/admin/app/Shell.jsx:154
+#: src/js/admin/app/Shell.jsx:156
 #, js-format
 msgid "%d new"
 msgstr "Nowe: %d"
 
-#: src/js/admin/app/Shell.jsx:155
+#: src/js/admin/app/Shell.jsx:157
 msgid "Manage"
 msgstr "Zarządzanie"
 
-#: src/js/admin/app/Shell.jsx:175
+#: src/js/admin/app/Shell.jsx:177
 msgid "Unlock payments, staff and more"
 msgstr "Odblokuj płatności, personel i więcej"
 
-#: src/js/admin/app/Shell.jsx:182
+#: src/js/admin/app/Shell.jsx:184
 msgid "Open menu"
 msgstr "Otwórz menu"
 
-#: src/js/admin/app/Shell.jsx:183
+#: src/js/admin/app/Shell.jsx:185
 msgid "Breadcrumb"
 msgstr "Okruszki"
 
-#: src/js/admin/app/Shell.jsx:184
+#: src/js/admin/app/Shell.jsx:186
 msgid "DocBooker home"
 msgstr "DocBooker – start"
 
-#: src/js/admin/app/Shell.jsx:193
+#: src/js/admin/app/Shell.jsx:195
 msgid "Help and guides"
 msgstr "Pomoc i poradniki"
 
-#: src/js/admin/app/Shell.jsx:193
+#: src/js/admin/app/Shell.jsx:195
 msgid "Help and guides (opens in a new tab)"
 msgstr "Pomoc i poradniki (w nowej karcie)"
 
-#: src/js/admin/app/Shell.jsx:194
+#: src/js/admin/app/Shell.jsx:196
 msgid "View your site"
 msgstr "Zobacz swoją stronę"
 
-#: src/js/admin/app/Shell.jsx:194
+#: src/js/admin/app/Shell.jsx:196
 msgid "View your site (opens in a new tab)"
 msgstr "Zobacz swoją stronę (w nowej karcie)"
 
-#: src/js/admin/app/Shell.jsx:195
+#: src/js/admin/app/Shell.jsx:197
 #, js-format
 msgid "Signed in as %s"
 msgstr "Zalogowano jako %s"
 
-#: src/js/admin/app/Shell.jsx:212
+#: src/js/admin/app/Shell.jsx:214
 msgid "Lab tests and patient portal"
 msgstr "Badania i portal pacjenta"
 
-#: src/js/admin/app/Shell.jsx:213
-#: src/js/admin/meta/ui.jsx:272
+#: src/js/admin/app/Shell.jsx:215
+#: src/js/admin/meta/ui.jsx:300
 msgid "21 blocks and 10 templates"
 msgstr "21 bloków i 10 szablonów"
 
-#: src/js/admin/app/Shell.jsx:214
+#: src/js/admin/app/Shell.jsx:216
 msgid "And more…"
 msgstr "I więcej…"
 
-#: src/js/admin/app/Shell.jsx:219
+#: src/js/admin/app/Shell.jsx:221
 msgid "DocBooker Pro"
 msgstr "DocBooker Pro"
 
-#: src/js/admin/app/Shell.jsx:223
-#: src/js/admin/meta/ui.jsx:268
+#: src/js/admin/app/Shell.jsx:225
+#: src/js/admin/meta/ui.jsx:296
 msgid "Run the whole clinic on WordPress"
 msgstr "Prowadź całą klinikę w WordPress"
 
-#: src/js/admin/app/Shell.jsx:234
+#: src/js/admin/app/Shell.jsx:229
+#: src/js/admin/meta/ui.jsx:298
+msgid "Pro Features"
+msgstr "Funkcje Pro"
+
+#: src/js/admin/app/Shell.jsx:235
+msgid "Need Help?"
+msgstr "Potrzebujesz pomocy?"
+
+#: src/js/admin/app/Shell.jsx:236
 msgid "Read the setup guide or ask in the support forum."
 msgstr "Przeczytaj poradnik konfiguracji lub zapytaj na forum pomocy."
 
-#: src/js/admin/app/Shell.jsx:235
+#: src/js/admin/app/Shell.jsx:237
 msgid "Open the guide"
 msgstr "Otwórz poradnik"
 
-#: src/js/admin/app/ui.jsx:55
+#: src/js/admin/app/ui.jsx:56
 msgid "No earlier figures to compare"
 msgstr "Brak wcześniejszych danych do porównania"
 
-#: src/js/admin/app/ui.jsx:106
+#: src/js/admin/app/ui.jsx:107
 msgid "Pagination"
 msgstr "Stronicowanie"
 
-#: src/js/admin/app/ui.jsx:108
+#: src/js/admin/app/ui.jsx:109
 #, js-format
 msgid "Showing %1$s–%2$s of %3$s"
 msgstr "Wyświetlanie %1$s–%2$s z %3$s"
 
-#: src/js/admin/app/ui.jsx:118
+#: src/js/admin/app/ui.jsx:119
 #, js-format
 msgid "%1$s / %2$s"
 msgstr "%1$s / %2$s"
 
-#: src/js/admin/app/ui.jsx:124
+#: src/js/admin/app/ui.jsx:125
 msgid "Rows per page"
 msgstr "Wierszy na stronę"
 
-#: src/js/admin/app/ui.jsx:190
+#: src/js/admin/app/ui.jsx:189
 msgid "Keep it"
 msgstr "Zostaw"
 
-#: src/js/admin/app/ui.jsx:191
+#: src/js/admin/app/ui.jsx:190
 msgid "Working…"
 msgstr "Przetwarzanie…"
 
-#: src/js/admin/app/ui.jsx:232
+#: src/js/admin/app/ui.jsx:231
 msgid "PRO"
 msgstr "PRO"
 
@@ -4969,7 +5445,7 @@ msgstr "Imię i nazwisko pacjenta"
 #: src/js/admin/components/ExpandedRowRender.jsx:33
 #: src/js/admin/components/ExpandedRowRender.jsx:60
 #: src/js/public/components/Booking/BookingSummary.jsx:47
-#: src/js/public/components/DoctorDetailsBooking.jsx:575
+#: src/js/public/components/DoctorDetailsBooking.jsx:580
 msgid "Pay at the clinic"
 msgstr "Płatność w klinice"
 
@@ -4979,8 +5455,8 @@ msgstr "Gdzie"
 
 #: src/js/admin/components/BookingFilters.jsx:177
 #: src/js/admin/components/BookingFilters.jsx:315
-#: src/js/admin/meta/ShortcodeScreen.jsx:67
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
+#: src/js/admin/meta/ShortcodeScreen.jsx:69
+#: src/js/admin/meta/ShortcodeScreen.jsx:219
 msgid "All departments"
 msgstr "Wszystkie specjalizacje"
 
@@ -5077,6 +5553,7 @@ msgid "Network response was not ok."
 msgstr "Błąd odpowiedzi sieci."
 
 #: src/js/admin/components/BookingManagement.jsx:90
+#: src/js/admin/shared/Select.jsx:252
 msgid "No results"
 msgstr "Brak wyników"
 
@@ -5128,6 +5605,8 @@ msgid "Search booking ID, name, email, phone"
 msgstr "Szukaj po ID rezerwacji, nazwisku, e-mailu, telefonie"
 
 #: src/js/admin/components/BookingManagement.jsx:266
+#: src/js/admin/shared/Select.jsx:213
+#: src/js/admin/shared/Select.jsx:214
 msgid "Search"
 msgstr "Szukaj"
 
@@ -5189,14 +5668,6 @@ msgstr "Dodano rezerwację"
 msgid "WordPress media library is not available."
 msgstr "Biblioteka mediów WordPress jest niedostępna."
 
-#: src/js/admin/components/ClinicGalleryImages.jsx:46
-#: src/js/admin/meta/ClinicScreen.jsx:194
-#: src/js/admin/meta/ClinicScreen.jsx:260
-#: src/js/admin/meta/DoctorScreen.jsx:34
-#: src/js/admin/meta/DoctorScreen.jsx:196
-msgid "Remove"
-msgstr "Usuń"
-
 #: src/js/admin/components/ClinicGalleryImages.jsx:68
 msgid "Add Image"
 msgstr "Dodaj obraz"
@@ -5241,7 +5712,7 @@ msgid "Clinic Type"
 msgstr "Typ kliniki"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:89
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "Tagline"
 msgstr "Slogan"
 
@@ -5250,7 +5721,7 @@ msgid "One-line specialty focus, shown under the clinic name."
 msgstr "Jednozdaniowy opis specjalności pod nazwą kliniki."
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:90
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "e.g. Comprehensive care, all under one roof"
 msgstr "np. Kompleksowa opieka pod jednym dachem"
 
@@ -5283,10 +5754,10 @@ msgid "24/7 Emergency"
 msgstr "Pomoc doraźna 24/7"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:114
-#: src/js/admin/meta/ClinicScreen.jsx:187
+#: src/js/admin/meta/ClinicScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:204
 #: src/js/admin/meta/DoctorScreen.jsx:207
-#: src/js/admin/meta/DoctorScreen.jsx:210
-#: src/js/admin/meta/DoctorScreen.jsx:225
+#: src/js/admin/meta/DoctorScreen.jsx:222
 msgid "Services"
 msgstr "Usługi"
 
@@ -5299,7 +5770,7 @@ msgid "Select or type a service…"
 msgstr "Wybierz lub wpisz usługę…"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:121
-#: src/js/admin/meta/ClinicScreen.jsx:188
+#: src/js/admin/meta/ClinicScreen.jsx:196
 msgid "Accreditations"
 msgstr "Akredytacje"
 
@@ -5312,12 +5783,12 @@ msgid "Issuer"
 msgstr "Wystawca"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:126
-#: src/js/admin/meta/ClinicScreen.jsx:190
+#: src/js/admin/meta/ClinicScreen.jsx:198
 msgid "Year"
 msgstr "Rok"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:199
+#: src/js/admin/meta/ClinicScreen.jsx:207
 msgid "Add accreditation"
 msgstr "Dodaj akredytację"
 
@@ -5327,7 +5798,7 @@ msgstr "Godziny otwarcia"
 
 #: src/js/admin/components/ClinicProfileExtended.jsx:141
 #: src/js/admin/components/DoctorSchedule.jsx:220
-#: src/js/admin/meta/ClinicScreen.jsx:216
+#: src/js/admin/meta/ClinicScreen.jsx:224
 msgid "Closed"
 msgstr "Zamknięte"
 
@@ -5475,6 +5946,7 @@ msgid "Separate each service with a comma."
 msgstr "Oddziel usługi przecinkami."
 
 #: src/js/admin/components/DoctorProfileExtended.jsx:54
+#: src/js/admin/meta/DoctorScreen.jsx:163
 msgid "Years of Experience"
 msgstr "Lata doświadczenia"
 
@@ -5523,7 +5995,7 @@ msgid "Alma Mater"
 msgstr "Uczelnia"
 
 #: src/js/admin/components/DoctorProfileExtended.jsx:114
-#: src/js/admin/meta/DoctorScreen.jsx:170
+#: src/js/admin/meta/DoctorScreen.jsx:167
 msgid "e.g. Harvard Medical School"
 msgstr "np. Warszawski Uniwersytet Medyczny"
 
@@ -5557,12 +6029,12 @@ msgstr "Jedno zdanie w imieniu lekarza."
 
 #: src/js/admin/components/DoctorSchedule.jsx:57
 #: src/js/admin/components/DoctorSchedule.jsx:58
-#: src/js/admin/meta/ScheduleEditor.jsx:77
+#: src/js/admin/meta/ScheduleEditor.jsx:78
 msgid "Every"
 msgstr "Co"
 
 #: src/js/admin/components/DoctorSchedule.jsx:59
-#: src/js/admin/meta/ScheduleEditor.jsx:77
+#: src/js/admin/meta/ScheduleEditor.jsx:78
 #, js-format
 msgid "%d min"
 msgstr "%d min"
@@ -5585,6 +6057,8 @@ msgstr "Dodaj te godziny"
 
 #: src/js/admin/components/DoctorSchedule.jsx:74
 #: src/js/admin/components/DoctorSchedule.jsx:75
+#: src/js/admin/meta/ScheduleEditor.jsx:72
+#: src/js/admin/meta/ScheduleEditor.jsx:74
 msgid "Fill Times"
 msgstr "Wypełnij godziny"
 
@@ -5593,12 +6067,12 @@ msgid "Their clinics and times are replaced with this day's."
 msgstr "Ich kliniki i godziny zostaną zastąpione ustawieniami z tego dnia."
 
 #: src/js/admin/components/DoctorSchedule.jsx:92
-#: src/js/admin/meta/ScheduleEditor.jsx:99
+#: src/js/admin/meta/ScheduleEditor.jsx:100
 msgid "Weekdays"
 msgstr "Dni robocze"
 
 #: src/js/admin/components/DoctorSchedule.jsx:102
-#: src/js/admin/meta/ScheduleEditor.jsx:94
+#: src/js/admin/meta/ScheduleEditor.jsx:95
 #, js-format
 msgid "Copy %s to"
 msgstr "Kopiuj %s do"
@@ -5805,11 +6279,6 @@ msgstr "Kolumny siatki"
 #: src/js/admin/components/settings-page/ClinicSettings.jsx:144
 msgid "you can select clinic archive page grid columns"
 msgstr "możesz wybrać liczbę kolumn na stronie archiwum klinik"
-
-#: src/js/admin/components/settings-page/ClinicSettings.jsx:149
-#: src/js/admin/components/settings-page/DoctorSettings.jsx:168
-msgid "Page Layout"
-msgstr "Układ strony"
 
 #: src/js/admin/components/settings-page/ClinicSettings.jsx:173
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:192
@@ -6120,10 +6589,6 @@ msgstr "Okno rezerwacji"
 msgid "Maximum number of days customers can schedule bookings in advance. The checkout calendar will only allow selecting dates within this range. Set to 0 for no limit."
 msgstr "Maksymalna liczba dni, na które można rezerwować z wyprzedzeniem. Kalendarz pozwoli wybrać tylko daty w tym zakresie. Ustaw 0, aby nie było limitu."
 
-#: src/js/admin/components/settings-page/DoctorSettings.jsx:412
-msgid "Minimum Notice"
-msgstr "Minimalne wyprzedzenie"
-
 #: src/js/admin/components/settings-page/DoctorSettings.jsx:424
 msgid "How far ahead patients must book online. With 2, at 10:15 the earliest time they can pick is 12:15 or later. Set to 0 to allow any time that has not passed."
 msgstr "Z jakim wyprzedzeniem pacjenci muszą rezerwować online. Przy 2, o 10:15 najwcześniejsza godzina do wyboru to 12:15 lub później. Ustaw 0, aby pozwolić na każdą godzinę, która jeszcze nie minęła."
@@ -6294,10 +6759,6 @@ msgstr "Ustawienia strony"
 msgid "Permalinks Settings"
 msgstr "Ustawienia bezpośrednich odnośników"
 
-#: src/js/admin/components/settings-page/MultiClinicSettings.jsx:52
-msgid "Clinic Managers"
-msgstr "Kierownicy klinik"
-
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:60
 msgid "You can already run as many clinics as you need. This adds logins for clinic staff: assign users to a clinic, and each manager gets their own dashboard limited to that clinic's doctors, bookings and details."
 msgstr "Już teraz możesz prowadzić dowolnie wiele klinik. Ta funkcja dodaje loginy dla personelu: przypisz użytkowników do kliniki, a każdy kierownik dostanie własny panel ograniczony do lekarzy, rezerwacji i danych tej kliniki."
@@ -6381,18 +6842,6 @@ msgstr "Strona portalu wyników jest skonfigurowana."
 #: src/js/admin/components/settings-page/MultiClinicSettings.jsx:180
 msgid "Pick a Patient Report Portal page in Page Settings to expose the online-report login form."
 msgstr "Wybierz stronę portalu wyników w ustawieniach stron, aby udostępnić formularz logowania do wyników online."
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:104
-msgid "Doctors Page"
-msgstr "Strona lekarzy"
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:123
-msgid "Clinics Page"
-msgstr "Strona klinik"
-
-#: src/js/admin/components/settings-page/PageSettings.jsx:143
-msgid "Clinic Dashboard Page"
-msgstr "Strona panelu kliniki"
 
 #: src/js/admin/components/settings-page/PageSettings.jsx:156
 msgid "Pick a page that will host the front-end Clinic Dashboard. Clinic managers will be redirected here after login."
@@ -6606,502 +7055,599 @@ msgstr "Usuń profil społecznościowy"
 msgid "Add Social"
 msgstr "Dodaj profil społecznościowy"
 
-#: src/js/admin/meta/ClinicScreen.jsx:56
+#: src/js/admin/meta/ClinicScreen.jsx:57
 msgid "Search for the address, or click the map to place the pin."
 msgstr "Wyszukaj adres lub kliknij mapę, aby postawić pinezkę."
 
-#: src/js/admin/meta/ClinicScreen.jsx:56
+#: src/js/admin/meta/ClinicScreen.jsx:57
 msgid "Drag the pin to the right door if needed."
 msgstr "W razie potrzeby przeciągnij pinezkę pod właściwe wejście."
 
-#: src/js/admin/meta/ClinicScreen.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:272
+#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:278
 msgid "Contact"
 msgstr "Kontakt"
 
-#: src/js/admin/meta/ClinicScreen.jsx:130
-#: src/js/admin/meta/ClinicScreen.jsx:282
+#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:288
 msgid "Shown on the clinic's page and in booking emails."
 msgstr "Widoczne na stronie kliniki i w e-mailach o rezerwacjach."
 
-#: src/js/admin/meta/ClinicScreen.jsx:136
+#: src/js/admin/meta/ClinicScreen.jsx:142
+msgid "Address & Map"
+msgstr "Adres i mapa"
+
+#: src/js/admin/meta/ClinicScreen.jsx:142
 msgid "Search for the address, then drag the pin to the right door if needed."
 msgstr "Wyszukaj adres, a potem w razie potrzeby przeciągnij pinezkę pod właściwe wejście."
 
-#: src/js/admin/meta/ClinicScreen.jsx:143
+#: src/js/admin/meta/ClinicScreen.jsx:149
 msgid "Searching…"
 msgstr "Wyszukiwanie…"
 
-#: src/js/admin/meta/ClinicScreen.jsx:143
+#: src/js/admin/meta/ClinicScreen.jsx:149
 msgid "Find on map"
 msgstr "Znajdź na mapie"
 
-#: src/js/admin/meta/ClinicScreen.jsx:147
+#: src/js/admin/meta/ClinicScreen.jsx:153
 msgid "Places found"
 msgstr "Znalezione miejsca"
 
-#: src/js/admin/meta/ClinicScreen.jsx:148
+#: src/js/admin/meta/ClinicScreen.jsx:154
 msgid "Pinned the best match. Not right? Pick another:"
 msgstr "Zaznaczono najlepsze dopasowanie. Nie to? Wybierz inne:"
 
-#: src/js/admin/meta/ClinicScreen.jsx:151
+#: src/js/admin/meta/ClinicScreen.jsx:158
+msgid "Couldn't reach the map search. Check the internet connection, or click the map to place the pin."
+msgstr "Nie udało się połączyć z wyszukiwaniem mapy. Sprawdź połączenie z internetem albo kliknij mapę, aby postawić pinezkę."
+
+#: src/js/admin/meta/ClinicScreen.jsx:159
 msgid "No place found. Try fewer words, or click the map to place the pin."
 msgstr "Nie znaleziono miejsca. Wpisz mniej słów lub kliknij mapę, aby postawić pinezkę."
 
-#: src/js/admin/meta/ClinicScreen.jsx:152
+#: src/js/admin/meta/ClinicScreen.jsx:160
 msgid "Patients see this address on the clinic's page and in their booking email."
 msgstr "Pacjenci widzą ten adres na stronie kliniki i w e-mailu o rezerwacji."
 
-#: src/js/admin/meta/ClinicScreen.jsx:157
+#: src/js/admin/meta/ClinicScreen.jsx:165
 msgid "No location yet — the clinic page shows no map."
 msgstr "Brak lokalizacji — strona kliniki nie pokazuje mapy."
 
-#: src/js/admin/meta/ClinicScreen.jsx:159
+#: src/js/admin/meta/ClinicScreen.jsx:167
 msgid "Pin at"
 msgstr "Pinezka w punkcie"
 
-#: src/js/admin/meta/ClinicScreen.jsx:160
+#: src/js/admin/meta/ClinicScreen.jsx:168
 msgid "Use the address at the pin"
 msgstr "Użyj adresu z pinezki"
 
-#: src/js/admin/meta/ClinicScreen.jsx:161
+#: src/js/admin/meta/ClinicScreen.jsx:169
 msgid "Clear location"
 msgstr "Wyczyść lokalizację"
 
-#: src/js/admin/meta/ClinicScreen.jsx:175
+#: src/js/admin/meta/ClinicScreen.jsx:178
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "About the Clinic"
+msgstr "O klinice"
+
+#: src/js/admin/meta/ClinicScreen.jsx:183
 msgid "Type"
 msgstr "Typ"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Hospital"
 msgstr "Szpital"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Urgent care"
 msgstr "Pomoc doraźna"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Specialty centre"
 msgstr "Centrum specjalistyczne"
 
-#: src/js/admin/meta/ClinicScreen.jsx:176
+#: src/js/admin/meta/ClinicScreen.jsx:184
 msgid "Pavilion"
 msgstr "Pawilon"
 
-#: src/js/admin/meta/ClinicScreen.jsx:177
+#: src/js/admin/meta/ClinicScreen.jsx:185
 msgid "Under the clinic's name"
 msgstr "Pod nazwą kliniki"
 
-#: src/js/admin/meta/ClinicScreen.jsx:178
+#: src/js/admin/meta/ClinicScreen.jsx:186
 msgid "Facts"
 msgstr "Fakty"
 
-#: src/js/admin/meta/ClinicScreen.jsx:180
+#: src/js/admin/meta/ClinicScreen.jsx:188
 msgid "Founded"
 msgstr "Rok założenia"
 
-#: src/js/admin/meta/ClinicScreen.jsx:181
+#: src/js/admin/meta/ClinicScreen.jsx:189
 msgid "Beds / rooms"
 msgstr "Łóżka / gabinety"
 
-#: src/js/admin/meta/ClinicScreen.jsx:182
+#: src/js/admin/meta/ClinicScreen.jsx:190
 msgid "Specialists"
 msgstr "Specjaliści"
 
-#: src/js/admin/meta/ClinicScreen.jsx:182
+#: src/js/admin/meta/ClinicScreen.jsx:190
 msgid "Auto"
 msgstr "Automatycznie"
 
-#: src/js/admin/meta/ClinicScreen.jsx:184
+#: src/js/admin/meta/ClinicScreen.jsx:192
 msgid "Leave Specialists empty to count this clinic's doctors."
 msgstr "Zostaw „Specjaliści” puste, aby policzyć lekarzy tej kliniki."
 
-#: src/js/admin/meta/ClinicScreen.jsx:186
+#: src/js/admin/meta/ClinicScreen.jsx:194
+msgid "Open 24/7 for Emergencies"
+msgstr "Pomoc doraźna 24/7"
+
+#: src/js/admin/meta/ClinicScreen.jsx:194
 #: src/js/admin/utils/data.js:379
 #: src/js/admin/utils/data.js:389
 msgid "Yes"
 msgstr "Tak"
 
-#: src/js/admin/meta/ClinicScreen.jsx:186
+#: src/js/admin/meta/ClinicScreen.jsx:194
 #: src/js/admin/utils/data.js:380
 #: src/js/admin/utils/data.js:390
 msgid "No"
 msgstr "Nie"
 
-#: src/js/admin/meta/ClinicScreen.jsx:187
-#: src/js/admin/meta/DoctorScreen.jsx:168
+#: src/js/admin/meta/ClinicScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:165
 msgid "Type and press Enter"
 msgstr "Wpisz i naciśnij Enter"
 
-#: src/js/admin/meta/ClinicScreen.jsx:201
+#: src/js/admin/meta/ClinicScreen.jsx:198
+msgid "Issued By"
+msgstr "Przyznana przez"
+
+#: src/js/admin/meta/ClinicScreen.jsx:209
 msgid "Credits"
 msgstr "Autorzy"
 
-#: src/js/admin/meta/ClinicScreen.jsx:203
+#: src/js/admin/meta/ClinicScreen.jsx:211
 msgid "Building by…"
 msgstr "Projekt budynku: …"
 
-#: src/js/admin/meta/ClinicScreen.jsx:203
+#: src/js/admin/meta/ClinicScreen.jsx:211
 msgid "Architect credit"
 msgstr "Architekt"
 
-#: src/js/admin/meta/ClinicScreen.jsx:204
+#: src/js/admin/meta/ClinicScreen.jsx:212
 msgid "Photos by…"
 msgstr "Zdjęcia: …"
 
-#: src/js/admin/meta/ClinicScreen.jsx:204
+#: src/js/admin/meta/ClinicScreen.jsx:212
 msgid "Photographer credit"
 msgstr "Autor zdjęć"
 
-#: src/js/admin/meta/ClinicScreen.jsx:209
+#: src/js/admin/meta/ClinicScreen.jsx:216
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "Opening Hours"
+msgstr "Godziny otwarcia"
+
+#: src/js/admin/meta/ClinicScreen.jsx:217
 msgid "Not set yet — nothing is saved until you change something here."
 msgstr "Jeszcze nie ustawiono — nic nie zostanie zapisane, dopóki czegoś tu nie zmienisz."
 
-#: src/js/admin/meta/ClinicScreen.jsx:210
+#: src/js/admin/meta/ClinicScreen.jsx:218
 msgid "Copy Monday to weekdays"
 msgstr "Kopiuj poniedziałek na dni robocze"
 
-#: src/js/admin/meta/ClinicScreen.jsx:219
+#: src/js/admin/meta/ClinicScreen.jsx:227
 #, js-format
 msgid "%s opens"
 msgstr "%s – otwarcie"
 
-#: src/js/admin/meta/ClinicScreen.jsx:221
+#: src/js/admin/meta/ClinicScreen.jsx:229
 #, js-format
 msgid "%s closes"
 msgstr "%s – zamknięcie"
 
-#: src/js/admin/meta/ClinicScreen.jsx:232
+#: src/js/admin/meta/ClinicScreen.jsx:240
 msgid "The first photo is the cover. Drag photos to change the order."
 msgstr "Pierwsze zdjęcie to okładka. Przeciągaj zdjęcia, aby zmienić kolejność."
 
-#: src/js/admin/meta/ClinicScreen.jsx:239
+#: src/js/admin/meta/ClinicScreen.jsx:247
 msgid "Cover"
 msgstr "Okładka"
 
-#: src/js/admin/meta/ClinicScreen.jsx:240
+#: src/js/admin/meta/ClinicScreen.jsx:248
 msgid "Remove photo"
 msgstr "Usuń zdjęcie"
 
-#: src/js/admin/meta/ClinicScreen.jsx:243
+#: src/js/admin/meta/ClinicScreen.jsx:251
 msgid "Add photos"
 msgstr "Dodaj zdjęcia"
 
-#: src/js/admin/meta/ClinicScreen.jsx:249
-#: src/js/admin/meta/DoctorScreen.jsx:21
+#: src/js/admin/meta/ClinicScreen.jsx:254
+#: src/js/admin/meta/ClinicScreen.jsx:283
+#: src/js/admin/meta/DoctorScreen.jsx:201
+#: src/js/admin/meta/DoctorScreen.jsx:222
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
+msgid "Profile Links"
+msgstr "Linki do profili"
+
+#: src/js/admin/meta/ClinicScreen.jsx:257
+#: src/js/admin/meta/DoctorScreen.jsx:22
 msgid "No links yet."
 msgstr "Brak linków."
 
-#: src/js/admin/meta/ClinicScreen.jsx:252
-#: src/js/admin/meta/DoctorScreen.jsx:24
+#: src/js/admin/meta/ClinicScreen.jsx:260
+#: src/js/admin/meta/DoctorScreen.jsx:25
 msgid "Site"
 msgstr "Serwis"
 
-#: src/js/admin/meta/ClinicScreen.jsx:253
-#: src/js/admin/meta/DoctorScreen.jsx:26
+#: src/js/admin/meta/ClinicScreen.jsx:260
+#: src/js/admin/meta/ClinicScreen.jsx:261
+#: src/js/admin/meta/DoctorScreen.jsx:25
+#: src/js/admin/meta/DoctorScreen.jsx:27
 msgid "Choose a site"
 msgstr "Wybierz serwis"
 
-#: src/js/admin/meta/ClinicScreen.jsx:257
-#: src/js/admin/meta/DoctorScreen.jsx:30
+#: src/js/admin/meta/ClinicScreen.jsx:263
+#: src/js/admin/meta/DoctorScreen.jsx:29
 msgid "Link"
 msgstr "Link"
 
-#: src/js/admin/meta/ClinicScreen.jsx:258
-#: src/js/admin/meta/DoctorScreen.jsx:32
-#: src/js/admin/meta/ShortcodeScreen.jsx:187
+#: src/js/admin/meta/ClinicScreen.jsx:264
+#: src/js/admin/meta/DoctorScreen.jsx:31
+#: src/js/admin/meta/ShortcodeScreen.jsx:189
 msgid "Start the link with https://"
 msgstr "Link musi zaczynać się od https://"
 
-#: src/js/admin/meta/ClinicScreen.jsx:263
-#: src/js/admin/meta/DoctorScreen.jsx:37
+#: src/js/admin/meta/ClinicScreen.jsx:269
+#: src/js/admin/meta/DoctorScreen.jsx:36
 msgid "Add link"
 msgstr "Dodaj link"
 
-#: src/js/admin/meta/ClinicScreen.jsx:273
+#: src/js/admin/meta/ClinicScreen.jsx:279
 msgid "Location"
 msgstr "Lokalizacja"
 
+#: src/js/admin/meta/ClinicScreen.jsx:282
+msgid "Profile & Hours"
+msgstr "Profil i godziny"
+
 #: src/js/admin/meta/ClinicScreen.jsx:283
+msgid "Photos & Links"
+msgstr "Zdjęcia i linki"
+
+#: src/js/admin/meta/ClinicScreen.jsx:289
 msgid "Where the clinic is, for the map and directions."
 msgstr "Gdzie jest klinika — dla mapy i wskazówek dojazdu."
 
-#: src/js/admin/meta/ClinicScreen.jsx:284
+#: src/js/admin/meta/ClinicScreen.jsx:290
 msgid "Type, facts, services and opening hours."
 msgstr "Typ, fakty, usługi i godziny otwarcia."
 
-#: src/js/admin/meta/ClinicScreen.jsx:285
+#: src/js/admin/meta/ClinicScreen.jsx:291
 msgid "Gallery and profile links."
 msgstr "Galeria i linki do profili."
 
-#: src/js/admin/meta/ClinicScreen.jsx:298
+#: src/js/admin/meta/ClinicScreen.jsx:300
+#: src/js/admin/meta/DoctorScreen.jsx:242
+msgid "How Patients See It"
+msgstr "Jak to widzą pacjenci"
+
+#: src/js/admin/meta/ClinicScreen.jsx:304
 msgid "Clinic name"
 msgstr "Nazwa kliniki"
 
-#: src/js/admin/meta/ClinicScreen.jsx:308
-#: src/js/admin/meta/DoctorScreen.jsx:258
+#: src/js/admin/meta/ClinicScreen.jsx:311
+msgid "Phone and Email"
+msgstr "Telefon i e-mail"
+
+#: src/js/admin/meta/ClinicScreen.jsx:313
+msgid "Place It on the Map"
+msgstr "Zaznacz na mapie"
+
+#: src/js/admin/meta/ClinicScreen.jsx:314
+#: src/js/admin/meta/DoctorScreen.jsx:255
 msgid "Photo"
 msgstr "Zdjęcie"
 
-#: src/js/admin/meta/DoctorScreen.jsx:53
+#: src/js/admin/meta/DoctorScreen.jsx:52
 #, js-format
 msgid "Clinic #%s"
 msgstr "Klinika nr %s"
 
-#: src/js/admin/meta/DoctorScreen.jsx:58
+#: src/js/admin/meta/DoctorScreen.jsx:57
+msgid "Clinics This Doctor Works At"
+msgstr "Kliniki, w których pracuje ten lekarz"
+
+#: src/js/admin/meta/DoctorScreen.jsx:57
 msgid "Taken from the weekly schedule. Add a number patients can call, and mark dates the doctor is away."
 msgstr "Pobrane z grafiku tygodniowego. Dodaj numer, pod który pacjenci mogą dzwonić, i zaznacz daty nieobecności lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:60
+#: src/js/admin/meta/DoctorScreen.jsx:59
 msgid "No clinics yet — add working days in the weekly schedule."
 msgstr "Brak klinik — dodaj dni pracy w grafiku tygodniowym."
 
-#: src/js/admin/meta/DoctorScreen.jsx:69
+#: src/js/admin/meta/DoctorScreen.jsx:68
 msgid "Not in the weekly schedule"
 msgstr "Poza grafikiem tygodniowym"
 
-#: src/js/admin/meta/DoctorScreen.jsx:70
+#: src/js/admin/meta/DoctorScreen.jsx:69
 #, js-format
 msgid "Away %1$s – %2$s"
 msgstr "Nieobecny %1$s – %2$s"
 
-#: src/js/admin/meta/DoctorScreen.jsx:71
+#: src/js/admin/meta/DoctorScreen.jsx:70
 msgid "Taking bookings"
 msgstr "Przyjmuje rezerwacje"
 
-#: src/js/admin/meta/DoctorScreen.jsx:74
+#: src/js/admin/meta/DoctorScreen.jsx:73
 msgid "Call-to-book number"
 msgstr "Numer do rezerwacji telefonicznej"
 
-#: src/js/admin/meta/DoctorScreen.jsx:76
+#: src/js/admin/meta/DoctorScreen.jsx:75
 msgid "Without a number the page shows no call button for this clinic."
 msgstr "Bez numeru strona nie pokaże przycisku połączenia dla tej kliniki."
 
-#: src/js/admin/meta/DoctorScreen.jsx:79
+#: src/js/admin/meta/DoctorScreen.jsx:78
 msgid "Away"
 msgstr "Nieobecny"
 
-#: src/js/admin/meta/DoctorScreen.jsx:83
+#: src/js/admin/meta/DoctorScreen.jsx:82
 msgid "Away from"
 msgstr "Nieobecny od"
 
-#: src/js/admin/meta/DoctorScreen.jsx:85
+#: src/js/admin/meta/DoctorScreen.jsx:84
 msgid "Away until"
 msgstr "Nieobecny do"
 
-#: src/js/admin/meta/DoctorScreen.jsx:87
+#: src/js/admin/meta/DoctorScreen.jsx:86
 msgid "Pick the dates the doctor is away."
 msgstr "Wybierz daty nieobecności lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:89
+#: src/js/admin/meta/DoctorScreen.jsx:88
 msgid "Patients can't book at this clinic on the dates you set."
 msgstr "Pacjenci nie mogą rezerwować w tej klinice w ustawionych datach."
 
-#: src/js/admin/meta/DoctorScreen.jsx:97
+#: src/js/admin/meta/DoctorScreen.jsx:95
 msgid "Add a clinic that isn't in the schedule…"
 msgstr "Dodaj klinikę spoza grafiku…"
 
-#: src/js/admin/meta/DoctorScreen.jsx:100
-#: src/js/admin/meta/ScheduleEditor.jsx:124
+#: src/js/admin/meta/DoctorScreen.jsx:97
+#: src/js/admin/meta/ScheduleEditor.jsx:125
 msgid "Add"
 msgstr "Dodaj"
 
-#: src/js/admin/meta/DoctorScreen.jsx:142
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:139
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "About"
 msgstr "Informacje"
 
-#: src/js/admin/meta/DoctorScreen.jsx:142
+#: src/js/admin/meta/DoctorScreen.jsx:139
 msgid "Shown under the name on cards and on the doctor's page."
 msgstr "Widoczne pod nazwiskiem na kartach i na stronie lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:143
+#: src/js/admin/meta/DoctorScreen.jsx:140
 msgid "e.g. Senior Cardiologist"
 msgstr "np. Starszy kardiolog"
 
-#: src/js/admin/meta/DoctorScreen.jsx:144
+#: src/js/admin/meta/DoctorScreen.jsx:141
 msgid "What the doctor treats most"
 msgstr "Czym lekarz zajmuje się najczęściej"
 
-#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:142
 msgid "e.g. MBBS, MD (Cardiology)"
 msgstr "np. MBBS, MD (kardiologia)"
 
-#: src/js/admin/meta/DoctorScreen.jsx:145
+#: src/js/admin/meta/DoctorScreen.jsx:142
 msgid "Separate with commas. Shown on one line."
 msgstr "Oddziel przecinkami. Wyświetlane w jednym wierszu."
 
-#: src/js/admin/meta/DoctorScreen.jsx:148
+#: src/js/admin/meta/DoctorScreen.jsx:145
 msgid "Emails and the fee patients see when they book."
 msgstr "E-maile i opłata, którą pacjenci widzą przy rezerwacji."
 
-#: src/js/admin/meta/DoctorScreen.jsx:149
+#: src/js/admin/meta/DoctorScreen.jsx:146
 msgid "Not shown to patients"
 msgstr "Niewidoczne dla pacjentów"
 
-#: src/js/admin/meta/DoctorScreen.jsx:151
+#: src/js/admin/meta/DoctorScreen.jsx:148
 msgid "Without an email this doctor gets no booking, cancellation or reminder emails."
 msgstr "Bez adresu e-mail ten lekarz nie dostanie e-maili o rezerwacjach, odwołaniach ani przypomnień."
 
-#: src/js/admin/meta/DoctorScreen.jsx:153
-#: src/js/public/components/Booking/BookingSummary.jsx:46
-msgid "Booking fee"
+#: src/js/admin/meta/DoctorScreen.jsx:150
+msgid "Booking Fee"
 msgstr "Opłata za rezerwację"
 
-#: src/js/admin/meta/DoctorScreen.jsx:155
+#: src/js/admin/meta/DoctorScreen.jsx:152
 msgid "Patients see it when booking and pay it online (or at the clinic, if you allow it). Leave empty for no fee."
 msgstr "Pacjenci widzą ją przy rezerwacji i płacą online (lub w klinice, jeśli na to pozwolisz). Zostaw puste, jeśli bez opłaty."
 
-#: src/js/admin/meta/DoctorScreen.jsx:155
+#: src/js/admin/meta/DoctorScreen.jsx:152
 msgid "Patients see it when booking and pay at the clinic. Leave empty for no fee."
 msgstr "Pacjenci widzą ją przy rezerwacji i płacą w klinice. Zostaw puste, jeśli bez opłaty."
 
-#: src/js/admin/meta/DoctorScreen.jsx:163
+#: src/js/admin/meta/DoctorScreen.jsx:160
+msgid "Card and Page Extras"
+msgstr "Dodatki na karcie i stronie"
+
+#: src/js/admin/meta/DoctorScreen.jsx:160
 msgid "Shown as badges and facts on the card and the doctor's page."
 msgstr "Widoczne jako odznaki i fakty na karcie i stronie lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "Ribbon"
 msgstr "Wstążka"
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "Up to 32 characters"
 msgstr "Do 32 znaków"
 
-#: src/js/admin/meta/DoctorScreen.jsx:167
+#: src/js/admin/meta/DoctorScreen.jsx:164
 msgid "e.g. Top-rated 2026"
 msgstr "np. Najwyżej oceniany 2026"
 
-#: src/js/admin/meta/DoctorScreen.jsx:168
+#: src/js/admin/meta/DoctorScreen.jsx:165
 msgid "Languages"
 msgstr "Języki"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "Credentials"
 msgstr "Kwalifikacje"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "Shown next to the name"
 msgstr "Widoczne obok nazwiska"
 
-#: src/js/admin/meta/DoctorScreen.jsx:169
+#: src/js/admin/meta/DoctorScreen.jsx:166
 msgid "e.g. FACC"
 msgstr "np. FACC"
 
-#: src/js/admin/meta/DoctorScreen.jsx:173
+#: src/js/admin/meta/DoctorScreen.jsx:167
+msgid "Studied At"
+msgstr "Wykształcenie"
+
+#: src/js/admin/meta/DoctorScreen.jsx:168
+msgid "Reviews & Patients"
+msgstr "Opinie i pacjenci"
+
+#: src/js/admin/meta/DoctorScreen.jsx:170
 msgid "Rating (0–5)"
 msgstr "Ocena (0–5)"
 
-#: src/js/admin/meta/DoctorScreen.jsx:174
+#: src/js/admin/meta/DoctorScreen.jsx:171
 msgid "Reviews"
 msgstr "Opinie"
 
-#: src/js/admin/meta/DoctorScreen.jsx:175
+#: src/js/admin/meta/DoctorScreen.jsx:172
 msgid "Patients"
 msgstr "Pacjenci"
 
-#: src/js/admin/meta/DoctorScreen.jsx:177
+#: src/js/admin/meta/DoctorScreen.jsx:174
 msgid "Rating and reviews show only when the rating is above 0."
 msgstr "Ocena i opinie są widoczne tylko, gdy ocena jest wyższa niż 0."
 
-#: src/js/admin/meta/DoctorScreen.jsx:179
+#: src/js/admin/meta/DoctorScreen.jsx:176
 msgid "Quote"
 msgstr "Cytat"
 
-#: src/js/admin/meta/DoctorScreen.jsx:179
+#: src/js/admin/meta/DoctorScreen.jsx:176
 msgid "One sentence in the doctor's own words."
 msgstr "Jedno zdanie słowami lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:184
-#: src/js/admin/meta/DoctorScreen.jsx:225
+#: src/js/admin/meta/DoctorScreen.jsx:181
+#: src/js/admin/meta/DoctorScreen.jsx:222
 msgid "Awards"
 msgstr "Nagrody"
 
-#: src/js/admin/meta/DoctorScreen.jsx:184
+#: src/js/admin/meta/DoctorScreen.jsx:181
 msgid "Shown on the doctor's page, with an optional badge image."
 msgstr "Widoczne na stronie lekarza, z opcjonalnym obrazem odznaki."
 
-#: src/js/admin/meta/DoctorScreen.jsx:187
+#: src/js/admin/meta/DoctorScreen.jsx:184
 msgid "No awards yet."
 msgstr "Brak nagród."
 
-#: src/js/admin/meta/DoctorScreen.jsx:191
+#: src/js/admin/meta/DoctorScreen.jsx:188
 msgid "Award name"
 msgstr "Nazwa nagrody"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Award image"
 msgstr "Obraz nagrody"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Change image"
 msgstr "Zmień obraz"
 
-#: src/js/admin/meta/DoctorScreen.jsx:195
+#: src/js/admin/meta/DoctorScreen.jsx:192
 msgid "Add image"
 msgstr "Dodaj obraz"
 
-#: src/js/admin/meta/DoctorScreen.jsx:196
+#: src/js/admin/meta/DoctorScreen.jsx:193
 msgid "award"
 msgstr "nagroda"
 
-#: src/js/admin/meta/DoctorScreen.jsx:201
+#: src/js/admin/meta/DoctorScreen.jsx:198
 msgid "Add award"
 msgstr "Dodaj nagrodę"
 
-#: src/js/admin/meta/DoctorScreen.jsx:204
+#: src/js/admin/meta/DoctorScreen.jsx:201
 msgid "Icons under the doctor's name."
 msgstr "Ikony pod nazwiskiem lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:207
+#: src/js/admin/meta/DoctorScreen.jsx:204
 msgid "What patients can come in for."
 msgstr "Z czym pacjenci mogą przyjść."
 
-#: src/js/admin/meta/DoctorScreen.jsx:210
+#: src/js/admin/meta/DoctorScreen.jsx:207
 msgid "Type a service and press Enter"
 msgstr "Wpisz usługę i naciśnij Enter"
 
-#: src/js/admin/meta/DoctorScreen.jsx:219
+#: src/js/admin/meta/DoctorScreen.jsx:216
 msgid "Profile"
 msgstr "Profil"
 
-#: src/js/admin/meta/DoctorScreen.jsx:224
+#: src/js/admin/meta/DoctorScreen.jsx:217
+#: src/js/admin/meta/DoctorScreen.jsx:256
+msgid "Weekly Schedule"
+msgstr "Grafik tygodniowy"
+
+#: src/js/admin/meta/DoctorScreen.jsx:218
+msgid "Clinics & Time Off"
+msgstr "Kliniki i nieobecności"
+
+#: src/js/admin/meta/DoctorScreen.jsx:221
 msgid "Highlights"
 msgstr "Wyróżnienia"
 
-#: src/js/admin/meta/DoctorScreen.jsx:230
+#: src/js/admin/meta/DoctorScreen.jsx:222
+msgid "Awards, Links & Services"
+msgstr "Nagrody, linki i usługi"
+
+#: src/js/admin/meta/DoctorScreen.jsx:227
 msgid "What patients read about this doctor, and the email and fee used for bookings."
 msgstr "Co pacjenci czytają o tym lekarzu oraz e-mail i opłata używane przy rezerwacjach."
 
-#: src/js/admin/meta/DoctorScreen.jsx:231
+#: src/js/admin/meta/DoctorScreen.jsx:228
 msgid "The days, clinics and times patients can book."
 msgstr "Dni, kliniki i godziny, które pacjenci mogą rezerwować."
 
-#: src/js/admin/meta/DoctorScreen.jsx:232
+#: src/js/admin/meta/DoctorScreen.jsx:229
 msgid "A number to call at each clinic, and dates the doctor is away."
 msgstr "Numer telefonu w każdej klinice i daty nieobecności lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:233
+#: src/js/admin/meta/DoctorScreen.jsx:230
 msgid "Extra details that make the doctor's card and page stand out."
 msgstr "Dodatkowe informacje, które wyróżniają kartę i stronę lekarza."
 
-#: src/js/admin/meta/DoctorScreen.jsx:234
+#: src/js/admin/meta/DoctorScreen.jsx:231
 msgid "Recognition, profile links and what patients can come in for."
 msgstr "Wyróżnienia, linki do profili i to, z czym pacjenci mogą przyjść."
 
-#: src/js/admin/meta/DoctorScreen.jsx:249
+#: src/js/admin/meta/DoctorScreen.jsx:246
 msgid "Doctor name"
 msgstr "Imię i nazwisko lekarza"
 
-#: src/js/admin/meta/DoctorScreen.jsx:260
+#: src/js/admin/meta/DoctorScreen.jsx:254
+msgid "Job Title and Speciality"
+msgstr "Stanowisko i specjalność"
+
+#: src/js/admin/meta/DoctorScreen.jsx:257
 msgid "Email for booking emails"
 msgstr "Adres do e-maili o rezerwacjach"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:24
+#: src/js/admin/meta/DoctorScreen.jsx:257
+msgid "Add an Email for Booking Emails"
+msgstr "Dodaj adres do e-maili o rezerwacjach"
+
+#: src/js/admin/meta/DoctorScreen.jsx:258
+msgid "Call-to-Book Number for Each Clinic"
+msgstr "Numer do rezerwacji telefonicznej dla każdej kliniki"
+
+#: src/js/admin/meta/ScheduleEditor.jsx:25
 msgid "No time"
 msgstr "Brak godziny"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:81
+#: src/js/admin/meta/ScheduleEditor.jsx:82
 #, js-format
 msgid "Add %d time"
 msgid_plural "Add %d times"
@@ -7109,31 +7655,31 @@ msgstr[0] "Dodaj %d godzinę"
 msgstr[1] "Dodaj %d godziny"
 msgstr[2] "Dodaj %d godzin"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:92
+#: src/js/admin/meta/ScheduleEditor.jsx:93
 msgid "Copy to other days"
 msgstr "Kopiuj na inne dni"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:103
+#: src/js/admin/meta/ScheduleEditor.jsx:104
 msgid "Replaces those days' clinics and times."
 msgstr "Zastępuje kliniki i godziny w tych dniach."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:113
+#: src/js/admin/meta/ScheduleEditor.jsx:114
 msgid "Add time"
 msgstr "Dodaj godzinę"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:123
+#: src/js/admin/meta/ScheduleEditor.jsx:124
 msgid "New time"
 msgstr "Nowa godzina"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:140
+#: src/js/admin/meta/ScheduleEditor.jsx:141
 msgid "Add a clinic first (DocBooker → Clinics); each working day needs one."
 msgstr "Najpierw dodaj klinikę (DocBooker → Kliniki); każdy dzień pracy jej potrzebuje."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:141
+#: src/js/admin/meta/ScheduleEditor.jsx:142
 msgid "Choose the days this doctor works, the clinic for each day and the times patients can pick. Filled times can be booked online; dashed times show on the page as \"call to book\" — click a time to switch."
 msgstr "Wybierz dni pracy tego lekarza, klinikę na każdy dzień i godziny do wyboru dla pacjentów. Godziny wypełnione można rezerwować online; przerywane są widoczne na stronie jako „rezerwacja telefoniczna” — kliknij godzinę, aby to zmienić."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:148
+#: src/js/admin/meta/ScheduleEditor.jsx:149
 #, js-format
 msgid "%d time"
 msgid_plural "%d times"
@@ -7141,71 +7687,72 @@ msgstr[0] "%d godzina"
 msgstr[1] "%d godziny"
 msgstr[2] "%d godzin"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:148
+#: src/js/admin/meta/ScheduleEditor.jsx:149
 msgid "Off"
 msgstr "Wolne"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:155
+#: src/js/admin/meta/ScheduleEditor.jsx:156
 msgid "Not working"
 msgstr "Nie pracuje"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:155
+#: src/js/admin/meta/ScheduleEditor.jsx:156
 msgid "Pick a clinic"
 msgstr "Wybierz klinikę"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:173
+#: src/js/admin/meta/ScheduleEditor.jsx:174
 #, js-format
 msgid "Clinic on %s"
 msgstr "Klinika – %s"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:175
+#: src/js/admin/meta/ScheduleEditor.jsx:174
+#: src/js/admin/meta/ScheduleEditor.jsx:176
 msgid "Choose a clinic"
 msgstr "Wybierz klinikę"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:183
+#: src/js/admin/meta/ScheduleEditor.jsx:182
 msgid "Remove clinic"
 msgstr "Usuń klinikę"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:185
+#: src/js/admin/meta/ScheduleEditor.jsx:184
 msgid "Choose a clinic to add times."
 msgstr "Wybierz klinikę, aby dodać godziny."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:190
+#: src/js/admin/meta/ScheduleEditor.jsx:189
 msgid "Can be booked online — click for call to book only"
 msgstr "Rezerwacja online — kliknij, aby ustawić tylko rezerwację telefoniczną"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:190
+#: src/js/admin/meta/ScheduleEditor.jsx:189
 msgid "Call to book only — click to allow online booking"
 msgstr "Tylko rezerwacja telefoniczna — kliknij, aby zezwolić na rezerwację online"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:191
+#: src/js/admin/meta/ScheduleEditor.jsx:190
 #, js-format
 msgid "%s: can be booked online"
 msgstr "%s: rezerwacja online"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:191
+#: src/js/admin/meta/ScheduleEditor.jsx:190
 #, js-format
 msgid "%s: call to book only"
 msgstr "%s: tylko rezerwacja telefoniczna"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:198
+#: src/js/admin/meta/ScheduleEditor.jsx:197
 msgid "That time is already there."
 msgstr "Ta godzina już jest."
 
-#: src/js/admin/meta/ScheduleEditor.jsx:208
+#: src/js/admin/meta/ScheduleEditor.jsx:207
 #, js-format
 msgid "Add another clinic for %s"
 msgstr "Dodaj kolejną klinikę na %s"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 msgid "Can be booked online"
 msgstr "Rezerwacja online"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 msgid "Call to book only"
 msgstr "Tylko rezerwacja telefoniczna"
 
-#: src/js/admin/meta/ScheduleEditor.jsx:216
+#: src/js/admin/meta/ScheduleEditor.jsx:215
 #, js-format
 msgid "%d time in total"
 msgid_plural "%d times in total"
@@ -7213,20 +7760,20 @@ msgstr[0] "%d godzina łącznie"
 msgstr[1] "%d godziny łącznie"
 msgstr[2] "%d godzin łącznie"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Load more"
 msgstr "Wczytaj więcej"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:51
+#: src/js/admin/meta/ShortcodeScreen.jsx:53
 msgid "More load as you scroll"
 msgstr "Kolejne wczytują się przy przewijaniu"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:61
+#: src/js/admin/meta/ShortcodeScreen.jsx:63
 msgid "How the list looks on the page. Your theme's fonts and spacing apply on the site."
 msgstr "Jak lista wygląda na stronie. Na witrynie obowiązują czcionki i odstępy motywu."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d in the list"
 msgid_plural "%d in the list"
@@ -7234,7 +7781,7 @@ msgstr[0] "%d na liście"
 msgstr[1] "%d na liście"
 msgstr[2] "%d na liście"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d per row"
 msgid_plural "%d per row"
@@ -7242,24 +7789,24 @@ msgstr[0] "%d w wierszu"
 msgstr[1] "%d w wierszu"
 msgstr[2] "%d w wierszu"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:62
+#: src/js/admin/meta/ShortcodeScreen.jsx:64
 #, js-format
 msgid "%d fit here"
 msgstr "mieści się %d"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "No published doctors yet."
 msgstr "Brak opublikowanych lekarzy."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "No published clinics yet."
 msgstr "Brak opublikowanych klinik."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:65
+#: src/js/admin/meta/ShortcodeScreen.jsx:67
 msgid "Nothing matches these choices."
 msgstr "Nic nie pasuje do tych wyborów."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:90
+#: src/js/admin/meta/ShortcodeScreen.jsx:92
 #, js-format
 msgid "+ %d more on the page"
 msgid_plural "+ %d more on the page"
@@ -7267,107 +7814,128 @@ msgstr[0] "+ %d więcej na stronie"
 msgstr[1] "+ %d więcej na stronie"
 msgstr[2] "+ %d więcej na stronie"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:142
+#: src/js/admin/meta/ShortcodeScreen.jsx:144
 msgid "Photo on top"
 msgstr "Zdjęcie u góry"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Round photo, details beside it"
 msgstr "Okrągłe zdjęcie, dane obok"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:143
+#: src/js/admin/meta/ShortcodeScreen.jsx:145
 msgid "Photo and details"
 msgstr "Zdjęcie i dane"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
+#: src/js/admin/meta/ShortcodeScreen.jsx:154
 msgid "Filter bar above the list"
 msgstr "Pasek filtrów nad listą"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:157
-#: src/js/admin/meta/ShortcodeScreen.jsx:289
+#: src/js/admin/meta/ShortcodeScreen.jsx:159
+#: src/js/admin/meta/ShortcodeScreen.jsx:288
 msgid "Card design, how many cards and what comes after the list."
 msgstr "Wygląd karty, liczba kart i to, co jest pod listą."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:172
+#: src/js/admin/meta/ShortcodeScreen.jsx:160
+#: src/js/admin/meta/ShortcodeScreen.jsx:161
+msgid "Card Design"
+msgstr "Wygląd karty"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:174
 msgid "The directory row shows at most 2 per row."
 msgstr "Układ „wiersz katalogu” pokazuje najwyżej 2 w wierszu."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:177
-#: src/js/admin/meta/ShortcodeScreen.jsx:180
-msgid "Below the list"
+#: src/js/admin/meta/ShortcodeScreen.jsx:176
+msgid "How Many to Show"
+msgstr "Ile pokazać"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:179
+#: src/js/admin/meta/ShortcodeScreen.jsx:182
+msgid "Below the List"
 msgstr "Pod listą"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:181
+#: src/js/admin/meta/ShortcodeScreen.jsx:183
 msgid "Nothing"
 msgstr "Nic"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:181
+#: src/js/admin/meta/ShortcodeScreen.jsx:183
 msgid "\"More\" button"
 msgstr "Przycisk „Więcej”"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Page numbers"
 msgstr "Numery stron"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:182
+#: src/js/admin/meta/ShortcodeScreen.jsx:184
 msgid "Infinite scroll"
 msgstr "Przewijanie bez końca"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 #, js-format
 msgid "Shows the first %s only."
 msgstr "Pokazuje tylko pierwsze %s."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "Shows the list, then a button to another page."
 msgstr "Pokazuje listę, a pod nią przycisk do innej strony."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "Splits the list into pages."
 msgstr "Dzieli listę na strony."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "A button loads the next ones."
 msgstr "Przycisk wczytuje kolejne."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:183
+#: src/js/admin/meta/ShortcodeScreen.jsx:185
 msgid "More load as the visitor scrolls."
 msgstr "Kolejne wczytują się, gdy odwiedzający przewija."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text (More Doctors)"
 msgstr "Tekst przycisku (Więcej lekarzy)"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text (More Clinics)"
 msgstr "Tekst przycisku (Więcej klinik)"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:185
+#: src/js/admin/meta/ShortcodeScreen.jsx:187
 msgid "Button text"
 msgstr "Tekst przycisku"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:186
+#: src/js/admin/meta/ShortcodeScreen.jsx:188
 msgid "Button link"
 msgstr "Link przycisku"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:211
-#: src/js/admin/meta/ShortcodeScreen.jsx:290
+#: src/js/admin/meta/ShortcodeScreen.jsx:192
+msgid "Per Page"
+msgstr "Na stronę"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:213
+#: src/js/admin/meta/ShortcodeScreen.jsx:289
 msgid "Leave these empty to list them all."
 msgstr "Zostaw puste, aby pokazać wszystkie."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:223
+#: src/js/admin/meta/ShortcodeScreen.jsx:220
+msgid "Only These"
+msgstr "Tylko te"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:221
+msgid "Never These"
+msgstr "Nigdy te"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:225
 msgid "ID"
 msgstr "ID"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:225
+#: src/js/admin/meta/ShortcodeScreen.jsx:226
 msgid "Order"
 msgstr "Kolejność"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:226
+#: src/js/admin/meta/ShortcodeScreen.jsx:227
 msgid "A to Z / oldest first"
 msgstr "A–Z / od najstarszych"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:226
+#: src/js/admin/meta/ShortcodeScreen.jsx:227
 msgid "Z to A / newest first"
 msgstr "Z–A / od najnowszych"
 
@@ -7408,50 +7976,72 @@ msgid "%s weight"
 msgstr "%s – grubość"
 
 #: src/js/admin/meta/ShortcodeScreen.jsx:267
-#: src/js/admin/meta/ShortcodeScreen.jsx:268
 #, js-format
 msgid "%s alignment"
 msgstr "%s – wyrównanie"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:274
+#: src/js/admin/meta/ShortcodeScreen.jsx:273
 msgid "Job title, speciality, workplace and degrees appear here when the cards show them."
 msgstr "Stanowisko, specjalność, miejsce pracy i tytuły naukowe pojawią się tu, gdy karty je pokazują."
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:280
+#: src/js/admin/meta/ShortcodeScreen.jsx:278
+#: src/js/admin/meta/ShortcodeScreen.jsx:287
+msgid "Doctor List"
+msgstr "Lista lekarzy"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:278
+#: src/js/admin/meta/ShortcodeScreen.jsx:287
+msgid "Clinic List"
+msgstr "Lista klinik"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:279
 msgid "Layout"
 msgstr "Układ"
 
-#: src/js/admin/meta/ShortcodeScreen.jsx:292
+#: src/js/admin/meta/ShortcodeScreen.jsx:284
+msgid "What Each Card Shows"
+msgstr "Co pokazuje każda karta"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:291
 msgid "Colours, sizes and weights of the texts."
 msgstr "Kolory, rozmiary i grubość tekstów."
 
 #: src/js/admin/meta/ShortcodeScreen.jsx:310
+msgid "Use It on a Page"
+msgstr "Użyj na stronie"
+
+#: src/js/admin/meta/ShortcodeScreen.jsx:311
 msgid "Paste the shortcode into a page or post, or use the PHP line in a theme file."
 msgstr "Wklej krótki kod na stronę lub do wpisu albo użyj linii PHP w pliku motywu."
 
-#: src/js/admin/meta/ui.jsx:70
+#: src/js/admin/meta/ui.jsx:73
 msgid "Available with DocBooker Pro."
 msgstr "Dostępne w DocBooker Pro."
 
-#: src/js/admin/meta/ui.jsx:149
+#: src/js/admin/meta/ui.jsx:151
 msgid "Add…"
 msgstr "Dodaj…"
 
-#: src/js/admin/meta/ui.jsx:174
+#: src/js/admin/meta/ui.jsx:175
 msgid "Use these"
 msgstr "Użyj tych"
 
-#: src/js/admin/meta/ui.jsx:214
+#: src/js/admin/meta/ui.jsx:242
 msgid "Sections"
 msgstr "Sekcje"
 
-#: src/js/admin/meta/ui.jsx:216
+#: src/js/admin/meta/ui.jsx:244
 msgid "Search fields…"
 msgstr "Szukaj pól…"
 
-#: src/js/admin/meta/ui.jsx:216
+#: src/js/admin/meta/ui.jsx:244
 msgid "Search fields"
 msgstr "Szukaj pól"
+
+#: src/js/admin/meta/ui.jsx:314
+#, js-format
+msgid "Profile %d%% Complete"
+msgstr "Profil uzupełniony w %d%%"
 
 #: src/js/admin/utils/data.js:71
 #: src/js/admin/utils/data.js:355
@@ -7657,6 +8247,10 @@ msgstr "Podaj adres e-mail."
 msgid "To pay at the clinic"
 msgstr "Do zapłaty w klinice"
 
+#: src/js/public/components/Booking/BookingSummary.jsx:46
+msgid "Booking fee"
+msgstr "Opłata za rezerwację"
+
 #: src/js/public/components/Booking/LoadingSpinner.jsx:4
 #: src/js/public/components/Skeletons.jsx:13
 #: src/js/public/components/Skeletons.jsx:81
@@ -7816,7 +8410,7 @@ msgid "Failed to load payment configuration.  Please contact support."
 msgstr "Nie udało się wczytać konfiguracji płatności. Skontaktuj się z pomocą."
 
 #: src/js/public/components/BookingForm.jsx:137
-#: src/js/public/components/DoctorDetailsBooking.jsx:253
+#: src/js/public/components/DoctorDetailsBooking.jsx:258
 msgid "Failed to create booking"
 msgstr "Nie udało się utworzyć rezerwacji"
 
@@ -7825,7 +8419,7 @@ msgid "Failed to create booking.  Please try again."
 msgstr "Nie udało się utworzyć rezerwacji. Spróbuj ponownie."
 
 #: src/js/public/components/BookingForm.jsx:158
-#: src/js/public/components/DoctorDetailsBooking.jsx:289
+#: src/js/public/components/DoctorDetailsBooking.jsx:294
 msgid "Invalid payment intent ID"
 msgstr "Nieprawidłowy identyfikator płatności"
 
@@ -7863,12 +8457,12 @@ msgid "Test mode: no real money is taken."
 msgstr "Tryb testowy: żadne pieniądze nie są pobierane."
 
 #: src/js/public/components/BookingForm.jsx:271
-#: src/js/public/components/DoctorDetailsBooking.jsx:531
+#: src/js/public/components/DoctorDetailsBooking.jsx:536
 msgid "How Would You Like to Pay?"
 msgstr "Jak chcesz zapłacić?"
 
 #: src/js/public/components/BookingForm.jsx:274
-#: src/js/public/components/DoctorDetailsBooking.jsx:534
+#: src/js/public/components/DoctorDetailsBooking.jsx:539
 msgid "Pay Online Now"
 msgstr "Zapłać teraz online"
 
@@ -7877,7 +8471,7 @@ msgid "Card payment on the next screen"
 msgstr "Płatność kartą na następnym ekranie"
 
 #: src/js/public/components/BookingForm.jsx:278
-#: src/js/public/components/DoctorDetailsBooking.jsx:535
+#: src/js/public/components/DoctorDetailsBooking.jsx:540
 msgid "Pay at the Clinic"
 msgstr "Płatność w klinice"
 
@@ -7894,7 +8488,7 @@ msgid "Continue to Payment"
 msgstr "Przejdź do płatności"
 
 #: src/js/public/components/BookingForm.jsx:287
-#: src/js/public/components/DoctorDetailsBooking.jsx:563
+#: src/js/public/components/DoctorDetailsBooking.jsx:568
 msgid "Confirm Booking"
 msgstr "Potwierdź rezerwację"
 
@@ -7967,114 +8561,118 @@ msgstr "Termin zajęty"
 msgid "Failed to fetch doctor schedule"
 msgstr "Nie udało się pobrać grafiku lekarza"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:214
+#: src/js/public/components/DoctorDetailsBooking.jsx:145
+msgid "This doctor has no booking times yet. Please call the clinic to book."
+msgstr "Ten lekarz nie ma jeszcze terminów. Zadzwoń do kliniki, aby się umówić."
+
+#: src/js/public/components/DoctorDetailsBooking.jsx:219
 msgid "Please select a time slot"
 msgstr "Wybierz godzinę"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:280
+#: src/js/public/components/DoctorDetailsBooking.jsx:285
 msgid "Failed to book appointment. Please try again."
 msgstr "Nie udało się zarezerwować wizyty. Spróbuj ponownie."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:300
+#: src/js/public/components/DoctorDetailsBooking.jsx:305
 msgid "Payment succeeded but booking failed. Please contact support."
 msgstr "Płatność się udała, ale rezerwacja nie. Skontaktuj się z pomocą."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:328
+#: src/js/public/components/DoctorDetailsBooking.jsx:333
 msgid "Doctor Appointment Booking"
 msgstr "Rezerwacja wizyt u lekarza"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:339
+#: src/js/public/components/DoctorDetailsBooking.jsx:344
 msgid "Select Date"
 msgstr "Wybierz datę"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:362
+#: src/js/public/components/DoctorDetailsBooking.jsx:367
 msgid "Available Clinics"
 msgstr "Dostępne kliniki"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:376
+#: src/js/public/components/DoctorDetailsBooking.jsx:381
 msgid "On holiday"
 msgstr "Nieobecny"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:439
+#: src/js/public/components/DoctorDetailsBooking.jsx:444
 msgid "Patient Information"
 msgstr "Dane pacjenta"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:450
+#: src/js/public/components/DoctorDetailsBooking.jsx:455
 msgid "Full Name *"
 msgstr "Imię i nazwisko *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:467
+#: src/js/public/components/DoctorDetailsBooking.jsx:472
 msgid "Phone Number *"
 msgstr "Numer telefonu *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:484
+#: src/js/public/components/DoctorDetailsBooking.jsx:489
 msgid "Email *"
 msgstr "E-mail *"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:501
+#: src/js/public/components/DoctorDetailsBooking.jsx:506
 msgid "Notes"
 msgstr "Notatki"
 
 #. translators: 1: date, 2: time, 3: clinic name.
-#: src/js/public/components/DoctorDetailsBooking.jsx:524
+#: src/js/public/components/DoctorDetailsBooking.jsx:529
 #, js-format
 msgid "Selected: <b>%1$s, %2$s</b> at <b>%3$s</b>"
 msgstr "Wybrano: <b>%1$s, godz. %2$s</b> · <b>%3$s</b>"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:554
+#: src/js/public/components/DoctorDetailsBooking.jsx:559
 msgid "Processing..."
 msgstr "Przetwarzanie..."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:559
+#: src/js/public/components/DoctorDetailsBooking.jsx:564
 msgid "Proceed to Payment"
 msgstr "Przejdź do płatności"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:570
-#: src/js/public/components/DoctorDetailsBooking.jsx:675
+#: src/js/public/components/DoctorDetailsBooking.jsx:575
+#: src/js/public/components/DoctorDetailsBooking.jsx:680
 msgid "Booking fee:"
 msgstr "Opłata za rezerwację:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:587
+#: src/js/public/components/DoctorDetailsBooking.jsx:592
 msgid "Booking Successful!"
 msgstr "Rezerwacja udana!"
 
 #. translators: 1: date, 2: time.
-#: src/js/public/components/DoctorDetailsBooking.jsx:595
+#: src/js/public/components/DoctorDetailsBooking.jsx:600
 #, js-format
 msgid "Your appointment has been booked for %1$s at %2$s."
 msgstr "Twoja wizyta została zarezerwowana na %1$s, godz. %2$s."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:601
+#: src/js/public/components/DoctorDetailsBooking.jsx:606
 msgid "A confirmation has been sent to your contact information."
 msgstr "Potwierdzenie zostało wysłane na twoje dane kontaktowe."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:609
+#: src/js/public/components/DoctorDetailsBooking.jsx:614
 #, js-format
 msgid "Please pay %s at the clinic."
 msgstr "Zapłać %s w klinice."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:621
+#: src/js/public/components/DoctorDetailsBooking.jsx:626
 #: src/js/public/components/SuccessMessage.jsx:51
 msgid "Can’t make it? You can cancel from the link in your email."
 msgstr "Nie możesz przyjść? Odwołaj wizytę linkiem z e-maila."
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:654
+#: src/js/public/components/DoctorDetailsBooking.jsx:659
 msgid "Back to Details"
 msgstr "Wróć do szczegółów"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:659
+#: src/js/public/components/DoctorDetailsBooking.jsx:664
 msgid "Payment Details"
 msgstr "Szczegóły płatności"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:664
+#: src/js/public/components/DoctorDetailsBooking.jsx:669
 msgid "Date:"
 msgstr "Data:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:668
+#: src/js/public/components/DoctorDetailsBooking.jsx:673
 msgid "Time:"
 msgstr "Godzina:"
 
-#: src/js/public/components/DoctorDetailsBooking.jsx:671
+#: src/js/public/components/DoctorDetailsBooking.jsx:676
 msgid "Clinic:"
 msgstr "Klinika:"
 
@@ -8097,10 +8695,6 @@ msgstr "W tej specjalizacji żaden lekarz nie przyjmuje jeszcze rezerwacji."
 #: src/js/public/components/GlobalDoctorBooking.jsx:50
 msgid "This list could not be loaded. Please check your connection and try again."
 msgstr "Nie udało się wczytać listy. Sprawdź połączenie i spróbuj ponownie."
-
-#: src/js/public/components/GlobalDoctorBooking.jsx:217
-msgid "Change"
-msgstr "Zmień"
 
 #: src/js/public/components/PaymentForm.jsx:130
 msgid "Card Number *"
@@ -8220,552 +8814,3 @@ msgstr "Nie znaleziono klinik"
 #: src/js/public/wpd-doc-booker.js:76
 msgid "No Doctors Found"
 msgstr "Nie znaleziono lekarzy"
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "This clinic is not taking bookings."
-msgstr "Ta klinika nie przyjmuje rezerwacji."
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "This doctor has no booking times yet. Please call the clinic to book."
-msgstr "Ten lekarz nie ma jeszcze terminów. Zadzwoń do kliniki, aby się umówić."
-
-#: src/js/public/components/DoctorDetailsBooking.jsx
-msgid "Off. Report login codes are emailed to the patient instead."
-msgstr "Wyłączone. Kody logowania do wyników są wysyłane do pacjenta e-mailem."
-
-#: app/Controllers/Admin/Api/RestApi.php
-msgid "Bookings can only be made up to %d day in advance."
-msgid_plural "Bookings can only be made up to %d days in advance."
-msgstr[0] "Rezerwacji można dokonać najwyżej %d dzień wcześniej."
-msgstr[1] "Rezerwacji można dokonać najwyżej %d dni wcześniej."
-msgstr[2] "Rezerwacji można dokonać najwyżej %d dni wcześniej."
-
-#: app/Controllers/Admin/Api/RestApi.php
-msgid "This date is too far ahead. Bookings open %d day in advance."
-msgid_plural "This date is too far ahead. Bookings open %d days in advance."
-msgstr[0] "Ta data jest zbyt odległa. Rezerwacje otwierają się %d dzień wcześniej."
-msgstr[1] "Ta data jest zbyt odległa. Rezerwacje otwierają się %d dni wcześniej."
-msgstr[2] "Ta data jest zbyt odległa. Rezerwacje otwierają się %d dni wcześniej."
-
-#: src/js/admin/meta/ClinicScreen.jsx
-msgid "Couldn't reach the map search. Check the internet connection, or click the map to place the pin."
-msgstr "Nie udało się połączyć z wyszukiwaniem mapy. Sprawdź połączenie z internetem albo kliknij mapę, aby postawić pinezkę."
-
-#: src/js/admin/app/settings/sections.js
-msgid "The keys for this payment service are missing, so patients pay at the clinic for now. Add both keys below to take payment online."
-msgstr "Brakuje kluczy tej usługi płatniczej, więc na razie pacjenci płacą w klinice. Dodaj oba klucze poniżej, aby przyjmować płatności online."
-
-#: src/js/admin/app/settings/sections.js:95
-msgid "Doctor Pages"
-msgstr "Strony lekarzy"
-
-#: src/js/admin/app/settings/sections.js:140
-msgid "Which Doctors to List"
-msgstr "Których lekarzy pokazać"
-
-#: src/js/admin/app/settings/sections.js:142
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These Doctors"
-msgstr "Tylko ci lekarze"
-
-#: src/js/admin/app/settings/sections.js:304
-msgid "Text Messages (SMS)"
-msgstr "Wiadomości tekstowe (SMS)"
-
-#: src/js/admin/app/settings/sections.js:129
-msgid "Doctor Photos"
-msgstr "Zdjęcia lekarzy"
-
-#: src/js/admin/app/settings/sections.js:270
-msgid "Clinic Cards"
-msgstr "Karty klinik"
-
-#: src/js/admin/app/settings/sections.js:109
-#: src/js/admin/app/settings/sections.js:166
-msgid "Card Style"
-msgstr "Styl karty"
-
-#: src/js/admin/app/settings/sections.js:225
-msgid "Reminder Emails"
-msgstr "Przypomnienia e-mail"
-
-#: src/js/admin/app/settings/sections.js:143
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These Doctors"
-msgstr "Nigdy ci lekarze"
-
-#: src/js/admin/app/settings/sections.js:145
-#: src/js/admin/app/settings/sections.js:197
-#: src/js/admin/meta/ShortcodeScreen.jsx:220
-#: src/js/admin/meta/ShortcodeScreen.jsx:222
-msgid "Sort By"
-msgstr "Sortuj według"
-
-#: src/js/admin/app/settings/sections.js:135
-#: src/js/admin/app/settings/sections.js:188
-#: src/js/admin/app/settings/sections.js:249
-#: src/js/admin/meta/ShortcodeScreen.jsx:246
-msgid "Border Colour"
-msgstr "Kolor obramowania"
-
-#: src/js/admin/app/settings/sections.js:116
-#: src/js/admin/app/settings/sections.js:173
-msgid "What Cards Show"
-msgstr "Co pokazują karty"
-
-#: src/js/admin/app/settings/sections.js:255
-#: src/js/admin/app/settings/sections.js:272
-#: src/js/admin/meta/ShortcodeScreen.jsx:256
-msgid "Card Background"
-msgstr "Tło karty"
-
-#: src/js/admin/app/settings/sections.js:228
-msgid "Remind the Doctor"
-msgstr "Przypomnij lekarzowi"
-
-#: src/js/admin/app/settings/sections.js:96
-msgid "Department Pages"
-msgstr "Strony specjalizacji"
-
-#: src/js/admin/app/settings/sections.js:59
-msgid "Booking Form"
-msgstr "Formularz rezerwacji"
-
-#: src/js/admin/app/settings/sections.js:116
-msgid "What Each Doctor Card Shows"
-msgstr "Co pokazuje karta lekarza"
-
-#: src/js/admin/app/settings/sections.js:110
-msgid "Doctors per Page"
-msgstr "Lekarzy na stronę"
-
-#: src/js/admin/app/settings/sections.js:310
-msgid "Request Template"
-msgstr "Szablon żądania"
-
-#: src/js/admin/app/settings/sections.js:338
-msgid "Delete Uploaded Reports After"
-msgstr "Usuwaj przesłane wyniki po"
-
-#: src/js/admin/app/settings/sections.js:136
-#: src/js/admin/app/settings/sections.js:189
-#: src/js/admin/meta/ShortcodeScreen.jsx:247
-msgid "Corner Rounding"
-msgstr "Zaokrąglenie rogów"
-
-#: src/js/admin/app/settings/sections.js:218
-msgid "When Patients Can Book Online"
-msgstr "Kiedy pacjenci mogą rezerwować online"
-
-#: src/js/admin/app/settings/sections.js:306
-msgid "Send Text Messages"
-msgstr "Wysyłaj SMS-y"
-
-#: src/js/admin/app/settings/sections.js:149
-msgid "Each Doctor's Own Page"
-msgstr "Strona każdego lekarza"
-
-#: src/js/admin/app/settings/sections.js:196
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These Clinics"
-msgstr "Nigdy te kliniki"
-
-#: src/js/admin/app/settings/sections.js:173
-msgid "What Each Clinic Card Shows"
-msgstr "Co pokazuje karta kliniki"
-
-#: src/js/admin/app/settings/sections.js:140
-#: src/js/admin/meta/ShortcodeScreen.jsx:281
-msgid "Which Doctors"
-msgstr "Którzy lekarze"
-
-#: src/js/admin/app/settings/sections.js:144
-#: src/js/admin/meta/ShortcodeScreen.jsx:217
-msgid "Only These Departments"
-msgstr "Tylko te specjalizacje"
-
-#: src/js/admin/app/settings/sections.js:207
-msgid "Centre the Current Photo"
-msgstr "Wyśrodkuj bieżące zdjęcie"
-
-#: src/js/admin/app/settings/sections.js:227
-msgid "Remind the Patient"
-msgstr "Przypomnij pacjentowi"
-
-#: src/js/admin/app/settings/sections.js:111
-#: src/js/admin/app/settings/sections.js:168
-#: src/js/admin/meta/ShortcodeScreen.jsx:169
-#: src/js/admin/meta/ShortcodeScreen.jsx:171
-msgid "Cards in a Row"
-msgstr "Kart w wierszu"
-
-#: src/js/admin/app/settings/sections.js:55
-msgid "Where the Symbol Goes"
-msgstr "Gdzie stoi symbol"
-
-#: src/js/admin/app/settings/sections.js:208
-msgid "Photos Visible at Once"
-msgstr "Zdjęć widocznych naraz"
-
-#: src/js/admin/app/settings/sections.js:307
-msgid "SMS Service Address"
-msgstr "Adres usługi SMS"
-
-#: src/js/admin/app/settings/sections.js:294
-msgid "Let Patients Pay at the Clinic Instead"
-msgstr "Pozwól pacjentom zapłacić w klinice"
-
-#: src/js/admin/app/settings/sections.js:82
-msgid "Lab Reports Page"
-msgstr "Strona wyników badań"
-
-#: src/js/admin/app/settings/sections.js:81
-msgid "Front Desk Page"
-msgstr "Strona recepcji"
-
-#: src/js/admin/app/settings/sections.js:220
-msgid "How Far Ahead"
-msgstr "Jak daleko naprzód"
-
-#: src/js/admin/app/settings/sections.js:154
-msgid "Show a \"Call to Book\" Number"
-msgstr "Pokaż numer „Zadzwoń, aby zarezerwować”"
-
-#: src/js/admin/app/settings/sections.js:253
-msgid "Doctor Cards"
-msgstr "Karty lekarzy"
-
-#: src/js/admin/app/settings/sections.js:61
-msgid "Put This on Any Page"
-msgstr "Wstaw na dowolnej stronie"
-
-#: src/js/admin/app/settings/sections.js:336
-msgid "Lab Reports"
-msgstr "Wyniki badań"
-
-#: src/js/admin/app/settings/sections.js:291
-msgid "Take Payment Online"
-msgstr "Pobieraj płatność online"
-
-#: src/js/admin/app/settings/sections.js:204
-#: src/js/admin/meta/ClinicScreen.jsx:232
-#: src/js/admin/meta/ClinicScreen.jsx:277
-msgid "Photo Gallery"
-msgstr "Galeria zdjęć"
-
-#: src/js/admin/app/settings/sections.js:193
-msgid "Which Clinics to List"
-msgstr "Które kliniki pokazać"
-
-#: src/js/admin/app/settings/sections.js:97
-msgid "Clinic Pages"
-msgstr "Strony klinik"
-
-#: src/js/admin/app/settings/sections.js:329
-msgid "Staff Accounts"
-msgstr "Konta personelu"
-
-#: src/js/admin/app/settings/sections.js:195
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These Clinics"
-msgstr "Tylko te kliniki"
-
-#: src/js/admin/app/settings/sections.js:292
-msgid "Payment Service"
-msgstr "Usługa płatności"
-
-#: src/js/admin/app/settings/sections.js:177
-#: src/js/admin/app/settings/sections.js:277
-#: src/js/admin/meta/ShortcodeScreen.jsx:153
-msgid "Map Button"
-msgstr "Przycisk mapy"
-
-#: src/js/admin/app/settings/sections.js:121
-#: src/js/admin/app/settings/sections.js:261
-#: src/js/admin/meta/DoctorScreen.jsx:143
-#: src/js/admin/meta/DoctorScreen.jsx:250
-#: src/js/admin/meta/ShortcodeScreen.jsx:123
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-msgid "Job Title"
-msgstr "Stanowisko"
-
-#: src/js/admin/app/settings/sections.js:248
-msgid "Second Colour"
-msgstr "Drugi kolor"
-
-#: src/js/admin/app/settings/sections.js:319
-msgid "Booking Confirmation Message"
-msgstr "Wiadomość potwierdzająca rezerwację"
-
-#: src/js/admin/app/settings/sections.js:235
-msgid "Allow Cancelling Up To"
-msgstr "Odwołanie możliwe do"
-
-#: src/js/admin/app/settings/sections.js:234
-msgid "Patients Can Cancel from Their Email"
-msgstr "Pacjenci mogą odwołać wizytę z e-maila"
-
-#: src/js/admin/app/settings/sections.js:247
-msgid "Main Colour"
-msgstr "Kolor główny"
-
-#: src/js/admin/app/settings/sections.js:311
-msgid "Treat as Sent When"
-msgstr "Uznaj za wysłane, gdy"
-
-#: src/js/admin/app/settings/sections.js:206
-msgid "Start Again After the Last Photo"
-msgstr "Zacznij od nowa po ostatnim zdjęciu"
-
-#: src/js/admin/app/settings/sections.js:201
-msgid "Each Clinic's Own Page"
-msgstr "Strona każdej kliniki"
-
-#: src/js/admin/app/settings/sections.js:152
-msgid "Show the Weekly Schedule"
-msgstr "Pokaż grafik tygodniowy"
-
-#: src/js/admin/app/settings/sections.js:167
-msgid "Clinics per Page"
-msgstr "Klinik na stronę"
-
-#: src/js/admin/app/settings/sections.js:308
-msgid "How to Send"
-msgstr "Sposób wysyłki"
-
-#: src/js/admin/app/settings/sections.js:149
-msgid "Doctor Page"
-msgstr "Strona lekarza"
-
-#: src/js/admin/app/settings/sections.js:107
-msgid "Doctors List"
-msgstr "Lista lekarzy"
-
-#: src/js/admin/app/settings/sections.js:118
-#: src/js/admin/app/settings/sections.js:175
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-#: src/js/admin/meta/ShortcodeScreen.jsx:153
-msgid "Short Description"
-msgstr "Krótki opis"
-
-#: src/js/admin/app/settings/sections.js:315
-msgid "Message Wording"
-msgstr "Treść wiadomości"
-
-#: src/js/admin/app/settings/sections.js:318
-msgid "Login Code Message"
-msgstr "Wiadomość z kodem logowania"
-
-#: src/js/admin/app/settings/sections.js:205
-msgid "Move On by Itself"
-msgstr "Przewijaj automatycznie"
-
-#: src/js/admin/app/settings/sections.js:134
-#: src/js/admin/app/settings/sections.js:187
-msgid "Border Width (px)"
-msgstr "Grubość obramowania (px)"
-
-#: src/js/admin/app/settings/sections.js:193
-#: src/js/admin/meta/ShortcodeScreen.jsx:281
-msgid "Which Clinics"
-msgstr "Które kliniki"
-
-#: src/js/admin/app/settings/sections.js:133
-#: src/js/admin/app/settings/sections.js:186
-#: src/js/admin/meta/ShortcodeScreen.jsx:240
-msgid "Crop to Exactly This Size"
-msgstr "Przytnij dokładnie do tego rozmiaru"
-
-#: src/js/admin/app/settings/sections.js:78
-msgid "Staff and Patient Pages"
-msgstr "Strony dla personelu i pacjentów"
-
-#: src/js/admin/app/settings/sections.js:178
-msgid "Map Button Text"
-msgstr "Tekst przycisku mapy"
-
-#: src/js/admin/app/settings/sections.js:201
-msgid "Clinic Page"
-msgstr "Strona kliniki"
-
-#: src/js/admin/app/settings/sections.js:289
-msgid "Online Payment"
-msgstr "Płatność online"
-
-#: src/js/admin/app/settings/sections.js:153
-msgid "Say Which Times Can Be Booked"
-msgstr "Oznacz godziny dostępne do rezerwacji"
-
-#: src/js/admin/app/settings/sections.js:164
-msgid "Clinics List"
-msgstr "Lista klinik"
-
-#: src/js/admin/app/settings/sections.js:125
-msgid "Social Links"
-msgstr "Linki społecznościowe"
-
-#: src/js/admin/app/settings/sections.js:119
-#: src/js/admin/app/settings/sections.js:176
-#: src/js/admin/meta/ShortcodeScreen.jsx:204
-#: src/js/admin/meta/ShortcodeScreen.jsx:205
-msgid "Description Length"
-msgstr "Długość opisu"
-
-#: src/js/admin/app/settings/sections.js:332
-msgid "Front Desk (Receptionists)"
-msgstr "Recepcja (recepcjoniści)"
-
-#: src/js/admin/meta/ClinicScreen.jsx:136
-msgid "Address & Map"
-msgstr "Adres i mapa"
-
-#: src/js/admin/meta/ClinicScreen.jsx:246
-#: src/js/admin/meta/ClinicScreen.jsx:277
-#: src/js/admin/meta/DoctorScreen.jsx:204
-#: src/js/admin/meta/DoctorScreen.jsx:225
-#: src/js/admin/meta/ShortcodeScreen.jsx:152
-msgid "Profile Links"
-msgstr "Linki do profili"
-
-#: src/js/admin/meta/ClinicScreen.jsx:186
-msgid "Open 24/7 for Emergencies"
-msgstr "Pomoc doraźna 24/7"
-
-#: src/js/admin/meta/ClinicScreen.jsx:208
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "Opening Hours"
-msgstr "Godziny otwarcia"
-
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "Profile & Hours"
-msgstr "Profil i godziny"
-
-#: src/js/admin/meta/ClinicScreen.jsx:277
-msgid "Photos & Links"
-msgstr "Zdjęcia i linki"
-
-#: src/js/admin/meta/ClinicScreen.jsx:170
-#: src/js/admin/meta/ClinicScreen.jsx:276
-msgid "About the Clinic"
-msgstr "O klinice"
-
-#: src/js/admin/meta/DoctorScreen.jsx:221
-msgid "Clinics & Time Off"
-msgstr "Kliniki i nieobecności"
-
-#: src/js/admin/meta/DoctorScreen.jsx:163
-msgid "Card and Page Extras"
-msgstr "Dodatki na karcie i stronie"
-
-#: src/js/admin/meta/DoctorScreen.jsx:220
-#: src/js/admin/meta/DoctorScreen.jsx:259
-msgid "Weekly Schedule"
-msgstr "Grafik tygodniowy"
-
-#: src/js/admin/meta/DoctorScreen.jsx:225
-msgid "Awards, Links & Services"
-msgstr "Nagrody, linki i usługi"
-
-#: src/js/admin/meta/DoctorScreen.jsx:58
-msgid "Clinics This Doctor Works At"
-msgstr "Kliniki, w których pracuje ten lekarz"
-
-#: src/js/admin/meta/DoctorScreen.jsx:170
-msgid "Studied At"
-msgstr "Wykształcenie"
-
-#: src/js/admin/meta/DoctorScreen.jsx:171
-msgid "Reviews & Patients"
-msgstr "Opinie i pacjenci"
-
-#: src/js/admin/meta/DoctorScreen.jsx:153
-#: src/js/public/components/Booking/BookingSummary.jsx:46
-msgid "Booking Fee"
-msgstr "Opłata za rezerwację"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:285
-msgid "What Each Card Shows"
-msgstr "Co pokazuje każda karta"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:219
-msgid "Never These"
-msgstr "Nigdy te"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:174
-msgid "How Many to Show"
-msgstr "Ile pokazać"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:177
-#: src/js/admin/meta/ShortcodeScreen.jsx:180
-msgid "Below the List"
-msgstr "Pod listą"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:158
-#: src/js/admin/meta/ShortcodeScreen.jsx:159
-msgid "Card Design"
-msgstr "Wygląd karty"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:218
-msgid "Only These"
-msgstr "Tylko te"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:190
-msgid "Per Page"
-msgstr "Na stronę"
-
-#: src/js/admin/meta/ClinicScreen.jsx:190
-msgid "Issued By"
-msgstr "Przyznana przez"
-
-#: src/js/admin/app/Shell.jsx:227
-#: src/js/admin/meta/ui.jsx:270
-msgid "Pro Features"
-msgstr "Funkcje Pro"
-
-#: src/js/admin/app/Shell.jsx:233
-msgid "Need Help?"
-msgstr "Potrzebujesz pomocy?"
-
-#: src/js/admin/meta/ClinicScreen.jsx:294
-#: src/js/admin/meta/DoctorScreen.jsx:245
-msgid "How Patients See It"
-msgstr "Jak to widzą pacjenci"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:309
-msgid "Use It on a Page"
-msgstr "Użyj na stronie"
-
-#: src/js/admin/meta/ui.jsx:286
-#, js-format
-msgid "Profile %d%% Complete"
-msgstr "Profil uzupełniony w %d%%"
-
-#: src/js/admin/meta/DoctorScreen.jsx:257
-msgid "Job Title and Speciality"
-msgstr "Stanowisko i specjalność"
-
-#: src/js/admin/meta/DoctorScreen.jsx:260
-msgid "Add an Email for Booking Emails"
-msgstr "Dodaj adres do e-maili o rezerwacjach"
-
-#: src/js/admin/meta/DoctorScreen.jsx:261
-msgid "Call-to-Book Number for Each Clinic"
-msgstr "Numer do rezerwacji telefonicznej dla każdej kliniki"
-
-#: src/js/admin/meta/ClinicScreen.jsx:305
-msgid "Phone and Email"
-msgstr "Telefon i e-mail"
-
-#: src/js/admin/meta/ClinicScreen.jsx:307
-msgid "Place It on the Map"
-msgstr "Zaznacz na mapie"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:279
-#: src/js/admin/meta/ShortcodeScreen.jsx:288
-msgid "Doctor List"
-msgstr "Lista lekarzy"
-
-#: src/js/admin/meta/ShortcodeScreen.jsx:279
-#: src/js/admin/meta/ShortcodeScreen.jsx:288
-msgid "Clinic List"
-msgstr "Lista klinik"

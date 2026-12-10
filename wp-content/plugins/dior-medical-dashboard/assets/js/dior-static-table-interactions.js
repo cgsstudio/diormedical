@@ -19,22 +19,24 @@
 
     function isDashboardOverview(element) {
         if (!element) return false;
-        return !!element.closest('#tab-overview, #tab-doc-overview, #tab-doc-appointments, #tab-appointments, #tab-doc-appointments-view, .dior-bs-calendar-container, #dior-doc-cal-month-wrap, .dior-bs-cal-table');
+        return !!element.closest('#tab-overview, #tab-doc-overview, #tab-doc-appointments, #tab-appointments, #tab-doc-appointments-view, #tab-doc-patients-profile, #pp-all-questions-card, [data-pp-pane="questionnaire"], .dior-bs-calendar-container, #dior-doc-cal-month-wrap, .dior-bs-cal-table');
     }
 
     function getTableSelector() {
-        return '.va-table, .docs-table, .dior-table, .lab-table, .master-modern-table, .dior-invoice-table, .dior-ref-table, .dior-doc-table, .dior-tab-panel:not(#tab-overview):not(#tab-doc-overview):not(#tab-doc-appointments):not(#tab-doc-appointments-view):not(#tab-appointments) table:not(.dior-bs-cal-table)';
+        return '.va-table, .docs-table, .dior-table, .lab-table, .master-modern-table, .dior-invoice-table, .dior-ref-table, .dior-doc-table, .dior-tab-panel:not(#tab-overview):not(#tab-doc-overview):not(#tab-doc-appointments):not(#tab-doc-appointments-view):not(#tab-appointments):not(#tab-doc-patients-profile) table:not(.dior-bs-cal-table):not(#pp-qa-table):not(.dior-static-skip)';
     }
 
     function getAllTables() {
         return Array.prototype.slice.call(document.querySelectorAll(getTableSelector())).filter(function (table) {
-            // Strictly exclude main overview screens, appointments view and calendars per user requirement
+            // Strictly exclude main overview screens, appointments view, calendars, and patient profile dynamic tables
             if (isDashboardOverview(table)) return false;
-            if (table.classList.contains('dior-bs-cal-table') || table.closest('.dior-bs-calendar-container, #dior-doc-cal-month-wrap, #tab-doc-appointments, #tab-doc-appointments-view, #tab-appointments')) {
+            // Patient Records has its own table pagination; prevent a second global pager.
+            if (table.id === 'dior-patient-records-table' || table.closest('#tab-doc-patients-records')) return false;
+            if (table.classList.contains('dior-bs-cal-table') || table.closest('.dior-bs-calendar-container, #dior-doc-cal-month-wrap, #tab-doc-appointments, #tab-doc-appointments-view, #tab-appointments, #tab-doc-patients-profile')) {
                 return false;
             }
-            // Ignore nested preview/receipt/modal small tables
-            if (table.closest('.receipt-info-table, .dior-rx-med-table, .pp-info-table, .dior-modal, #dior-static-edit-modal')) {
+            // Ignore nested preview/receipt/modal small tables or questionnaire tables
+            if (table.id === 'pp-qa-table' || table.classList.contains('dior-static-skip') || table.classList.contains('dior-no-table-interactions') || table.closest('.receipt-info-table, .dior-rx-med-table, .pp-info-table, .dior-modal, #dior-static-edit-modal, #pp-all-questions-card, [data-pp-pane="questionnaire"]')) {
                 return false;
             }
             return table.querySelector('tbody > tr') !== null;
@@ -66,6 +68,39 @@
         });
     }
 
+    // ---------------------------------------------------------------------
+    // PHARMACY (Medicine List) BRIDGE
+    // The generic layer above is client-only: it removes rows from the DOM but
+    // the medicine inventory has to survive a page reload. These helpers route
+    // pharmacy actions through Dior Pharmacy (assets/js/dior-pharmacy.js) so
+    // the AJAX layer owns the data, and every other table keeps the old
+    // client-side behaviour untouched.
+    // ---------------------------------------------------------------------
+    function isPharmacyTable(table) {
+        return !!(table && table.closest('#tab-doc-pharmacy-list'));
+    }
+
+    function getPharmacyApi() {
+        return (window.DiorPharmacy && typeof window.DiorPharmacy.deleteRows === 'function') ? window.DiorPharmacy : null;
+    }
+
+    // Called by the pharmacy module once an AJAX delete succeeds so pagination
+    // and the "Showing X to Y" counter refresh without a reload.
+    function refreshTableChrome(table) {
+        var masterCb = table.querySelector('thead input[type="checkbox"]');
+        if (masterCb) {
+            masterCb.checked = false;
+            masterCb.indeterminate = false;
+        }
+        updateBulkToolbarState(table);
+        var remainingActive = getActiveRows(table).length;
+        var totalPages = Math.max(1, Math.ceil(remainingActive / PAGE_SIZE));
+        var currentPage = table._diorStaticPagination ? table._diorStaticPagination.page : 1;
+        renderTable(table, Math.min(currentPage, totalPages));
+    }
+
+    window.diorRefreshStaticTable = refreshTableChrome;
+
     function standardizeBootstrapSearchFields(root) {
         root = root || document;
 
@@ -92,6 +127,7 @@
             return !isDashboardOverview(input) &&
                    input.id !== 'dior-doc-search' &&
                    input.id !== 'dior-patient-search' &&
+                   input.id !== 'dior-fda-med-search' &&
                    !input.closest('.dior-top-search, .dior-topbar, header');
         });
 
@@ -153,7 +189,7 @@
         var oldToolbars = card.querySelectorAll('.dior-bulk-actions-toolbar');
         oldToolbars.forEach(function (tb) { tb.remove(); });
 
-        var trashBtn = card.querySelector('.docs-actions-group .docs-btn-danger, .va-actions-group .va-btn-danger, .docs-actions-group button[title*="Delete"], .va-actions-group button[title*="Delete"], #ap-bulk-delete-btn, #va-bulk-delete-btn, #rv-bulk-delete-btn, #dior-pr-bulk-delete, #dior-upcoming-bulk-delete-btn, #dior-clinical-bulk-delete');
+        var trashBtn = card.querySelector('.docs-actions-group .docs-btn-danger, .action-buttons .docs-btn-danger, .docs-actions-group button[title*="Delete"], .action-buttons button[title*="Delete"], #ap-bulk-delete-btn, #rv-bulk-delete-btn, #dior-pr-bulk-delete, #dior-upcoming-bulk-delete-btn, #dior-clinical-bulk-delete');
 
         if (!trashBtn) {
             var icon = card.querySelector('.docs-actions-group .fa-trash, .docs-actions-group .fa-trash-can, .va-actions-group .fa-trash, .va-actions-group .fa-trash-can');
@@ -284,7 +320,7 @@
             if (count > 0) {
                 if (!existingBadge) {
                     existingBadge = document.createElement('span');
-                    existingBadge.className = 'dior-bulk-count-badge badge bg-danger text-white rounded-pill position-absolute top-0 start-100 translate-middle shadow-sm';
+                    existingBadge.className = 'dior-bulk-count-badge badge bg-danger text-white rounded-pill  start-100 translate-middle shadow-sm';
                     existingBadge.style.fontSize = '10px';
                     existingBadge.style.padding = '2px 6px';
                     existingBadge.style.pointerEvents = 'none';
@@ -328,7 +364,7 @@
 
         var count = checkedRows.length;
 
-        function performDeletion() {
+        function finalizeDomDeletion() {
             checkedRows.forEach(function (row) {
                 row.remove();
             });
@@ -360,6 +396,72 @@
             }
         }
 
+        var PATIENT_BULK_ACTIONS = {
+            'dior-bill-table': 'dior_patient_bulk_delete_payments',
+            'dior-rx-table': 'dior_patient_bulk_delete_prescriptions',
+            'dior-insurance-table': 'dior_patient_bulk_delete_insurance',
+            'dior-upcoming-appointments-table': 'dior_patient_bulk_delete_appointments',
+            'dior-today-appointments-table': 'dior_patient_bulk_delete_appointments',
+            'dior-past-appointments-table': 'dior_patient_bulk_delete_appointments'
+        };
+
+        function performDeletion() {
+            var pharmacyApi = isPharmacyTable(table) ? getPharmacyApi() : null;
+            if (pharmacyApi) {
+                // Real inventory: delete the selected rows over AJAX, then
+                // refresh pagination from the server-confirmed state.
+                pharmacyApi.deleteRows(checkedRows, table);
+                return;
+            }
+
+            var ajaxAction = table.id ? PATIENT_BULK_ACTIONS[table.id] : null;
+            if (ajaxAction) {
+                var ids = checkedRows.map(function (row) {
+                    var attrId = row.getAttribute('data-record-id');
+                    if (attrId) return attrId.trim();
+                    var cells = row.querySelectorAll('td');
+                    return cells.length > 1 ? cells[1].innerText.trim() : '';
+                }).filter(Boolean);
+
+                var cfg = window.dior_vars || window.dior_patient_dashboard || {};
+                var ajaxUrl = cfg.ajax_url || (window.ajaxurl || '/wp-admin/admin-ajax.php');
+                var nonce = cfg.nonce || cfg.portal_nonce || '';
+
+                if (ids.length && ajaxUrl) {
+                    var body = new FormData();
+                    body.append('action', ajaxAction);
+                    if (nonce) body.append('nonce', nonce);
+                    ids.forEach(function (id) { body.append('ids[]', id); });
+
+                    fetch(ajaxUrl, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: body
+                    })
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                        if (data && data.success) {
+                            finalizeDomDeletion();
+                        } else if (window.Swal) {
+                            Swal.fire({
+                                title: 'Delete failed',
+                                text: (data && data.data && data.data.message) ? data.data.message : 'Unable to delete selected records.',
+                                icon: 'error'
+                            });
+                        }
+                    })
+                    .catch(function () {
+                        if (window.Swal) {
+                            Swal.fire({ title: 'Error', text: 'Network error while deleting records.', icon: 'error' });
+                        }
+                    });
+                    return;
+                }
+            }
+
+            finalizeDomDeletion();
+        }
+
         if (window.Swal) {
             Swal.fire({
                 title: 'Delete ' + count + ' selected record(s)?',
@@ -385,7 +487,10 @@
         var card = table.closest('.view-appointment-card, .docs-card, .medidash-card, .dior-card, .dior-tab-panel, .dior-ref-card');
         if (!card) return null;
 
-        var host = card.querySelector('.va-footer, .dior-table-pagination-wrap, .dior-static-pagination');
+        // `.master-table-footer` is the footer bar some legacy pages (Insurance &
+        // Claims) already ship: reusing it keeps a single pager instead of
+        // injecting a second one right above it.
+        var host = card.querySelector('.va-footer, .dior-table-pagination-wrap, .dior-static-pagination, .master-table-footer');
         if (!host) {
             host = document.createElement('div');
             host.className = 'dior-static-pagination dior-table-pagination-wrap';
@@ -711,9 +816,48 @@
             var value = readCellValue(cell);
             var field = document.createElement('div');
             field.className = 'dior-static-edit-field mb-3';
-            field.innerHTML =
-                '<label class="form-label" style="font-size:13px;font-weight:600;color:#334155;margin-bottom:6px;">' + label + '</label>' +
-                '<input type="text" class="form-control" data-edit-index="' + index + '" value="' + value.replace(/"/g, '&quot;') + '">';
+
+            var fieldLabel = document.createElement('label');
+            fieldLabel.className = 'form-label';
+            fieldLabel.style.cssText = 'font-size:13px;font-weight:600;color:#334155;margin-bottom:6px;';
+            fieldLabel.textContent = label;
+            field.appendChild(fieldLabel);
+
+            var isPatientStatusField = table.id === 'ap-patients-table' && label.toLowerCase() === 'status';
+            var control;
+
+            if (isPatientStatusField) {
+                // Patient status must be selected from the supported account states.
+                control = document.createElement('select');
+                control.className = 'form-select';
+                var currentStatus = value.trim();
+                var statusOptions = ['Active', 'Inactive', 'Blocked'];
+
+                // Preserve an existing unexpected value rather than silently replacing it.
+                if (currentStatus && !statusOptions.some(function (status) {
+                    return status.toLowerCase() === currentStatus.toLowerCase();
+                })) {
+                    statusOptions.unshift(currentStatus);
+                }
+
+                statusOptions.forEach(function (status) {
+                    var option = document.createElement('option');
+                    option.value = status;
+                    option.textContent = status;
+                    control.appendChild(option);
+                });
+                control.value = statusOptions.find(function (status) {
+                    return status.toLowerCase() === currentStatus.toLowerCase();
+                }) || 'Active';
+            } else {
+                control = document.createElement('input');
+                control.type = 'text';
+                control.className = 'form-control';
+                control.value = value;
+            }
+
+            control.setAttribute('data-edit-index', index);
+            field.appendChild(control);
             fieldsWrap.appendChild(field);
         });
 
@@ -812,11 +956,70 @@
         }
     });
 
+    // Doctor Bill List: open a branded payment-details modal instead of a browser alert.
+    document.addEventListener('click', function (event) {
+        var viewButton = event.target && event.target.closest ? event.target.closest('button[title*="View payment details"]') : null;
+        if (!viewButton) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        var row = viewButton.closest('tr');
+        if (!row) return;
+        var cells = row.querySelectorAll('td');
+        var getCell = function (index) {
+            return cells[index] ? cells[index].innerText.trim().replace(/\\s+/g, ' ') : '—';
+        };
+        var invoice = getCell(1);
+        var patient = getCell(2);
+        var doctor = getCell(3);
+        var method = getCell(4);
+        var status = getCell(5);
+        var date = getCell(6);
+        var amount = getCell(7);
+        var tax = getCell(8);
+        var discount = getCell(9);
+        var total = getCell(10);
+        var inline = viewButton.getAttribute('onclick') || '';
+        var transaction = '—';
+        var transactionMatch = inline.match(/Transaction:\\s*([^'"]+?)\\s*(?:\\|\\s*Status:|['"]\\s*\\))/i);
+        if (transactionMatch) transaction = transactionMatch[1].trim();
+
+        var escapeHtml = function (value) { var node = document.createElement('span'); node.textContent = String(value == null ? '' : value); return node.innerHTML; };
+        var details = [
+            ['Invoice ID', invoice], ['Patient Name', patient], ['Doctor', doctor],
+            ['Payment Method', method], ['Transaction ID', transaction], ['Status', status],
+            ['Date', date], ['Amount', amount], ['Tax', tax], ['Discount', discount], ['Total', total]
+        ];
+        var html = '<div class="dior-payment-modal-backdrop" role="presentation">' +
+            '<section class="dior-payment-modal" role="dialog" aria-modal="true" aria-labelledby="dior-payment-modal-title">' +
+            '<header class="dior-payment-modal-header"><div><span class="dior-payment-modal-kicker">BILLING DETAILS</span>' +
+            '<h3 id="dior-payment-modal-title">Payment Information</h3></div>' +
+            '<button type="button" class="dior-payment-modal-close" aria-label="Close">&times;</button></header>' +
+            '<div class="dior-payment-modal-body"><div class="dior-payment-modal-grid">';
+        details.forEach(function (item) {
+            html += '<div class="dior-payment-detail"><span>' + escapeHtml(item[0]) + '</span><strong>' + escapeHtml(item[1] || '—') + '</strong></div>';
+        });
+        html += '</div></div><footer class="dior-payment-modal-footer"><button type="button" class="dior-payment-modal-done">Close</button></footer></section></div>';
+
+        var existing = document.querySelector('.dior-payment-modal-backdrop');
+        if (existing) existing.remove();
+        document.body.insertAdjacentHTML('beforeend', html);
+        var backdrop = document.querySelector('.dior-payment-modal-backdrop');
+        var close = function () { if (backdrop) backdrop.remove(); };
+        backdrop.querySelector('.dior-payment-modal-close').addEventListener('click', close);
+        backdrop.querySelector('.dior-payment-modal-done').addEventListener('click', close);
+        backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
+        document.addEventListener('keydown', function esc(e) {
+            if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+        });
+    }, true);
+
     // Global Click Delegation (Edit, Delete, Bulk)
     document.addEventListener('click', function (event) {
         // Edit button
         var editButton = event.target.closest('.va-btn-edit, .action-icon-btn.edit-btn');
-        if (editButton && !editButton.matches('.dior-mark-notification-read, .rv-edit-btn, .va-edit-appt-btn') && !editButton.closest('#rv-table, #va-appointments-tbody, #doc-uploaded-tbody, #dior-docs-tbody') && editButton.querySelector('.fa-pen, .fa-pencil, .bi-vector-pen, .bi-pencil-square, .bi-pencil')) {
+        if (editButton && !editButton.closest('table.dior-static-skip, table.dior-no-table-interactions') && !editButton.matches('.dior-mark-notification-read, .rv-edit-btn, .va-edit-appt-btn') && !editButton.closest('#rv-table, #va-appointments-tbody, #doc-uploaded-tbody, #dior-docs-tbody') && editButton.querySelector('.fa-pen, .fa-pencil, .bi-vector-pen, .bi-pencil-square, .bi-pencil')) {
             event.preventDefault();
             event.stopPropagation();
             var editRow = editButton.closest('tr');
@@ -826,7 +1029,7 @@
 
         // Single Row Delete
         var deleteButton = event.target.closest('.va-btn-delete, .action-icon-btn.delete-btn, .docs-btn-danger:not(.docs-actions-group button):not(.va-actions-group button):not(.dior-bulk-actions-toolbar button)');
-        if (deleteButton && isTrashButton(deleteButton) && !deleteButton.closest('.va-actions-group, .docs-actions-group, .dior-bulk-actions-toolbar')) {
+        if (deleteButton && isTrashButton(deleteButton) && !deleteButton.closest('.va-actions-group, .docs-actions-group, .dior-bulk-actions-toolbar, #dior-patient-records-table')) {
             event.preventDefault();
             event.stopPropagation();
 
@@ -848,6 +1051,13 @@
                     cancelButtonText: 'Cancel'
                 }).then(function (result) {
                     if (result.isConfirmed) {
+                        var pharmacyApi = isPharmacyTable(table) ? getPharmacyApi() : null;
+                        if (pharmacyApi) {
+                            // Real inventory: the module deletes over AJAX and
+                            // re-renders the table on success.
+                            pharmacyApi.deleteRows([row], table);
+                            return;
+                        }
                         row.remove();
                         updateBulkToolbarState(table);
                         var remainingActive = getActiveRows(table).length;
@@ -871,8 +1081,8 @@
         }
 
         // Right-side Toolbar Bulk Delete Buttons
-        var bulkDeleteBtn = event.target.closest('.dior-bulk-actions-toolbar .btn-bulk-delete, #ap-bulk-delete-btn, #va-bulk-delete-btn, #rv-bulk-delete-btn, #dior-pr-bulk-delete, #dior-upcoming-bulk-delete-btn, #dior-clinical-bulk-delete, .docs-actions-group .docs-btn-danger, .va-actions-group .va-btn-danger, [onclick*="diorBulkDelete"]');
-        if (bulkDeleteBtn) {
+        var bulkDeleteBtn = event.target.closest('.dior-bulk-actions-toolbar .btn-bulk-delete, #ap-bulk-delete-btn, #rv-bulk-delete-btn, #dior-pr-bulk-delete, #dior-upcoming-bulk-delete-btn, #dior-clinical-bulk-delete, .docs-actions-group .docs-btn-danger, [onclick*="diorBulkDelete"]');
+        if (bulkDeleteBtn && !bulkDeleteBtn.closest('#tab-doc-patients-records')) {
             event.preventDefault();
             event.stopPropagation();
 

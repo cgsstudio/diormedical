@@ -1,95 +1,212 @@
 <?php
 /**
- * Dynamic appointment-cancelled email for the patient.
+ * DIOR MEDICAL - Appointment Cancelled Email
  *
- * Expected variables:
+ * Expected optional variables:
  * $patient_name, $doctor_name, $doctor_specialty, $appointment_date,
  * $appointment_time, $appointment_timezone, $appointment_type,
  * $appointment_reference, $appointment_status, $cancellation_reason,
  * $book_appointment_url, $site_url, $site_name.
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$patient_name         = isset( $patient_name ) ? (string) $patient_name : 'Patient';
-$doctor_name          = isset( $doctor_name ) ? (string) $doctor_name : 'Attending Physician';
-$doctor_specialty     = isset( $doctor_specialty ) ? (string) $doctor_specialty : '';
-$appointment_date     = isset( $appointment_date ) ? (string) $appointment_date : '';
-$appointment_time     = isset( $appointment_time ) ? (string) $appointment_time : '';
-$appointment_timezone = isset( $appointment_timezone ) ? (string) $appointment_timezone : '';
-$appointment_type     = isset( $appointment_type ) ? (string) $appointment_type : 'Consultation';
+$patient_name          = isset( $patient_name ) ? (string) $patient_name : 'Patient';
+$doctor_name           = isset( $doctor_name ) ? (string) $doctor_name : 'Attending Physician';
+$doctor_specialty      = isset( $doctor_specialty ) ? (string) $doctor_specialty : '';
+$appointment_date      = isset( $appointment_date ) ? (string) $appointment_date : '';
+$appointment_time      = isset( $appointment_time ) ? (string) $appointment_time : '';
+$appointment_timezone  = isset( $appointment_timezone ) ? (string) $appointment_timezone : '';
+$appointment_type      = isset( $appointment_type ) ? (string) $appointment_type : 'Consultation';
 $appointment_reference = isset( $appointment_reference ) ? (string) $appointment_reference : '';
-$appointment_status  = isset( $appointment_status ) ? (string) $appointment_status : 'Cancelled';
-$cancellation_reason = isset( $cancellation_reason ) ? (string) $cancellation_reason : '';
-$book_appointment_url = isset( $book_appointment_url ) ? (string) $book_appointment_url : home_url( '/patient-dashboard/#tab=appointments' );
-$site_url             = isset( $site_url ) ? (string) $site_url : home_url( '/' );
-$site_name            = isset( $site_name ) ? (string) $site_name : 'DIOR MEDICAL';
-$year                 = wp_date( 'Y' );
+$appointment_status    = isset( $appointment_status ) ? (string) $appointment_status : 'Cancelled';
+$cancellation_reason   = isset( $cancellation_reason ) ? trim( (string) $cancellation_reason ) : '';
+$book_appointment_url  = isset( $book_appointment_url ) ? (string) $book_appointment_url : home_url( '/patient-dashboard/#tab=appointments' );
+$site_url              = isset( $site_url ) ? (string) $site_url : home_url( '/' );
+$site_name             = isset( $site_name ) ? (string) $site_name : 'DIOR MEDICAL';
+$year                  = wp_date( 'Y' );
 
 $logo_id  = (int) get_theme_mod( 'custom_logo' );
 $logo_url = $logo_id ? wp_get_attachment_image_url( $logo_id, 'full' ) : '';
+
+$appointment_datetime = trim( $appointment_date . ( $appointment_time ? ' · ' . $appointment_time : '' ) );
+if ( $appointment_datetime === '' ) {
+    $appointment_datetime = 'Not available';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
-<title><?php echo esc_html__( 'Appointment Cancelled | DIOR MEDICAL', 'dior-medical-dashboard' ); ?></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title><?php echo esc_html__( 'Appointment Cancelled | DIOR MEDICAL', 'dior-medical-dashboard' ); ?></title>
 </head>
-<body style="margin:0;padding:0;background:#f1f6fc;font-family:Arial,Helvetica,sans-serif;color:#102b60;">
-<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">Your DIOR MEDICAL appointment has been cancelled. Review your appointment details and book another appointment.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background:#f1f6fc;">
-<tr><td align="center" style="padding:20px 10px;">
-<table role="presentation" width="680" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:680px;background:#ffffff;border:1px solid #e0eaf5;">
-<tr><td style="padding:22px 26px;background-color:#205b99;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td width="43%" valign="middle" style="padding-right:16px;">
-<a href="<?php echo esc_url( $site_url ); ?>" style="text-decoration:none;">
-<?php if ( $logo_url ) : ?>
-<img src="<?php echo esc_url( $logo_url ); ?>" width="220" alt="<?php echo esc_attr( $site_name ); ?>" style="display:block;width:100%;max-width:220px;height:auto;border:0;">
-<?php else : ?>
-<strong style="font-size:22px;color:#ffffff;"><?php echo esc_html( $site_name ); ?></strong>
-<?php endif; ?>
-</a>
-</td>
-<td width="57%" valign="middle" style="border-left:1px solid #7da8d1;padding-left:18px;color:#ffffff;font-size:15px;line-height:1.6;">
-<strong style="font-size:16px;"><?php echo esc_html( $site_name ); ?></strong><br>Concierge Telehealth &amp;<br>Clinical Medicine
-</td>
-</tr></table>
-</td></tr>
-<tr><td align="center" style="padding:28px 24px 18px;">
-<p style="margin:0 0 12px;font-size:12px;letter-spacing:3px;font-weight:bold;color:#1768c0;">APPOINTMENT CANCELLED</p>
-<h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.25;color:#102b60;">Your Appointment Has Been Cancelled</h1>
-<p style="margin:0;font-size:15px;line-height:1.7;color:#536b90;">Your appointment with <?php echo esc_html( $site_name ); ?> has been cancelled.<br>Please find the details below.</p>
-<p style="margin:14px 0 0;font-size:24px;line-height:1;color:#1768c0;">&#9825;</p>
-</td></tr>
-<tr><td style="padding:0 24px 14px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5faff;border:1px solid #e1edfa;">
-<tr><td width="66" align="center" valign="top" style="padding:14px 8px 10px 12px;"><table role="presentation" width="42" height="42" cellpadding="0" cellspacing="0" border="0" style="width:42px;height:42px;background:#dceeff;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:24px;color:#1768c0;">&#128100;</td></tr></table></td>
-<td valign="middle" style="padding:14px 14px 10px 4px;border-bottom:1px solid #dbe8f8;"><p style="margin:0 0 4px;font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#17376c;">PATIENT NAME</p><p style="margin:0;font-size:16px;line-height:1.5;font-weight:bold;color:#102b60;"><?php echo esc_html( $patient_name ); ?></p></td></tr>
-<tr><td width="66" align="center" valign="top" style="padding:12px 8px 10px 12px;"><table role="presentation" width="42" height="42" cellpadding="0" cellspacing="0" border="0" style="width:42px;height:42px;background:#dceeff;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:23px;color:#1768c0;">&#9877;</td></tr></table></td>
-<td valign="middle" style="padding:12px 14px 10px 4px;border-bottom:1px solid #dbe8f8;"><p style="margin:0 0 4px;font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#17376c;">DOCTOR NAME</p><p style="margin:0;font-size:16px;line-height:1.5;font-weight:bold;color:#102b60;"><?php echo esc_html( $doctor_name ); ?></p><?php if ( $doctor_specialty !== '' ) : ?><p style="margin:2px 0 0;font-size:13px;color:#667d9f;"><?php echo esc_html( $doctor_specialty ); ?></p><?php endif; ?></td></tr>
-<tr><td width="66" align="center" valign="top" style="padding:12px 8px 10px 12px;"><table role="presentation" width="42" height="42" cellpadding="0" cellspacing="0" border="0" style="width:42px;height:42px;background:#dceeff;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:22px;color:#1768c0;">&#128197;</td></tr></table></td>
-<td valign="middle" style="padding:12px 14px 10px 4px;border-bottom:1px solid #dbe8f8;"><p style="margin:0 0 4px;font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#17376c;">APPOINTMENT DATE &amp; TIME</p><p style="margin:0;font-size:16px;line-height:1.5;font-weight:bold;color:#102b60;"><?php echo esc_html( $appointment_date ?: 'Not available' ); ?></p><p style="margin:2px 0 0;font-size:13px;color:#667d9f;"><?php echo esc_html( $appointment_time ?: 'Time not available' ); ?><?php if ( $appointment_timezone !== '' ) : ?> (<?php echo esc_html( $appointment_timezone ); ?>)<?php endif; ?></p></td></tr>
-<tr><td width="66" align="center" valign="top" style="padding:12px 8px 10px 12px;"><table role="presentation" width="42" height="42" cellpadding="0" cellspacing="0" border="0" style="width:42px;height:42px;background:#dceeff;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:21px;color:#1768c0;">&#128249;</td></tr></table></td>
-<td valign="middle" style="padding:12px 14px 10px 4px;border-bottom:1px solid #dbe8f8;"><p style="margin:0 0 4px;font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#17376c;">APPOINTMENT TYPE</p><p style="margin:0;font-size:14px;line-height:1.6;font-weight:bold;color:#102b60;"><?php echo esc_html( $appointment_type ); ?></p></td></tr>
-<tr><td width="66" align="center" valign="top" style="padding:12px 8px 10px 12px;"><table role="presentation" width="42" height="42" cellpadding="0" cellspacing="0" border="0" style="width:42px;height:42px;background:#dceeff;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:21px;color:#1768c0;">&#9776;</td></tr></table></td>
-<td valign="middle" style="padding:12px 14px 10px 4px;border-bottom:1px solid #dbe8f8;"><p style="margin:0 0 4px;font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#17376c;">APPOINTMENT REFERENCE ID</p><p style="margin:0;font-size:15px;line-height:1.6;font-weight:bold;color:#102b60;"><?php echo esc_html( $appointment_reference ?: 'Not available' ); ?></p></td></tr>
-<tr><td width="66" align="center" valign="top" style="padding:12px 8px 14px 12px;"><table role="presentation" width="42" height="42" cellpadding="0" cellspacing="0" border="0" style="width:42px;height:42px;background:#e5edf5;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:25px;color:#52677e;">&#8722;</td></tr></table></td>
-<td valign="middle" style="padding:12px 14px 14px 4px;"><p style="margin:0 0 7px;font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#17376c;">APPOINTMENT STATUS</p><span style="display:inline-block;padding:7px 15px;background:#e3e9ef;border-radius:20px;color:#526170;font-size:13px;font-weight:bold;">&#8722; &nbsp;<?php echo esc_html( $appointment_status ); ?></span></td></tr>
-</table>
-</td></tr>
-<tr><td style="padding:0 24px 14px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eff7ff;border:1px solid #dceafb;border-radius:6px;"><tr>
-<td width="62" valign="top" align="center" style="padding:16px 6px 16px 10px;"><table role="presentation" width="42" height="42" cellpadding="0" cellspacing="0" border="0" style="width:42px;height:42px;background:#dceeff;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:22px;color:#1768c0;">&#128172;</td></tr></table></td>
-<td valign="middle" style="padding:16px 14px 16px 4px;"><p style="margin:0 0 6px;font-size:11px;letter-spacing:1.5px;font-weight:bold;color:#17376c;">CANCELLATION REASON</p><p style="margin:0;font-size:14px;line-height:1.7;color:#102b60;"><?php echo esc_html( $cancellation_reason !== '' ? $cancellation_reason : 'No reason was provided.' ); ?></p></td>
-</tr></table></td></tr>
-<tr><td style="padding:0 24px 14px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eff7ff;border:1px solid #e1edfa;"><tr><td align="center" style="padding:22px 20px 10px;"><h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.3;color:#102b60;">Book Another Appointment</h2><p style="margin:0;font-size:14px;line-height:1.7;color:#536b90;">Need to schedule a new appointment? You can easily book a new appointment from your patient portal at your convenience.</p></td></tr>
-<tr><td align="center" style="padding:8px 15px 20px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#0967c8" style="background:#0967c8;border-radius:6px;"><a href="<?php echo esc_url( $book_appointment_url ); ?>" target="_blank" style="display:inline-block;padding:14px 25px;font-size:15px;line-height:1.5;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:6px;">Book Another Appointment &nbsp; &rarr;</a></td></tr></table></td></tr></table></td></tr>
-<tr><td style="padding:0 24px 20px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff9eb;border:1px solid #f5e9c9;"><tr><td valign="top" style="padding:17px 18px;"><p style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:bold;color:#102b60;">Important Information</p><ul style="margin:0;padding-left:18px;color:#536b90;font-size:13px;line-height:1.8;"><li>If you believe this cancellation was a mistake, please contact our support team.</li><li>You can book a new appointment at any time through your patient portal.</li><li>For urgent medical needs, please contact your office or seek immediate care.</li></ul></td></tr></table></td></tr>
-<tr><td align="center" style="padding:20px 24px;background:#edf6ff;border-top:1px solid #e0ebf8;"><p style="margin:0 0 9px;font-size:12px;line-height:1.7;color:#456b9e;"><strong style="color:#104d9c;"><?php echo esc_html( $site_name ); ?></strong> Telehealth Practice &bull; Secure Digital Health Platform</p><p style="margin:0 0 13px;font-size:11px;line-height:1.7;color:#647da0;">This is an automated notification regarding your healthcare appointment. Please do not reply directly to this email.<br>For assistance, sign in to your patient dashboard or contact our support team.</p><p style="margin:0;font-size:11px;line-height:1.8;color:#647da0;">&copy; <?php echo esc_html( $year ); ?> <?php echo esc_html( $site_name ); ?>. All rights reserved. &nbsp;&bull;&nbsp; <a href="<?php echo esc_url( $site_url ); ?>" style="color:#075fc1;text-decoration:underline;">Visit Website</a></p></td></tr>
-</table>
-</td></tr></table>
+<body style="margin:0;padding:0;background-color:#f4f8fc;font-family:Arial,Helvetica,sans-serif;color:#102b60;">
+    <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
+        Your DIOR MEDICAL appointment has been cancelled. Review the details and book another appointment when you're ready.
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#f4f8fc;">
+        <tr>
+            <td align="center" style="padding:17px 10px 24px;">
+                <table role="presentation" width="904" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:904px;background-color:#ffffff;border:1px solid #e2ebf4;border-collapse:collapse;">
+                    <!-- Brand header: matches the approved Welcome Email -->
+                    <tr>
+                        <td style="padding:22px 45px;background-color:#2069ad;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td width="29%" valign="middle" style="padding:0 28px 0 0;">
+                                        <a href="<?php echo esc_url( $site_url ); ?>" style="text-decoration:none;">
+                                            <?php if ( $logo_url ) : ?>
+                                                <img src="<?php echo esc_url( $logo_url ); ?>" width="215" alt="<?php echo esc_attr( $site_name ); ?>" style="display:block;width:100%;max-width:215px;height:auto;border:0;outline:none;text-decoration:none;">
+                                            <?php else : ?>
+                                                <span style="font-size:30px;line-height:1.2;font-weight:bold;color:#ffffff;"><?php echo esc_html( $site_name ); ?></span>
+                                            <?php endif; ?>
+                                        </a>
+                                    </td>
+                                    <td width="71%" valign="middle" style="padding-left:35px;border-left:1px solid #80add4;color:#ffffff;font-size:21px;line-height:1.5;font-weight:normal;">
+                                        Concierge Telehealth &amp;<br>Clinical Medicine
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Main message -->
+                    <tr>
+                        <td style="padding:47px 57px 35px;">
+                            <p style="margin:0 0 13px;font-size:13px;line-height:1.4;letter-spacing:2.5px;font-weight:700;color:#176dbb;">APPOINTMENT UPDATE</p>
+                            <h1 style="margin:0 0 25px;font-family:Arial,Helvetica,sans-serif;font-size:42px;line-height:1.2;font-weight:700;letter-spacing:-1.2px;color:#102b60;">
+                                Your Appointment Has Been Cancelled
+                            </h1>
+                            <p style="margin:0 0 20px;font-size:25px;line-height:1.5;color:#17366f;">
+                                Dear <?php echo esc_html( $patient_name ); ?>,
+                            </p>
+                            <p style="margin:0 0 28px;font-size:24px;line-height:1.5;color:#17366f;">
+                                This email confirms that your appointment with <strong style="color:#176dbb;"><?php echo esc_html( $site_name ); ?></strong> has been cancelled. Please review the appointment information below.
+                            </p>
+
+                            <!-- Cancellation status -->
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 25px;background-color:#eef6fd;border:1px solid #d8e9f8;border-radius:8px;">
+                                <tr>
+                                    <td width="86" align="center" valign="middle" style="padding:17px 10px;">
+                                        <table role="presentation" width="58" height="58" cellpadding="0" cellspacing="0" border="0" style="width:58px;height:58px;background-color:#dceeff;border-radius:50%;">
+                                            <tr><td align="center" valign="middle" style="font-family:Arial,Helvetica,sans-serif;font-size:31px;line-height:1;color:#176dbb;">&#10005;</td></tr>
+                                        </table>
+                                    </td>
+                                    <td valign="middle" style="padding:15px 18px 15px 3px;">
+                                        <p style="margin:0 0 5px;font-size:12px;line-height:1.4;letter-spacing:1.5px;font-weight:700;color:#176dbb;">APPOINTMENT STATUS</p>
+                                        <p style="margin:0;font-size:22px;line-height:1.35;font-weight:700;color:#102b60;"><?php echo esc_html( $appointment_status ); ?></p>
+                                        <p style="margin:3px 0 0;font-size:15px;line-height:1.5;color:#536f96;">The appointment is no longer scheduled.</p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style="margin:0 0 17px;font-size:24px;line-height:1.45;color:#17366f;">Appointment details</p>
+
+                            <!-- Appointment details card -->
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7fbff;border:1px solid #dfebf7;border-radius:7px;">
+                                <tr>
+                                    <td width="86" align="center" valign="middle" style="padding:16px 8px 13px 14px;">
+                                        <table role="presentation" width="58" height="58" cellpadding="0" cellspacing="0" border="0" style="width:58px;height:58px;background-color:#eaf4fd;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:28px;color:#0870c8;">&#128100;</td></tr></table>
+                                    </td>
+                                    <td valign="middle" style="padding:15px 17px 13px 4px;border-bottom:1px solid #dce9f6;">
+                                        <p style="margin:0 0 5px;font-size:12px;line-height:1.4;letter-spacing:1.3px;font-weight:700;color:#31527f;">PATIENT</p>
+                                        <p style="margin:0;font-size:21px;line-height:1.4;font-weight:700;color:#17366f;"><?php echo esc_html( $patient_name ); ?></p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="86" align="center" valign="middle" style="padding:13px 8px 13px 14px;">
+                                        <table role="presentation" width="58" height="58" cellpadding="0" cellspacing="0" border="0" style="width:58px;height:58px;background-color:#eaf4fd;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:28px;color:#0870c8;">&#9877;</td></tr></table>
+                                    </td>
+                                    <td valign="middle" style="padding:13px 17px 13px 4px;border-bottom:1px solid #dce9f6;">
+                                        <p style="margin:0 0 5px;font-size:12px;line-height:1.4;letter-spacing:1.3px;font-weight:700;color:#31527f;">DOCTOR</p>
+                                        <p style="margin:0;font-size:21px;line-height:1.4;font-weight:700;color:#17366f;"><?php echo esc_html( $doctor_name ); ?></p>
+                                        <?php if ( $doctor_specialty !== '' ) : ?><p style="margin:3px 0 0;font-size:15px;line-height:1.4;color:#6680a2;"><?php echo esc_html( $doctor_specialty ); ?></p><?php endif; ?>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="86" align="center" valign="middle" style="padding:13px 8px 13px 14px;">
+                                        <table role="presentation" width="58" height="58" cellpadding="0" cellspacing="0" border="0" style="width:58px;height:58px;background-color:#eaf4fd;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:27px;color:#0870c8;">&#128467;</td></tr></table>
+                                    </td>
+                                    <td valign="middle" style="padding:13px 17px 13px 4px;border-bottom:1px solid #dce9f6;">
+                                        <p style="margin:0 0 5px;font-size:12px;line-height:1.4;letter-spacing:1.3px;font-weight:700;color:#31527f;">APPOINTMENT DATE &amp; TIME</p>
+                                        <p style="margin:0;font-size:21px;line-height:1.4;font-weight:700;color:#17366f;"><?php echo esc_html( $appointment_datetime ); ?></p>
+                                        <?php if ( $appointment_timezone !== '' ) : ?><p style="margin:3px 0 0;font-size:14px;line-height:1.4;color:#6680a2;"><?php echo esc_html( $appointment_timezone ); ?></p><?php endif; ?>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="86" align="center" valign="middle" style="padding:13px 8px 13px 14px;">
+                                        <table role="presentation" width="58" height="58" cellpadding="0" cellspacing="0" border="0" style="width:58px;height:58px;background-color:#eaf4fd;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:27px;color:#0870c8;">&#128 video;#128249;</td></tr></table>
+                                    </td>
+                                    <td valign="middle" style="padding:13px 17px 13px 4px;<?php echo $appointment_reference !== '' ? 'border-bottom:1px solid #dce9f6;' : ''; ?>">
+                                        <p style="margin:0 0 5px;font-size:12px;line-height:1.4;letter-spacing:1.3px;font-weight:700;color:#31527f;">APPOINTMENT TYPE</p>
+                                        <p style="margin:0;font-size:20px;line-height:1.4;font-weight:700;color:#17366f;"><?php echo esc_html( $appointment_type ); ?></p>
+                                    </td>
+                                </tr>
+                                <?php if ( $appointment_reference !== '' ) : ?>
+                                <tr>
+                                    <td width="86" align="center" valign="middle" style="padding:13px 8px 15px 14px;">
+                                        <table role="presentation" width="58" height="58" cellpadding="0" cellspacing="0" border="0" style="width:58px;height:58px;background-color:#eaf4fd;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:27px;color:#0870c8;">&#35;</td></tr></table>
+                                    </td>
+                                    <td valign="middle" style="padding:13px 17px 15px 4px;">
+                                        <p style="margin:0 0 5px;font-size:12px;line-height:1.4;letter-spacing:1.3px;font-weight:700;color:#31527f;">REFERENCE ID</p>
+                                        <p style="margin:0;font-size:19px;line-height:1.4;font-weight:700;color:#17366f;"><?php echo esc_html( $appointment_reference ); ?></p>
+                                    </td>
+                                </tr>
+                                <?php endif; ?>
+                            </table>
+
+                            <?php if ( $cancellation_reason !== '' ) : ?>
+                            <!-- Optional cancellation reason: omitted when no reason was supplied -->
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 0;background-color:#eef6fd;border:1px solid #d8e9f8;border-radius:8px;">
+                                <tr>
+                                    <td width="78" align="center" valign="top" style="padding:18px 8px 18px 12px;">
+                                        <table role="presentation" width="54" height="54" cellpadding="0" cellspacing="0" border="0" style="width:54px;height:54px;background-color:#dceeff;border-radius:50%;"><tr><td align="center" valign="middle" style="font-size:26px;color:#0870c8;">&#9432;</td></tr></table>
+                                    </td>
+                                    <td valign="middle" style="padding:17px 17px 17px 3px;">
+                                        <p style="margin:0 0 7px;font-size:12px;line-height:1.4;letter-spacing:1.3px;font-weight:700;color:#31527f;">CANCELLATION REASON</p>
+                                        <p style="margin:0;font-size:19px;line-height:1.5;color:#17366f;"><?php echo esc_html( $cancellation_reason ); ?></p>
+                                    </td>
+                                </tr>
+                            </table>
+                            <?php endif; ?>
+
+                            <!-- Rebooking instructions -->
+                            <p style="margin:30px 0 12px;font-size:24px;line-height:1.4;color:#17366f;">Need another appointment?</p>
+                            <p style="margin:0 0 34px;font-size:21px;line-height:1.5;color:#17366f;">
+                                You can book a new appointment at a time that works for you. Sign in to your patient portal and choose an available appointment slot.
+                            </p>
+
+                            <!-- Primary CTA -->
+                            <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+                                <tr>
+                                    <td align="center" bgcolor="#176dbb" style="background-color:#176dbb;border-radius:11px;">
+                                        <a href="<?php echo esc_url( $book_appointment_url ); ?>" target="_blank" style="display:inline-block;padding:23px 48px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.35;font-weight:700;color:#ffffff;text-decoration:none;border-radius:11px;">
+                                            Book Another Appointment &nbsp;&#8594;
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Footer: matches the approved Welcome Email -->
+                    <tr>
+                        <td align="center" style="padding:29px 20px 31px;border-top:1px solid #d5e1ed;background-color:#ffffff;">
+                            <p style="margin:0;font-size:18px;line-height:1.6;color:#6684b3;">
+                                &copy; <?php echo esc_html( $year ); ?> <?php echo esc_html( $site_name ); ?>. All rights reserved.
+                                &nbsp;&bull;&nbsp;
+                                <a href="<?php echo esc_url( $site_url ); ?>" style="color:#075fc1;text-decoration:underline;">Visit Website</a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>

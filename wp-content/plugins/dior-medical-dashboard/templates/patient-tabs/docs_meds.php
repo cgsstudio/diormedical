@@ -1,51 +1,10 @@
 <section class="dior-tab-panel" id="tab-docs_meds">
 
-<style>
-/* Step 3A: Responsive Bootstrap-inspired prescription page styling. */
-#tab-docs_meds{color:#334155}
-#tab-docs_meds h4{color:#142b4a!important;font-size:22px!important;font-weight:700!important;letter-spacing:-.025em}
-#tab-docs_meds .va-table-wrapper{width:100%;min-width:0}
-#tab-docs_meds .docs-card{border:1px solid #e7edf5!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 28px rgba(22,52,91,.06)!important;overflow:hidden}
-#tab-docs_meds .docs-header-container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:20px 22px!important;border-bottom:1px solid #edf1f7}
-#tab-docs_meds .docs-title-box,#tab-docs_meds .docs-actions-wrapper,#tab-docs_meds .docs-actions-group{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-#tab-docs_meds .docs-table-wrapper{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-#tab-docs_meds #dior-rx-table{min-width:720px;border-collapse:separate!important;border-spacing:0;margin-bottom:0}
-#tab-docs_meds #dior-rx-table thead th{background:#f6f9fd!important;color:#63748b!important;border-top:1px solid #e7edf5!important;border-bottom:1px solid #e7edf5!important;padding:14px 13px!important;font-size:10px!important;font-weight:700!important;letter-spacing:.05em;text-transform:uppercase}
-#tab-docs_meds #dior-rx-table tbody td{padding:14px 13px!important;border-bottom:1px solid #edf1f6!important;color:#4a5c73!important;vertical-align:middle!important;font-size:12px!important;background:#fff!important}
-#tab-docs_meds #dior-rx-table tbody tr:hover td{background:#f8fbff!important}
-#tab-docs_meds #dior-rx-search-input{min-height:38px;border:1px solid #e2e8f0!important;border-radius:10px!important;background:#f8fafc!important;box-shadow:none!important;font-size:13px}
-#tab-docs_meds .btn{border-radius:9px!important;font-weight:600}
-#tab-docs_meds .docs-icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:34px}
-#tab-docs_meds .status-cell-text{display:inline-flex;align-items:center;border-radius:7px;padding:5px 9px;font-weight:600}
-@media(max-width:767.98px){#tab-docs_meds h4{font-size:19px!important}#tab-docs_meds .docs-card{border-radius:14px!important}#tab-docs_meds .docs-header-container{padding:15px!important;align-items:stretch}#tab-docs_meds .docs-title-box,#tab-docs_meds .docs-actions-wrapper{width:100%}#tab-docs_meds .docs-actions-wrapper{justify-content:flex-start}#tab-docs_meds .docs-actions-group{gap:7px}#tab-docs_meds #dior-rx-search-input{width:100%;max-width:100%}}
-</style>
-
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0 24px;">
+    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">Prescriptions</h4>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-            <button type="button" class="btn btn-sm btn-outline-primary"
-                onclick="diorOpenModal('modal-change-pharmacy')">
-                <i class="fas fa-store"></i> Update Pharmacy
-            </button>
-            <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size:14px;color:#4F46E5;"></i></a></li>
-                <li><span style="color:#94A3B8;">/</span></li>
-                <li class="active"><span>Prescriptions</span></li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-3 px-md-4 mb-4">
-        <button type="button" class="dior-subtab-pill btn active" data-patient-tab="docs_meds" onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('docs_meds');">
-            <i class="fas fa-prescription-bottle-medical"></i> Prescriptions
-        </button>
-        <button type="button" class="dior-subtab-pill btn" data-patient-tab="documents" onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('documents');">
-            <i class="fas fa-file-lines"></i> Documents & Report
-        </button>
     </div>
 
     <!-- Prescriptions Table (same design as Appointments) -->
@@ -64,10 +23,6 @@
                                 placeholder="Search records..." aria-label="Search box" onkeyup="diorFilterRxTable()">
                         </div>
                         <div class="docs-actions-group">
-                            <button type="button" aria-label="Delete selected items" class="docs-icon-btn docs-btn-danger btn"
-                                title="Delete Selected" onclick="diorBulkDeleteRxRows()">
-                                <i class="fas fa-trash"></i>
-                            </button>
                             <button type="button" aria-label="Export to CSV" class="docs-icon-btn docs-btn-success btn"
                                 title="Export to CSV" onclick="diorDownloadRxCSV()">
                                 <i class="fas fa-file-arrow-down"></i>
@@ -102,12 +57,12 @@
                             $patient_rx_rows = is_array($prescriptions ?? []) ? $prescriptions : [];
                             foreach ($patient_rx_rows as $rx):
                                 $rx_id = $rx['id'] ?? ($rx['order_id'] ?? '—');
-                                $rx_name = $rx['name'] ?? ($rx['medication'] ?? '');
-                                $rx_doctor = $rx['prescribed_by'] ?? 'Provider not recorded';
+                                $rx_name = $rx['name'] ?? ($rx['medication'] ?? 'Prescription');
+                                $rx_doctor = $rx['prescribed_by'] ?? 'Attending Physician';
                                 $rx_date = $rx['date_prescribed'] ?? ($rx['date'] ?? '—');
                                 $rx_title = !empty($rx['title']) ? $rx['title'] : '';
-                                $rx_disease = !empty($rx['condition']) ? $rx['condition'] : (!empty($rx['diagnosis']) ? $rx['diagnosis'] : (!empty($rx['title']) ? $rx['title'] : 'Condition not recorded'));
-                                $rx_status = $rx['status'] ?? 'Status unavailable';
+                                $rx_disease = !empty($rx['condition']) ? $rx['condition'] : (!empty($rx['diagnosis']) ? $rx['diagnosis'] : (!empty($rx['title']) ? $rx['title'] : 'General Care'));
+                                $rx_status = $rx['status'] ?? 'Active';
                                 $rx_status_lc = strtolower($rx_status);
                                 if ($rx_status_lc === 'active') {
                                     $rx_st_cls = 'status-confirm';
@@ -117,14 +72,14 @@
                                     $rx_st_cls = 'status-pending';
                                 }
                                 ?>
-                                <tr>
+                                <tr data-record-id="<?php echo esc_attr($rx_id); ?>">
                                     <td style="width:36px;">
                                         <input type="checkbox" class="master-checkbox rx-row-checkbox form-check-input"
                                             onclick="diorUpdateRxSelectedCount()">
                                     </td>
                                     <td>
                                         <span class="cell-text"
-                                            style="font-family:monospace;font-size:12px;color:#6366f1;"><?php echo esc_html($rx_id); ?></span>
+                                            style="font-family:monospace;font-size:12px;color:#1A528E;"><?php echo esc_html($rx_id); ?></span>
                                     </td>
                                     <td>
                                         <div class="cell-content cell-image-name" style="align-items: flex-start;">
@@ -196,6 +151,32 @@
         </div>
     </div>
 
+    <?php /* ── Hidden PDF template divs — one per prescription row ── */ ?>
+    <?php foreach ($patient_rx_rows as $rx):
+        $pdf_id      = $rx['id'] ?? ($rx['order_id'] ?? '');
+        $pdf_name    = $rx['name'] ?? ($rx['medication'] ?? 'Prescription');
+        $pdf_title   = !empty($rx['title']) ? $rx['title'] : $pdf_name;
+        $pdf_doctor  = $rx['prescribed_by'] ?? 'Attending Physician';
+        $pdf_date    = $rx['date_prescribed'] ?? ($rx['date'] ?? '—');
+        $pdf_disease = !empty($rx['condition']) ? $rx['condition'] : (!empty($rx['diagnosis']) ? $rx['diagnosis'] : 'General Care');
+        $pdf_status  = $rx['status'] ?? 'Active';
+        $pdf_inst    = $rx['instructions'] ?? '';
+        if (!$pdf_id) continue;
+    ?>
+    <div id="rx-pdf-template-<?php echo esc_attr($pdf_id); ?>"
+         style="display:none;"
+         aria-hidden="true"
+         data-rx-id="<?php echo esc_attr($pdf_id); ?>"
+         data-rx-title="<?php echo esc_attr($pdf_title); ?>"
+         data-rx-name="<?php echo esc_attr($pdf_name); ?>"
+         data-rx-doctor="<?php echo esc_attr($pdf_doctor); ?>"
+         data-rx-date="<?php echo esc_attr($pdf_date); ?>"
+         data-rx-disease="<?php echo esc_attr($pdf_disease); ?>"
+         data-rx-status="<?php echo esc_attr(ucfirst($pdf_status)); ?>"
+         data-rx-inst="<?php echo esc_attr($pdf_inst); ?>" data-rx-json="<?php echo esc_attr(wp_json_encode($rx)); ?>">
+    </div>
+    <?php endforeach; ?>
+
     <script>
         /* ── Prescriptions Table JS ── */
         (function () {
@@ -227,29 +208,6 @@
                 if (el) el.textContent = selected + ' selected / ' + total + ' total';
             };
 
-            // Bulk delete
-            window.diorBulkDeleteRxRows = function () {
-                var checkboxes = document.querySelectorAll('.rx-row-checkbox:checked');
-                if (!checkboxes.length) {
-                    Swal.fire({ icon: 'info', title: 'Selection Required', text: 'Please select at least one row to delete.' });
-                    return;
-                }
-                Swal.fire({
-                    title: 'Delete Prescriptions?',
-                    text: 'Are you sure you want to delete ' + checkboxes.length + ' selected record(s)?',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#EF4444',
-                    cancelButtonColor: '#64748B',
-                    confirmButtonText: 'Yes, delete',
-                    cancelButtonText: 'Cancel'
-                }).then(function (result) {
-                    if (!result.isConfirmed) return;
-                    checkboxes.forEach(function (cb) { cb.closest('tr').remove(); });
-                    diorUpdateRxSelectedCount();
-                    Swal.fire({ icon: 'success', title: 'Deleted', text: 'Selected prescriptions removed.', toast: true, position: 'top-end', timer: 2000, showConfirmButton: false });
-                });
-            };
 
         })();
     </script>

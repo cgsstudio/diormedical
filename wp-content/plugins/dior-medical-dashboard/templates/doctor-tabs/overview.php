@@ -16,14 +16,115 @@ usort($today_appointments, static function($a, $b) {
 $completed_today = count(array_filter($today_appointments, static fn($a) => in_array(strtolower((string)($a['status'] ?? '')), ['completed','done'], true)));
 $upcoming_today = count(array_filter($today_appointments, static fn($a) => in_array(strtolower((string)($a['status'] ?? '')), ['success','in-queue','in_queue'], true)));
 $cancelled_today = count(array_filter($today_appointments, static fn($a) => in_array(strtolower((string)($a['status'] ?? '')), ['cancelled','canceled','cancel'], true)));
+// Calculate this doctor's current-year earnings from all paid invoice and payment records.
+// Invoice rows and legacy Stripe receipts can represent the same payment, so de-duplicate by invoice UID.
+$doctor_user_id = (int) ($doctor['user_id'] ?? get_current_user_id());
+if (user_can(get_current_user_id(), 'manage_options')) {
+    $doctor_accounts = get_users(['role' => 'doctor', 'number' => 1, 'fields' => 'ID']);
+    if (!empty($doctor_accounts)) $doctor_user_id = (int) $doctor_accounts[0];
+}
+$doctor_ids = class_exists('Dior_Doctor_Resolver')
+    ? Dior_Doctor_Resolver::get_accessible_doctor_ids($doctor_user_id)
+    : [$doctor_user_id];
+$doctor_ids = array_values(array_unique(array_filter(array_map('absint', (array) $doctor_ids))));
+$doctor_earnings_total = 0.0;
+$earning_seen = [];
+$earning_year = (int) current_time('Y');
+$invoices_table = $wpdb->prefix . 'dior_invoices';
+$paid_statuses = ['paid', 'completed', 'succeeded'];
+
+if (
+    !empty($doctor_ids) &&
+    $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $invoices_table)) === $invoices_table
+) {
+    $doctor_placeholders = implode(',', array_fill(0, count($doctor_ids), '%d'));
+    $earning_sql = "SELECT id, invoice_uid, amount, currency, status, created_at
+                    FROM {$invoices_table}
+                    WHERE doctor_id IN ({$doctor_placeholders})
+                      AND YEAR(created_at) = %d";
+    $earning_params = array_merge($doctor_ids, [$earning_year]);
+    $invoice_earning_rows = $wpdb->get_results(
+        $wpdb->prepare($earning_sql, ...$earning_params),
+        ARRAY_A
+    );
+    foreach ((array) $invoice_earning_rows as $earning_row) {
+        if (!in_array(strtolower((string) ($earning_row['status'] ?? '')), $paid_statuses, true)) continue;
+        $uid = trim((string) ($earning_row['invoice_uid'] ?? ''));
+        if ($uid !== '') $earning_seen[$uid] = true;
+        $doctor_earnings_total += (float) ($earning_row['amount'] ?? 0);
+    }
+}
+
+// Stripe checkout receipts may exist only in patient user-meta; include those not already
+// represented by an invoice row, even when the invoice table already contains other earnings.
+if (!empty($doctor_ids)) {
+    $meta_rows = $wpdb->get_results(
+        $wpdb->prepare("SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", 'dior_payments'),
+        ARRAY_A
+    );
+    foreach ((array) $meta_rows as $mr) {
+        $items = maybe_unserialize($mr['meta_value'] ?? '');
+        if (!is_array($items)) continue;
+        foreach ($items as $item) {
+            if (!is_array($item)) continue;
+            if (!in_array(absint($item['doctor_id'] ?? 0), $doctor_ids, true)) continue;
+            if (!in_array(strtolower((string) ($item['status'] ?? 'paid')), $paid_statuses, true)) continue;
+            $ts = strtotime((string) ($item['date'] ?? ''));
+            if (!$ts || (int) wp_date('Y', $ts) !== $earning_year) continue;
+            $uid = trim((string) ($item['invoice_uid'] ?? $item['id'] ?? ''));
+            if ($uid !== '' && isset($earning_seen[$uid])) continue;
+            if ($uid !== '') $earning_seen[$uid] = true;
+            $raw_amount = $item['total'] ?? $item['amount'] ?? 0;
+            $doctor_earnings_total += (float) preg_replace('/[^0-9.\-]/', '', (string) $raw_amount);
+        }
+    }
+}
+$doctor_earnings_display = '$' . number_format_i18n($doctor_earnings_total, 2);
+
 $current_month = current_time('Y-m');
 $new_patients_this_month = 0;
 foreach ((array)$patients as $patient) {
     $registered = strtotime((string)($patient['registered'] ?? ''));
     if ($registered && wp_date('Y-m', $registered) === $current_month) $new_patients_this_month++;
 }
-$recent_appointments = array_slice(array_reverse((array)$appointments), 0, 5);
+$recent_appointments = $today_appointments;
 
+// Dashboard reminders show only incomplete follow-ups; completed and cancelled entries stay hidden.
+$followup_table = $wpdb->prefix . 'dior_followups';
+$followup_items = [];
+if (!empty($doctor_ids) && $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $followup_table)) === $followup_table) {
+    $followup_ph = implode(',', array_fill(0, count($doctor_ids), '%d'));
+    $followup_sql = "SELECT f.id, f.patient_id, f.due_date, f.status, p.first_name, p.last_name, u.display_name
+        FROM {$followup_table} f
+        LEFT JOIN {$wpdb->prefix}dior_patients p ON p.user_id = f.patient_id
+        LEFT JOIN {$wpdb->users} u ON u.ID = f.patient_id
+        WHERE f.doctor_id IN ({$followup_ph}) AND LOWER(TRIM(COALESCE(f.status, ''))) NOT IN ('completed', 'cancelled', 'canceled')
+        ORDER BY f.due_date ASC, f.id ASC LIMIT 12";
+    $followup_items = $wpdb->get_results($wpdb->prepare($followup_sql, ...$doctor_ids), ARRAY_A) ?: [];
+}
+
+// Recent consultations are shown separately so a consultation without a follow-up date
+// remains visible on the dashboard without being incorrectly turned into a reminder.
+$dashboard_note_doctor_ids = $doctor_ids;
+if (current_user_can('manage_options')) {
+    $dashboard_note_doctor_ids[] = get_current_user_id(); // include legacy notes saved under the admin account
+}
+$dashboard_note_doctor_ids = array_values(array_unique(array_filter(array_map('absint', $dashboard_note_doctor_ids))));
+$dashboard_consultations = [];
+if (!empty($dashboard_note_doctor_ids)) {
+    $note_ph = implode(',', array_fill(0, count($dashboard_note_doctor_ids), '%d'));
+    $note_sql = "SELECT e.id, e.encounter_uid, e.patient_id, e.subjective, e.diagnosis, e.status, e.created_at,
+                        p.first_name, p.last_name, u.display_name
+                 FROM {$wpdb->prefix}dior_encounters e
+                 LEFT JOIN {$wpdb->prefix}dior_patients p ON p.user_id = e.patient_id
+                 LEFT JOIN {$wpdb->users} u ON u.ID = e.patient_id
+                 WHERE e.is_deleted = 0 AND e.doctor_id IN ({$note_ph})
+                 ORDER BY e.created_at DESC, e.id DESC LIMIT 5";
+    $dashboard_consultations = $wpdb->get_results(
+        $wpdb->prepare($note_sql, ...$dashboard_note_doctor_ids),
+        ARRAY_A
+    ) ?: [];
+}
 // Fetch dynamic reviews from dior_reviews
 $db_reviews = $wpdb->get_results(
     "SELECT r.*, 
@@ -38,32 +139,13 @@ $db_reviews = $wpdb->get_results(
 if (!is_array($db_reviews)) {
     $db_reviews = [];
 }
-if (empty($db_reviews)) {
-    $db_reviews = [
-        [
-            'patient_display_name' => 'Mia Song',
-            'rating' => 5,
-            'comment' => 'Excellent doctor! Very professional, attentive, and caring throughout.',
-            'patient_avatar' => 'https://ui-avatars.com/api/?name=Mia+Song&background=eef2ff&color=4f46e5'
-        ],
-        [
-            'patient_display_name' => 'John Johnson',
-            'rating' => 5,
-            'comment' => 'Great experience. Prompt follow-up and clear explanation of treatment.',
-            'patient_avatar' => 'https://ui-avatars.com/api/?name=John+Johnson&background=f0fdf4&color=166534'
-        ],
-        [
-            'patient_display_name' => 'Elizabeth Brown',
-            'rating' => 5,
-            'comment' => 'Very knowledgeable and patient. Answered all my health questions.',
-            'patient_avatar' => 'https://ui-avatars.com/api/?name=Elizabeth+Brown&background=fef3c7&color=b45309'
-        ]
-    ];
-}
+// Keep the reviews panel empty until real patient reviews exist.
 
 // Fetch dynamic prescriptions from dior_prescriptions
+$prescription_today = current_time("Y-m-d");
+$prescription_table = $wpdb->prefix . "dior_prescriptions";
 $db_prescriptions = $wpdb->get_results(
-    "SELECT * FROM {$wpdb->prefix}dior_prescriptions ORDER BY id DESC LIMIT 10",
+    $wpdb->prepare("SELECT * FROM {$prescription_table} WHERE prescription_date = %s ORDER BY id DESC LIMIT 10", $prescription_today),
     ARRAY_A
 );
 if (!is_array($db_prescriptions)) {
@@ -73,7 +155,7 @@ if (!is_array($db_prescriptions)) {
 $rx_active_count = 0;
 $rx_inactive_count = 0;
 $rx_expired_count = 0;
-$rx_stats = $wpdb->get_results("SELECT status, COUNT(*) as cnt FROM {$wpdb->prefix}dior_prescriptions GROUP BY status", ARRAY_A);
+$rx_stats = $wpdb->get_results($wpdb->prepare("SELECT status, COUNT(*) as cnt FROM {$prescription_table} WHERE prescription_date = %s GROUP BY status", $prescription_today), ARRAY_A);
 if (!empty($rx_stats)) {
     foreach ($rx_stats as $st_row) {
         $st = strtolower(trim($st_row['status'] ?? ''));
@@ -106,7 +188,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
     <!-- Top Welcome Header matching Patient Dashboard standard -->
     <div class="content-head d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
         <div>
-            <h1 class="h3 fw-bold text-dark mb-1">Welcome Back, <?php echo esc_html(strtoupper($doc_name)); ?></h1>
+            <h1 class="h3 fw-bold mb-1" style="color:#1a528e;max-width:100%;line-height:1.25;overflow-wrap:anywhere;">Welcome Back,<br><?php echo esc_html(strtoupper($doc_name)); ?></h1>
             <p class="text-secondary small mb-0">Overview of today's schedule, patient consultations, and clinical tasks.</p>
         </div>
         <button type="button" class="btn btn-primary rounded-3 fw-semibold py-2 px-3 shadow-sm d-inline-flex align-items-center gap-2" onclick="if(typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-appointments-book'); }">
@@ -155,7 +237,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                 <div class="col-6 col-md-3 col-xl-6 col-xxl-3">
                     <div class="card stat-card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div class="d-flex align-items-center justify-content-between mb-1">
-                            <div class="stat-num fs-1 fw-bold text-primary mb-0">—</div>
+                            <div class="stat-num fs-3 fw-bold text-primary mb-0" title="<?php echo esc_attr($doctor_earnings_display); ?>"><?php echo esc_html($doctor_earnings_display); ?></div>
                             <div class="text-primary bg-primary-subtle rounded-3 p-2 d-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px;"><i class="fas fa-dollar-sign fs-5"></i></div>
                         </div>
                         <div class="stat-label text-dark fw-semibold small">Total Earning</div>
@@ -175,7 +257,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                 </div>
                 <div class="schedule-body dior-card-scrollable" style="max-height: 380px; overflow-y: auto; padding-right: 8px;">
                     <?php if (empty($today_appointments)): ?>
-                        <div class="schedule-slot"><div class="schedule-appt"><div class="s-appt-left"><div><h3 class="s-patient-name">No appointments scheduled for today.</h3></div></div></div></div>
+                        <div class="schedule-slot" style="display:flex !important; justify-content:center !important; width:100% !important;"><div class="schedule-appt" style="display:flex !important; justify-content:center !important; width:100% !important;"><div class="s-appt-left" style="display:flex !important; justify-content:center !important; width:100% !important; text-align:center !important;"><div style="width:100% !important; text-align:center !important;"><h3 class="s-patient-name" style="width:100% !important; text-align:center !important; margin:0 auto !important;">No appointments scheduled for today.</h3></div></div></div></div>
                     <?php else: foreach ($today_appointments as $appointment):
                         $patient_name = (string)($appointment['patient_name'] ?? 'Patient');
                         $patient_id = (string)($appointment['patient_id_num'] ?? '');
@@ -204,19 +286,19 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                     <a class="view-all text-primary text-decoration-none fw-semibold small" style="font-size: 13px !important;" href="#" onclick="if(typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-appointments-view'); } return false;">View All &rarr;</a>
                 </div>
                 <div class="table-responsive mb-0 dior-card-scrollable" style="max-height: 320px; overflow-y: auto;">
-                    <table class="table align-middle text-nowrap mb-0">
+                    <table class="table align-middle text-nowrap text-center mb-0">
                         <thead class="sticky-top bg-white">
                             <tr>
                                 <th class="border-top-0 text-secondary small fw-semibold">Appointments Id</th>
                                 <th class="border-top-0 text-secondary small fw-semibold">Patient Name</th>
                                 <th class="border-top-0 text-secondary small fw-semibold">Date</th>
                                 <th class="border-top-0 text-secondary small fw-semibold">Disease</th>
-                                <th class="border-top-0 text-secondary small fw-semibold text-end">Action</th>
+                                <th class="border-top-0 text-secondary small fw-semibold text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php if (empty($recent_appointments)): ?>
-                                <tr><td colspan="5" class="text-center py-4 text-muted small">No appointment records found.</td></tr>
+                                <tr><td colspan="5" class="text-center py-4 text-muted small" style="text-align:center !important; vertical-align:middle !important; width:100% !important;">No appointment records found.</td></tr>
                             <?php else: foreach ($recent_appointments as $appointment):
                                 $appointment_id = (string)($appointment['appt_uid'] ?? $appointment['id'] ?? '');
                                 $patient_name = (string)($appointment['patient_name'] ?? 'Patient');
@@ -228,7 +310,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                                     <td class="fw-semibold text-dark"><?php echo esc_html($patient_name); ?></td>
                                     <td class="text-secondary"><?php echo esc_html($date ? wp_date('M j, Y', strtotime($date)) : '—'); ?></td>
                                     <td class="text-secondary"><?php echo esc_html($condition); ?></td>
-                                    <td class="text-end">
+                                    <td class="text-center">
                                         <button class="btn btn-sm btn-outline-primary rounded-3 fw-semibold py-1 px-2 me-1" type="button" onclick="if(typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-prescriptions'); }">Prescription</button>
                                         <button class="btn btn-sm btn-primary rounded-3 fw-semibold py-1 px-2" type="button" onclick="if(typeof diorOpenFullAppointmentEdit === 'function') { diorOpenFullAppointmentEdit('<?php echo esc_js($appointment_id); ?>'); } else if(typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-appointments-edit'); }">Details</button>
                                     </td>
@@ -262,7 +344,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                         </thead>
                         <tbody>
                             <?php if (empty($db_prescriptions)): ?>
-                                <tr><td colspan="5" class="text-center py-4 text-muted small">No prescription records found.</td></tr>
+                                <tr><td colspan="5" class="text-center py-4 text-muted small" style="text-align: center !important; vertical-align: middle !important;">No prescription records found.</td></tr>
                             <?php else: foreach ($db_prescriptions as $p_item):
                                 $rx_uid = (string)($p_item['prescription_id'] ?: $p_item['prescription_uid'] ?: ('RX-' . ($p_item['id'] ?? '')));
                                 $rx_pname = (string)($p_item['patient_name'] ?? 'Patient');
@@ -305,48 +387,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span class="badge bg-light text-secondary border rounded-pill px-2 py-1 small">PAT00123</span></td>
-                                <td class="fw-semibold text-dark">Mia Song</td>
-                                <td class="text-secondary">Blood Work</td>
-                                <td class="text-secondary">Sep 10, 2026</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 small">Ready</span></td>
-                                <td class="text-end">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0 me-1" style="width: 30px; height: 30px;"><i class="fas fa-info"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;"><i class="fas fa-download"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge bg-light text-secondary border rounded-pill px-2 py-1 small">PAT00111</span></td>
-                                <td class="fw-semibold text-dark">John Johnson</td>
-                                <td class="text-secondary">Renal Function Test</td>
-                                <td class="text-secondary">Sep 10, 2026</td>
-                                <td><span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill px-2 py-1 small">Pending</span></td>
-                                <td class="text-end">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0 me-1" style="width: 30px; height: 30px;"><i class="fas fa-info"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;"><i class="fas fa-download"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge bg-light text-secondary border rounded-pill px-2 py-1 small">PAT00112</span></td>
-                                <td class="fw-semibold text-dark">Elizabeth Brown</td>
-                                <td class="text-secondary">Thyroid Function Test</td>
-                                <td class="text-secondary">Sep 10, 2026</td>
-                                <td><span class="badge bg-info-subtle text-info border border-info-subtle rounded-pill px-2 py-1 small">In Progress</span></td>
-                                <td class="text-end">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0 me-1" style="width: 30px; height: 30px;"><i class="fas fa-info"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;"><i class="fas fa-download"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><span class="badge bg-light text-secondary border rounded-pill px-2 py-1 small">PAT00112</span></td>
-                                <td class="fw-semibold text-dark">Elizabeth Brown</td>
-                                <td class="text-secondary">Vitamin D Test</td>
-                                <td class="text-secondary">Sep 10, 2026</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 small">Normal</span></td>
-                                <td class="text-end">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0 me-1" style="width: 30px; height: 30px;"><i class="fas fa-info"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;"><i class="fas fa-download"></i></button>
-                                </td>
+                                <td colspan="6" class="text-center py-4 text-muted small" style="text-align: center !important; vertical-align: middle !important;">No lab results found.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -391,38 +432,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                     <div class="card tasks border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 d-flex flex-column">
                         <h3 class="section-title mb-3 fs-5 fw-bold text-dark"><i class="fas fa-list-check text-primary me-2"></i>Pending Tasks</h3>
                         <div class="tasks-body dior-card-scrollable d-flex flex-column gap-2 flex-grow-1" style="max-height: 280px; overflow-y: auto; padding-right: 4px;">
-                            <div class="d-flex align-items-start gap-2 p-2 border-bottom">
-                                <i class="far fa-circle-check text-primary mt-1"></i>
-                                <div>
-                                    <b class="d-block small text-dark fw-bold">Review lab reports</b>
-                                    <p class="mb-1 text-secondary small" style="font-size: 11.5px;">Check blood test results for 3 patients</p>
-                                    <small class="text-muted" style="font-size: 11px;"><i class="far fa-calendar me-1"></i>Oct 2, 2026</small>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-start gap-2 p-2 border-bottom">
-                                <i class="far fa-circle-check text-primary mt-1"></i>
-                                <div>
-                                    <b class="d-block small text-dark fw-bold">Sign prescriptions</b>
-                                    <p class="mb-1 text-secondary small" style="font-size: 11.5px;">5 prescriptions pending signature</p>
-                                    <small class="text-muted" style="font-size: 11px;"><i class="far fa-calendar me-1"></i>Oct 2, 2026</small>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-start gap-2 p-2 border-bottom">
-                                <i class="far fa-circle-check text-primary mt-1"></i>
-                                <div>
-                                    <b class="d-block small text-dark fw-bold">Approve medical notes</b>
-                                    <p class="mb-1 text-secondary small" style="font-size: 11.5px;">Review and approve consultation notes</p>
-                                    <small class="text-muted" style="font-size: 11px;"><i class="far fa-calendar me-1"></i>Oct 2, 2026</small>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-start gap-2 p-2">
-                                <i class="far fa-circle-check text-primary mt-1"></i>
-                                <div>
-                                    <b class="d-block small text-dark fw-bold">Update patient records</b>
-                                    <p class="mb-1 text-secondary small" style="font-size: 11.5px;">Complete EMR updates for recent visits</p>
-                                    <small class="text-muted" style="font-size: 11px;"><i class="far fa-calendar me-1"></i>Oct 2, 2026</small>
-                                </div>
-                            </div>
+                            <div class="p-4 text-center text-secondary small">No pending tasks found.</div>
                         </div>
                     </div>
                 </div>
@@ -432,57 +442,44 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                     <div class="card follow border-0 shadow-sm rounded-4 p-3 p-md-4 h-100 d-flex flex-column">
                         <h3 class="section-title mb-3 fs-5 fw-bold text-dark"><i class="fas fa-bell text-primary me-2"></i>Follow-up Reminders</h3>
                         <div class="follow-body dior-card-scrollable d-flex flex-column gap-2 flex-grow-1" style="max-height: 320px; overflow-y: auto; padding-right: 4px;">
-                            <div class="d-flex align-items-center justify-content-between p-2 border-bottom">
-                                <div class="d-flex align-items-center gap-2 min-w-0">
-                                    <img class="rounded-circle flex-shrink-0" style="width: 38px; height: 38px;" src="https://ui-avatars.com/api/?name=Mia+Song&background=eef2ff&color=4f46e5" alt="Mia Song" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Mia+Song&background=eef2ff&color=4f46e5';">
-                                    <div class="min-w-0">
-                                        <b class="d-block small text-dark text-truncate">Mia Song | PAT00123</b>
-                                        <small class="text-muted d-block" style="font-size: 11px;">Routine Checkup &bull; Oct 2, 2026</small>
+                            <?php if (empty($followup_items)): ?>
+                                <div class="p-3 text-center text-secondary small">No follow-up reminders found.</div>
+                            <?php else: foreach ($followup_items as $follow):
+                                $follow_name = trim(($follow['first_name'] ?? '') . ' ' . ($follow['last_name'] ?? '')) ?: ($follow['display_name'] ?? 'Patient');
+                                $follow_due = (string) ($follow['due_date'] ?? '');
+                                $follow_status = strtolower((string) ($follow['status'] ?? 'upcoming'));
+                                $follow_state = $follow_status === 'completed' ? 'Completed' : ($follow_due < $today ? 'Overdue' : ($follow_due === $today ? 'Due Today' : 'Upcoming'));
+                            ?>
+                                <div class="d-flex align-items-center justify-content-between gap-2 border-bottom pb-2">
+                                    <div class="min-w-0 flex-grow-1">
+                                        <div class="fw-semibold text-dark small text-truncate"><?php echo esc_html($follow_name); ?></div>
+                                        <div class="text-secondary small"><?php echo esc_html(wp_date('M j, Y', strtotime($follow_due))); ?> · <?php echo esc_html($follow_state); ?></div>
                                     </div>
+                                    <?php if ($follow_status !== 'completed'): ?>
+                                    <button type="button" class="btn btn-sm btn-outline-primary dior-followup-complete" style="padding:3px 9px;font-size:11px;line-height:1.25;border-radius:6px;min-height:28px;" data-followup-id="<?php echo (int) $follow['id']; ?>">Complete</button>
+                                    <?php endif; ?>
                                 </div>
-                                <div class="d-flex gap-1 flex-shrink-0">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="far fa-envelope"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="fas fa-phone"></i></button>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between p-2 border-bottom">
-                                <div class="d-flex align-items-center gap-2 min-w-0">
-                                    <img class="rounded-circle flex-shrink-0" style="width: 38px; height: 38px;" src="https://ui-avatars.com/api/?name=John+Johnson&background=f0fdf4&color=166534" alt="John Johnson" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=John+Johnson&background=f0fdf4&color=166534';">
-                                    <div class="min-w-0">
-                                        <b class="d-block small text-dark text-truncate">John Johnson | PAT00111</b>
-                                        <small class="text-muted d-block" style="font-size: 11px;">Routine Checkup &bull; Oct 2, 2026</small>
+                            <?php endforeach; endif; ?>
+
+                            <div class="pt-2 mt-1 border-top">
+                                <h4 class="small fw-bold text-dark mb-2"><i class="fas fa-notes-medical text-primary me-1"></i>Recent Consultations</h4>
+                                <?php if (empty($dashboard_consultations)): ?>
+                                    <div class="text-center text-secondary small py-2">No consultation notes found.</div>
+                                <?php else: foreach ($dashboard_consultations as $consult):
+                                    $consult_name = trim(($consult['first_name'] ?? '') . ' ' . ($consult['last_name'] ?? '')) ?: ($consult['display_name'] ?? 'Patient');
+                                    $consult_date = !empty($consult['created_at']) ? wp_date('M j, Y', strtotime($consult['created_at'])) : '—';
+                                    $consult_summary = trim((string) ($consult['diagnosis'] ?? '')) ?: trim((string) ($consult['subjective'] ?? ''));
+                                ?>
+                                    <div class="border-bottom pb-2">
+                                        <div class="d-flex align-items-center justify-content-between gap-2">
+                                            <span class="fw-semibold text-dark small text-truncate"><?php echo esc_html($consult_name); ?></span>
+                                            <span class="text-secondary small flex-shrink-0"><?php echo esc_html($consult_date); ?></span>
+                                        </div>
+                                        <?php if ($consult_summary !== ''): ?>
+                                            <div class="text-secondary small text-truncate"><?php echo esc_html($consult_summary); ?></div>
+                                        <?php endif; ?>
                                     </div>
-                                </div>
-                                <div class="d-flex gap-1 flex-shrink-0">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="far fa-envelope"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="fas fa-phone"></i></button>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between p-2 border-bottom">
-                                <div class="d-flex align-items-center gap-2 min-w-0">
-                                    <img class="rounded-circle flex-shrink-0" style="width: 38px; height: 38px;" src="https://ui-avatars.com/api/?name=Richard+Davis&background=fff1f2&color=be123c" alt="Richard Davis" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Richard+Davis&background=fff1f2&color=be123c';">
-                                    <div class="min-w-0">
-                                        <b class="d-block small text-dark text-truncate">Richard Davis | PAT00238</b>
-                                        <small class="text-muted d-block" style="font-size: 11px;">Routine Checkup &bull; Oct 2, 2026</small>
-                                    </div>
-                                </div>
-                                <div class="d-flex gap-1 flex-shrink-0">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="far fa-envelope"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="fas fa-phone"></i></button>
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between p-2">
-                                <div class="d-flex align-items-center gap-2 min-w-0">
-                                    <img class="rounded-circle flex-shrink-0" style="width: 38px; height: 38px;" src="https://ui-avatars.com/api/?name=Elizabeth+Brown&background=fef3c7&color=b45309" alt="Elizabeth Brown" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Elizabeth+Brown&background=fef3c7&color=b45309';">
-                                    <div class="min-w-0">
-                                        <b class="d-block small text-dark text-truncate">Elizabeth Brown | PAT00112</b>
-                                        <small class="text-muted d-block" style="font-size: 11px;">Routine Checkup &bull; Oct 2, 2026</small>
-                                    </div>
-                                </div>
-                                <div class="d-flex gap-1 flex-shrink-0">
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="far fa-envelope"></i></button>
-                                    <button class="btn btn-sm btn-outline-primary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 30px; height: 30px;" type="button"><i class="fas fa-phone"></i></button>
-                                </div>
+                                <?php endforeach; endif; ?>
                             </div>
                         </div>
                     </div>
@@ -561,7 +558,7 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
                                 </div>
                                 <div class="d-flex gap-2">
                                     <button type="button" class="btn btn-sm btn-outline-primary rounded-3 flex-fill py-1 small fw-semibold" onclick="if(typeof diorOpenFullAppointmentEdit === 'function') { diorOpenFullAppointmentEdit('<?php echo esc_js($sess_uid); ?>'); } else if(typeof diorDocSwitchTab === 'function') { diorDocSwitchTab('doc-appointments-edit'); }">Reschedule</button>
-                                    <button type="button" class="btn btn-sm btn-primary rounded-3 flex-fill py-1 small fw-semibold shadow-sm" onclick="window.open('<?php echo esc_url($sess_join); ?>', '_blank')">Join Now</button>
+                                    <a href="<?php echo esc_url($sess_join); ?>" data-dior-meeting-join data-appt-uid="<?php echo esc_attr($sess_uid); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary rounded-3 flex-fill py-1 small fw-semibold shadow-sm text-white text-decoration-none d-flex align-items-center justify-content-center">Join Now</a>
                                 </div>
                             </div>
                             <?php endforeach; endif; ?>
@@ -575,3 +572,33 @@ $doc_avatar = !empty($doctor['avatar_url']) ? $doctor['avatar_url'] : ('https://
     </div>
 
 </section>
+
+
+<style id="dior-doctor-total-earning-responsive-fix">
+#dior-doctor-app #tab-doc-overview .stat-card .stat-num{
+    display:block!important;
+    max-width:calc(100% - 48px)!important;
+    min-width:0!important;
+    font-size:clamp(18px,1.55vw,26px)!important;
+    line-height:1.15!important;
+    letter-spacing:-.45px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    font-variant-numeric:tabular-nums!important;
+}
+#dior-doctor-app #tab-doc-overview .stat-card .stat-num[title]{cursor:help;}
+@media(max-width:1200px){#dior-doctor-app #tab-doc-overview .stat-card .stat-num{font-size:clamp(17px,1.8vw,23px)!important;}}
+@media(max-width:767.98px){#dior-doctor-app #tab-doc-overview .stat-card .stat-num{font-size:20px!important;}}
+</style>
+<script>
+(function(){
+    if(window.diorFollowupDashboardBound)return;window.diorFollowupDashboardBound=true;
+    document.addEventListener('click',function(e){
+        var btn=e.target.closest('.dior-followup-complete');if(!btn)return;
+        if(btn.disabled)return;btn.disabled=true;
+        var fd=new FormData();fd.append('action','dior_doc_followup_status');fd.append('nonce','<?php echo esc_js(wp_create_nonce('dior_doctor_nonce')); ?>');fd.append('followup_id',btn.dataset.followupId);fd.append('status','completed');
+        fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>',{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.json();}).then(function(res){if(res.success){var item=btn.closest('.border-bottom');if(item)item.remove();if(window.Swal)Swal.fire({icon:'success',title:'Follow-up completed',toast:true,position:'top-end',timer:1800,showConfirmButton:false});}else{throw new Error(res.data&&res.data.message?res.data.message:'Unable to update follow-up.');}}).catch(function(err){btn.disabled=false;if(window.Swal)Swal.fire({icon:'error',title:'Update failed',text:err.message});});
+    });
+})();
+</script>

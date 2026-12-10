@@ -250,7 +250,8 @@ class AppPage {
 			] ),
 			// The old screen reads the currency only when Pro is active; the
 			// app shows what is really saved.
-			'globalSettings'  => is_array( $global ) ? $global : [],
+			// Payment keys masked: the app only needs the currency here.
+			'globalSettings'  => is_array( $global ) ? \WpDreamers\WPDDB\Controllers\WpddbOptions::mask_global_settings( $global ) : [],
 			'doctor_layout'   => Helper::doctor_page_layout(),
 			'clinic_layout'   => Helper::clinic_page_layout(),
 			'unseen'          => BookingInbox::unseen_count(),

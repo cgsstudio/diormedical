@@ -4,7 +4,7 @@
  * Plugin Name:       HIPAAtizer
  * Plugin URI:        https://hipaatizer.com/free-developer-account
  * Description:       HIPAAtizer - Helps you create and manage HIPAA-Compliant web forms.
- * Version:           1.3.10
+ * Version:           1.3.11
  * Author:            HIPAAtizer
  * Author URI:        https://hipaatizer.com
  * License:           GPL-2.0+
@@ -38,7 +38,7 @@ if (!defined('HIPAATIZER_APP')) {
 /**
  * Currentl plugin version.
  */
-define('HIPAATIZER_VERSION', '1.3.10');
+define('HIPAATIZER_VERSION', '1.3.11');
 
 /**
  * The code that runs during plugin activation.

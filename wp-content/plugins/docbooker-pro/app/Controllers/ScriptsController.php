@@ -256,6 +256,8 @@ class ScriptsController{
             'ajaxUrl'         => esc_url( admin_url( 'admin-ajax.php' ) ),
             'adminUrl'        => esc_url( admin_url() ),
             wpddb()->nonceId  => wp_create_nonce(wpddb()->nonceText),
+            // Unix time that nonce stops working; public-ajax.js renews it.
+            'nonceExpires'    => function_exists( 'wpddbp_nonce_expires' ) ? wpddbp_nonce_expires( wpddb()->nonceText ) : 0,
             'i18n'            => [
                 'bookingFee'      => __( 'Booking fee', 'doc-booker-pro' ),
                 'bookingProgress' => __( 'Booking progress', 'doc-booker-pro' ),

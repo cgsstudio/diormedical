@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the DocBooker Pro - Doctor Appointment & Hospital Management plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: DocBooker Pro - Doctor Appointment & Hospital Management 2.2.0\n"
+"Project-Id-Version: DocBooker Pro - Doctor Appointment & Hospital Management 2.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doc-booker-pro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-19T17:50:42+00:00\n"
+"POT-Creation-Date: 2026-11-20T13:08:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: doc-booker-pro\n"
@@ -116,8 +116,8 @@ msgstr ""
 #: app/Controllers/DepartmentTermMeta.php:313
 #: blocks-src/src/utils/doctors-data.php:703
 #: blocks-src/src/blocks/booking-form/edit.js:24
-#: blocks-src/src/blocks/booking-form/view.js:191
-#: blocks-src/src/blocks/booking-form/view.js:434
+#: blocks-src/src/blocks/booking-form/view.js:194
+#: blocks-src/src/blocks/booking-form/view.js:437
 #: blocks-src/src/blocks/doctors/edit.js:101
 #: blocks-src/src/blocks/quick-book/edit.js:55
 #: blocks-src/src/components/doctors/GeneralPanel.js:107
@@ -447,14 +447,14 @@ msgid "Vaccination"
 msgstr ""
 
 #: app/Controllers/Helper/Helper.php:190
-#: app/Controllers/ScriptsController.php:265
+#: app/Controllers/ScriptsController.php:267
 #: blocks-src/src/blocks/slider/render.php:115
 #: blocks-src/src/blocks/slider/edit.js:199
 msgid "Previous"
 msgstr ""
 
 #: app/Controllers/Helper/Helper.php:226
-#: app/Controllers/ScriptsController.php:266
+#: app/Controllers/ScriptsController.php:268
 #: blocks-src/src/blocks/slider/render.php:115
 #: blocks-src/src/blocks/slider/edit.js:200
 #: src/js/admin/components/staff/App.jsx:336
@@ -556,9 +556,9 @@ msgstr ""
 #: blocks-src/src/utils/clinics-data.php:34
 #: blocks-src/src/utils/doctors-data.php:689
 #: blocks-src/src/blocks/booking-form/edit.js:24
-#: blocks-src/src/blocks/booking-form/view.js:191
-#: blocks-src/src/blocks/booking-form/view.js:344
-#: blocks-src/src/blocks/booking-form/view.js:436
+#: blocks-src/src/blocks/booking-form/view.js:194
+#: blocks-src/src/blocks/booking-form/view.js:347
+#: blocks-src/src/blocks/booking-form/view.js:439
 #: blocks-src/src/blocks/doctors/edit.js:95
 #: blocks-src/src/components/hero/GeneralPanel.js:238
 #: src/js/admin/app-pages/StaffPage.jsx:90
@@ -612,7 +612,7 @@ msgid "Patient capacity"
 msgstr ""
 
 #: app/Controllers/Hooks/ActionHooks.php:378
-#: app/Controllers/Hooks/ActionHooks.php:1403
+#: app/Controllers/Hooks/ActionHooks.php:1405
 #: blocks-src/src/components/services/GeneralPanel.js:80
 msgid "Services"
 msgstr ""
@@ -785,18 +785,18 @@ msgstr ""
 msgid "No more doctors"
 msgstr ""
 
-#: app/Controllers/Hooks/ActionHooks.php:1370
+#: app/Controllers/Hooks/ActionHooks.php:1372
 msgid "Nonce verification failed."
 msgstr ""
 
-#: app/Controllers/Hooks/ActionHooks.php:1375
+#: app/Controllers/Hooks/ActionHooks.php:1377
 #: app/Controllers/Staff/Api/StaffRestApi.php:159
 #: app/Controllers/Staff/Api/StaffRestApi.php:218
 #: app/Controllers/Staff/Api/StaffRestApi.php:267
 msgid "Invalid clinic."
 msgstr ""
 
-#: app/Controllers/Hooks/ActionHooks.php:1417
+#: app/Controllers/Hooks/ActionHooks.php:1419
 msgid "Awards"
 msgstr ""
 
@@ -1173,7 +1173,7 @@ msgid "Visit"
 msgstr ""
 
 #: app/Controllers/Receptionist/RestApi.php:359
-#: blocks-src/src/blocks/booking-form/view.js:437
+#: blocks-src/src/blocks/booking-form/view.js:440
 #: src/js/public/components/clinic-dashboard/views/Bookings.jsx:219
 #: src/js/public/components/clinic-dashboard/views/Bookings.jsx:252
 #: src/js/public/components/receptionist-dashboard/views/Bookings.jsx:36
@@ -1255,34 +1255,34 @@ msgstr ""
 msgid "Receptionist"
 msgstr ""
 
-#: app/Controllers/ScriptsController.php:260
+#: app/Controllers/ScriptsController.php:262
 #: blocks-src/src/components/doctors/GeneralPanel.js:113
 #: blocks-src/src/components/doctors/StylesPanel.js:60
 msgid "Booking fee"
 msgstr ""
 
-#: app/Controllers/ScriptsController.php:261
-#: blocks-src/src/blocks/booking-form/view.js:561
+#: app/Controllers/ScriptsController.php:263
+#: blocks-src/src/blocks/booking-form/view.js:564
 msgid "Booking progress"
 msgstr ""
 
-#: app/Controllers/ScriptsController.php:262
+#: app/Controllers/ScriptsController.php:264
 msgid "Remove clinic filter"
 msgstr ""
 
-#: app/Controllers/ScriptsController.php:263
+#: app/Controllers/ScriptsController.php:265
 msgid "Remove department filter"
 msgstr ""
 
-#: app/Controllers/ScriptsController.php:264
+#: app/Controllers/ScriptsController.php:266
 msgid "No more results to load"
 msgstr ""
 
-#: app/Controllers/ScriptsController.php:267
+#: app/Controllers/ScriptsController.php:269
 msgid "Oops! Something went wrong"
 msgstr ""
 
-#: app/Controllers/ScriptsController.php:268
+#: app/Controllers/ScriptsController.php:270
 msgid "Try Again"
 msgstr ""
 
@@ -1397,7 +1397,7 @@ msgstr ""
 
 #. translators: %d: patient age in years, shortened (e.g. 42y)
 #: app/Controllers/Visits/BillPage.php:131
-#: blocks-src/src/blocks/booking-form/view.js:424
+#: blocks-src/src/blocks/booking-form/view.js:427
 #: blocks-src/src/blocks/office-hours/edit.js:184
 #: blocks-src/src/components/faq/GeneralPanel.js:122
 #: blocks-src/src/components/office-hours/GeneralPanel.js:86
@@ -1410,9 +1410,9 @@ msgstr ""
 
 #: app/Controllers/Visits/BillPage.php:132
 #: blocks-src/src/blocks/booking-form/edit.js:24
-#: blocks-src/src/blocks/booking-form/view.js:191
-#: blocks-src/src/blocks/booking-form/view.js:342
-#: blocks-src/src/blocks/booking-form/view.js:433
+#: blocks-src/src/blocks/booking-form/view.js:194
+#: blocks-src/src/blocks/booking-form/view.js:345
+#: blocks-src/src/blocks/booking-form/view.js:436
 #: blocks-src/src/components/doctor-fee-badge/GeneralPanel.js:47
 #: blocks-src/src/components/doctor-schedule/GeneralPanel.js:51
 #: blocks-src/src/components/doctor-schedule/GeneralPanel.js:54
@@ -1535,7 +1535,7 @@ msgstr ""
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: blocks-src/bootstrap.php:152
+#: blocks-src/bootstrap.php:153
 msgid "DocBooker Blocks"
 msgstr ""
 
@@ -1784,7 +1784,7 @@ msgstr ""
 msgid "Meridian Imaging"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/render.php:94
+#: blocks-src/src/blocks/booking-form/render.php:95
 msgid "Loading booking…"
 msgstr ""
 
@@ -1792,18 +1792,18 @@ msgstr ""
 msgid "Countdown timer"
 msgstr ""
 
-#: blocks-src/src/blocks/doctor-schedule/render.php:51
-#: blocks-src/src/blocks/doctor-schedule/render.php:53
-#: blocks-src/src/blocks/hero/render.php:275
-#: blocks-src/src/blocks/hero/render.php:277
+#: blocks-src/src/blocks/doctor-schedule/render.php:52
+#: blocks-src/src/blocks/doctor-schedule/render.php:54
+#: blocks-src/src/blocks/hero/render.php:276
+#: blocks-src/src/blocks/hero/render.php:278
 #: blocks-src/src/utils/doctor-schedule-data.php:763
 #: blocks-src/src/utils/doctor-schedule-data.php:882
 #: blocks-src/src/utils/doctor-schedule-data.php:928
 msgid "Book an appointment"
 msgstr ""
 
-#: blocks-src/src/blocks/doctor-schedule/render.php:54
-#: blocks-src/src/blocks/hero/render.php:278
+#: blocks-src/src/blocks/doctor-schedule/render.php:55
+#: blocks-src/src/blocks/hero/render.php:279
 #: src/js/admin/app-pages/kit.jsx:152
 #: src/js/admin/app-pages/TestItemsPage.jsx:103
 msgid "Close"
@@ -1818,8 +1818,8 @@ msgid "See full stats"
 msgstr ""
 
 #: blocks-src/src/blocks/doctors/render.php:42
-#: blocks-src/src/blocks/booking-form/view.js:353
-#: blocks-src/src/blocks/hero/view.js:233
+#: blocks-src/src/blocks/booking-form/view.js:356
+#: blocks-src/src/blocks/hero/view.js:236
 #: src/js/admin/components/staff/App.jsx:263
 msgid "Loading…"
 msgstr ""
@@ -1841,7 +1841,7 @@ msgstr ""
 msgid "Statistics"
 msgstr ""
 
-#: blocks-src/src/blocks/hero/render.php:256
+#: blocks-src/src/blocks/hero/render.php:257
 #: blocks-src/src/blocks/hero/edit.js:115
 msgid "Start your booking"
 msgstr ""
@@ -2138,8 +2138,8 @@ msgstr ""
 
 #: blocks-src/src/utils/clinics-data.php:315
 #: blocks-src/src/utils/hero-booking-data.php:203
-#: blocks-src/src/blocks/hero/view.js:50
-#: blocks-src/src/blocks/hero/view.js:98
+#: blocks-src/src/blocks/hero/view.js:53
+#: blocks-src/src/blocks/hero/view.js:101
 #: blocks-src/src/blocks/office-hours/edit.js:108
 #: blocks-src/src/blocks/office-hours/edit.js:176
 #: blocks-src/src/blocks/office-hours/view.js:58
@@ -2174,7 +2174,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: blocks-src/src/utils/clinics-data.php:450
-#: blocks-src/src/blocks/booking-form/view.js:361
+#: blocks-src/src/blocks/booking-form/view.js:364
 msgid "No clinics found."
 msgstr ""
 
@@ -2406,8 +2406,8 @@ msgid "On request"
 msgstr ""
 
 #: blocks-src/src/utils/hero-booking-data.php:205
-#: blocks-src/src/blocks/hero/view.js:51
-#: blocks-src/src/blocks/hero/view.js:99
+#: blocks-src/src/blocks/hero/view.js:54
+#: blocks-src/src/blocks/hero/view.js:102
 msgid "Tomorrow"
 msgstr ""
 
@@ -2418,8 +2418,8 @@ msgstr ""
 
 #. translators: %s: payment gateway name (Stripe / Razorpay).
 #: blocks-src/src/utils/quick-book-data.php:124
-#: blocks-src/src/blocks/booking-form/view.js:174
-#: blocks-src/src/blocks/booking-form/view.js:477
+#: blocks-src/src/blocks/booking-form/view.js:177
+#: blocks-src/src/blocks/booking-form/view.js:480
 msgid "Secured by %s"
 msgstr ""
 
@@ -2433,27 +2433,27 @@ msgid "Quick Book: choose a doctor in the block settings."
 msgstr ""
 
 #: blocks-src/src/blocks/booking-form/edit.js:24
-#: blocks-src/src/blocks/booking-form/view.js:192
+#: blocks-src/src/blocks/booking-form/view.js:195
 msgid "Day & Time"
 msgstr ""
 
 #: blocks-src/src/blocks/booking-form/edit.js:24
-#: blocks-src/src/blocks/booking-form/view.js:192
+#: blocks-src/src/blocks/booking-form/view.js:195
 msgid "Your info"
 msgstr ""
 
 #: blocks-src/src/blocks/booking-form/edit.js:24
-#: blocks-src/src/blocks/booking-form/view.js:195
+#: blocks-src/src/blocks/booking-form/view.js:198
 msgid "Review & Pay"
 msgstr ""
 
 #: blocks-src/src/blocks/booking-form/edit.js:71
-#: blocks-src/src/blocks/booking-form/view.js:385
+#: blocks-src/src/blocks/booking-form/view.js:388
 msgid "Selected"
 msgstr ""
 
 #: blocks-src/src/blocks/booking-form/edit.js:71
-#: blocks-src/src/blocks/booking-form/view.js:385
+#: blocks-src/src/blocks/booking-form/view.js:388
 msgid "Pick"
 msgstr ""
 
@@ -2470,7 +2470,7 @@ msgid "← Back"
 msgstr ""
 
 #: blocks-src/src/blocks/booking-form/edit.js:94
-#: blocks-src/src/blocks/booking-form/view.js:490
+#: blocks-src/src/blocks/booking-form/view.js:493
 msgid "Continue"
 msgstr ""
 
@@ -2483,7 +2483,7 @@ msgid "Booking journey · 6 steps"
 msgstr ""
 
 #: blocks-src/src/blocks/booking-form/edit.js:129
-#: blocks-src/src/blocks/booking-form/view.js:547
+#: blocks-src/src/blocks/booking-form/view.js:550
 msgid "Step %s"
 msgstr ""
 
@@ -2491,126 +2491,126 @@ msgstr ""
 msgid "Preview — the live multi-step booking (real doctors, schedule and payment) runs on the front end."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:24
-#: blocks-src/src/blocks/booking-form/view.js:30
+#: blocks-src/src/blocks/booking-form/view.js:27
+#: blocks-src/src/blocks/booking-form/view.js:33
 msgid "Request failed."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:80
+#: blocks-src/src/blocks/booking-form/view.js:83
 msgid "Previous month"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:82
+#: blocks-src/src/blocks/booking-form/view.js:85
 msgid "Next month"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:115
+#: blocks-src/src/blocks/booking-form/view.js:118
 msgid "Online card payment isn’t set up yet."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:124
+#: blocks-src/src/blocks/booking-form/view.js:127
 msgid "Could not load the secure card form."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:134
+#: blocks-src/src/blocks/booking-form/view.js:137
 msgid "Card form not ready."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:137
+#: blocks-src/src/blocks/booking-form/view.js:140
 msgid "Booking for %s"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:138
+#: blocks-src/src/blocks/booking-form/view.js:141
 msgid "Payment did not complete."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:146
+#: blocks-src/src/blocks/booking-form/view.js:149
 msgid "Could not load Razorpay."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:150
+#: blocks-src/src/blocks/booking-form/view.js:153
 msgid "Appointment"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:150
+#: blocks-src/src/blocks/booking-form/view.js:153
 msgid "Appointment booking"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:155
+#: blocks-src/src/blocks/booking-form/view.js:158
 msgid "Payment verification failed."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:165
+#: blocks-src/src/blocks/booking-form/view.js:168
 msgid "Pay %s"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:169
+#: blocks-src/src/blocks/booking-form/view.js:172
 msgid "You'll complete payment in a secure Razorpay window."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:172
+#: blocks-src/src/blocks/booking-form/view.js:175
 msgid "Processing…"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:195
+#: blocks-src/src/blocks/booking-form/view.js:198
 msgid "Review"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:297
+#: blocks-src/src/blocks/booking-form/view.js:300
 msgid "Please choose a department."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:298
+#: blocks-src/src/blocks/booking-form/view.js:301
 msgid "Please choose a doctor."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:299
+#: blocks-src/src/blocks/booking-form/view.js:302
 msgid "Please choose a day and time."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:301
+#: blocks-src/src/blocks/booking-form/view.js:304
 msgid "Name, phone and email are required."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:302
+#: blocks-src/src/blocks/booking-form/view.js:305
 msgid "Please enter a valid email."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:338
+#: blocks-src/src/blocks/booking-form/view.js:341
 msgid "Your appointment is confirmed"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:340
+#: blocks-src/src/blocks/booking-form/view.js:343
 msgid "Booking reference: %s"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:343
-#: blocks-src/src/blocks/booking-form/view.js:435
+#: blocks-src/src/blocks/booking-form/view.js:346
+#: blocks-src/src/blocks/booking-form/view.js:438
 msgid "When"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:370
+#: blocks-src/src/blocks/booking-form/view.js:373
 msgid "%d specialists"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:396
+#: blocks-src/src/blocks/booking-form/view.js:399
 msgid "Loading times…"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:399
+#: blocks-src/src/blocks/booking-form/view.js:402
 msgid "No openings on this day. Try another date."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:403
+#: blocks-src/src/blocks/booking-form/view.js:406
 msgid "Closed (holiday)."
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:422
+#: blocks-src/src/blocks/booking-form/view.js:425
 #: src/js/public/components/clinic-dashboard/views/AddDoctor.jsx:100
 msgid "Full name"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:423
+#: blocks-src/src/blocks/booking-form/view.js:426
 #: blocks-src/src/blocks/office-hours/edit.js:185
 #: blocks-src/src/components/office-hours/GeneralPanel.js:87
 #: src/js/admin/app-pages/StaffPage.jsx:102
@@ -2624,80 +2624,80 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:425
+#: blocks-src/src/blocks/booking-form/view.js:428
 msgid "Notes (optional)"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:439
+#: blocks-src/src/blocks/booking-form/view.js:442
 msgid "Total today"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:444
+#: blocks-src/src/blocks/booking-form/view.js:447
 msgid "Pay at appointment"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:447
+#: blocks-src/src/blocks/booking-form/view.js:450
 msgid "Submitting…"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:447
+#: blocks-src/src/blocks/booking-form/view.js:450
 msgid "Request appointment"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:475
+#: blocks-src/src/blocks/booking-form/view.js:478
 msgid "Confirmed instantly"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:475
+#: blocks-src/src/blocks/booking-form/view.js:478
 msgid "No waiting on hold"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:476
+#: blocks-src/src/blocks/booking-form/view.js:479
 msgid "Instant confirmation"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:476
+#: blocks-src/src/blocks/booking-form/view.js:479
 msgid "Sent the moment you book"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:477
+#: blocks-src/src/blocks/booking-form/view.js:480
 msgid "Private and secure"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:477
+#: blocks-src/src/blocks/booking-form/view.js:480
 msgid "Your details stay private"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:487
+#: blocks-src/src/blocks/booking-form/view.js:490
 #: src/js/public/components/patient-portal/OtpStep.jsx:51
 msgid "Back"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:489
+#: blocks-src/src/blocks/booking-form/view.js:492
 msgid "%s selected"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:496
+#: blocks-src/src/blocks/booking-form/view.js:499
 msgid "Step %1$s · %2$s"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:509
+#: blocks-src/src/blocks/booking-form/view.js:512
 msgid "Step %1$s / %2$s · %3$s"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:514
+#: blocks-src/src/blocks/booking-form/view.js:517
 msgid "Now"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:524
+#: blocks-src/src/blocks/booking-form/view.js:527
 msgid "What’s next"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:540
+#: blocks-src/src/blocks/booking-form/view.js:543
 msgid "Booking journey · %d steps"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:550
+#: blocks-src/src/blocks/booking-form/view.js:553
 #: src/js/admin/app-pages/TestItemsPage.jsx:233
 #: src/js/admin/components/test-items/App.jsx:144
 #: src/js/public/components/clinic-dashboard/views/Doctors.jsx:221
@@ -2705,11 +2705,11 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:561
+#: blocks-src/src/blocks/booking-form/view.js:564
 msgid "Step %1$d of %2$d"
 msgstr ""
 
-#: blocks-src/src/blocks/booking-form/view.js:564
+#: blocks-src/src/blocks/booking-form/view.js:567
 msgid "Your selections stay private until you confirm."
 msgstr ""
 
@@ -2781,7 +2781,7 @@ msgstr ""
 msgid "Couldn't load doctors."
 msgstr ""
 
-#: blocks-src/src/blocks/hero/view.js:240
+#: blocks-src/src/blocks/hero/view.js:243
 msgid "Nothing available"
 msgstr ""
 

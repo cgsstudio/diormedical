@@ -74,29 +74,13 @@ foreach ($doctor_notif_rows as $row) {
         }
     </style>
 
-    <!-- Header & Breadcrumb -->
+    <!-- Page Header -->
     <div class="mb-4"
         style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 3;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size: 20px; font-weight: 700; color: #1e293b;">
                 <i class="fas fa-bell text-primary me-2"></i>Doctor Notifications
             </h4>
-        </div>
-        <div>
-            <ul class="va-breadcrumb-list"
-                style="display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; align-items: center;">
-                <li>
-                    <a href="javascript:void(0)"
-                        onclick="if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-overview')">
-                        <i class="fas fa-house" style="font-size: 14px; color: #2563eb;"></i>
-                    </a>
-                </li>
-                <li><span style="color: #cbd5e1;">/</span></li>
-                <li><span style="color: #64748b; font-size: 13px;">Provider Portal</span></li>
-                <li><span style="color: #cbd5e1;">/</span></li>
-                <li class="active"><span style="color: #1e293b; font-weight: 700; font-size: 13px;">Notifications</span>
-                </li>
-            </ul>
         </div>
     </div>
 
@@ -194,7 +178,7 @@ foreach ($doctor_notif_rows as $row) {
                                 <span class="stat-label">System Health</span>
                                 <h3 class="stat-value text-emerald mt-1 mb-0">100%</h3>
                             </div>
-                            <div class="stat-icon-wrapper"><i class="fas fa-shield-check"></i></div>
+                            <div class="stat-icon-wrapper"><i class="fas fa-shield-halved"></i></div>
                         </div>
                         <div class="stat-footer d-flex align-items-center"
                             style="display: flex; align-items: center; margin-top: auto; padding-top: 12px;">
@@ -223,7 +207,7 @@ foreach ($doctor_notif_rows as $row) {
                             <h4 class="card-title-text mb-0"
                                 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0;">
                                 <i class="fas fa-bell me-2 text-primary"
-                                    style="color: #2563eb !important; margin-right: 6px;"></i>Notification Activity Feed
+                                    style="color: var(--dior-color-primary) !important; margin-right: 6px;"></i>Notification Activity Feed
                             </h4>
                             <span class="unread-count-chip" id="dior-sys-unread-chip"><?php echo $unread_count; ?>
                                 Unread</span>
@@ -237,6 +221,7 @@ foreach ($doctor_notif_rows as $row) {
                                 onclick="diorClearReadSystemNotifications()">
                                 <i class="fas fa-trash me-1" style="margin-right: 4px;"></i> Clear Read
                             </button>
+
                             <button type="button" class="btn btn-sm btn-outline-action"
                                 onclick="diorDownloadDoctorNotifCSV()">
                                 <i class="fas fa-file-arrow-down me-1" style="margin-right: 4px;"></i> Export CSV
@@ -340,8 +325,12 @@ foreach ($doctor_notif_rows as $row) {
                                         $icon = 'fa-file-signature';
                                         $priority_badge = 'badge-priority-medium';
                                         $priority_text = 'Signed Document';
-                                        $action_label = 'Signed Consents';
-                                        $action_tab = 'doc-documents-signed';
+                                        $action_label = 'View Documents';
+                                        /* Signed Consent / Consent Templates tabs were
+                                           removed, so this used to link to a tab that no
+                                           longer exists. Point it at Upload Documents,
+                                           which is the only remaining screen. */
+                                        $action_tab = 'doc-documents-upload';
                                     } elseif (strpos($n_type_raw, 'intake') !== false || strpos($n_type_raw, 'questionnaire') !== false || strpos($n_type_raw, 'medical') !== false) {
                                         $type_class = 'notification-type-update';
                                         $icon = 'fa-clipboard-list';
@@ -432,7 +421,7 @@ foreach ($doctor_notif_rows as $row) {
                                                 <button type="button" title="Mark as Read"
                                                     onclick="diorMarkRowAsRead(this, '<?php echo esc_js($n_id); ?>')"
                                                     class="btn btn-sm btn-icon-action">
-                                                    <i class="fas fa-check text-success" style="color: #10b981;"></i>
+                                                    <i class="fas fa-check text-success" style="color: var(--dior-color-success);"></i>
                                                 </button>
                                             <?php endif; ?>
                                             <button type="button" title="Delete Notification"
@@ -455,6 +444,9 @@ foreach ($doctor_notif_rows as $row) {
 
                         </div>
                     </div>
+
+                    <!-- Pagination (10 notifications per page) -->
+                    <div class="dior-table-pagination" id="dior-sys-notif-pagination" style="display:none;"></div>
 
                 </div>
             </div>
@@ -535,6 +527,15 @@ foreach ($doctor_notif_rows as $row) {
                 b.style.display = 'none';
             }
         });
+
+        const list = document.getElementById('dior-system-notif-list');
+        if (list && total === 0 && !document.getElementById('dior-empty-notif-box')) {
+            list.innerHTML = '<div class="p-5 text-center text-muted dior-empty-state" id="dior-empty-notif-box">' +
+                '<i class="fas fa-bell-slash fa-3x mb-3 text-secondary opacity-50"></i>' +
+                '<h5 class="fw-bold text-dark">No notifications right now</h5>' +
+                '<p class="text-secondary small mb-0">You\'re all caught up! New clinical updates, appointments, and patient messages will appear here.</p>' +
+                '</div>';
+        }
     }
 
     function diorMarkRowAsRead(btn, notifId) {
@@ -723,27 +724,106 @@ foreach ($doctor_notif_rows as $row) {
         }
     }
 
+    function diorDeleteAllSystemNotifications() {
+        const allRows = document.querySelectorAll('#dior-system-notif-list .notification-item-row');
+        if (allRows.length === 0) {
+            if (window.Swal) {
+                Swal.fire({ icon: 'info', title: 'No Notifications', text: 'There are no notifications to delete.' });
+            }
+            return;
+        }
+
+        const notifIds = Array.from(allRows).map(r => r.dataset.notifId).filter(Boolean);
+
+        const doDeleteAll = function () {
+            allRows.forEach(row => {
+                row.style.transition = 'all 0.3s ease';
+                row.style.opacity = '0';
+                setTimeout(() => row.remove(), 300);
+            });
+
+            setTimeout(() => {
+                diorUpdateNotifBadgesAndStats();
+            }, 350);
+
+            const ajaxUrl = '<?php echo esc_js($ajax_url); ?>';
+            const nonce = '<?php echo esc_js($doctor_nonce); ?>';
+
+            const body = new URLSearchParams({
+                action: 'dior_doctor_delete_notification',
+                nonce: nonce
+            });
+            notifIds.forEach(id => body.append('notif_ids[]', id));
+
+            fetch(ajaxUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                body: body.toString()
+            }).then(res => res.json()).then(() => {
+                if (window.Swal) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'All notifications deleted',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+            }).catch(() => { });
+        };
+
+        if (window.Swal) {
+            Swal.fire({
+                title: 'Delete All Notifications?',
+                text: `You are about to permanently remove all ${allRows.length} notification(s).`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, delete all!'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    doDeleteAll();
+                }
+            });
+        } else {
+            doDeleteAll();
+        }
+    }
+
     function diorDownloadDoctorNotifCSV() {
         const rows = document.querySelectorAll('#dior-system-notif-list .notification-item-row');
-        let csvContent = "data:text/csv;charset=utf-8,Title,Message,Date,Status\n";
+        if (!rows.length) {
+            if (window.Swal) Swal.fire({ icon: 'info', title: 'No Notifications', text: 'There are no notifications available to export.' });
+            return;
+        }
 
-        rows.forEach(row => {
-            if (row.style.display !== 'none') {
-                const title = (row.querySelector('.notification-title')?.textContent || '').replace(/"/g, '""').trim();
-                const text = (row.querySelector('.notification-text')?.textContent || '').replace(/"/g, '""').trim();
-                const time = (row.querySelector('.timestamp-tag')?.textContent || '').replace(/"/g, '""').trim();
-                const status = row.dataset.readState === 'unread' ? 'Unread' : 'Read';
-                csvContent += `"${title}","${text}","${time}","${status}"\n`;
-            }
+        // Export every notification loaded in the feed, including rows on hidden pagination pages.
+        const csvCell = (value) => {
+            let text = String(value ?? '').replace(/\r\n?/g, '\n');
+            // Prevent spreadsheet formula execution in exported notification text.
+            if (/^[=+\-@\t]/.test(text)) text = '\'' + text;
+            return '"' + text.replace(/"/g, '""') + '"';
+        };
+        const csvRows = [['Title', 'Message', 'Date', 'Status']];
+        rows.forEach((row) => {
+            const title = row.querySelector('.notification-title')?.textContent?.trim() || '';
+            const message = row.querySelector('.notification-text')?.textContent?.trim() || '';
+            const date = row.querySelector('.timestamp-tag')?.textContent?.replace(/\s+/g, ' ')?.trim() || '';
+            const status = row.dataset.readState === 'unread' ? 'Unread' : 'Read';
+            csvRows.push([title, message, date, status]);
         });
 
-        const encodedUri = encodeURI(csvContent);
-        const link = document.createElement("a");
-        link.setAttribute("href", encodedUri);
-        link.setAttribute("download", "doctor_notifications.csv");
+        const csv = '\uFEFF' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'doctor_notifications.csv';
         document.body.appendChild(link);
         link.click();
-        document.body.removeChild(link);
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function diorRefreshLiveDoctorNotifs() {
@@ -751,4 +831,117 @@ foreach ($doctor_notif_rows as $row) {
         if (icon) icon.classList.add('fa-spin');
         window.location.reload();
     }
+</script>
+
+<!-- Notification pagination: 10 per page, composed with the existing filters -->
+<script>
+(function () {
+    'use strict';
+
+    var LIST_SELECTOR = '#dior-system-notif-list .notification-item-row';
+    var BAR_ID = 'dior-sys-notif-pagination';
+    var PAGE_SIZE = 10;
+    var HIDDEN = 'dior-notif-page-hidden';
+    var currentPage = 1;
+
+    function allRows() {
+        return Array.prototype.slice.call(document.querySelectorAll(LIST_SELECTOR));
+    }
+
+    // A row counts as "filtered out" when a segmented filter or the search set
+    // its inline display to none. Pagination never touches inline display, so
+    // the two mechanisms never fight over the same property.
+    function activeRows() {
+        return allRows().filter(function (row) {
+            return row.style.display !== 'none';
+        });
+    }
+
+    function render(page) {
+        var bar = document.getElementById(BAR_ID);
+        var rows = allRows();
+        if (!bar) return;
+
+        var active = activeRows();
+        var total = active.length;
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+        if (page > totalPages) page = totalPages;
+        if (page < 1) page = 1;
+        currentPage = page;
+
+        rows.forEach(function (row) { row.classList.add(HIDDEN); });
+
+        // Keep the pagination footer visible even for zero or one page.
+        var start = total > 0 ? (currentPage - 1) * PAGE_SIZE : 0;
+        var end = Math.min(start + PAGE_SIZE, total);
+        active.slice(start, start + PAGE_SIZE).forEach(function (row) { row.classList.remove(HIDDEN); });
+
+        var nav = '';
+        nav += '<button type="button" class="dior-page-btn" data-page="' + (currentPage - 1) + '"' +
+            (currentPage === 1 ? ' disabled' : '') + ' title="Previous Page">' +
+            '<i class="fa-solid fa-chevron-left" style="font-size:11px;"></i></button>';
+
+        if (totalPages <= 7) {
+            for (var i = 1; i <= totalPages; i++) {
+                nav += '<button type="button" class="dior-page-btn' + (i === currentPage ? ' active' : '') +
+                    '" data-page="' + i + '">' + i + '</button>';
+            }
+        } else {
+            for (var j = 1; j <= totalPages; j++) {
+                if (j === 1 || j === totalPages || (j >= currentPage - 1 && j <= currentPage + 1)) {
+                    nav += '<button type="button" class="dior-page-btn' + (j === currentPage ? ' active' : '') +
+                        '" data-page="' + j + '">' + j + '</button>';
+                } else if (j === currentPage - 2 || j === currentPage + 2) {
+                    nav += '<span style="padding:0 4px;color:#94A3B8;font-size:12px;">...</span>';
+                }
+            }
+        }
+
+        nav += '<button type="button" class="dior-page-btn" data-page="' + (currentPage + 1) + '"' +
+            (currentPage === totalPages ? ' disabled' : '') + ' title="Next Page">' +
+            '<i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></button>';
+
+        bar.style.display = 'flex';
+        bar.innerHTML =
+            '<div class="dior-pagination-info">Showing <strong>' + (total ? start + 1 : 0) + '</strong> to <strong>' +
+            end + '</strong> of <strong>' + total + '</strong> entries</div>' +
+            '<div class="dior-pagination-nav">' + nav + '</div>';
+
+        bar.querySelectorAll('.dior-page-btn[data-page]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = parseInt(btn.getAttribute('data-page'), 10);
+                if (!isNaN(target) && !btn.disabled) render(target);
+            });
+        });
+    }
+
+    // Public hooks (also used by the wrappers below).
+    window.diorRenderNotifPage = render;
+    window.diorResetNotifPager = function () { render(1); };
+
+    document.addEventListener('DOMContentLoaded', function () { render(1); });
+    render(1);
+
+    // Keep pagination in step with the existing filter / search / bulk actions
+    // without touching their implementations.
+    function wrapAfter(name, reset) {
+        var original = window[name];
+        if (typeof original !== 'function') return;
+        window[name] = function () {
+            var result = original.apply(this, arguments);
+            if (reset) {
+                render(1);
+            } else {
+                setTimeout(function () { render(currentPage); }, 0);
+            }
+            return result;
+        };
+    }
+
+    wrapAfter('diorFilterSystemNotif', true);
+    wrapAfter('diorSearchDoctorNotifications', true);
+    wrapAfter('diorUpdateNotifBadgesAndStats', false);
+})();
 </script>

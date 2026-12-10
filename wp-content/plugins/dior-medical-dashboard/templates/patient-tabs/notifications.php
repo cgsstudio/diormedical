@@ -64,253 +64,17 @@ foreach ($patient_notif_rows as $row) {
         #tab-notifications .dior-big-title {
             display: none !important;
         }
-    
-        /* Step 5: responsive Bootstrap-inspired notification center polish. */
-        #tab-notifications { color:#334155; border-radius:18px; }
-        #tab-notifications h4 { color:#142b4a!important; font-size:22px!important; font-weight:700!important; letter-spacing:-.025em; }
-        #tab-notifications .section-body { min-width:0; }
-        #tab-notifications .stat-card { border:1px solid #e7edf5!important; border-radius:16px!important; background:#fff!important; box-shadow:0 6px 22px rgba(22,52,91,.05)!important; transition:box-shadow .18s ease,transform .18s ease; }
-        #tab-notifications .stat-card:hover { box-shadow:0 10px 26px rgba(22,52,91,.09)!important; transform:translateY(-2px); }
-        #tab-notifications .stat-label { color:#64748b!important; font-weight:600; }
-        #tab-notifications .stat-value { font-weight:750!important; letter-spacing:-.03em; }
-        #tab-notifications .dior-notif-stats-row { gap:14px!important; }
-        #tab-notifications .dior-notif-stat-col { min-width:190px; }
-        #tab-notifications .dior-notif-stat-col .stat-card { height:100%; }
-        #tab-notifications #dior-emerg-search-input { min-height:40px; border:1px solid #e2e8f0!important; border-radius:10px!important; background:#fff!important; box-shadow:none!important; }
-        #tab-notifications .dior-notif-filter, #tab-notifications .btn { border-radius:9px!important; font-weight:600; }
-        #tab-notifications #dior-system-notif-list { display:flex; flex-direction:column; gap:12px; }
-        #tab-notifications #dior-system-notif-list > * { border-radius:13px; }
-        #tab-notifications #dior-empty-notif-box { border:1px dashed #d7e1ed!important; border-radius:14px!important; background:#fff!important; }
-        #tab-notifications .notification-text,
-        .dior-patient-portal-wrap #tab-notifications .notification-text {
-            font-size: 13.5px !important;
-            line-height: 1.5 !important;
-            color: #475569 !important;
-        }
-        #tab-notifications #dior-empty-notif-box p,
-        .dior-patient-portal-wrap #tab-notifications #dior-empty-notif-box p {
-            font-size: 13.5px !important;
-            line-height: 1.5 !important;
-        }
-        @media(max-width:767.98px) {
-            #tab-notifications { padding:12px!important; border-radius:14px; }
-            #tab-notifications h4 { font-size:18px!important; }
-            #tab-notifications .va-breadcrumb-list { display:none!important; }
-
-            /* 2x2 KPI Stat Grid on Mobile */
-            #tab-notifications .dior-notif-stats-row {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 10px !important;
-                margin-bottom: 16px !important;
-            }
-            #tab-notifications .dior-notif-stat-col {
-                min-width: 0 !important;
-                width: 100% !important;
-                flex: none !important;
-            }
-            #tab-notifications .stat-card .stat-inner {
-                padding: 14px 12px !important;
-            }
-            #tab-notifications .stat-card .stat-label {
-                font-size: 11px !important;
-                line-height: 1.25 !important;
-            }
-            #tab-notifications .stat-card .stat-value {
-                font-size: 22px !important;
-                line-height: 1.15 !important;
-            }
-            #tab-notifications .stat-card .stat-icon-wrapper {
-                width: 34px !important;
-                height: 34px !important;
-                min-width: 34px !important;
-                font-size: 14px !important;
-                border-radius: 9px !important;
-            }
-            #tab-notifications .stat-card .stat-footer {
-                padding-top: 8px !important;
-                flex-wrap: wrap !important;
-                gap: 4px !important;
-            }
-            #tab-notifications .stat-card .stat-subtext {
-                display: none !important;
-            }
-
-            /* Main Feed Card Header & Toolbar on Mobile */
-            #tab-notifications .main-feed-card > .card-header {
-                padding: 14px !important;
-                gap: 10px !important;
-                flex-direction: column !important;
-                align-items: stretch !important;
-            }
-            #tab-notifications .main-feed-card > .card-header > div:first-child {
-                justify-content: space-between !important;
-                width: 100% !important;
-            }
-            #tab-notifications .main-feed-card > .card-header > div:last-child {
-                display: grid !important;
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 8px !important;
-                width: 100% !important;
-            }
-            #tab-notifications .main-feed-card > .card-header > div:last-child > .btn {
-                width: 100% !important;
-                min-height: 38px !important;
-                padding: 7px 10px !important;
-                font-size: 12px !important;
-                justify-content: center !important;
-                display: inline-flex !important;
-                align-items: center !important;
-            }
-
-            /* Filters & Search Bar on Mobile */
-            #tab-notifications .filters-bar {
-                padding: 12px 14px !important;
-            }
-            #tab-notifications .filters-bar .dior-notif-filter-bar-inner {
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: stretch !important;
-                gap: 10px !important;
-                width: 100% !important;
-            }
-            #tab-notifications .segmented-nav {
-                display: grid !important;
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                gap: 6px !important;
-                width: 100% !important;
-                padding: 4px !important;
-            }
-            #tab-notifications .segmented-nav .segmented-tab {
-                width: 100% !important;
-                min-height: 36px !important;
-                padding: 6px 8px !important;
-                font-size: 12px !important;
-                justify-content: center !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                gap: 5px !important;
-            }
-            #tab-notifications .dior-bs-search-group {
-                width: 100% !important;
-                max-width: 100% !important;
-                display: flex !important;
-                flex-wrap: nowrap !important;
-                align-items: center !important;
-            }
-            #tab-notifications .dior-bs-search-group > .input-group-text {
-                flex: 0 0 auto !important;
-                width: auto !important;
-                min-height: 40px !important;
-                height: 40px !important;
-                background: #fff !important;
-                border: 1px solid #e2e8f0 !important;
-                border-right: 0 !important;
-                border-radius: 10px 0 0 10px !important;
-            }
-            #tab-notifications .dior-bs-search-group > #dior-emerg-search-input {
-                flex: 1 1 auto !important;
-                width: 1% !important;
-                min-width: 0 !important;
-                min-height: 40px !important;
-                height: 40px !important;
-                font-size: 14px !important;
-                border-radius: 0 10px 10px 0 !important;
-                border-left: 0 !important;
-            }
-
-            /* Notification Feed Items on Mobile */
-            #tab-notifications #dior-system-notif-list {
-                gap: 0 !important;
-            }
-            #tab-notifications .notification-item-row {
-                padding: 14px !important;
-                gap: 10px !important;
-                flex-wrap: wrap !important;
-                align-items: flex-start !important;
-                border-radius: 0 !important;
-            }
-            #tab-notifications .notification-item-row .type-icon-wrapper {
-                width: 38px !important;
-                height: 38px !important;
-                min-width: 38px !important;
-                border-radius: 10px !important;
-                font-size: 15px !important;
-            }
-            #tab-notifications .notification-item-row .notification-body {
-                flex: 1 1 calc(100% - 52px) !important;
-                min-width: 0 !important;
-                margin-right: 0 !important;
-            }
-            #tab-notifications .notification-item-row .notification-title {
-                font-size: 14px !important;
-                line-height: 1.35 !important;
-                white-space: normal !important;
-                word-break: break-word !important;
-            }
-            #tab-notifications .notification-item-row .timestamp-tag {
-                font-size: 11px !important;
-            }
-            #tab-notifications .notification-item-row .notification-text {
-                font-size: 13px !important;
-                line-height: 1.48 !important;
-                margin-top: 4px !important;
-                margin-bottom: 8px !important;
-            }
-            #tab-notifications .notification-item-row .btn-inline-action {
-                min-height: 32px !important;
-                padding: 5px 12px !important;
-                font-size: 12px !important;
-            }
-            #tab-notifications .notification-item-row .notification-controls {
-                margin-left: auto !important;
-                padding-top: 2px !important;
-            }
-            #tab-notifications .notification-item-row .btn-icon-action {
-                width: 34px !important;
-                height: 34px !important;
-                min-width: 34px !important;
-                min-height: 34px !important;
-                padding: 0 !important;
-                border-radius: 8px !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-            }
-        }
-        @media(max-width:380px) {
-            #tab-notifications { padding:8px!important; }
-            #tab-notifications .dior-notif-stats-row {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 8px !important;
-            }
-        }
-</style>
+    </style>
 
     <!-- Header & Breadcrumb -->
     <div class="mb-4"
         style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 3;">
         <div>
-            <h4 class="mb-0 text-dark" style="font-size: 20px; font-weight: 700; color: #1e293b;">
+            <h4 class="mb-0 text-dark" style="font-size: 20px; font-weight: 700; color: #0F172A;">
                 <i class="fas fa-bell text-primary me-2"></i>Patient Notifications
             </h4>
         </div>
-        <div>
-            <ul class="va-breadcrumb-list"
-                style="display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; align-items: center;">
-                <li>
-                    <a href="javascript:void(0)"
-                        onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('overview')">
-                        <i class="fas fa-house" style="font-size: 14px; color: #2563eb;"></i>
-                    </a>
-                </li>
-                <li><span style="color: #cbd5e1;">/</span></li>
-                <li><span style="color: #64748b; font-size: 13px;">Portal</span></li>
-                <li><span style="color: #cbd5e1;">/</span></li>
-                <li class="active"><span style="color: #1e293b; font-weight: 700; font-size: 13px;">Notifications</span>
-                </li>
-            </ul>
-        </div>
+
     </div>
 
     <div class="section-body" style="position: relative; z-index: 2;">
@@ -426,7 +190,7 @@ foreach ($patient_notif_rows as $row) {
         <div class="row">
             <div class="col-12" style="width: 100%;">
                 <div class="card main-feed-card"
-                    style="border-radius: 14px; background: #ffffff; border: 1px solid #e7edf4; box-shadow: 0 4px 18px rgba(15,23,42,.05); overflow: hidden;">
+                    style="border-radius: 14px; background: #ffffff; border: 1px solid #E2E8F0; box-shadow: 0 4px 18px rgba(15,23,42,.05); overflow: hidden;">
 
                     <!-- Card Header -->
                     <div class="card-header border-0 pb-0 pt-3 px-4"
@@ -434,9 +198,9 @@ foreach ($patient_notif_rows as $row) {
                         <div class="d-flex align-items-center gap-2"
                             style="display: flex; align-items: center; gap: 10px;">
                             <h4 class="card-title-text mb-0"
-                                style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 0;">
+                                style="font-size: 16px; font-weight: 700; color: #0F172A; margin: 0;">
                                 <i class="fas fa-bell me-2 text-primary"
-                                    style="color: #2563eb !important; margin-right: 6px;"></i>Notification Activity Feed
+                                    style="color: #1A528E !important; margin-right: 6px;"></i>Notification Activity Feed
                             </h4>
                             <span class="unread-count-chip" id="dior-sys-unread-chip"><?php echo $unread_count; ?>
                                 Unread</span>
@@ -449,6 +213,10 @@ foreach ($patient_notif_rows as $row) {
                             <button type="button" class="btn btn-sm btn-outline-action text-danger"
                                 onclick="diorClearReadSystemNotifications()">
                                 <i class="fas fa-trash me-1" style="margin-right: 4px;"></i> Clear Read
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-action text-danger"
+                                onclick="diorDeleteAllSystemNotifications()">
+                                <i class="fas fa-trash-can me-1" style="margin-right: 4px;"></i> Delete All
                             </button>
                             <button type="button" class="btn btn-sm btn-outline-action"
                                 onclick="diorDownloadPatientNotifCSV()">
@@ -463,9 +231,9 @@ foreach ($patient_notif_rows as $row) {
 
                     <!-- Filters Bar -->
                     <div class="filters-bar px-4 py-3 border-top"
-                        style="padding: 14px 24px; background: #f8fafc; border-bottom: 1px solid #edf1f5;">
+                        style="padding: 14px 24px; background: #f8fafc; border-bottom: 1px solid #E2E8F0;">
                         <div class="row align-items-center g-3">
-                            <div class="dior-notif-filter-bar-inner" style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                            <div style="flex: 0 0 auto; display: flex; justify-content: space-between;">
                                 <div class="segmented-nav">
                                     <button type="button" class="segmented-tab active btn"
                                         onclick="diorFilterSystemNotif(this, 'all')">
@@ -484,10 +252,9 @@ foreach ($patient_notif_rows as $row) {
                                     </button>
                                 </div>
                                 <div class="input-group input-group-sm dior-bs-search-group" style="width: 240px;">
-                                    <span class="input-group-text bg-white border-end-0 text-muted ps-2.5"><i class="fas fa-search"></i></span>
                                     <input type="text" id="dior-emerg-search-input"
-                                        class="form-control border-start-0 ps-1" placeholder="Search notifications..."
-                                        aria-label="Search notifications" oninput="diorSearchSystemNotifications()" onkeyup="diorSearchSystemNotifications()">
+                                        class="form-control border-start-0 ps-0" placeholder="Search records..."
+                                        aria-label="Search box" onkeyup="diorFilterEmerg()">
                                 </div>
 
                             </div>
@@ -558,21 +325,23 @@ foreach ($patient_notif_rows as $row) {
                                     }
 
                                     // Action click logic
-                                    $action_url = $n['action_url'] ?? '';
-                                    if (!empty($action_url)) {
-                                        if (strpos($action_url, '#tab=') !== false) {
-                                            $action_tab = str_replace('#tab=', '', $action_url);
-                                            $action_onclick = "if(typeof diorSwitchTab==='function'){diorSwitchTab('" . esc_js($action_tab) . "');}else{window.location.hash='#tab=" . esc_js($action_tab) . "';}";
-                                        } else {
-                                            $action_onclick = "window.open('" . esc_url($action_url) . "', '_blank');";
-                                        }
+                                    $action_url = isset($n['action_url']) ? (string) $n['action_url'] : '';
+                                    $action_hash_pos = strpos($action_url, '#tab=');
+                                    if ($action_hash_pos !== false) {
+                                        // Extract only the dashboard tab from both relative and absolute deep links.
+                                        $action_tab = substr($action_url, $action_hash_pos + 5);
+                                        $action_tab = sanitize_text_field(rawurldecode($action_tab));
+                                        $action_onclick = "if(typeof window.diorSwitchTab==='function'){window.diorSwitchTab('" . esc_js($action_tab) . "');}else{window.location.hash='#tab=" . esc_js($action_tab) . "';}";
+                                    } elseif (!empty($action_url)) {
+                                        $action_onclick = "window.open('" . esc_url($action_url) . "', '_blank', 'noopener');";
                                     } else {
-                                        $action_onclick = "if(typeof diorSwitchTab==='function'){diorSwitchTab('" . esc_js($action_tab) . "');}else{window.location.hash='#tab=" . esc_js($action_tab) . "';}";
+                                        $action_onclick = "if(typeof window.diorSwitchTab==='function'){window.diorSwitchTab('" . esc_js($action_tab) . "');}else{window.location.hash='#tab=" . esc_js($action_tab) . "';}";
                                     }
                                     ?>
                                     <div class="notification-item-row <?php echo $is_unread ? 'is-unread-row' : ''; ?> <?php echo esc_attr($type_class); ?>"
                                         data-read-state="<?php echo esc_attr($read_state); ?>"
-                                        data-notif-id="<?php echo esc_attr($n_id); ?>">
+                                        data-notif-id="<?php echo esc_attr($n_id); ?>"
+                                        data-is-clinical="<?php echo in_array($n_type_raw, ['appointment', 'intake', 'questionnaire', 'clinical', 'prescription'], true) ? '1' : '0'; ?>">
 
                                         <?php if ($is_unread): ?>
                                             <div class="unread-strip"></div>
@@ -601,13 +370,7 @@ foreach ($patient_notif_rows as $row) {
 
                                             <p class="notification-text mb-2"><?php echo esc_html($n_message); ?></p>
 
-                                            <div class="notification-action-bar">
-                                                <a class="btn btn-sm btn-inline-action" href="javascript:void(0)"
-                                                    onclick="<?php echo $action_onclick; ?>">
-                                                    <i class="fas fa-arrow-up-right-from-square me-1"
-                                                        style="margin-right: 4px;"></i> <?php echo esc_html($action_label); ?>
-                                                </a>
-                                            </div>
+
                                         </div>
 
                                         <div class="notification-controls d-flex align-items-center gap-1"
@@ -616,7 +379,7 @@ foreach ($patient_notif_rows as $row) {
                                                 <button type="button" title="Mark as Read"
                                                     onclick="diorMarkRowAsRead(this, '<?php echo esc_js($n_id); ?>')"
                                                     class="btn btn-sm btn-icon-action">
-                                                    <i class="fas fa-check text-success" style="color: #10b981;"></i>
+                                                    <i class="fas fa-check text-success" style="color: #059669;"></i>
                                                 </button>
                                             <?php endif; ?>
                                             <button type="button" title="Delete Notification"
@@ -639,6 +402,9 @@ foreach ($patient_notif_rows as $row) {
 
                         </div>
                     </div>
+
+                    <!-- Pagination (10 notifications per page) -->
+                    <div class="dior-table-pagination" id="dior-patient-notif-pagination" style="display:none;"></div>
 
                 </div>
             </div>
@@ -673,7 +439,7 @@ foreach ($patient_notif_rows as $row) {
     }
 
     function diorSearchSystemNotifications() {
-        const input = document.getElementById('dior-sys-notif-search') || document.querySelector('#tab-notifications #dior-emerg-search-input');
+        const input = document.getElementById('dior-sys-notif-search');
         const val = input ? input.value.toLowerCase().trim() : '';
         const rows = document.querySelectorAll('#dior-system-notif-list .notification-item-row');
         rows.forEach(row => {
@@ -697,6 +463,10 @@ foreach ($patient_notif_rows as $row) {
         const statUnread = document.getElementById('dior-sys-unread-stat');
         if (statUnread) statUnread.textContent = unread;
 
+        const careRows = document.querySelectorAll('#dior-system-notif-list .notification-item-row[data-is-clinical="1"]');
+        const statCare = document.getElementById('dior-sys-care-stat');
+        if (statCare) statCare.textContent = careRows.length;
+
         const chip = document.getElementById('dior-sys-unread-chip');
         if (chip) chip.textContent = unread + ' Unread';
 
@@ -719,6 +489,15 @@ foreach ($patient_notif_rows as $row) {
                 b.style.display = 'none';
             }
         });
+
+        const list = document.getElementById('dior-system-notif-list');
+        if (list && total === 0 && !document.getElementById('dior-empty-notif-box')) {
+            list.innerHTML = '<div class="p-5 text-center text-muted dior-empty-state" id="dior-empty-notif-box">' +
+                '<i class="fas fa-bell-slash fa-3x mb-3 text-secondary opacity-50"></i>' +
+                '<h5 class="fw-bold text-dark">No notifications right now</h5>' +
+                '<p class="text-secondary small mb-0">You\'re all caught up! New clinical updates, appointments, and messages will appear here.</p>' +
+                '</div>';
+        }
     }
 
     function diorMarkRowAsRead(btn, notifId) {
@@ -826,7 +605,7 @@ foreach ($patient_notif_rows as $row) {
                 text: 'This notification will be permanently removed.',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#ef4444',
+                confirmButtonColor: '#DC2626',
                 cancelButtonColor: '#64748b',
                 confirmButtonText: 'Yes, delete!'
             }).then(result => {
@@ -894,7 +673,7 @@ foreach ($patient_notif_rows as $row) {
                 text: `You are about to remove ${readRows.length} read notification(s).`,
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#ef4444',
+                confirmButtonColor: '#DC2626',
                 cancelButtonColor: '#64748b',
                 confirmButtonText: 'Yes, clear read!'
             }).then(result => {
@@ -907,27 +686,106 @@ foreach ($patient_notif_rows as $row) {
         }
     }
 
+    function diorDeleteAllSystemNotifications() {
+        const allRows = document.querySelectorAll('#dior-system-notif-list .notification-item-row');
+        if (allRows.length === 0) {
+            if (window.Swal) {
+                Swal.fire({ icon: 'info', title: 'No Notifications', text: 'There are no notifications to delete.' });
+            }
+            return;
+        }
+
+        const notifIds = Array.from(allRows).map(r => r.dataset.notifId).filter(Boolean);
+
+        const doDeleteAll = function () {
+            allRows.forEach(row => {
+                row.style.transition = 'all 0.3s ease';
+                row.style.opacity = '0';
+                setTimeout(() => row.remove(), 300);
+            });
+
+            setTimeout(() => {
+                diorUpdateNotifBadgesAndStats();
+            }, 350);
+
+            const ajaxUrl = (window.dior_patient_dashboard && window.dior_patient_dashboard.ajax_url) || '/diormedical/wp-admin/admin-ajax.php';
+            const nonce = (window.dior_patient_dashboard && window.dior_patient_dashboard.portal_nonce) || '';
+
+            const body = new URLSearchParams({
+                action: 'dior_patient_bulk_delete_notifications',
+                nonce: nonce
+            });
+            notifIds.forEach(id => body.append('notif_ids[]', id));
+
+            fetch(ajaxUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                body: body.toString()
+            }).then(res => res.json()).then(() => {
+                if (window.Swal) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'All notifications deleted',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+            }).catch(() => { });
+        };
+
+        if (window.Swal) {
+            Swal.fire({
+                title: 'Delete All Notifications?',
+                text: `You are about to permanently remove all ${allRows.length} notification(s).`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#DC2626',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, delete all!'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    doDeleteAll();
+                }
+            });
+        } else {
+            doDeleteAll();
+        }
+    }
+
     function diorDownloadPatientNotifCSV() {
         const rows = document.querySelectorAll('#dior-system-notif-list .notification-item-row');
-        let csvContent = "data:text/csv;charset=utf-8,Title,Message,Date,Status\n";
+        if (!rows.length) {
+            if (window.Swal) Swal.fire({ icon: 'info', title: 'No Notifications', text: 'There are no notifications available to export.' });
+            return;
+        }
 
-        rows.forEach(row => {
-            if (row.style.display !== 'none') {
-                const title = (row.querySelector('.notification-title')?.textContent || '').replace(/"/g, '""').trim();
-                const text = (row.querySelector('.notification-text')?.textContent || '').replace(/"/g, '""').trim();
-                const time = (row.querySelector('.timestamp-tag')?.textContent || '').replace(/"/g, '""').trim();
-                const status = row.dataset.readState === 'unread' ? 'Unread' : 'Read';
-                csvContent += `"${title}","${text}","${time}","${status}"\n`;
-            }
+        // Export every notification loaded in the feed, including rows on hidden pagination pages.
+        const csvCell = (value) => {
+            let text = String(value ?? '').replace(/\r\n?/g, '\n');
+            // Prevent spreadsheet formula execution in exported notification text.
+            if (/^[=+\-@\t]/.test(text)) text = '\'' + text;
+            return '"' + text.replace(/"/g, '""') + '"';
+        };
+        const csvRows = [['Title', 'Message', 'Date', 'Status']];
+        rows.forEach((row) => {
+            const title = row.querySelector('.notification-title')?.textContent?.trim() || '';
+            const message = row.querySelector('.notification-text')?.textContent?.trim() || '';
+            const date = row.querySelector('.timestamp-tag')?.textContent?.replace(/\s+/g, ' ')?.trim() || '';
+            const status = row.dataset.readState === 'unread' ? 'Unread' : 'Read';
+            csvRows.push([title, message, date, status]);
         });
 
-        const encodedUri = encodeURI(csvContent);
-        const link = document.createElement("a");
-        link.setAttribute("href", encodedUri);
-        link.setAttribute("download", "patient_notifications.csv");
+        const csv = '\uFEFF' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'patient_notifications.csv';
         document.body.appendChild(link);
         link.click();
-        document.body.removeChild(link);
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function diorRefreshLivePatientNotifs() {
@@ -935,4 +793,123 @@ foreach ($patient_notif_rows as $row) {
         if (icon) icon.classList.add('fa-spin');
         window.location.reload();
     }
+</script>
+
+<!-- Notification pagination: 10 per page, composed with the existing filters -->
+<script>
+(function () {
+    'use strict';
+
+    var LIST_SELECTOR = '#dior-system-notif-list .notification-item-row';
+    var BAR_ID = 'dior-patient-notif-pagination';
+    var PAGE_SIZE = 10;
+    var HIDDEN = 'd-none';
+    var currentPage = 1;
+
+    function allRows() {
+        return Array.prototype.slice.call(document.querySelectorAll(LIST_SELECTOR));
+    }
+
+    function activeRows() {
+        return allRows().filter(function (row) {
+            return row.style.display !== 'none';
+        });
+    }
+
+    function render(page) {
+        var bar = document.getElementById(BAR_ID);
+        var rows = allRows();
+        if (!bar || rows.length === 0) {
+            if (bar) { bar.style.display = 'none'; bar.innerHTML = ''; }
+            return;
+        }
+
+        var active = activeRows();
+        var total = active.length;
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+        if (page > totalPages) page = totalPages;
+        if (page < 1) page = 1;
+        currentPage = page;
+
+        rows.forEach(function (row) { row.classList.add(HIDDEN); });
+
+        if (total <= PAGE_SIZE) {
+            active.forEach(function (row) { row.classList.remove(HIDDEN); });
+            bar.style.display = 'none';
+            bar.innerHTML = '';
+            return;
+        }
+
+        var start = (currentPage - 1) * PAGE_SIZE;
+        var end = Math.min(start + PAGE_SIZE, total);
+        active.slice(start, end).forEach(function (row) { row.classList.remove(HIDDEN); });
+
+        var nav = '';
+        nav += '<button type="button" class="dior-page-btn" data-page="' + (currentPage - 1) + '"' +
+            (currentPage === 1 ? ' disabled' : '') + ' title="Previous Page">' +
+            '<i class="fa-solid fa-chevron-left" style="font-size:11px;"></i></button>';
+
+        if (totalPages <= 7) {
+            for (var i = 1; i <= totalPages; i++) {
+                nav += '<button type="button" class="dior-page-btn' + (i === currentPage ? ' active' : '') +
+                    '" data-page="' + i + '">' + i + '</button>';
+            }
+        } else {
+            for (var j = 1; j <= totalPages; j++) {
+                if (j === 1 || j === totalPages || (j >= currentPage - 1 && j <= currentPage + 1)) {
+                    nav += '<button type="button" class="dior-page-btn' + (j === currentPage ? ' active' : '') +
+                        '" data-page="' + j + '">' + j + '</button>';
+                } else if (j === currentPage - 2 || j === currentPage + 2) {
+                    nav += '<span class="px-1 text-secondary small">...</span>';
+                }
+            }
+        }
+
+        nav += '<button type="button" class="dior-page-btn" data-page="' + (currentPage + 1) + '"' +
+            (currentPage === totalPages ? ' disabled' : '') + ' title="Next Page">' +
+            '<i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></button>';
+
+        bar.style.display = 'flex';
+        bar.innerHTML =
+            '<div class="dior-pagination-info">Showing <strong>' + (start + 1) + '</strong> to <strong>' +
+            end + '</strong> of <strong>' + total + '</strong> entries</div>' +
+            '<div class="dior-pagination-nav">' + nav + '</div>';
+
+        bar.querySelectorAll('.dior-page-btn[data-page]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = parseInt(btn.getAttribute('data-page'), 10);
+                if (!isNaN(target) && !btn.disabled) render(target);
+            });
+        });
+    }
+
+    window.diorRenderPatientNotifPage = render;
+    window.diorResetPatientNotifPager = function () { render(1); };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { render(1); });
+    } else {
+        render(1);
+    }
+
+    function wrapAfter(name, reset) {
+        var original = window[name];
+        if (typeof original !== 'function') return;
+        window[name] = function () {
+            var result = original.apply(this, arguments);
+            if (reset) {
+                render(1);
+            } else {
+                setTimeout(function () { render(currentPage); }, 0);
+            }
+            return result;
+        };
+    }
+
+    wrapAfter('diorFilterSystemNotif', true);
+    wrapAfter('diorSearchSystemNotifications', true);
+    wrapAfter('diorUpdateNotifBadgesAndStats', false);
+})();
 </script>

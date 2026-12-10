@@ -76,9 +76,17 @@ class HIPAAtizer_Public {
 		$script_src = !empty($whiteLabelUrl) ? $whiteLabelUrl . '/shared/hipaatizer-form-renderer.js' : HIPAATIZER_APP . '/shared/hipaatizer-form-renderer.js';
 		$param = (!empty($form) && isset($form[0]['type']) && $form[0]['type'] === 'Workflow') ? 'true' : 'false';
 
+		// Third constructor argument is the white-label URL. The renderer keeps its
+		// default domain (app.hipaatizer.com) and builds the form iframe from it unless
+		// this is supplied — it never inspects the URL it was itself loaded from, so
+		// pointing the script tag at the white-label host above is not enough on its own.
+		// An empty string is falsy in JS, which leaves the renderer on its default domain
+		// for accounts with no white label.
+		$white_label_arg = !empty($whiteLabelUrl) ? '"' . esc_js($whiteLabelUrl) . '"' : '""';
+
 		return '<div class="hipaa-form-embed">'
 			. '<script id="' . esc_attr($formID) . '-script" src="' . esc_url($script_src) . '"></script>'
-			. '<script>new Hipaatizer("' . esc_js($formID) . '", ' . $param . ').render();</script>'
+			. '<script>new Hipaatizer("' . esc_js($formID) . '", ' . $param . ', ' . $white_label_arg . ').render();</script>'
 			. '</div>';
 	}
 

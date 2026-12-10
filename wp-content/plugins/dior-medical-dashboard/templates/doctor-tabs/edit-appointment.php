@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Dior Medical — Edit Appointment
  * Tab: Edit Appointment (#tab-doc-appointments-edit)
@@ -7,7 +8,7 @@
 global $wpdb;
 $doctor_id = get_current_user_id();
 $doctor_nonce = wp_create_nonce('dior_doctor_nonce');
-$admin_nonce  = wp_create_nonce('dior_admin_nonce');
+$admin_nonce = wp_create_nonce('dior_admin_nonce');
 $table_appts = $wpdb->prefix . 'dior_appointments';
 $table_patients = $wpdb->prefix . 'dior_patients';
 $users_table = $wpdb->users;
@@ -39,8 +40,8 @@ $db_appointments = $wpdb->get_results("
 // 2. Fetch doctors list for consulting doctor dropdown
 $doctor_users = get_users([
     'role__in' => ['doctor', 'dior_doctor', 'administrator'],
-    'orderby'  => 'display_name',
-    'number'   => 50
+    'orderby' => 'display_name',
+    'number' => 50
 ]);
 
 // 3. Fetch comprehensive patient list from both dior_patients and wp_users
@@ -54,7 +55,7 @@ $known_patient_uids = [];
 $all_clinic_patients = [];
 if (!empty($db_patients)) {
     foreach ($db_patients as $p) {
-        $uid_key = (int)$p['user_id'];
+        $uid_key = (int) $p['user_id'];
         if ($uid_key > 0) {
             $known_patient_uids[$uid_key] = true;
         }
@@ -66,7 +67,7 @@ if (!empty($db_patients)) {
 $appt_patient_ids = $wpdb->get_col("SELECT DISTINCT patient_id FROM {$wpdb->prefix}dior_appointments WHERE is_deleted = 0 AND patient_id > 0");
 if (!empty($appt_patient_ids)) {
     foreach ($appt_patient_ids as $pid) {
-        $pid = (int)$pid;
+        $pid = (int) $pid;
         if (!isset($known_patient_uids[$pid])) {
             $u = get_userdata($pid);
             if ($u) {
@@ -74,16 +75,16 @@ if (!empty($appt_patient_ids)) {
                 $lname = get_user_meta($pid, 'last_name', true) ?: $u->last_name;
                 $p_code = get_user_meta($pid, 'patient_id', true) ?: ('DM-' . (10000 + $pid));
                 $all_clinic_patients[] = [
-                    'user_id'     => $pid,
-                    'first_name'  => $fname,
-                    'last_name'   => $lname,
+                    'user_id' => $pid,
+                    'first_name' => $fname,
+                    'last_name' => $lname,
                     'patient_uid' => $p_code,
-                    'phone'       => get_user_meta($pid, 'phone', true) ?: '',
-                    'email'       => $u->user_email,
-                    'gender'      => get_user_meta($pid, 'gender', true) ?: 'male',
-                    'dob'         => get_user_meta($pid, 'dob', true) ?: '',
+                    'phone' => get_user_meta($pid, 'phone', true) ?: '',
+                    'email' => $u->user_email,
+                    'gender' => get_user_meta($pid, 'gender', true) ?: 'male',
+                    'dob' => get_user_meta($pid, 'dob', true) ?: '',
                     'blood_group' => get_user_meta($pid, 'blood_group', true) ?: 'A+',
-                    'address'     => get_user_meta($pid, 'address', true) ?: '',
+                    'address' => get_user_meta($pid, 'address', true) ?: '',
                 ];
                 $known_patient_uids[$pid] = true;
             }
@@ -96,22 +97,22 @@ if (empty($all_clinic_patients)) {
     $raw_pat_users = get_users(['role__in' => ['patient', 'subscriber', 'customer'], 'number' => 100]);
     foreach ($raw_pat_users as $pu) {
         $all_clinic_patients[] = [
-            'user_id'     => $pu->ID,
-            'first_name'  => $pu->first_name ?: $pu->display_name,
-            'last_name'   => $pu->last_name,
+            'user_id' => $pu->ID,
+            'first_name' => $pu->first_name ?: $pu->display_name,
+            'last_name' => $pu->last_name,
             'patient_uid' => get_user_meta($pu->ID, 'patient_id', true) ?: ('DM-' . (10000 + $pu->ID)),
-            'phone'       => get_user_meta($pu->ID, 'phone', true) ?: '',
-            'email'       => $pu->user_email,
-            'gender'      => get_user_meta($pu->ID, 'gender', true) ?: 'male',
-            'dob'         => get_user_meta($pu->ID, 'dob', true) ?: '',
+            'phone' => get_user_meta($pu->ID, 'phone', true) ?: '',
+            'email' => $pu->user_email,
+            'gender' => get_user_meta($pu->ID, 'gender', true) ?: 'male',
+            'dob' => get_user_meta($pu->ID, 'dob', true) ?: '',
             'blood_group' => get_user_meta($pu->ID, 'blood_group', true) ?: 'A+',
-            'address'     => get_user_meta($pu->ID, 'address', true) ?: '',
+            'address' => get_user_meta($pu->ID, 'address', true) ?: '',
         ];
     }
 }
 
 // Sort all patients alphabetically
-usort($all_clinic_patients, function($a, $b) {
+usort($all_clinic_patients, function ($a, $b) {
     return strcasecmp(($a['first_name'] ?? '') . ' ' . ($a['last_name'] ?? ''), ($b['first_name'] ?? '') . ' ' . ($b['last_name'] ?? ''));
 });
 
@@ -121,70 +122,70 @@ $patients_appts_lookup = [];
 if (!empty($db_appointments)) {
     foreach ($db_appointments as $item) {
         $uid = $item['appt_uid'];
-        $p_id = (int)$item['patient_id'];
-        
-        $emergency_name  = get_user_meta($p_id, 'emergency_contact_name', true) ?: '';
+        $p_id = (int) $item['patient_id'];
+
+        $emergency_name = get_user_meta($p_id, 'emergency_contact_name', true) ?: '';
         $emergency_phone = get_user_meta($p_id, 'emergency_contact_phone', true) ?: '';
-        $emergency_rel   = get_user_meta($p_id, 'emergency_contact_relation', true) ?: 'parent';
-        
+        $emergency_rel = get_user_meta($p_id, 'emergency_contact_relation', true) ?: 'parent';
+
         $ins_provider = get_user_meta($p_id, 'dior_insurance_provider', true) ?: '';
-        $ins_policy   = get_user_meta($p_id, 'dior_insurance_policy', true) ?: '';
-        $ins_group    = get_user_meta($p_id, 'dior_insurance_group', true) ?: '';
-        $ins_holder   = get_user_meta($p_id, 'dior_insurance_holder', true) ?: '';
+        $ins_policy = get_user_meta($p_id, 'dior_insurance_policy', true) ?: '';
+        $ins_group = get_user_meta($p_id, 'dior_insurance_group', true) ?: '';
+        $ins_holder = get_user_meta($p_id, 'dior_insurance_holder', true) ?: '';
         $ins_relation = get_user_meta($p_id, 'dior_insurance_relation', true) ?: 'self';
-        
-        $med_conds   = get_user_meta($p_id, 'dior_medical_conditions', true) ?: '';
+
+        $med_conds = get_user_meta($p_id, 'dior_medical_conditions', true) ?: '';
         $medications = get_user_meta($p_id, 'dior_current_medications', true) ?: '';
-        $allergies   = get_user_meta($p_id, 'dior_allergies', true) ?: '';
-        $surgeries   = get_user_meta($p_id, 'dior_past_surgeries', true) ?: '';
+        $allergies = get_user_meta($p_id, 'dior_allergies', true) ?: '';
+        $surgeries = get_user_meta($p_id, 'dior_past_surgeries', true) ?: '';
 
         $appts_data_map[$uid] = [
-            'id'                     => (int)$item['id'],
-            'appt_uid'               => $uid,
-            'patient_id'             => $p_id,
-            'doctor_id'              => (int)($item['doctor_id'] ?: $doctor_id),
-            'condition_name'         => $item['condition_name'] ?: 'General Consultation',
-            'visit_type'             => $item['visit_type'] ?: 'Video Visit (HD)',
-            'status'                 => $item['status'] ?: 'Success',
-            'appt_date'              => $item['appt_date'] ?: current_time('Y-m-d'),
-            'appt_time'              => $item['appt_time'] ?: '10:00 AM',
-            'join_url'               => $item['join_url'] ?: '',
-            'payment_status'         => $item['payment_status'] ?: 'Paid',
-            'notes'                  => $item['notes'] ?: '',
-            'first_name'             => $item['patient_first_name'],
-            'last_name'              => $item['patient_last_name'],
-            'full_name'              => trim($item['patient_first_name'] . ' ' . $item['patient_last_name']),
-            'patient_uid'            => $item['patient_code'],
-            'phone'                  => $item['patient_phone'] ?: '',
-            'email'                  => $item['patient_email'] ?: '',
-            'gender'                 => $item['patient_gender'] ?: 'male',
-            'dob'                    => $item['patient_dob'] ?: '',
-            'blood_group'            => $item['patient_blood_group'] ?: 'A+',
-            'address'                => $item['patient_address'] ?: '',
+            'id' => (int) $item['id'],
+            'appt_uid' => $uid,
+            'patient_id' => $p_id,
+            'doctor_id' => (int) ($item['doctor_id'] ?: $doctor_id),
+            'condition_name' => $item['condition_name'] ?: 'General Consultation',
+            'visit_type' => $item['visit_type'] ?: 'Video Visit (HD)',
+            'status' => $item['status'] ?: 'Success',
+            'appt_date' => $item['appt_date'] ?: current_time('Y-m-d'),
+            'appt_time' => $item['appt_time'] ?: '10:00 AM',
+            'join_url' => $item['join_url'] ?: '',
+            'payment_status' => $item['payment_status'] ?: 'Paid',
+            'notes' => $item['notes'] ?: '',
+            'first_name' => $item['patient_first_name'],
+            'last_name' => $item['patient_last_name'],
+            'full_name' => trim($item['patient_first_name'] . ' ' . $item['patient_last_name']),
+            'patient_uid' => $item['patient_code'],
+            'phone' => $item['patient_phone'] ?: '',
+            'email' => $item['patient_email'] ?: '',
+            'gender' => $item['patient_gender'] ?: 'male',
+            'dob' => $item['patient_dob'] ?: '',
+            'blood_group' => $item['patient_blood_group'] ?: 'A+',
+            'address' => $item['patient_address'] ?: '',
             'emergency_contact_name' => $emergency_name,
-            'emergency_contact_phone'=> $emergency_phone,
+            'emergency_contact_phone' => $emergency_phone,
             'emergency_contact_relation' => $emergency_rel,
-            'insurance_provider'     => $ins_provider,
-            'insurance_policy_number'=> $ins_policy,
+            'insurance_provider' => $ins_provider,
+            'insurance_policy_number' => $ins_policy,
             'insurance_group_number' => $ins_group,
-            'insurance_holder_name'  => $ins_holder,
-            'insurance_relation'     => $ins_relation,
-            'medical_conditions'     => $med_conds,
-            'medications'            => $medications,
-            'allergies'              => $allergies,
-            'surgeries'              => $surgeries,
+            'insurance_holder_name' => $ins_holder,
+            'insurance_relation' => $ins_relation,
+            'medical_conditions' => $med_conds,
+            'medications' => $medications,
+            'allergies' => $allergies,
+            'surgeries' => $surgeries,
         ];
 
         if (!isset($patients_appts_lookup[$p_id])) {
             $patients_appts_lookup[$p_id] = [];
         }
         $patients_appts_lookup[$p_id][] = [
-            'uid'            => $uid,
-            'patient_name'   => trim($item['patient_first_name'] . ' ' . $item['patient_last_name']),
-            'appt_date'      => $item['appt_date'],
-            'appt_time'      => $item['appt_time'],
-            'status'         => $item['status'] ?: 'Success',
-            'visit_type'     => $item['visit_type'] ?: 'Video Visit (HD)',
+            'uid' => $uid,
+            'patient_name' => trim($item['patient_first_name'] . ' ' . $item['patient_last_name']),
+            'appt_date' => $item['appt_date'],
+            'appt_time' => $item['appt_time'],
+            'status' => $item['status'] ?: 'Success',
+            'visit_type' => $item['visit_type'] ?: 'Video Visit (HD)',
             'condition_name' => $item['condition_name'] ?: 'General Consultation'
         ];
     }
@@ -201,11 +202,29 @@ if (!empty($url_appt_param) && isset($appts_data_map[$url_appt_param])) {
 }
 
 $initial_patient_id = '';
+$initial_appointment_status = 'Ready';
 if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
-    $initial_patient_id = (int)$appts_data_map[$first_appt_uid]['patient_id'];
+    $initial_patient_id = (int) $appts_data_map[$first_appt_uid]['patient_id'];
+    $initial_appointment_status = sanitize_text_field($appts_data_map[$first_appt_uid]['status'] ?? 'Ready');
 }
+
+// Match the dynamic status badge to the Appointment Calendar / View Appointments palette.
+$edit_status_badge_palette = [
+    'pending' => 'bg-warning-subtle text-warning border-warning-subtle',
+    'confirmed' => 'bg-success-subtle text-success border-success-subtle',
+    'in progress' => 'bg-info-subtle text-info border-info-subtle',
+    'completed' => 'bg-primary-subtle text-primary border-primary-subtle',
+    'cancelled' => 'bg-danger-subtle text-danger border-danger-subtle',
+    'canceled' => 'bg-danger-subtle text-danger border-danger-subtle',
+    'no show' => 'bg-secondary-subtle text-secondary border-secondary-subtle',
+    'success' => 'bg-success-subtle text-success border-success-subtle',
+    'ready' => 'bg-primary-subtle text-primary border-primary-subtle',
+    'scheduling' => 'bg-info-subtle text-info border-info-subtle',
+];
+$initial_status_key = strtolower(trim(str_replace(['_', '-'], ' ', $initial_appointment_status)));
+$initial_status_badge_class = $edit_status_badge_palette[$initial_status_key] ?? $edit_status_badge_palette['ready'];
 ?>
-<section class="dior-tab-panel appointment-form-wrapper" id="tab-doc-appointments-edit" style="display: none;">
+<section class="dior-tab-panel dior-appt-screen appointment-form-wrapper" id="tab-doc-appointments-edit" style="display: none;">
     <!-- Breadcrumb & Header (100% Native Bootstrap 5) -->
     <div class="row g-3 align-items-center justify-content-between mb-4">
         <div class="col-12 col-lg-auto">
@@ -225,35 +244,20 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
         </div>
     </div>
 
-    <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-1 mb-4">
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-appointments" onclick="if(typeof diorAdminSwitchTab==='function') diorAdminSwitchTab('doc-appointments'); else if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments');">
-            <i class="fas fa-calendar-days"></i> Appointment Calendar
-        </button>
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-appointments-view" onclick="if(typeof diorAdminSwitchTab==='function') diorAdminSwitchTab('doc-appointments-view'); else if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments-view');">
-            <i class="fas fa-calendar-check"></i> View Appointment
-        </button>
-        <button type="button" class="dior-subtab-pill btn" data-doc-tab="doc-appointments-book" onclick="if(typeof diorAdminSwitchTab==='function') diorAdminSwitchTab('doc-appointments-book'); else if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments-book');">
-            <i class="fas fa-calendar-plus"></i> Book Appointment
-        </button>
-        <button type="button" class="dior-subtab-pill btn active" data-doc-tab="doc-appointments-edit" onclick="if(typeof diorAdminSwitchTab==='function') diorAdminSwitchTab('doc-appointments-edit'); else if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments-edit');">
-            <i class="fas fa-pen-to-square"></i> Edit Appointment
-        </button>
-    </div>
-
     <!-- 1. Patient & Appointment Selector Header Card -->
     <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 mb-4 bg-light">
         <div class="row g-3 align-items-center">
             <div class="col-lg-5 col-md-6 col-12">
                 <label class="form-label small text-uppercase text-secondary fw-bold mb-1" for="dior-edit-patient-selector">
-                    <i class="fas fa-user-injured text-primary me-1"></i> Select Patient <span class="badge bg-primary-subtle text-primary ms-1 small fw-bold">Step 1</span>
+                    <i class="fas fa-user-injured text-primary me-1"></i> Select Patient <span class="badge bg-primary-subtle text-primary ms-1 small fw-bold dior-edit-step-badge dior-edit-step-primary">Step 1</span>
                 </label>
-                <select class="form-select rounded-3 py-2 fw-semibold" id="dior-edit-patient-selector" onchange="diorOnHeaderPatientSelect(this.value)">
+                <select class="form-select rounded-3 py-2 fw-semibold dior-edit-selector dior-edit-selector-primary" id="dior-edit-patient-selector" onchange="diorOnHeaderPatientSelect(this.value)">
                     <option value="">-- All Patients (View All Appointments) --</option>
-                    <?php foreach ($all_clinic_patients as $cp): 
-                        $p_id = (int)$cp['user_id'];
+                    <?php
+                    foreach ($all_clinic_patients as $cp):
+                        $p_id = (int) $cp['user_id'];
                         $p_cnt = isset($patients_appts_lookup[$p_id]) ? count($patients_appts_lookup[$p_id]) : 0;
-                    ?>
+                        ?>
                         <option value="<?php echo $p_id; ?>" <?php selected($initial_patient_id, $p_id); ?>>
                             <?php echo esc_html(trim($cp['first_name'] . ' ' . $cp['last_name'])) . ' (' . esc_html($cp['patient_uid']) . ')' . ($p_cnt > 0 ? " — {$p_cnt} Appt" . ($p_cnt > 1 ? 's' : '') : ' — No Appts'); ?>
                         </option>
@@ -262,9 +266,9 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
             </div>
             <div class="col-lg-5 col-md-6 col-12">
                 <label class="form-label small text-uppercase text-secondary fw-bold mb-1" for="dior-edit-appt-selector">
-                    <i class="fas fa-calendar-check text-primary me-1"></i> Select Appointment to Edit <span class="badge bg-info-subtle text-info ms-1 small fw-bold">Step 2</span>
+                    <i class="fas fa-calendar-check text-primary me-1"></i> Select Appointment to Edit <span class="badge bg-primary text-primary ms-1 small fw-bold dior-edit-step-badge dior-edit-step-info">Step 2</span>
                 </label>
-                <select class="form-select rounded-3 py-2 fw-semibold" id="dior-edit-appt-selector" onchange="diorOnHeaderApptSelect(this.value)">
+                <select class="form-select rounded-3 py-2 fw-semibold dior-edit-selector dior-edit-selector-info" id="dior-edit-appt-selector" onchange="diorOnHeaderApptSelect(this.value)">
                     <option value="">-- Choose an appointment from records --</option>
                     <?php if (!empty($db_appointments)): ?>
                         <?php foreach ($db_appointments as $a_opt): ?>
@@ -278,11 +282,11 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
                 </select>
             </div>
             <div class="col-lg-2 col-md-12 d-flex flex-wrap align-items-center justify-content-lg-end gap-2 pt-lg-3">
-                <span id="dior-selected-appt-badge" class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 small fw-semibold">
+                <span id="dior-selected-appt-badge" class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 small fw-semibold dior-edit-appt-id-badge">
                     <span id="dior-badge-appt-id"><?php echo !empty($first_appt_uid) ? '#' . esc_html($first_appt_uid) : 'No Appt Selected'; ?></span>
                 </span>
-                <span id="dior-selected-status-badge" class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 small fw-semibold">
-                    <span id="dior-badge-status-text">Ready</span>
+                <span id="dior-selected-status-badge" class="badge <?php echo esc_attr($initial_status_badge_class); ?> border rounded-pill px-3 py-2 small fw-semibold dior-edit-status-badge">
+                    <span id="dior-badge-status-text"><?php echo esc_html($initial_appointment_status); ?></span>
                 </span>
                 <button type="button" class="btn btn-outline-primary btn-sm rounded-3 fw-semibold px-3 py-2" onclick="if(typeof diorAdminSwitchTab==='function') diorAdminSwitchTab('doc-appointments-view'); else if(typeof diorDocSwitchTab==='function') diorDocSwitchTab('doc-appointments-view');">
                     <i class="fas fa-table-list me-1"></i> View All
@@ -314,7 +318,7 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
                 </span>
             </div>
 
-            <div class="row g-3">
+            <div class="row g-3 mx-auto">
                 <div class="col-xl-3 col-md-6">
                     <label class="form-label small text-uppercase text-secondary fw-semibold mb-1" for="edit-appt-date">
                         Appointment Date <span class="text-danger">*</span>
@@ -399,9 +403,9 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
                     <label class="form-label small text-uppercase text-secondary fw-semibold mb-1" for="edit-join-url">
                         Telehealth / Video Meeting URL
                     </label>
-                    <div class="input-group">
+                    <div class="input-group gap-2">
                         <input type="url" class="form-control rounded-start-3 py-2" id="edit-join-url" name="join_url" placeholder="https://zoom.us/j/...">
-                        <button type="button" class="btn btn-outline-secondary px-3" onclick="diorTestMeetingLink()" title="Open Link">
+                        <button type="button" class="btn btn-primary px-3" onclick="diorTestMeetingLink()" title="Open Link">
                             <i class="fas fa-arrow-up-right-from-square"></i>
                         </button>
                     </div>
@@ -414,7 +418,7 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
                     </label>
                     <div class="row g-2 align-items-center mb-2">
                         <div class="col-md-4">
-                            <div class="input-group">
+                            <div class="input-group gap-2">
                                 <span class="input-group-text bg-white"><i class="far fa-clock text-primary"></i></span>
                                 <input type="text" class="form-control rounded-end-3 py-2" id="edit-appt-time-input" name="appt_time" placeholder="e.g. 10:00 AM - 11:00 AM" required>
                             </div>
@@ -486,9 +490,10 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
                         <i class="fas fa-user-check text-primary me-1"></i> Patient Assignment <span class="text-danger">*</span>
                     </label>
                     <select class="form-select rounded-3 py-2 fw-semibold" id="edit-patient-select" onchange="diorOnPatientAssignedChange(this.value)">
-                        <?php foreach ($all_clinic_patients as $cp): 
-                            $p_id = (int)$cp['user_id'];
-                        ?>
+                        <?php
+                        foreach ($all_clinic_patients as $cp):
+                            $p_id = (int) $cp['user_id'];
+                            ?>
                             <option value="<?php echo $p_id; ?>"
                                 data-code="<?php echo esc_attr($cp['patient_uid']); ?>"
                                 data-firstname="<?php echo esc_attr($cp['first_name']); ?>"
@@ -682,14 +687,31 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
             </div>
         </div>
 
+        <style id="dior-edit-appt-mobile-action-sizing">
+@media (max-width: 767.98px) {
+    #tab-doc-appointments-edit .dior-edit-appt-primary-actions {
+        width: 100%;
+        align-items: stretch;
+        gap: 8px !important;
+    }
+    #tab-doc-appointments-edit .dior-edit-appt-primary-actions .dior-edit-appt-action-btn {
+        width: 100% !important;
+        min-height: 48px !important;
+        height: 48px !important;
+        padding: 8px 14px !important;
+        line-height: 1.25 !important;
+        white-space: normal;
+    }
+}
+</style>
         <!-- Section F: Form Action Buttons -->
         <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white mb-5">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div class="d-flex flex-wrap gap-2">
-                    <button type="submit" class="btn btn-primary rounded-3 px-4 py-2 fw-semibold shadow-sm" id="dior-edit-appt-submit-btn">
+                <div class="d-flex flex-column flex-md-row gap-2 dior-edit-appt-primary-actions">
+                    <button type="submit" class="btn btn-primary rounded-3 px-4 py-2 fw-semibold shadow-sm dior-edit-appt-action-btn" id="dior-edit-appt-submit-btn">
                         <i class="fas fa-calendar-check me-2"></i> Save &amp; Update Appointment
                     </button>
-                    <button type="button" class="btn btn-outline-secondary rounded-3 px-4 py-2 fw-semibold" onclick="diorResetEditApptForm()">
+                    <button type="button" class="btn btn-primary rounded-3 px-4 py-2 fw-semibold dior-edit-appt-action-btn" onclick="diorResetEditApptForm()">
                         <i class="fas fa-rotate-left me-1"></i> Reset
                     </button>
                 </div>
@@ -708,6 +730,43 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
     window.diorPatientsApptsLookup = <?php echo json_encode($patients_appts_lookup); ?>;
     window.diorAllPatientsList     = <?php echo json_encode(array_values($all_clinic_patients)); ?>;
     window.diorCurrentActiveEditUid = '<?php echo esc_js($first_appt_uid); ?>';
+
+    // Keep the selected appointment badge synchronized with the shared appointment status palette.
+    window.diorSetEditStatusBadge = function(status) {
+        var badge = document.getElementById('dior-selected-status-badge');
+        var label = document.getElementById('dior-badge-status-text');
+        var value = String(status || 'Ready').trim();
+        var key = value.toLowerCase().replace(/[_-]+/g, ' ');
+        var palette = {
+            'pending': 'bg-warning-subtle text-warning border-warning-subtle',
+            'confirmed': 'bg-success-subtle text-success border-success-subtle',
+            'in progress': 'bg-info-subtle text-info border-info-subtle',
+            'completed': 'bg-primary-subtle text-primary border-primary-subtle',
+            'cancelled': 'bg-danger-subtle text-danger border-danger-subtle',
+            'canceled': 'bg-danger-subtle text-danger border-danger-subtle',
+            'no show': 'bg-secondary-subtle text-secondary border-secondary-subtle',
+            'success': 'bg-success-subtle text-success border-success-subtle',
+            'ready': 'bg-primary-subtle text-primary border-primary-subtle',
+            'scheduling': 'bg-info-subtle text-info border-info-subtle'
+        };
+        if (badge) {
+            badge.classList.remove(
+                'bg-primary-subtle', 'text-primary', 'border-primary-subtle',
+                'bg-info-subtle', 'text-info', 'border-info-subtle',
+                'bg-success-subtle', 'text-success', 'border-success-subtle',
+                'bg-warning-subtle', 'text-warning', 'border-warning-subtle',
+                'bg-danger-subtle', 'text-danger', 'border-danger-subtle',
+                'bg-secondary-subtle', 'text-secondary', 'border-secondary-subtle'
+            );
+            (palette[key] || palette.ready).split(' ').forEach(function(className) {
+                badge.classList.add(className);
+            });
+        }
+        if (label) label.textContent = value;
+    };
+
+    // Apply the selected appointment's actual status on initial render.
+    window.diorSetEditStatusBadge('<?php echo esc_js($initial_appointment_status); ?>');
 
     window.diorSetTimePreset = function(timeVal, btnEl) {
         var input = document.getElementById('edit-appt-time-input');
@@ -851,8 +910,7 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
 
         var badgeId = document.getElementById('dior-badge-appt-id');
         if (badgeId) badgeId.textContent = 'New Appt';
-        var badgeStatus = document.getElementById('dior-badge-status-text');
-        if (badgeStatus) badgeStatus.textContent = 'Scheduling';
+        window.diorSetEditStatusBadge('Scheduling');
         var dispUid = document.getElementById('dior-display-appt-uid');
         if (dispUid) dispUid.textContent = 'New Appointment';
 
@@ -978,8 +1036,7 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
         // Header Badges
         var badgeId = document.getElementById('dior-badge-appt-id');
         if (badgeId) badgeId.textContent = '#' + uid;
-        var badgeStatus = document.getElementById('dior-badge-status-text');
-        if (badgeStatus) badgeStatus.textContent = data.status || 'Success';
+        window.diorSetEditStatusBadge(data.status || 'Success');
         var dispUid = document.getElementById('dior-display-appt-uid');
         if (dispUid) dispUid.textContent = uid;
         var dispPatCode = document.getElementById('dior-display-patient-code');
@@ -1136,8 +1193,7 @@ if (!empty($first_appt_uid) && isset($appts_data_map[$first_appt_uid])) {
                     if (dispUid) dispUid.textContent = newUid;
                     var badgeId = document.getElementById('dior-badge-appt-id');
                     if (badgeId) badgeId.textContent = '#' + newUid;
-                    var statusBadge = document.getElementById('dior-badge-status-text');
-                    if (statusBadge) statusBadge.textContent = fd.get('status');
+                    window.diorSetEditStatusBadge(fd.get('status'));
 
                     // If it was a new appointment, add it to lookup tables
                     if (!window.diorAllAppointmentsData[newUid]) {

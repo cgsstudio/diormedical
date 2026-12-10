@@ -248,17 +248,15 @@ if (empty($patients)) {
                         <div class="row g-3">
                             <div class="col-12 col-md-6">
                                 <label for="ep-email" class="form-label small fw-semibold text-dark">Email Address <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3"><i class="fas fa-envelope"></i></span>
-                                    <input type="email" class="form-control rounded-end-3 border-start-0 ps-1" id="ep-email" name="email" required>
+                                <div>
+                                    <input type="email" class="form-control rounded-3" id="ep-email" name="email" required>
                                 </div>
                                 <div class="form-text small">Primary email used for portal authentication and clinical alerts.</div>
                             </div>
                             <div class="col-12 col-md-6">
                                 <label for="ep-phone" class="form-label small fw-semibold text-dark">Mobile Phone <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3"><i class="fas fa-phone"></i></span>
-                                    <input type="tel" class="form-control rounded-end-3 border-start-0 ps-1" id="ep-phone" name="phone" required>
+                                <div>
+                                    <input type="tel" class="form-control rounded-3" id="ep-phone" name="phone" required>
                                 </div>
                                 <div class="form-text small">Used for SMS telemedicine invites and appointment notifications.</div>
                             </div>
@@ -349,15 +347,11 @@ if (empty($patients)) {
                         </div>
 
                         <div class="row g-3">
-                            <div class="col-12 col-md-4">
+                            <div class="col-12 col-md-6">
                                 <label for="ep-em-name" class="form-label small fw-semibold text-dark">Contact Full Name</label>
                                 <input type="text" class="form-control rounded-3" id="ep-em-name" name="emergency_name" placeholder="e.g. Robert Johnson">
                             </div>
-                            <div class="col-12 col-md-4">
-                                <label for="ep-em-rel" class="form-label small fw-semibold text-dark">Relationship</label>
-                                <input type="text" class="form-control rounded-3" id="ep-em-rel" name="emergency_relation" placeholder="e.g. Spouse, Parent, Sibling">
-                            </div>
-                            <div class="col-12 col-md-4">
+                            <div class="col-12 col-md-6">
                                 <label for="ep-em-phone" class="form-label small fw-semibold text-dark">Emergency Contact Phone</label>
                                 <input type="tel" class="form-control rounded-3" id="ep-em-phone" name="emergency_phone" placeholder="(555) 111-2222">
                             </div>
@@ -395,14 +389,14 @@ if (empty($patients)) {
                             <h6 class="text-uppercase text-secondary fw-bold small mb-0">
                                 <i class="fas fa-lock text-primary me-2"></i>5. Account Security &amp; Credentials
                             </h6>
-                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 small">Leave blank to keep unchanged</span>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 small ep-keep-unchanged-badge">Leave blank to keep unchanged</span>
                         </div>
 
                         <div class="row g-3">
                             <div class="col-12 col-md-6">
                                 <label for="ep-password" class="form-label small fw-semibold text-dark">Reset Password (Optional)</label>
-                                <div class="input-group">
-                                    <input type="text" class="form-control rounded-start-3 font-monospace" id="ep-password" name="password" placeholder="Leave blank to keep current password">
+                                <div class="input-group ep-password-actions">
+                                    <input type="text" class="form-control rounded-3 font-monospace" id="ep-password" name="password" placeholder="Leave blank to keep current password">
                                     <button class="btn btn-outline-secondary" type="button" id="ep-gen-pass-btn" title="Generate New Secure Password">
                                         <i class="fas fa-arrows-rotate me-1"></i> Generate
                                     </button>
@@ -417,7 +411,7 @@ if (empty($patients)) {
                                 <div class="form-check p-3 bg-light rounded-3 border w-100 mt-md-4">
                                     <input class="form-check-input ms-0 me-2" type="checkbox" id="ep-send-password-email" name="send_password_email" value="1">
                                     <label class="form-check-label small fw-semibold text-dark" for="ep-send-password-email">
-                                        <i class="fas fa-paper-plane text-primary me-1"></i> Send updated password via email to patient upon saving
+                                        Send updated password via email to patient upon saving
                                     </label>
                                 </div>
                             </div>
@@ -596,7 +590,7 @@ if (empty($patients)) {
             if (!res.success || !res.data || !res.data.patient) {
                 var msg = (res.data && res.data.message) ? res.data.message : 'Unable to load patient details.';
                 if (typeof Swal !== 'undefined') {
-                    Swal.fire({ icon: 'error', title: 'Error', text: msg, confirmButtonColor: '#4F46E5' });
+                    Swal.fire({ icon: 'error', title: 'Error', text: msg, confirmButtonColor: '#1A528E' });
                 } else {
                     alert(msg);
                 }
@@ -641,7 +635,6 @@ if (empty($patients)) {
             setVal('ep-country', p.country || 'United States of America');
 
             setVal('ep-em-name', p.emergency_name);
-            setVal('ep-em-rel', p.emergency_relation);
             setVal('ep-em-phone', p.emergency_phone);
 
             setVal('ep-pharm-name', p.pharmacy_name || p.preferred_pharmacy_name);
@@ -725,7 +718,7 @@ if (empty($patients)) {
                 var pid = dropdown.value;
                 if (!pid) {
                     if (typeof Swal !== 'undefined') {
-                        Swal.fire({ icon: 'info', title: 'Choose Patient', text: 'Please select a patient from the dropdown list.', confirmButtonColor: '#4F46E5' });
+                        Swal.fire({ icon: 'info', title: 'Choose Patient', text: 'Please select a patient from the dropdown list.', confirmButtonColor: '#1A528E' });
                     } else {
                         alert('Please select a patient from the dropdown list.');
                     }
@@ -890,7 +883,7 @@ if (empty($patients)) {
                         var msg = (res.data && res.data.message) ? res.data.message : 'Unable to update patient profile.';
                         showAlert('danger', msg);
                         if (typeof Swal !== 'undefined') {
-                            Swal.fire({ icon: 'error', title: 'Update Failed', text: msg, confirmButtonColor: '#4F46E5' });
+                            Swal.fire({ icon: 'error', title: 'Update Failed', text: msg, confirmButtonColor: '#1A528E' });
                         }
                         return;
                     }
@@ -930,7 +923,7 @@ if (empty($patients)) {
                             icon: 'success',
                             title: 'Profile Updated',
                             text: msg,
-                            confirmButtonColor: '#4F46E5'
+                            confirmButtonColor: '#1A528E'
                         });
                     }
                 })
@@ -977,3 +970,73 @@ if (empty($patients)) {
     });
 })();
 </script>
+
+
+<style id="dior-patient-tabs-mobile-fix">
+@media (max-width: 767.98px) {
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-all .dior-subtab-nav-bar,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-add .dior-subtab-nav-bar,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-edit .dior-subtab-nav-bar,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .dior-subtab-nav-bar {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;align-items:stretch!important;gap:8px!important;
+    width:100%!important;max-width:100%!important;padding:0!important;margin:0 0 16px!important;
+  }
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-all .dior-subtab-nav-bar > .dior-subtab-pill,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-add .dior-subtab-nav-bar > .dior-subtab-pill,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-edit .dior-subtab-nav-bar > .dior-subtab-pill,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .dior-subtab-nav-bar > .dior-subtab-pill {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;min-height:40px!important;margin:0!important;
+    padding:9px 7px!important;white-space:normal!important;text-align:center!important;
+    line-height:1.25!important;box-sizing:border-box!important;
+  }
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-all .dior-subtab-nav-bar > .dior-subtab-pill:last-child,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-add .dior-subtab-nav-bar > .dior-subtab-pill:last-child,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-edit .dior-subtab-nav-bar > .dior-subtab-pill:last-child,
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-profile .dior-subtab-nav-bar > .dior-subtab-pill:last-child {
+    grid-column:1/-1!important;
+  }
+}
+</style>
+
+<style id="dior-edit-patient-checkbox-spacing">
+/* Add clear spacing between the password-email checkbox and its label. */
+#dior-doctor-app #dior-doc-content #tab-doc-patients-edit #ep-send-password-email {
+    margin-right: 12px !important;
+    flex-shrink: 0;
+}
+#dior-doctor-app #dior-doc-content #tab-doc-patients-edit label[for="ep-send-password-email"] {
+    display: inline-block;
+    margin-left: 0 !important;
+}
+</style>
+<style id="dior-edit-patient-ui-tweaks">
+/* Add clear spacing between password controls without changing their behavior. */
+#dior-doctor-app #dior-doc-content #tab-doc-patients-edit .ep-password-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+#dior-doctor-app #dior-doc-content #tab-doc-patients-edit .ep-password-actions > .form-control,
+#dior-doctor-app #dior-doc-content #tab-doc-patients-edit .ep-password-actions > .btn {
+    margin-left: 0 !important;
+    border-radius: 8px !important;
+}
+
+/* Keep button colors stable on hover throughout the Edit Patient page. */
+#dior-doctor-app #dior-doc-content #tab-doc-patients-edit .btn:hover:not(:disabled) {
+    color: var(--bs-btn-color) !important;
+    background-color: var(--bs-btn-bg) !important;
+    border-color: var(--bs-btn-border-color) !important;
+    box-shadow: var(--bs-btn-box-shadow, none) !important;
+    filter: none !important;
+}
+
+@media (max-width: 575.98px) {
+  #dior-doctor-app #dior-doc-content #tab-doc-patients-edit .ep-keep-unchanged-badge {
+    display: none !important;
+  }
+}
+</style>
+

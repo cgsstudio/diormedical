@@ -7,27 +7,11 @@
     }
     ?>
     <!-- Breadcrumb Header -->
-    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0 24px;">
+    <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;padding:0;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">My Documents &amp; Reports</h4>
         </div>
-        <div>
-            <ul class="va-breadcrumb-list">
-                <li><a href="#"><i class="fas fa-house" style="font-size:14px;color:#4F46E5;"></i></a></li>
-                <li><span style="color:#94A3B8;">/</span></li>
-                <li class="active"><span>My Documents &amp; Reports</span></li>
-            </ul>
-        </div>
-    </div>
 
-    <!-- Subtab Navigation Bar -->
-    <div class="dior-subtab-nav-bar px-3 px-md-4 mb-4">
-        <button type="button" class="dior-subtab-pill btn" data-patient-tab="docs_meds" onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('docs_meds');">
-            <i class="fas fa-prescription-bottle-medical"></i> Prescriptions
-        </button>
-        <button type="button" class="dior-subtab-pill btn active" data-patient-tab="documents" onclick="if(typeof diorSwitchTab==='function') diorSwitchTab('documents');">
-            <i class="fas fa-file-lines"></i> Documents & Report
-        </button>
     </div>
 
     <div class="docs-card">
@@ -40,7 +24,7 @@
                 <div class="input-group input-group-sm dior-bs-search-group" style="width: 240px;">
 
                     <input type="text" id="dior-docs-search-input" class="form-control border-start-0 ps-0"
-                        placeholder="Search records..." aria-label="Search box" onkeyup="diorFilterDocs()">
+                        placeholder="Search records..." aria-label="Search box">
                 </div>
                 <div class="docs-actions-group">
                     <button type="button" aria-label="Delete selected items" class="docs-icon-btn docs-btn-danger btn"
@@ -63,17 +47,6 @@
                 </div>
             </div>
         </div>
-        <!-- Category Filter Pills -->
-        <div class="px-3 pt-3 pb-2 border-bottom d-flex flex-wrap gap-2 align-items-center">
-            <span class="small fw-bold text-secondary text-uppercase me-2"><i class="fas fa-filter text-primary me-1"></i> Filter:</span>
-            <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 dior-doc-cat-pill active" onclick="diorFilterDocsByCategory('all', this)">All</button>
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 dior-doc-cat-pill" onclick="diorFilterDocsByCategory('Signed Consent', this)"><i class="fas fa-file-signature me-1"></i>Signed Consent Forms</button>
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 dior-doc-cat-pill" onclick="diorFilterDocsByCategory('Clinical Record', this)">Clinical Records</button>
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 dior-doc-cat-pill" onclick="diorFilterDocsByCategory('Laboratory', this)">Lab &amp; Diagnostics</button>
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 dior-doc-cat-pill" onclick="diorFilterDocsByCategory('Prescription', this)">Prescriptions</button>
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 dior-doc-cat-pill" onclick="diorFilterDocsByCategory('Other', this)">Other</button>
-        </div>
-
         <div class="docs-table-wrapper">
             <table class="docs-table table table-hover" id="dior-docs-table">
                 <thead>
@@ -94,7 +67,6 @@
                     <?php if (!empty($documents)): ?>
                         <?php foreach ($documents as $doc): ?>
                             <tr data-doc-id="<?php echo esc_attr($doc['id'] ?? ''); ?>"
-                                data-category="<?php echo esc_attr($doc['category'] ?? 'Clinical Record'); ?>"
                                 data-doc-author-id="<?php echo esc_attr($doc['author_id'] ?? 0); ?>">
                                 <td><input type="checkbox" class="dior-ic-52ff4d551f form-check-input"></td>
                                 <td><span
@@ -147,8 +119,29 @@
     </div>
 
 
-    <!-- Patient document upload/edit modal (Strict Bootstrap 5 Standard) -->
-    <div class="modal fade" id="dior-document-modal" tabindex="-1" aria-labelledby="dior-document-modal-title" aria-hidden="true">
+    <script>
+        /* Document search is handled by the shared static-table layer
+           (assets/js/dior-static-table-interactions.js), which listens for
+           input events on the search box and re-renders row visibility
+           itself. The old per-category pill filter and its helpers were
+           removed: every document is now listed together. */
+
+        window.diorUpdateDocFileName = function (input) {
+            var label = document.getElementById('dior-doc-file-label');
+            if (!label) return;
+            if (input && input.files && input.files[0]) {
+                label.innerHTML = '<i class="fas fa-circle-check text-success me-1"></i> Selected: <strong>' + input.files[0].name + '</strong> (' + Math.round(input.files[0].size / 1024) + ' KB)';
+            } else {
+                label.textContent = '';
+            }
+        };
+    </script>
+
+</section>
+
+<!-- Rendered outside #tab-documents: Bootstrap modals cannot be opened while
+     an ancestor .dior-tab-panel is display:none, which left only the backdrop visible. -->
+<div class="modal fade" id="dior-document-modal" tabindex="-1" aria-labelledby="dior-document-modal-title" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div class="modal-header border-bottom py-3 px-4 bg-white d-flex align-items-center justify-content-between">
@@ -215,48 +208,3 @@
             </div>
         </div>
     </div>
-
-    <script>
-        var activeCategoryFilter = 'all';
-
-        window.diorFilterDocsByCategory = function(cat, btn) {
-            activeCategoryFilter = cat.toLowerCase();
-            document.querySelectorAll('.dior-doc-cat-pill').forEach(function(b) {
-                b.classList.remove('btn-primary', 'active');
-                b.classList.add('btn-outline-primary');
-            });
-            if (btn) {
-                btn.classList.remove('btn-outline-primary');
-                btn.classList.add('btn-primary', 'active');
-            }
-            diorFilterDocs();
-        };
-
-        window.diorFilterDocs = function() {
-            var searchInput = document.getElementById('dior-docs-search-input');
-            var q = (searchInput ? searchInput.value : '').toLowerCase().trim();
-            var rows = document.querySelectorAll('#dior-docs-tbody tr');
-            rows.forEach(function(r) {
-                if (r.querySelector('.dior-empty-state')) return;
-                var text = r.textContent.toLowerCase();
-                var cat = (r.getAttribute('data-category') || '').toLowerCase();
-                var matchesCat = (activeCategoryFilter === 'all') || 
-                                 (cat.indexOf(activeCategoryFilter) !== -1) || 
-                                 (activeCategoryFilter.indexOf('signed') !== -1 && (cat.indexOf('consent') !== -1 || text.indexOf('consent') !== -1));
-                var matchesQuery = !q || text.indexOf(q) !== -1;
-                r.style.display = (matchesCat && matchesQuery) ? '' : 'none';
-            });
-        };
-
-        window.diorUpdateDocFileName = function (input) {
-            var label = document.getElementById('dior-doc-file-label');
-            if (!label) return;
-            if (input && input.files && input.files[0]) {
-                label.innerHTML = '<i class="fas fa-circle-check text-success me-1"></i> Selected: <strong>' + input.files[0].name + '</strong> (' + Math.round(input.files[0].size / 1024) + ' KB)';
-            } else {
-                label.textContent = '';
-            }
-        };
-    </script>
-
-</section>

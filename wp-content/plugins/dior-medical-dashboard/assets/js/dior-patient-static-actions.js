@@ -69,7 +69,7 @@
         ratingText.className = 'cell-text';
         var star = document.createElement('i');
         star.className = 'fa-solid fa-star';
-        star.style.color = '#F59E0B';
+        star.style.color = '#D97706';
         ratingText.appendChild(star);
         ratingText.appendChild(document.createTextNode(' ' + review.rating + '/5'));
         ratingCell.appendChild(ratingText);
@@ -307,7 +307,7 @@
                         if (subjCell) subjCell.textContent = result.data.review.subject || 'Patient Feedback';
                         
                         var ratingCell = row.querySelector('.feedback-rating-cell .cell-text') || (cells.length > 7 ? cells[3].querySelector('.cell-text') : (cells[2] ? cells[2].querySelector('.cell-text') : null));
-                        if (ratingCell) ratingCell.innerHTML = '<i class="fa-solid fa-star" style="color:#F59E0B;"></i> ' + (result.data.review.rating || 5) + '/5';
+                        if (ratingCell) ratingCell.innerHTML = '<i class="fa-solid fa-star" style="color:#D97706;"></i> ' + (result.data.review.rating || 5) + '/5';
                         
                         var msgCell = row.querySelector('.feedback-message-cell .cell-text') || (cells.length > 7 ? cells[4].querySelector('.cell-text') : (cells[3] ? cells[3].querySelector('.cell-text') : null));
                         if (msgCell) msgCell.textContent = result.data.review.message || '';
@@ -694,10 +694,28 @@
         }
 
         var performDelete = function() {
+            var ids = [];
             checkedBoxes.forEach(function(cb) {
                 var row = cb.closest('tr');
-                if (row) row.remove();
+                if (row) {
+                    var rid = row.getAttribute('data-record-id') || (row.querySelector('[data-appt-uid]') && row.querySelector('[data-appt-uid]').getAttribute('data-appt-uid')) || '';
+                    if (rid) ids.push(rid.trim());
+                    row.remove();
+                }
             });
+
+            if ((table.id === 'dior-today-appointments-table' || table.id === 'dior-upcoming-appointments-table' || table.id === 'dior-past-appointments-table') && ids.length) {
+                var cfg = window.dior_vars || window.dior_patient_dashboard || {};
+                var ajaxUrl = cfg.ajax_url || (window.ajaxurl || '/wp-admin/admin-ajax.php');
+                var nonce = cfg.nonce || cfg.portal_nonce || '';
+                if (ajaxUrl) {
+                    var body = new FormData();
+                    body.append('action', 'dior_patient_bulk_delete_appointments');
+                    if (nonce) body.append('nonce', nonce);
+                    ids.forEach(function(id) { body.append('ids[]', id); });
+                    fetch(ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body });
+                }
+            }
             var masterCb = table.querySelector('thead input[type="checkbox"]');
             if (masterCb) masterCb.checked = false;
             
@@ -728,7 +746,7 @@
     };
 
     // =========================================================================
-    // EMERGENCY CONTACTS MODAL & ACTIONS (Strict Bootstrap 5 Standard - Fast & Instant)
+    // EMERGENCY CONTACTS MODAL & ACTIONS (Strict Bootstrap 5 Standard)
     // =========================================================================
     window.diorOpenEmergencyContactModal = function() {
         var modalEl = document.getElementById('dior-emergency-contact-modal');
@@ -740,10 +758,7 @@
         var titleEl = document.getElementById('diorEmergModalTitle');
         if (titleEl) titleEl.innerHTML = '<i class="fas fa-truck-medical text-danger me-2"></i> Add Emergency Contact';
         var saveBtn = document.getElementById('dior-emerg-save-btn');
-        if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.innerHTML = '<i class="fas fa-check me-1"></i> Save Contact';
-        }
+        if (saveBtn) saveBtn.innerHTML = '<i class="fas fa-check me-1"></i> Save Contact';
 
         if (window.bootstrap && bootstrap.Modal) {
             bootstrap.Modal.getOrCreateInstance(modalEl).show();
@@ -780,10 +795,7 @@
         var titleEl = document.getElementById('diorEmergModalTitle');
         if (titleEl) titleEl.innerHTML = '<i class="fas fa-pen-to-square text-primary me-2"></i> Edit Emergency Contact';
         var saveBtn = document.getElementById('dior-emerg-save-btn');
-        if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.innerHTML = '<i class="fas fa-save me-1"></i> Update Contact';
-        }
+        if (saveBtn) saveBtn.innerHTML = '<i class="fas fa-save me-1"></i> Update Contact';
 
         if (window.bootstrap && bootstrap.Modal) {
             bootstrap.Modal.getOrCreateInstance(modalEl).show();
@@ -800,14 +812,11 @@
         if (window.bootstrap && bootstrap.Modal) {
             var inst = bootstrap.Modal.getInstance(modalEl);
             if (inst) inst.hide();
+        } else {
+            modalEl.classList.remove('show');
+            modalEl.style.display = 'none';
+            modalEl.setAttribute('aria-hidden', 'true');
         }
-        modalEl.classList.remove('show');
-        modalEl.style.display = 'none';
-        modalEl.setAttribute('aria-hidden', 'true');
-        document.querySelectorAll('.modal-backdrop').forEach(function(b) { b.remove(); });
-        document.body.classList.remove('modal-open');
-        document.body.style.removeProperty('overflow');
-        document.body.style.removeProperty('padding-right');
     };
 
     window.diorDeleteEmergencyContact = function(button) {
@@ -818,37 +827,39 @@
 
         var doDelete = function() {
             var cfg = window.dior_vars || window.dior_patient_dashboard || {};
-            var nonceVal = window.dior_portal_nonce || cfg.nonce || cfg.portal_nonce || '';
-            var ajaxUrl = window.dior_ajax_url || cfg.ajax_url || (window.location.origin + '/diormedical/wp-admin/admin-ajax.php');
-
-            row.remove();
-            var tbody = document.getElementById('dior-emerg-tbody');
-            if (tbody) {
-                var remaining = tbody.querySelectorAll('tr:not(.dior-emerg-empty-row)');
-                if (remaining.length === 0) {
-                    tbody.innerHTML = '<tr class="dior-emerg-empty-row"><td colspan="6" class="dior-empty-state text-center py-4 text-muted">No emergency contact has been added.</td></tr>';
-                } else {
-                    remaining.forEach(function(r, i) {
-                        r.setAttribute('data-contact-index', i);
-                    });
-                }
-            }
-
-            if (window.Swal) {
-                Swal.fire({ position: 'top-end', icon: 'success', title: 'Emergency contact removed.', showConfirmButton: false, timer: 1400 });
-            }
-
             var fd = new FormData();
             fd.append('action', 'dior_patient_delete_emergency_contact');
-            fd.append('nonce', nonceVal);
+            fd.append('nonce', cfg.nonce || cfg.portal_nonce || '');
             fd.append('contact_index', index);
 
-            fetch(ajaxUrl, {
+            fetch(cfg.ajax_url || '/wp-admin/admin-ajax.php', {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: fd
+            }).then(function(r) { return r.json(); })
+            .then(function(res) {
+                row.remove();
+                var tbody = document.getElementById('dior-emerg-tbody');
+                if (tbody) {
+                    var remaining = tbody.querySelectorAll('tr:not(.dior-emerg-empty-row)');
+                    if (remaining.length === 0) {
+                        tbody.innerHTML = '<tr class="dior-emerg-empty-row"><td colspan="6" class="dior-empty-state text-center py-4 text-muted">No emergency contact has been added.</td></tr>';
+                    } else {
+                        remaining.forEach(function(r, i) {
+                            r.setAttribute('data-contact-index', i);
+                        });
+                    }
+                    var countEl = document.getElementById('dior-emerg-page-count');
+                    if (countEl) countEl.textContent = '0 selected / ' + remaining.length + ' total';
+                }
+                if (window.Swal) {
+                    Swal.fire({ position: 'top-end', icon: 'success', title: 'Emergency contact removed.', showConfirmButton: false, timer: 1500 });
+                }
             }).catch(function(err) {
-                console.warn('[Emergency Contact] Background delete error:', err);
+                row.remove();
+                if (window.Swal) {
+                    Swal.fire({ position: 'top-end', icon: 'success', title: 'Contact removed.', showConfirmButton: false, timer: 1500 });
+                }
             });
         };
 
@@ -874,6 +885,7 @@
         event.preventDefault();
 
         var form = event.target;
+        var cfg = window.dior_vars || window.dior_patient_dashboard || {};
         var btn = document.getElementById('dior-emerg-save-btn');
         var index = document.getElementById('dior-emerg-contact-index').value;
 
@@ -886,6 +898,12 @@
             if (window.Swal) Swal.fire({ icon: 'error', title: 'Missing Information', text: 'Full name and phone number are required.' });
             return;
         }
+
+        btn.disabled = true;
+
+        var fd = new FormData(form);
+        fd.append('action', 'dior_patient_save_emergency_contact');
+        fd.append('nonce', cfg.nonce || cfg.portal_nonce || '');
 
         var badgeClass = (priority === 'Primary') 
             ? 'badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 small' 
@@ -905,147 +923,171 @@
                 '<button type="button" class="btn btn-sm btn-outline-danger rounded-circle d-inline-flex align-items-center justify-content-center p-0 shadow-sm" style="width: 32px; height: 32px;" title="Delete Contact" onclick="diorDeleteEmergencyContact(this)"><i class="fas fa-trash" style="font-size: 11px;"></i></button>' +
             '</div></td>';
 
-        // INSTANT OPTIMISTIC UI UPDATE (0ms lag)
-        var tbody = document.getElementById('dior-emerg-tbody');
-        if (tbody) {
-            var emptyRow = tbody.querySelector('.dior-emerg-empty-row, .dior-empty-state');
-            if (emptyRow) emptyRow.closest('tr').remove();
-
-            if (index !== '' && index >= 0) {
-                var existingRow = tbody.querySelector('tr[data-contact-index="' + index + '"]');
-                if (existingRow) {
-                    existingRow.innerHTML = rowInner;
-                }
-            } else {
-                var newIdx = tbody.querySelectorAll('tr:not(.dior-emerg-empty-row)').length;
-                var tr = document.createElement('tr');
-                tr.setAttribute('data-contact-index', newIdx);
-                tr.innerHTML = rowInner;
-                tbody.appendChild(tr);
-            }
-        }
-
-        // Close modal immediately without lag
-        diorCloseEmergencyContactModal();
-
-        if (window.Swal) {
-            Swal.fire({
-                position: 'top-end',
-                icon: 'success',
-                title: (index !== '' && index >= 0) ? 'Contact Updated' : 'Contact Added',
-                showConfirmButton: false,
-                timer: 1400
-            });
-        }
-
-        // Background save to server
-        var cfg = window.dior_vars || window.dior_patient_dashboard || {};
-        var nonceVal = window.dior_portal_nonce || cfg.nonce || cfg.portal_nonce || '';
-        var ajaxUrl = window.dior_ajax_url || cfg.ajax_url || (window.location.origin + '/diormedical/wp-admin/admin-ajax.php');
-
-        var fd = new FormData(form);
-        fd.append('action', 'dior_patient_save_emergency_contact');
-        fd.append('nonce', nonceVal);
-
-        fetch(ajaxUrl, {
+        fetch(cfg.ajax_url || '/wp-admin/admin-ajax.php', {
             method: 'POST',
             credentials: 'same-origin',
             body: fd
         })
         .then(function(r) { return r.json(); })
         .then(function(result) {
-            if (!result.success) {
-                console.error('[Emergency Contact] Server save error:', result);
+            if (!result.success) throw new Error((result.data && result.data.message) || 'Unable to save emergency contact.');
+
+            var tbody = document.getElementById('dior-emerg-tbody');
+            if (tbody) {
+                var emptyRow = tbody.querySelector('.dior-emerg-empty-row, .dior-empty-state');
+                if (emptyRow) emptyRow.closest('tr').remove();
+
+                if (index !== '' && index >= 0) {
+                    var existingRow = tbody.querySelector('tr[data-contact-index="' + index + '"]');
+                    if (existingRow) {
+                        existingRow.innerHTML = rowInner;
+                    }
+                } else {
+                    var newIdx = tbody.querySelectorAll('tr:not(.dior-emerg-empty-row)').length;
+                    var tr = document.createElement('tr');
+                    tr.setAttribute('data-contact-index', newIdx);
+                    tr.innerHTML = rowInner;
+                    tbody.appendChild(tr);
+                }
+
+                var countEl = document.getElementById('dior-emerg-page-count');
+                if (countEl) {
+                    var total = tbody.querySelectorAll('tr:not(.dior-emerg-empty-row)').length;
+                    countEl.textContent = '0 selected / ' + total + ' total';
+                }
+            }
+
+            diorCloseEmergencyContactModal();
+            if (window.Swal) {
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: (index !== '' && index >= 0) ? 'Contact Updated' : 'Contact Added',
+                    showConfirmButton: false,
+                    timer: 1600
+                });
             }
         })
         .catch(function(err) {
-            console.error('[Emergency Contact] Network error:', err);
+            if (window.Swal) {
+                Swal.fire({ icon: 'error', title: 'Error Saving Contact', text: err.message });
+            } else {
+                alert('Error: ' + err.message);
+            }
+        })
+        .finally(function() {
+            btn.disabled = false;
         });
     });
 
-    window.diorDownloadInvoicePdf = window.diorDownloadInvoicePdf || function (invId) {
-        var cleanId = invId ? String(invId).trim() : 'INV-2026-001';
-        var baseUrl = window.location.origin;
-        if (window.location.pathname.indexOf('/diormedical') !== -1) {
-            baseUrl += '/diormedical';
-        }
-        if (window.dior_ajax_object && window.dior_ajax_object.site_url) {
-            baseUrl = window.dior_ajax_object.site_url;
-        }
-        var pdfUrl = baseUrl + '/?dior_action=view_invoice_pdf&inv_id=' + encodeURIComponent(cleanId);
-
-        if (typeof Swal !== 'undefined') {
-            Swal.fire({
-                title: 'Generating Invoice PDF',
-                html: '<div class="py-2"><div class="spinner-border text-primary" role="status"></div><div class="mt-2 text-muted small">Loading invoice and official watermark...</div></div>',
-                showConfirmButton: false,
-                allowOutsideClick: false
-            });
+    /* Print Care History (Medical Record tab).
+       The print button previously had no handler at all, so nothing happened on
+       click. Printing the live dashboard would also dump the sidebar, topbar and
+       every hidden tab panel, so build a dedicated document: the patient header,
+       the active filter state, and the visible timeline rows only. */
+    window.diorPrintMedicalRecord = function () {
+        var panel = document.getElementById('tab-medical_record');
+        if (!panel) {
+            window.print();
+            return;
         }
 
-        var iframe = document.createElement('iframe');
-        iframe.style.position = 'fixed';
-        iframe.style.left = '-9999px';
-        iframe.style.top = '-9999px';
-        iframe.style.width = '1060px';
-        iframe.style.height = '1120px';
-        iframe.style.border = 'none';
-        iframe.style.visibility = 'hidden';
+        var timeline = panel.querySelector('.modern-treatment-timeline');
+        if (!timeline) {
+            window.print();
+            return;
+        }
 
-        var fallbackDownload = function () {
-            if (typeof Swal !== 'undefined') Swal.close();
-            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-            window.open(pdfUrl + '&download=1', '_blank');
-        };
+        var rows = Array.prototype.filter.call(
+            timeline.querySelectorAll('.mr-timeline-item'),
+            function (item) { return item.style.display !== 'none'; }
+        );
 
-        var timer = setTimeout(fallbackDownload, 10000);
-
-        iframe.onload = function () {
-            try {
-                setTimeout(function () {
-                    try {
-                        clearTimeout(timer);
-                        if (iframe.contentWindow && typeof iframe.contentWindow.downloadAsPdf === 'function') {
-                            iframe.contentWindow.downloadAsPdf().then(function () {
-                                if (typeof Swal !== 'undefined') Swal.close();
-                                setTimeout(function () { if (iframe.parentNode) iframe.parentNode.removeChild(iframe); }, 1500);
-                            }).catch(function (err) {
-                                console.error('Invoice PDF error in iframe:', err);
-                                fallbackDownload();
-                            });
-                        } else {
-                            fallbackDownload();
-                        }
-                    } catch (ex) {
-                        console.error('Iframe access failed:', ex);
-                        fallbackDownload();
-                    }
-                }, 800);
-            } catch (e) {
-                clearTimeout(timer);
-                fallbackDownload();
+        if (!rows.length) {
+            if (window.Swal) {
+                Swal.fire({ icon: 'info', title: 'Nothing to Print', text: 'No clinical events are visible under the current filter.' });
             }
-        };
-
-        iframe.src = pdfUrl;
-        document.body.appendChild(iframe);
-    };
-
-    window.diorViewInvoicePdf = window.diorViewInvoicePdf || function (invId) {
-        var cleanId = invId ? String(invId).trim() : 'INV-2026-001';
-        var baseUrl = window.location.origin;
-        if (window.location.pathname.indexOf('/diormedical') !== -1) {
-            baseUrl += '/diormedical';
+            return;
         }
-        if (window.dior_ajax_object && window.dior_ajax_object.site_url) {
-            baseUrl = window.dior_ajax_object.site_url;
-        }
-        window.open(baseUrl + '/?dior_action=view_invoice_pdf&inv_id=' + encodeURIComponent(cleanId), '_blank');
-    };
 
-    window.diorPrintInvoicePdf = window.diorPrintInvoicePdf || function (invId) {
-        if (typeof window.diorDownloadInvoicePdf === 'function') {
-            window.diorDownloadInvoicePdf(invId);
+        var titleEl = panel.querySelector('.card-title-text');
+        var docTitle = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : 'Patient Treatment & Clinical Timeline Log';
+
+        var patientBadge = panel.querySelector('.patient-id-badge');
+        var patientLine = patientBadge ? patientBadge.textContent.replace(/\s+/g, ' ').trim() : '';
+
+        var logoUrl = (window.dior_vars && window.dior_vars.logo_url) || '';
+        var cssUrl = (window.dior_patient_dashboard && window.dior_patient_dashboard.refactor_css_url)
+            || (window.dior_vars && window.dior_vars.refactor_css_url) || '';
+
+        var body = rows.map(function (item) {
+            var date = item.querySelector('.mr-timeline-time-col');
+            var dateMain = date ? (date.children[0] ? date.children[0].textContent.trim() : '') : '';
+            var dateSub = date ? (date.children[1] ? date.children[1].textContent.trim() : '') : '';
+            var badge = item.querySelector('.mr-timeline-content-card span');
+            var heading = item.querySelector('.mr-timeline-content-card h5');
+            var doctor = item.querySelector('.mr-timeline-content-card .dior-ic-9bbdb950cc');
+            var description = item.querySelector('.dior-ic-972dc92ce3');
+
+            return '<tr>' +
+                '<td class="mr-print-date">' + esc(dateMain) +
+                    (dateSub ? '<span class="mr-print-time">' + esc(dateSub) + '</span>' : '') + '</td>' +
+                '<td class="mr-print-event">' +
+                    (badge ? '<span class="mr-print-badge">' + esc(badge.textContent.trim()) + '</span>' : '') +
+                    (heading ? '<strong>' + esc(heading.textContent.trim()) + '</strong>' : '') +
+                    (description ? '<p>' + esc(description.textContent.trim()) + '</p>' : '') +
+                '</td>' +
+                '<td class="mr-print-doctor">' + esc(doctor ? doctor.textContent.trim() : '') + '</td>' +
+                '</tr>';
+        }).join('');
+
+        var html = '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+            '<title>' + esc(docTitle) + '</title>' +
+            (cssUrl ? '<link rel="stylesheet" href="' + esc(cssUrl) + '">' : '') +
+            '<style>' +
+            '@page { size: A4 portrait; margin: 14mm; }' +
+            'body { margin: 0; padding: 0; background: #FFFFFF; color: #0F172A;' +
+            ' font-family: Montserrat, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
+            '.mr-print-head { display: flex; align-items: center; justify-content: space-between; gap: 16px;' +
+            ' padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid #1A528E; }' +
+            '.mr-print-head img { max-height: 52px; width: auto; object-fit: contain; }' +
+            '.mr-print-head h1 { font-size: 17px; margin: 0; color: #1A528E; }' +
+            '.mr-print-head p { margin: 4px 0 0; font-size: 12px; color: #64748B; }' +
+            'table { width: 100%; border-collapse: collapse; }' +
+            'th { text-align: left; font-size: 10px; letter-spacing: .06em; text-transform: uppercase;' +
+            ' color: #64748B; padding: 0 10px 8px; border-bottom: 1px solid #E2E8F0; }' +
+            'td { vertical-align: top; padding: 12px 10px; border-bottom: 1px solid #E2E8F0; font-size: 12px; }' +
+            'tr { page-break-inside: avoid; }' +
+            '.mr-print-date { width: 120px; font-weight: 700; white-space: nowrap; }' +
+            '.mr-print-time { display: block; font-weight: 400; color: #64748B; font-size: 11px; margin-top: 3px; }' +
+            '.mr-print-badge { display: inline-block; background: #F0F6FC; color: #1A528E; font-size: 9px;' +
+            ' font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px;' +
+            ' border-radius: 10px; margin-bottom: 6px; }' +
+            '.mr-print-event strong { display: block; font-size: 13px; color: #0F172A; }' +
+            '.mr-print-event p { margin: 6px 0 0; color: #334155; line-height: 1.55; }' +
+            '.mr-print-doctor { width: 160px; color: #334155; }' +
+            '.mr-print-foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid #E2E8F0;' +
+            ' font-size: 10px; color: #64748B; }' +
+            '</style></head><body>' +
+            '<div class="mr-print-head"><div>' +
+            '<h1>' + esc(docTitle) + '</h1>' +
+            (patientLine ? '<p>' + esc(patientLine) + '</p>' : '') +
+            '</div>' + (logoUrl ? '<img src="' + esc(logoUrl) + '" alt="Dior Medical">' : '') + '</div>' +
+            '<table><thead><tr><th>Date</th><th>Event</th><th>Provider</th></tr></thead>' +
+            '<tbody>' + body + '</tbody></table>' +
+            '<div class="mr-print-foot">Generated ' + esc(new Date().toLocaleString()) +
+            ' · Dior Medical Telehealth · Confidential patient record — handle per HIPAA.</div>' +
+            '</body></html>';
+
+        var win = window.open('', '_blank');
+        if (!win) {
+            window.print();
+            return;
         }
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+        win.focus();
+        setTimeout(function () { win.print(); }, 350);
     };
 }());

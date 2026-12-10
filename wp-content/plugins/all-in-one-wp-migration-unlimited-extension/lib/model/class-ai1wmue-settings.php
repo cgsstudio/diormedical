@@ -73,6 +73,74 @@ class Ai1wmue_Settings {
 		return update_option( AI1WM_BACKUPS_PATH_OPTION, $resolved );
 	}
 
+	/**
+	 * @param  string $path Resolved folder path
+	 * @return bool
+	 */
+	public function is_allowed_backups_path( $path ) {
+		if ( ! $this->is_browsable_backups_path( $path ) ) {
+			return false;
+		}
+
+		$path = $this->normalize_path( $path );
+
+		// The WordPress and content folders themselves would list backups from the whole site
+		foreach ( array( ABSPATH, WP_CONTENT_DIR ) as $site_path ) {
+			$site_path = realpath( $site_path );
+			if ( $site_path !== false && $path === $this->normalize_path( $site_path ) ) {
+				return false;
+			}
+		}
+
+		// A parent of storage would list unfinished export archives as backups
+		$storage_path = realpath( AI1WM_STORAGE_PATH );
+		if ( $storage_path !== false && strpos( $this->normalize_path( $storage_path ), $path ) === 0 ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Check whether a folder can be opened in the folder browser,
+	 * it can not when the folder and everything inside it are refused as backups folder
+	 *
+	 * @param  string $path Resolved folder path
+	 * @return bool
+	 */
+	public function is_browsable_backups_path( $path ) {
+		$path = $this->normalize_path( $path );
+
+		// Storage files are removed by the storage cleanup, plugin and theme folders are replaced on update,
+		// the upgrade folders are emptied by updates, and core folders have files the backups folder protection would overwrite
+		$reserved_paths = array(
+			AI1WM_STORAGE_PATH,
+			ai1wm_get_plugins_dir(),
+			WP_CONTENT_DIR . DIRECTORY_SEPARATOR . 'upgrade',
+			WP_CONTENT_DIR . DIRECTORY_SEPARATOR . 'upgrade-temp-backup',
+			ABSPATH . 'wp-admin',
+			ABSPATH . 'wp-includes',
+		);
+		foreach ( array_merge( $reserved_paths, ai1wm_get_themes_dirs() ) as $reserved_path ) {
+			$reserved_path = realpath( $reserved_path );
+			if ( $reserved_path !== false && strpos( $path, $this->normalize_path( $reserved_path ) ) === 0 ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Lowercase with a trailing separator, realpath() keeps the typed case on case-insensitive filesystems
+	 *
+	 * @param  string $path Folder path
+	 * @return string
+	 */
+	protected function normalize_path( $path ) {
+		return strtolower( rtrim( $path, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR );
+	}
+
 	public function reset_backups_path() {
 		return delete_option( AI1WM_BACKUPS_PATH_OPTION );
 	}

@@ -43,19 +43,10 @@ if (empty($patients)) {
 }
 ?>
 <section class="dior-tab-panel documents-tab-panel" id="tab-doc-patient-review">
-    <!-- Breadcrumb -->
+    <!-- Page Header -->
     <div class="mb-4" style="display:flex;justify-content:space-between;align-items:center;">
         <div>
             <h4 class="mb-0 text-dark" style="font-size:20px;font-weight:700;">Feedback &amp; Reviews</h4>
-        </div>
-        <div>
-            <ul class="va-breadcrumb-list"
-                style="display:flex;gap:8px;list-style:none;padding:0;margin:0;align-items:center;">
-                <li><a href="#"><i class="fas fa-house" style="font-size:14px;color:#4F46E5;"></i></a></li>
-                <li><span style="color:#94A3B8;">/</span></li>
-                <li class="active"><span style="color:#1E293B;font-weight:700;font-size:14px;">Feedback &amp;
-                        Reviews</span></li>
-            </ul>
         </div>
     </div>
 
@@ -120,7 +111,7 @@ if (empty($patients)) {
                             <tr data-id="<?php echo $rid; ?>">
                                 <td class="text-center"><input type="checkbox"
                                         class="va-checkbox rv-row-check form-check-input"></td>
-                                <td>
+                                <td data-label="Patient">
                                     <div class="va-user-profile">
                                         <img src="<?php echo $avatar ?: 'https://ui-avatars.com/api/?name=' . urlencode($fname) . '&background=random'; ?>"
                                             onerror="this.src='https://ui-avatars.com/api/?name=<?php echo urlencode($fname); ?>&background=random'"
@@ -128,8 +119,8 @@ if (empty($patients)) {
                                         <span class="va-user-name"><?php echo $fname; ?></span>
                                     </div>
                                 </td>
-                                <td><?php echo $subject !== '' ? $subject : 'Patient Review'; ?></td>
-                                <td>
+                                <td data-label="Subject"><?php echo $subject !== '' ? $subject : 'Patient Review'; ?></td>
+                                <td data-label="Rating">
                                     <div style="color:#F59E0B;font-size:14px;display:flex;gap:2px;">
                                         <?php for ($i = 1; $i <= 5; $i++): ?>
                                             <i class="fa-<?php echo $i <= $rating ? 'solid' : 'regular'; ?> fa-star" <?php if ($i > $rating)
@@ -137,11 +128,11 @@ if (empty($patients)) {
                                         <?php endfor; ?>
                                     </div>
                                 </td>
-                                <td><i class="far fa-calendar va-icon-blue"></i> <?php echo $date_f; ?></td>
-                                <td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
+                                <td data-label="Date"><i class="far fa-calendar va-icon-blue"></i> <?php echo $date_f; ?></td>
+                                <td data-label="Comment" style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
                                     title="<?php echo $comment; ?>"><?php echo $comment; ?></td>
-                                <td><span class="va-badge <?php echo $badge; ?>"><?php echo $status; ?></span></td>
-                                <td>
+                                <td data-label="Status"><span class="va-badge <?php echo $badge; ?>"><?php echo $status; ?></span></td>
+                                <td data-label="Actions">
                                     <div class="va-row-actions">
                                         <button type="button" class="va-action-btn-sm va-btn-view btn" title="View Review"
                                             data-enc="<?php echo $enc; ?>" data-name="<?php echo esc_attr($fname); ?>"
@@ -169,6 +160,10 @@ if (empty($patients)) {
                     <?php endif; ?>
                 </tbody>
             </table>
+        </div>
+        <div id="rv-pagination" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid #eef1f5;flex-wrap:wrap;width:100%;box-sizing:border-box;">
+            <div id="rv-pagination-info" style="font-size:13px;color:#64748b;">Showing 0 to 0 of 0 entries</div>
+            <div id="rv-pagination-nav" aria-label="Reviews pagination" style="display:flex;align-items:center;gap:6px;margin-left:auto;justify-content:flex-end;"></div>
         </div>
 
     </div>
@@ -304,6 +299,43 @@ if (empty($patients)) {
         var ajaxUrl = '<?php echo esc_js($ajax_url); ?>';
         var nonce = '<?php echo esc_js($nonce); ?>';
         var allRows = [];
+        var filteredRows = [];
+        var currentPage = 1;
+        var pageSize = 10;
+
+        function renderPagination(resetPage) {
+            var info = document.getElementById('rv-pagination-info');
+            var nav = document.getElementById('rv-pagination-nav');
+            if (!info || !nav) return;
+            if (resetPage) currentPage = 1;
+            var total = filteredRows.length;
+            var pages = Math.max(1, Math.ceil(total / pageSize));
+            currentPage = Math.min(Math.max(1, currentPage), pages);
+            allRows.forEach(function (row) { row.style.display = 'none'; });
+            var start = (currentPage - 1) * pageSize;
+            filteredRows.slice(start, start + pageSize).forEach(function (row) { row.style.display = ''; });
+            var emptyRow = document.querySelector('#rv-tbody tr:not([data-id])');
+            if (emptyRow) emptyRow.style.display = total === 0 ? '' : 'none';
+            info.textContent = 'Showing ' + (total ? start + 1 : 0) + ' to ' + Math.min(start + pageSize, total) + ' of ' + total + ' entries';
+            nav.innerHTML = '';
+            function addButton(label, page, disabled, active) {
+                var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = label;
+                btn.className = 'btn btn-sm ' + (active ? 'btn-primary' : 'btn-outline-secondary');
+                btn.style.cssText = 'min-width:34px;height:34px;border-radius:8px;padding:4px 10px;' + (active ? 'background:#0b477f;border-color:#0b477f;color:#fff;' : '');
+                btn.disabled = !!disabled; if (btn.disabled) btn.style.opacity = '.45';
+                btn.addEventListener('click', function () { currentPage = page; renderPagination(false); }); nav.appendChild(btn);
+            }
+            addButton('‹', Math.max(1, currentPage - 1), currentPage === 1, false);
+            addButton(String(currentPage), currentPage, true, true);
+            addButton('›', Math.min(pages, currentPage + 1), currentPage >= pages, false);
+        }
+
+        function applyReviewFilter(resetPage) {
+            var input = document.getElementById('rv-search');
+            var q = input ? input.value.toLowerCase().trim() : '';
+            filteredRows = allRows.filter(function (row) { return row.textContent.toLowerCase().indexOf(q) !== -1; });
+            renderPagination(resetPage);
+        }
 
         function init() {
             allRows = Array.from(document.querySelectorAll('#rv-tbody tr[data-id]'));
@@ -321,15 +353,8 @@ if (empty($patients)) {
             }
 
             var searchInput = document.getElementById('rv-search');
-            if (searchInput) {
-                searchInput.addEventListener('input', function () {
-                    var q = this.value.toLowerCase().trim();
-                    allRows.forEach(function (row) {
-                        var text = row.textContent.toLowerCase();
-                        row.style.display = (!q || text.indexOf(q) !== -1) ? '' : 'none';
-                    });
-                });
-            }
+            if (searchInput) searchInput.addEventListener('input', function () { applyReviewFilter(true); });
+            applyReviewFilter(true);
 
             var exportBtn = document.getElementById('rv-export-btn');
             if (exportBtn) {
@@ -390,6 +415,7 @@ if (empty($patients)) {
                                         allRows = allRows.filter(function (r) { return r !== row; });
                                         row.remove();
                                     });
+                                    applyReviewFilter(false);
                                     if (selectAll) selectAll.checked = false;
                                     Swal.fire({ icon: 'success', title: 'Deleted', text: 'Reviews deleted successfully.', toast: true, position: 'top-end', timer: 2000, showConfirmButton: false });
                                 } else {
@@ -480,7 +506,7 @@ if (empty($patients)) {
                     .then(function (res) {
                         if (res.success) {
                             var row = btn.closest('tr');
-                            allRows = allRows.filter(function (r) { return r !== row; }); row.remove();
+                            allRows = allRows.filter(function (r) { return r !== row; }); row.remove(); applyReviewFilter(false);
                             Swal.fire({ icon: 'success', title: 'Deleted', text: 'Review deleted successfully.', toast: true, position: 'top-end', timer: 2000, showConfirmButton: false });
                         } else { Swal.fire({ icon: 'error', title: 'Delete Failed', text: res.data && res.data.message ? res.data.message : 'Delete failed.' }); }
                     });

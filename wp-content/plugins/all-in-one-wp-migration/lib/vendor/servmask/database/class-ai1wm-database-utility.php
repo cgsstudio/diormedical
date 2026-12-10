@@ -115,7 +115,7 @@ class Ai1wm_Database_Utility {
 		$pos = 0;
 
 		$result = self::parse_serialized_values( $data, $pos, $search, $replace );
-		if ( $pos !== strlen( $data ) ) {
+		if ( $pos !== strlen( $data ) || $result === '' ) {
 			// Failed to parse entire data
 			return strtr( $data, array_combine( $search, $replace ) );
 		}
@@ -156,7 +156,13 @@ class Ai1wm_Database_Utility {
 					return '';
 				}
 
-				$str_length = (int) substr( $data, $pos, $len_end - $pos );
+				$str_length = substr( $data, $pos, $len_end - $pos );
+				if ( ! ctype_digit( $str_length ) ) {
+					$pos--;
+					return '';
+				}
+
+				$str_length = (int) $str_length;
 
 				$pos = $len_end + 1;
 				if ( ! isset( $data[ $pos ] ) || $data[ $pos ] !== '"' ) {
@@ -189,7 +195,7 @@ class Ai1wm_Database_Utility {
 				// Attempt to parse the string as serialized data
 				$pos_inner  = 0;
 				$parsed_str = self::parse_serialized_values( $str, $pos_inner, $search, $replace );
-				if ( $pos_inner === strlen( $str ) ) {
+				if ( $pos_inner === strlen( $str ) && $parsed_str !== '' ) {
 					// The string is serialized data, use the parsed string
 					$new_str = $parsed_str;
 				} else {
@@ -242,7 +248,13 @@ class Ai1wm_Database_Utility {
 					return '';
 				}
 
-				$array_length = (int) substr( $data, $pos, $len_end - $pos );
+				$array_length = substr( $data, $pos, $len_end - $pos );
+				if ( ! ctype_digit( $array_length ) ) {
+					$pos--;
+					return '';
+				}
+
+				$array_length = (int) $array_length;
 
 				$pos = $len_end + 1;
 				if ( ! isset( $data[ $pos ] ) || $data[ $pos ] !== '{' ) {
@@ -285,7 +297,13 @@ class Ai1wm_Database_Utility {
 					return '';
 				}
 
-				$class_length = (int) substr( $data, $pos, $class_len_end - $pos );
+				$class_length = substr( $data, $pos, $class_len_end - $pos );
+				if ( ! ctype_digit( $class_length ) ) {
+					$pos--;
+					return '';
+				}
+
+				$class_length = (int) $class_length;
 
 				$pos = $class_len_end + 1;
 				if ( ! isset( $data[ $pos ] ) || $data[ $pos ] !== '"' ) {
@@ -315,7 +333,13 @@ class Ai1wm_Database_Utility {
 					return '';
 				}
 
-				$prop_count = (int) substr( $data, $pos, $prop_len_end - $pos );
+				$prop_count = substr( $data, $pos, $prop_len_end - $pos );
+				if ( ! ctype_digit( $prop_count ) ) {
+					$pos--;
+					return '';
+				}
+
+				$prop_count = (int) $prop_count;
 
 				$pos = $prop_len_end + 1;
 				if ( ! isset( $data[ $pos ] ) || $data[ $pos ] !== '{' ) {

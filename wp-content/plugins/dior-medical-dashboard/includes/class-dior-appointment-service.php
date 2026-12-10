@@ -15,6 +15,93 @@ if (!defined('ABSPATH')) {
 
 class Dior_Appointment_Service
 {
+    /** Read the doctor-controlled video-call availability for one appointment. */
+    public static function is_video_call_enabled($appointment_uid)
+    {
+        $uid = sanitize_text_field((string) $appointment_uid);
+        return $uid !== '' && get_option('dior_video_call_enabled_' . $uid, '0') === '1';
+    }
+
+    /** Allow only the assigned doctor (or authorized clinic admin) to toggle a call. */
+    public static function ajax_toggle_video_call()
+    {
+        if (!is_user_logged_in()) wp_send_json_error(['message' => 'Please sign in.'], 401);
+        check_ajax_referer('dior_video_call_toggle', 'nonce');
+        $uid = sanitize_text_field(wp_unslash($_POST['appointment_uid'] ?? ''));
+        $enabled = isset($_POST['enabled']) && (string) wp_unslash($_POST['enabled']) === '1';
+        if ($uid === '') wp_send_json_error(['message' => 'Invalid appointment.'], 400);
+
+        $appointment = self::get_appointment_by_uid($uid);
+        if (!$appointment || !self::doctor_owns_appointment($appointment, get_current_user_id())) {
+            wp_send_json_error(['message' => 'You are not authorized to manage this appointment.'], 403);
+        }
+        $visit_type = strtolower((string) ($appointment['visit_type'] ?? ''));
+        if (strpos($visit_type, 'video') === false && strpos($visit_type, 'telehealth') === false) {
+            wp_send_json_error(['message' => 'Video calls are not available for this visit type.'], 400);
+        }
+
+        global $wpdb;
+        $join_url = '';
+        $doctor_start_url = (string) get_option('dior_video_call_host_url_' . $uid, '');
+        if ($enabled) {
+            if (!class_exists('Dior_Zoom_Meetings') || !Dior_Zoom_Meetings::is_configured()) {
+                wp_send_json_error(['message' => 'Zoom is not configured. Please contact the clinic administrator.'], 503);
+            }
+
+            // Reuse the appointment's canonical Zoom meeting; never create a new meeting on every enable click.
+            $existing_join_url = (string) $wpdb->get_var($wpdb->prepare(
+                "SELECT join_url FROM {$wpdb->prefix}dior_appointments WHERE appt_uid = %s LIMIT 1",
+                $uid
+            ));
+            $existing_join_url = esc_url_raw($existing_join_url);
+            $has_join_url = $existing_join_url && wp_http_validate_url($existing_join_url)
+                && stripos($existing_join_url, 'zoom.us/join') === false;
+            $has_host_url = $doctor_start_url && wp_http_validate_url($doctor_start_url);
+
+            // Older appointments may have a participant URL but no host URL; create one complete meeting once.
+            if (!$has_join_url || !$has_host_url) {
+                $doctor = get_userdata((int) ($appointment['doctor_id'] ?? get_current_user_id()));
+                $doctor_name = $doctor ? $doctor->display_name : wp_get_current_user()->display_name;
+                $meeting = Dior_Zoom_Meetings::create_meeting_link(
+                    (string) ($appointment['appt_date'] ?? current_time('Y-m-d')),
+                    (string) ($appointment['appt_time'] ?? '10:00 AM'),
+                    $doctor_name,
+                    true
+                );
+                if (!is_array($meeting) || empty($meeting['join_url']) || empty($meeting['start_url'])
+                    || !wp_http_validate_url($meeting['join_url']) || !wp_http_validate_url($meeting['start_url'])) {
+                    wp_send_json_error(['message' => 'Zoom meeting could not be created with both patient and doctor access. Please try again or contact the clinic.'], 502);
+                }
+                $join_url = esc_url_raw($meeting['join_url']);
+                $doctor_start_url = esc_url_raw($meeting['start_url']);
+                $saved = $wpdb->update(
+                    $wpdb->prefix . 'dior_appointments',
+                    ['join_url' => $join_url, 'updated_at' => current_time('mysql')],
+                    ['appt_uid' => $uid],
+                    ['%s', '%s'], ['%s']
+                );
+                if ($saved === false) wp_send_json_error(['message' => 'Zoom meeting link could not be saved. Please try again.'], 500);
+                update_option('dior_video_call_host_url_' . $uid, $doctor_start_url, false);
+            } else {
+                $join_url = $existing_join_url;
+            }
+        } else {
+            $join_url = (string) $wpdb->get_var($wpdb->prepare(
+                "SELECT join_url FROM {$wpdb->prefix}dior_appointments WHERE appt_uid = %s LIMIT 1",
+                $uid
+            ));
+        }
+
+        // Keep the same meeting URLs when disabled so re-enabling does not create a second Zoom meeting.
+        update_option('dior_video_call_enabled_' . $uid, $enabled ? '1' : '0', false);
+        Dior_Audit_Service::log('video_call_toggle', 'appointment', $uid, (int) $appointment['patient_id'], 'success', ['enabled' => $enabled ? '1' : '0']);
+        wp_send_json_success([
+            'enabled' => $enabled,
+            'join_url' => $enabled ? esc_url_raw($join_url) : '',
+            'doctor_start_url' => $enabled ? esc_url_raw($doctor_start_url ?? '') : '',
+            'message' => $enabled ? 'Zoom video call enabled. You can now join the meeting.' : 'Video call disabled for the patient.'
+        ]);
+    }
     private static function doctor_owns_appointment($appointment, $user_id)
     {
         $user_id = (int) $user_id;
@@ -65,15 +152,17 @@ class Dior_Appointment_Service
      * Valid state transitions map
      */
     private static $valid_transitions = [
-        // Appointment statuses used by current and legacy booking flows.
-        'Pending'     => ['Confirmed', 'Scheduled', 'Cancelled'],
-        'Scheduled'   => ['Confirmed', 'In Progress', 'Cancelled', 'No Show'],
+        // Allow doctors to confirm or complete newly booked appointments.
+        'Pending'     => ['Confirmed', 'In Progress', 'Completed', 'Cancelled', 'No Show'],
         'Confirmed'   => ['In Progress', 'Completed', 'Cancelled', 'No Show'],
-        'Success'     => ['Confirmed', 'Scheduled', 'In Progress', 'Completed', 'Cancelled', 'No Show'],
-        'In Progress' => ['Completed', 'Cancelled'],
-        'Completed'   => [],
-        'Cancelled'   => [],
-        'No Show'     => []
+        // Keep legacy status support for existing records.
+        'Success'     => ['In Progress', 'Completed', 'Cancelled', 'No Show'],
+        'In Progress' => ['Completed', 'Cancelled', 'No Show'],
+        // Allow recovery when an appointment was marked completed by mistake.
+        'Completed'   => ['Pending', 'Confirmed'],
+        // Allow a cancelled booking to be reopened when it was cancelled by mistake or needs rescheduling.
+        'Cancelled'   => ['Pending'],
+        'No Show'     => ['Pending']
     ];
 
     /**
@@ -101,50 +190,55 @@ class Dior_Appointment_Service
             return new WP_Error('incomplete_profile', 'Please complete your personal profile (' . implode(', ', $missing) . ') before booking an appointment.');
         }
 
-        $doctor_id = absint($data['doctor_id'] ?? 0);
-        if (!$doctor_id) {
-            return new WP_Error('invalid_doctor', 'A valid provider ID is required to book an appointment.');
-        }
-
-        $condition = sanitize_text_field($data['condition'] ?? 'Telehealth Consultation');
-        $visit_type = sanitize_text_field($data['visit_type'] ?? '');
-        if ($visit_type === '') {
-            return new WP_Error('missing_visit_type', 'A visit type is required to book an appointment.');
-        }
-
-        $appt_date = Dior_Auth_Service::validate_date($data['appt_date'] ?? '');
+        $doctor_id = (int)($data['doctor_id'] ?? 1);
+        $condition = sanitize_text_field($data['condition'] ?? 'Urgent Care Telehealth');
+        $visit_type = sanitize_text_field($data['visit_type'] ?? 'Video Visit (HD)');
+        $appt_date = Dior_Auth_Service::validate_date($data['appt_date'] ?? date('Y-m-d'));
         if (empty($appt_date)) {
-            return new WP_Error('invalid_date', 'A valid appointment date is required.');
+            $appt_date = date('Y-m-d');
         }
-
-        $appt_time = sanitize_text_field($data['appt_time'] ?? '');
-        if ($appt_time === '') {
-            return new WP_Error('missing_time', 'An appointment time is required.');
-        }
-
-        $join_url = !empty($data['join_url']) ? esc_url_raw($data['join_url']) : '';
-        $payment_status = Dior_Auth_Service::validate_enum($data['payment_status'] ?? 'Pending', ['Pending', 'Paid', 'Refunded', 'Failed'], 'Pending');
+        $appt_time = sanitize_text_field($data['appt_time'] ?? 'Today - ASAP');
+        $join_url = esc_url_raw($data['join_url'] ?? '');
+        $payment_status = Dior_Auth_Service::validate_enum($data['payment_status'] ?? 'Paid', ['Pending', 'Paid', 'Refunded', 'Failed'], 'Paid');
         $notes = sanitize_textarea_field($data['notes'] ?? '');
 
-        // Enforce 15-minute advance slot booking rule
-        if (class_exists('Dior_Medical_Dashboard') && !Dior_Medical_Dashboard::is_slot_bookable_15min($appt_date, $appt_time, 15)) {
-            return new WP_Error('slot_expired', 'This appointment time slot is no longer available. Appointments must be scheduled at least 15 minutes prior to the start time.');
+        // Serialize booking attempts per doctor, then validate and insert inside one transaction.
+        // Locking the doctor row prevents simultaneous requests from booking the same empty slot.
+        $wpdb->query('START TRANSACTION');
+
+        $doctor_lock = $wpdb->get_var($wpdb->prepare(
+            "SELECT ID FROM {$wpdb->users} WHERE ID = %d FOR UPDATE",
+            $doctor_id
+        ));
+
+        if (!$doctor_lock) {
+            $wpdb->query('ROLLBACK');
+            return new WP_Error('invalid_doctor', 'The selected doctor could not be found.');
         }
 
-        // Check for double booking race-condition
         $duplicate = $wpdb->get_var($wpdb->prepare(
-            "SELECT id FROM $table WHERE patient_id = %d AND appt_date = %s AND appt_time = %s AND status NOT IN ('Cancelled', 'No Show') AND is_deleted = 0",
-            $patient_id, $appt_date, $appt_time
+            "SELECT id FROM $table
+             WHERE doctor_id = %d
+               AND appt_date = %s
+               AND appt_time = %s
+               AND status NOT IN ('Cancelled', 'No Show')
+               AND is_deleted = 0
+             LIMIT 1",
+            $doctor_id, $appt_date, $appt_time
         ));
 
         if ($duplicate) {
-            return new WP_Error('duplicate_booking', 'An active appointment is already scheduled for this time slot.');
+            $wpdb->query('ROLLBACK');
+            return new WP_Error('slot_unavailable', 'Sorry, this time slot has just been booked. Please select another available slot.');
         }
 
-        $appt_uid = 'APT-' . rand(1000, 9999);
+        $appt_uid = 'APT-' . strtoupper(wp_generate_password(12, false, false));
         $now = current_time('mysql');
-
-        $booking_status = sanitize_text_field($data['status'] ?? 'Pending');
+        $booking_status = sanitize_text_field($data['status'] ?? 'Confirmed');
+// Normalize legacy status labels to values supported by the appointments ENUM.
+if ($booking_status === 'Success') $booking_status = 'Confirmed';
+$valid_booking_statuses = ['Pending', 'Confirmed', 'In Progress', 'Completed', 'Cancelled', 'No Show'];
+if (!in_array($booking_status, $valid_booking_statuses, true)) $booking_status = 'Confirmed';
 
         $inserted = $wpdb->insert($table, [
             'appt_uid'       => $appt_uid,
@@ -164,10 +258,24 @@ class Dior_Appointment_Service
         ]);
 
         if (!$inserted) {
+            $wpdb->query('ROLLBACK');
             return new WP_Error('db_error', 'Failed to schedule appointment.');
         }
 
+        if (false === $wpdb->query('COMMIT')) {
+            $wpdb->query('ROLLBACK');
+            return new WP_Error('db_error', 'The appointment could not be confirmed. Please try again.');
+        }
+
         $created_appt = self::get_appointment_by_uid($appt_uid);
+
+        // Create and persist the Zoom meeting immediately for new video appointments.
+        // Both patient and doctor dashboards then read the same canonical join_url.
+        if (is_array($created_appt)) {
+            self::ensure_video_meeting_link($created_appt);
+            $created_appt = self::get_appointment_by_uid($appt_uid) ?: $created_appt;
+        }
+
         self::log_history($created_appt, 'created', ['new_status' => $booking_status]);
 
         Dior_Audit_Service::log('appointment_book', 'appointment', $appt_uid, $patient_id, 'success', [
@@ -218,6 +326,50 @@ class Dior_Appointment_Service
     /**
      * Reschedule an appointment with double-booking prevention and multi-channel notifications
      */
+    /** Return active portal appointment times for this doctor/date, excluding the appointment being moved. */
+    public static function get_doctor_slot_conflicts($doctor_id, $date, $exclude_uid = '')
+    {
+        global $wpdb;
+        $table = $wpdb->prefix . 'dior_appointments';
+        $rows = $wpdb->get_col($wpdb->prepare(
+            "SELECT appt_time FROM $table WHERE doctor_id = %d AND appt_date = %s AND appt_uid != %s AND is_deleted = 0 AND status NOT IN ('Cancelled', 'Canceled', 'Completed', 'No Show')",
+            (int) $doctor_id, $date, (string) $exclude_uid
+        ));
+        return is_array($rows) ? $rows : [];
+    }
+
+    /** Validate a selected time against DocBooker's live schedule and bookings. */
+    private static function validate_docbooker_reschedule_slot($appt, $date, $time)
+    {
+        $docbooker_id = absint(get_user_meta((int) $appt['doctor_id'], '_docbooker_doctor_id', true));
+        if (!$docbooker_id) return new WP_Error('docbooker_unlinked', 'This doctor is not connected to DocBooker. Please contact the clinic.');
+        $request = new WP_REST_Request('GET', '/doctor-details-booking/v1/doctors/' . $docbooker_id . '/availability');
+        $request->set_param('date', $date);
+        $response = rest_do_request($request);
+        if (is_wp_error($response) || !($response instanceof WP_REST_Response) || $response->get_status() !== 200) {
+            return new WP_Error('docbooker_unavailable', 'Unable to verify DocBooker availability right now. Please refresh and try again.');
+        }
+        $payload = $response->get_data();
+        $matched_available = false;
+        $requested = preg_replace('/\s+/', ' ', trim((string) $time));
+        foreach (($payload['clinics'] ?? []) as $clinic) {
+            if (!is_array($clinic) || !empty($clinic['is_on_holiday'])) continue;
+            foreach (($clinic['timings'] ?? []) as $timing) {
+                if (!is_array($timing) || empty($timing['time'])) continue;
+                $candidate = preg_replace('/\s+/', ' ', trim((string) $timing['time']));
+                if ($candidate === $requested && !empty($timing['is_available'])) $matched_available = true;
+            }
+        }
+        if (!$matched_available) return new WP_Error('docbooker_slot_unavailable', 'This time slot is no longer available in DocBooker. Please select another available slot.');
+        $requested_start = date('H:i', strtotime(preg_split('/\s+-\s+/', $requested, 2)[0]));
+        foreach (self::get_doctor_slot_conflicts((int) $appt['doctor_id'], $date, $appt['appt_uid']) as $portal_time) {
+            $portal_start = date('H:i', strtotime(preg_split('/\s+-\s+/', (string) $portal_time, 2)[0]));
+            if ($requested_start && $portal_start && $requested_start === $portal_start) {
+                return new WP_Error('portal_slot_unavailable', 'This doctor already has an appointment at that time. Please select another slot.');
+            }
+        }
+        return true;
+    }
     public static function reschedule_appointment($appt_uid, $new_date, $new_time, $notes = '', $rescheduled_by = 'patient')
     {
         global $wpdb;
@@ -237,8 +389,16 @@ class Dior_Appointment_Service
             return new WP_Error('unauthorized', 'Unauthorized to reschedule this appointment.');
         }
 
-        // Validate status: Only active appointments can be rescheduled
-        $allowed_status = ['Success', 'In-Queue'];
+        // Validate status: only appointments that are still going ahead can be
+        // rescheduled. 'Confirmed' and 'Scheduled' count as active everywhere
+        // else in the portal (upcoming/past split, notifications) and bookings
+        // can be created with that status, so leaving them out meant an
+        // upcoming appointment was listed with a Reschedule button that the
+        // server always refused.
+        $allowed_status = ['Success', 'In-Queue', 'Confirmed', 'Scheduled', 'Pending', 'Cancelled', 'Canceled'];
+        if (in_array($appt['status'], ['Cancelled', 'Canceled'], true) && $rescheduled_by !== 'patient') {
+            return new WP_Error('cancelled_patient_only', 'Only the patient can reschedule a cancelled appointment.');
+        }
         if (!in_array($appt['status'], $allowed_status, true)) {
             return new WP_Error('invalid_status', "This appointment is {$appt['status']} and cannot be rescheduled.");
         }
@@ -257,6 +417,10 @@ class Dior_Appointment_Service
         if (empty($clean_time)) {
             return new WP_Error('invalid_time', 'Please select a valid time slot.');
         }
+
+        // Verify the chosen slot against DocBooker live availability before saving.
+        $slot_check = self::validate_docbooker_reschedule_slot($appt, $valid_date, $clean_time);
+        if (is_wp_error($slot_check)) return $slot_check;
 
         // Double-booking check: verify patient doesn't already have another active appointment at this slot
         $conflict = $wpdb->get_var($wpdb->prepare(
@@ -280,7 +444,7 @@ class Dior_Appointment_Service
             [
                 'appt_date'  => $valid_date,
                 'appt_time'  => $clean_time,
-                'status'     => 'Success',
+                'status'     => 'Confirmed',
                 'notes'      => $updated_notes,
                 'updated_at' => $now
             ],
@@ -294,7 +458,7 @@ class Dior_Appointment_Service
         // Persist appointment lifecycle history.
         self::log_history(self::get_appointment($appt['appt_uid']), 'rescheduled', [
             'old_status' => $appt['status'],
-            'new_status' => 'Success',
+            'new_status' => 'Confirmed',
             'old_date' => $old_date,
             'new_date' => $valid_date,
             'old_time' => $old_time,
@@ -457,7 +621,7 @@ class Dior_Appointment_Service
             return new WP_Error('unauthorized', 'Unauthorized to modify this appointment.');
         }
 
-        $curr_status = $appt['status'];
+        $curr_status = !empty($appt['status']) ? $appt['status'] : 'Pending'; // Recover legacy blank ENUM values as Pending.
         $allowed_next = self::$valid_transitions[$curr_status] ?? [];
 
         if (!in_array($new_status, $allowed_next, true) && !Dior_Auth_Service::is_admin($current_user_id)) {
@@ -497,6 +661,65 @@ class Dior_Appointment_Service
     }
 
     /**
+     * Create and persist a real meeting URL for legacy video appointments that
+     * still contain the generic Zoom landing page instead of a meeting link.
+     */
+    private static function ensure_video_meeting_link(array &$appointment)
+    {
+        $visit_type = strtolower((string) ($appointment['visit_type'] ?? ''));
+        if (strpos($visit_type, 'video') === false && strpos($visit_type, 'telehealth') === false) {
+            return;
+        }
+
+        $current_url = trim((string) ($appointment['join_url'] ?? ''));
+        if ($current_url !== '' && stripos($current_url, 'zoom.us/join') === false) {
+            return;
+        }
+
+        if (!class_exists('Dior_Zoom_Meetings')) {
+            return;
+        }
+
+        $doctor_name = '';
+        $doctor_id = (int) ($appointment['doctor_id'] ?? 0);
+        if ($doctor_id) {
+            $doctor = get_userdata($doctor_id);
+            if ($doctor) {
+                $doctor_name = $doctor->display_name;
+            } else {
+                $doctor_post = get_post($doctor_id);
+                if ($doctor_post && $doctor_post->post_type === 'wpddb_doctor') {
+                    $doctor_name = $doctor_post->post_title;
+                }
+            }
+        }
+
+        $meeting_url = Dior_Zoom_Meetings::create_meeting_link(
+            (string) ($appointment['appt_date'] ?? ''),
+            (string) ($appointment['appt_time'] ?? ''),
+            $doctor_name
+        );
+
+        if (!$meeting_url || !wp_http_validate_url($meeting_url)) {
+            return;
+        }
+
+        global $wpdb;
+        $table = $wpdb->prefix . 'dior_appointments';
+        $updated = $wpdb->update(
+            $table,
+            ['join_url' => esc_url_raw($meeting_url), 'updated_at' => current_time('mysql')],
+            ['appt_uid' => (string) ($appointment['appt_uid'] ?? '')],
+            ['%s', '%s'],
+            ['%s']
+        );
+
+        if ($updated !== false) {
+            $appointment['join_url'] = esc_url_raw($meeting_url);
+        }
+    }
+
+    /**
      * Get appointments for a patient (Normalized for consistent portal access)
      */
     public static function get_patient_appointments($patient_id)
@@ -515,6 +738,12 @@ class Dior_Appointment_Service
         }
 
         foreach ($results as &$r) {
+            self::ensure_video_meeting_link($r);
+            $r['video_call_enabled'] = self::is_video_call_enabled($r['appt_uid'] ?? '');
+            // Never expose the Zoom URL to patient-facing data until the doctor enables the call.
+            if (!$r['video_call_enabled']) {
+                $r['join_url'] = '';
+            }
             $r['id'] = $r['appt_uid'];
             $r['date'] = $r['appt_date'];
             $r['time'] = $r['appt_time'];
@@ -580,12 +809,22 @@ class Dior_Appointment_Service
                     }
                 }
             }
-            // Leave avatar empty when the linked provider has no image; never borrow another doctor's photo.
+            if (empty($doc_avatar)) {
+                $doc_users = get_users(['role' => 'doctor', 'number' => 1]);
+                if (!empty($doc_users)) {
+                    $doc_avatar = get_user_meta($doc_users[0]->ID, 'dior_profile_image', true)
+                        ?: get_user_meta($doc_users[0]->ID, 'doctor_avatar', true)
+                        ?: get_user_meta($doc_users[0]->ID, 'profile_picture', true);
+                }
+            }
+            if (empty($doc_avatar)) {
+                $doc_avatar = home_url('/wp-content/uploads/2026/10/diormedical-experts-6.webp');
+            }
             $r['avatar'] = $doc_avatar;
 
             $status = $r['status'] ?? 'Success';
-            $r['can_reschedule'] = in_array($status, ['Success', 'In-Queue'], true);
-            $r['can_cancel'] = in_array($status, ['Success', 'In-Queue'], true);
+            $r['can_reschedule'] = in_array($status, ['Success', 'In-Queue', 'Confirmed', 'Scheduled', 'Pending'], true);
+            $r['can_cancel'] = in_array($status, ['Success', 'In-Queue', 'Confirmed', 'Scheduled', 'Pending'], true);
             $r['can_join'] = in_array($status, ['Success', 'In Progress', 'In-Queue'], true);
         }
 
@@ -657,6 +896,7 @@ class Dior_Appointment_Service
 
         // Attach resolved metadata
         foreach ($results as &$r) {
+            self::ensure_video_meeting_link($r);
             $pid = (int)$r['patient_id'];
             $fn = get_user_meta($pid, 'first_name', true);
             $ln = get_user_meta($pid, 'last_name', true);

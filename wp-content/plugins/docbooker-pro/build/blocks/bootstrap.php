@@ -60,6 +60,7 @@ foreach (
 		$wpddbp_blocks_build . '/utils/awards-rest.php',             // Doctor Awards block data + REST routes (Phase 3)
 		$wpddbp_blocks_build . '/utils/clinics-rest.php',            // Clinics block data + REST routes (Phase 4)
 		$wpddbp_blocks_build . '/utils/imported-template-fixes.php',   // imported-page fixes (Phase 6)
+		$wpddbp_blocks_build . '/utils/rest-auth.php',                 // nonces that survive page caches
 		$wpddbp_blocks_build . '/admin/template-importer.php',         // Template Importer REST: start/step (Phase 6)
 	) as $wpddbp_blocks_file
 ) {

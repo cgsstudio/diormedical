@@ -13,21 +13,6 @@
 (function () {
     'use strict';
 
-    if (typeof window !== 'undefined' && window.addEventListener) {
-        window.addEventListener('unhandledrejection', function (e) {
-            var r = e ? (e.reason || e) : null;
-            var m = r ? (r.message || (typeof r === 'string' ? r : '')) : '';
-            if (typeof m === 'string' && (
-                m.indexOf('Could not establish connection') !== -1 ||
-                m.indexOf('Receiving end does not exist') !== -1 ||
-                m.indexOf('message port closed') !== -1
-            )) {
-                if (e.preventDefault) e.preventDefault();
-                if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-            }
-        });
-    }
-
     var currentModalInstance = null;
     var currentModalElement = null;
 
@@ -121,9 +106,9 @@
 
             toastEl.innerHTML =
                 '<div class="d-flex align-items-center p-2 px-3">' +
-                    (iconHtml ? '<div class="me-2 d-flex align-items-center">' + iconHtml + '</div>' : '') +
-                    '<div class="toast-body p-0 text-dark fw-semibold" style="font-size: 13.5px; line-height: 1.4;">' + title + '</div>' +
-                    '<button type="button" class="btn-close ms-auto my-auto" style="font-size: 11px;" aria-label="Close"></button>' +
+                (iconHtml ? '<div class="me-2 d-flex align-items-center">' + iconHtml + '</div>' : '') +
+                '<div class="toast-body p-0 text-dark fw-semibold" style="font-size: 13.5px; line-height: 1.4;">' + title + '</div>' +
+                '<button type="button" class="btn-close ms-auto my-auto" style="font-size: 11px;" aria-label="Close"></button>' +
                 '</div>' +
                 (options.timerProgressBar ? '<div class="progress" style="height: 3px; border-radius: 0;"><div class="progress-bar bg-primary" style="width: 100%; transition: width ' + (timer / 1000) + 's linear;"></div></div>' : '');
 
@@ -147,7 +132,7 @@
                 toastEl.classList.remove('show');
                 setTimeout(function () {
                     if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
-                    resolve({ isConfirmed: true, isDismissed: false });
+                    resolve({ isConfirmed: false, isDismissed: true, dismiss: 'timer' });
                 }, 200);
             }
 
@@ -161,7 +146,7 @@
         return new Promise(function (resolve) {
             // Close any existing modal instance
             if (currentModalInstance && currentModalElement) {
-                try { currentModalInstance.hide(); } catch (e) {}
+                try { currentModalInstance.hide(); } catch (e) { }
                 if (currentModalElement.parentNode) {
                     currentModalElement.parentNode.removeChild(currentModalElement);
                 }
@@ -183,28 +168,43 @@
             var confirmColor = options.confirmButtonColor || '#00346C';
             var cancelColor = options.cancelButtonColor || '#64748B';
 
-            var iconHtml = options.icon ? '<div class="dior-bs-alert-icon mb-3 d-flex justify-content-center">' + getSvgIcon(options.icon) + '</div>' : '';
-            var titleHtml = options.title ? '<h4 class="modal-title fw-bold text-center text-dark mb-2" style="font-size: 20px; letter-spacing: -0.01em;">' + options.title + '</h4>' : '';
-            var bodyContent = options.html || options.text || '';
-            var bodyHtml = bodyContent ? '<div class="modal-body-text text-center text-muted" style="font-size: 14px; line-height: 1.55; color: #475569 !important;">' + bodyContent + '</div>' : '';
+            // Destructive confirms (delete / remove / cancel …) keep a red
+            // primary so the danger reads instantly; everything else follows
+            // the brand navy from the stylesheet.
+            var confirmLabel = String(options.confirmButtonText || '');
+            var titleText = String(options.title || '');
+            var isDestructive = /delete|remove|discard|revoke|deactivate|\bcancel\b/i.test(confirmLabel + ' ' + titleText) &&
+                !/cancel$/i.test(confirmLabel.trim()) &&
+                !/remind/i.test(confirmLabel);
+            if (isDestructive && !options.confirmButtonColor) {
+                confirmColor = '#DC2626';
+            }
+            modalEl.classList.add(isDestructive ? 'dior-bs-alert-danger' : 'dior-bs-alert-standard');
 
             var customPopupClass = (options.customClass && options.customClass.popup) ? ' ' + options.customClass.popup : '';
+            var isLeftAlign = customPopupClass.indexOf('dior-meeting-swal-popup') !== -1;
+            var alignClass = isLeftAlign ? 'text-start' : 'text-center';
+
+            var iconHtml = options.icon ? '<div class="dior-bs-alert-icon mb-3 d-flex ' + (isLeftAlign ? 'justify-content-start' : 'justify-content-center') + '">' + getSvgIcon(options.icon) + '</div>' : '';
+            var titleHtml = options.title ? '<h4 class="modal-title fw-bold ' + alignClass + ' text-dark mb-2" style="font-size: 20px; letter-spacing: -0.01em; text-align: ' + (isLeftAlign ? 'left' : 'center') + ' !important;">' + options.title + '</h4>' : '';
+            var bodyContent = options.html || options.text || '';
+            var bodyHtml = bodyContent ? '<div class="modal-body-text ' + alignClass + ' text-muted" style="font-size: 14px; line-height: 1.55; color: #475569 !important; text-align: ' + (isLeftAlign ? 'left' : 'center') + ' !important;">' + bodyContent + '</div>' : '';
 
             modalEl.innerHTML =
                 '<div class="modal-dialog modal-dialog-centered" style="max-width: ' + width + '; margin: 1.75rem auto;">' +
-                    '<div class="modal-content border-0 shadow-lg' + customPopupClass + '" style="border-radius: 16px; overflow: hidden; background: #FFFFFF;">' +
-                        (showClose ? '<div class="position-absolute top-0 end-0 p-3" style="z-index: 10;"><button type="button" class="btn-close dior-bs-btn-close" aria-label="Close"></button></div>' : '') +
-                        '<div class="modal-body p-4 pt-4 pb-3">' +
-                            iconHtml +
-                            titleHtml +
-                            bodyHtml +
-                        '</div>' +
-                        (showConfirm || showCancel ?
-                            '<div class="modal-footer border-0 justify-content-center p-4 pt-1 gap-2" style="background: transparent;">' +
-                                (showCancel ? '<button type="button" class="btn btn-secondary dior-bs-btn-cancel px-4 py-2" style="border-radius: 8px; font-weight: 600; font-size: 13.5px; background: ' + cancelColor + '; border-color: ' + cancelColor + ';">' + cancelText + '</button>' : '') +
-                                (showConfirm ? '<button type="button" class="btn btn-primary dior-bs-btn-confirm px-4 py-2" style="border-radius: 8px; font-weight: 600; font-size: 13.5px; background: ' + confirmColor + '; border-color: ' + confirmColor + ';">' + confirmText + '</button>' : '') +
-                            '</div>' : '') +
-                    '</div>' +
+                '<div class="modal-content border-0 shadow-lg' + customPopupClass + '" style="border-radius: 16px; overflow: hidden; background: #FFFFFF;">' +
+                (showClose ? '<div class="position-absolute top-0 end-0 p-3" style="z-index: 10;"><button type="button" class="btn-close dior-bs-btn-close" aria-label="Close"></button></div>' : '') +
+                '<div class="modal-body p-4 pt-4 pb-3">' +
+                iconHtml +
+                titleHtml +
+                bodyHtml +
+                '</div>' +
+                (showConfirm || showCancel ?
+                    '<div class="modal-footer border-0 ' + (isLeftAlign ? 'justify-content-end' : 'justify-content-center') + ' p-4 pt-1 gap-2" style="background: transparent;">' +
+                    (showCancel ? '<button type="button" class="btn btn-secondary dior-bs-btn-cancel px-4 py-2" style="border-radius: 8px; font-weight: 600; font-size: 13.5px; background: ' + cancelColor + '; border-color: ' + cancelColor + ';">' + cancelText + '</button>' : '') +
+                    (showConfirm ? '<button type="button" class="btn btn-primary dior-bs-btn-confirm px-4 py-2" style="border-radius: 8px; font-weight: 600; font-size: 13.5px; background: ' + confirmColor + '; border-color: ' + confirmColor + ';">' + confirmText + '</button>' : '') +
+                    '</div>' : '') +
+                '</div>' +
                 '</div>';
 
             document.body.appendChild(modalEl);
@@ -215,15 +215,15 @@
                 if (resolved) return;
                 resolved = true;
                 if (typeof options.willClose === 'function') {
-                    try { options.willClose(modalEl); } catch (e) {}
+                    try { options.willClose(modalEl); } catch (e) { }
                 }
                 if (bsModal) {
-                    try { bsModal.hide(); } catch (e) {}
+                    try { bsModal.hide(); } catch (e) { }
                 }
                 setTimeout(function () {
                     if (modalEl.parentNode) modalEl.parentNode.removeChild(modalEl);
                     if (typeof options.didClose === 'function') {
-                        try { options.didClose(); } catch (e) {}
+                        try { options.didClose(); } catch (e) { }
                     }
                     currentModalInstance = null;
                     currentModalElement = null;
@@ -284,7 +284,7 @@
                     setTimeout(function () {
                         options.didOpen(modalEl);
                     }, 50);
-                } catch (e) {}
+                } catch (e) { }
             }
 
             if (options.timer) {
@@ -314,7 +314,7 @@
 
         close: function () {
             if (currentModalInstance) {
-                try { currentModalInstance.hide(); } catch (e) {}
+                try { currentModalInstance.hide(); } catch (e) { }
             }
             var toasts = document.querySelectorAll('.dior-bs-toast');
             toasts.forEach(function (t) {
@@ -357,7 +357,7 @@
                         el._bsTooltip = new window.bootstrap.Tooltip(el, { trigger: 'hover' });
                     }
                 });
-            } catch (e) {}
+            } catch (e) { }
         }
 
         // Popovers
@@ -369,7 +369,7 @@
                         el._bsPopover = new window.bootstrap.Popover(el);
                     }
                 });
-            } catch (e) {}
+            } catch (e) { }
         }
 
         // Dropdowns
@@ -381,7 +381,7 @@
                         el._bsDropdown = new window.bootstrap.Dropdown(el);
                     }
                 });
-            } catch (e) {}
+            } catch (e) { }
         }
     }
 
